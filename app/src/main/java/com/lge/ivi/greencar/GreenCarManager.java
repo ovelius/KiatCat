@@ -454,6 +454,9 @@ public class GreenCarManager {
         }
     }
 
+    /**
+     * Always 10 so far..
+     */
     public int getBootingType() {
         IGreenCar service = getServiceInterface();
         try {
@@ -517,23 +520,6 @@ public class GreenCarManager {
             Log.e(TAG, "getBatteryLevel Error");
             reStartService();
             return 31;
-        }
-    }
-
-    public int getBatteryPersent() {
-        IGreenCar service = getServiceInterface();
-        try {
-            if (DBG) {
-                Log.d(TAG, "getCurrentBatteryPersent");
-            }
-            if (service != null) {
-                return service.getBatteryPersent();
-            }
-            return 255;
-        } catch (RemoteException e) {
-            Log.e(TAG, "getBatteryPersent Error");
-            reStartService();
-            return 255;
         }
     }
 
@@ -1628,6 +1614,10 @@ public class GreenCarManager {
         }
     }
 
+    /**
+     * Cable connected: 1, else 0.
+     * See {@link #getStandardCharge()}  and {@link #getCfBmsFstCha()}
+     */
     public int getChargeStatus() {
         IGreenCar service = getServiceInterface();
         try {
@@ -1645,6 +1635,9 @@ public class GreenCarManager {
         }
     }
 
+    /**
+     * If AC charging this is 1.
+     */
     public int getStandardCharge() {
         IGreenCar service = getServiceInterface();
         try {
@@ -2172,6 +2165,9 @@ public class GreenCarManager {
         }
     }
 
+    /**
+     * If we are quick charging this is 1.
+     */
     public int getCfBmsFstCha() {
         IGreenCar service = getServiceInterface();
         try {

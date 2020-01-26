@@ -389,20 +389,6 @@ public interface IGreenCar extends IInterface {
                 }
             }
 
-            public int getBatteryPersent() throws RemoteException {
-                Parcel _data = Parcel.obtain();
-                Parcel _reply = Parcel.obtain();
-                try {
-                    _data.writeInterfaceToken(Stub.DESCRIPTOR);
-                    this.mRemote.transact(5, _data, _reply, 0);
-                    _reply.readException();
-                    return _reply.readInt();
-                } finally {
-                    _reply.recycle();
-                    _data.recycle();
-                }
-            }
-
             public int getCurrentEnergyFlow() throws RemoteException {
                 Parcel _data = Parcel.obtain();
                 Parcel _reply = Parcel.obtain();
@@ -7754,8 +7740,6 @@ public interface IGreenCar extends IInterface {
     int getBatteryChargeTime240V() throws RemoteException;
 
     int getBatteryLevel() throws RemoteException;
-
-    int getBatteryPersent() throws RemoteException;
 
     int getBootingType() throws RemoteException;
 

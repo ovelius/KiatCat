@@ -15,13 +15,9 @@ public class FakeICarInfoManager implements ICarInfoManager {
 
     @Override
     public String getCANIF() throws RemoteException {
-        return null;
+        return "canIf";
     }
 
-    /**
-     * Normal start:     110001010110001100
-     * Engine off start: 010001010110000107
-     */
     @Override
     public String getCarIF() throws RemoteException {
         return "fakeCar!asdsadasdasdaadasd";

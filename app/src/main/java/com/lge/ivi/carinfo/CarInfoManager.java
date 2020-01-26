@@ -168,6 +168,10 @@ public class CarInfoManager {
         }
     }
 
+    /**
+     * Normal start:     110001010110001100
+     * Engine off start: 010001010110000107
+     */
     public String getCarIF() {
         ICarInfoManager service = getServiceInterface();
         if (service == null) {

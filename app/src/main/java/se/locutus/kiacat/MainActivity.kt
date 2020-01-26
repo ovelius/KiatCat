@@ -36,19 +36,17 @@ class MainActivity : Activity() {
                 mainTextView.text = "Failed to get data: ${e.toString()}"
             }
         }
-        /*
-        if (!Utils.ignInvalid() && this.mApp.getEnvType().equals("EV") && this.mManager.getCanCluPe00CfVcuRdy() == 0) {
-            Log.d("GreenCar", "GreenCar-- DeEvStartDrivingPopupActivity-onCreate() -  VCU RDY : 0");
-            m1207d(1, 0);
-        }*/
     }
 
-    fun formatText() : String {
+    private fun formatText() : String {
         val manager = GreenCarManager.getInstance(this)
         val carIF = CarInfoManager.getInstance().carIF
+        val canIF = CarInfoManager.getInstance().canif
         val bmsData = getChargeLimitBMSData(this)
-        return "Battery: ${manager.batteryLevel} Percent:${manager.batteryPersent}\n BootType:${manager.bootingType} \n " +
+        return "Battery: ${manager.batteryChargePersent} \n BootType:${manager.bootingType} \n " +
                 "ChargeLevelNormal: ${bmsData.normal} ChargeLevelFast:${bmsData.fast} \n" +
-                "ChargeStatus: ${manager.chargeStatus} CarIF: $carIF"
+                "ChargeStatus: ${manager.chargeStatus} CarIF: $carIF \n" +
+                "VCUReady: ${manager.canCluPe00CfVcuRdy} \n EvReady: ${manager.canCluPe00CfVcuEvRdy} \n" +
+                "CANIF: $canIF"
     }
 }

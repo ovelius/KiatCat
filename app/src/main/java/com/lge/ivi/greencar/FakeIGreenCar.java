@@ -44,10 +44,6 @@ public class FakeIGreenCar implements IGreenCar {
         return 332;
     }
 
-    @Override
-    public int getBatteryPersent() throws RemoteException {
-        return 33;
-    }
 
     @Override
     public int getBootingType() throws RemoteException {
