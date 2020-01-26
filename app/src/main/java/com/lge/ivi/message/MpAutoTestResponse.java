@@ -1,0 +1,62 @@
+package com.lge.ivi.message;
+
+import android.os.Parcel;
+import com.lge.ivi.IVIMessage;
+import com.lge.ivi.eIVIMessage;
+import java.util.Arrays;
+
+public final class MpAutoTestResponse extends IVIMessage {
+    public byte[] data;
+
+    public byte[] compose() {
+        return this.data;
+    }
+
+    /* renamed from: id */
+    public int mo171id() {
+        return eIVIMessage.MP_AUTO_TEST_RESPONSE.getID();
+    }
+
+    public boolean isCan() {
+        return false;
+    }
+
+    public void loadDefaults() {
+        this.data = null;
+    }
+
+    public boolean parse(byte[] bArr, int i) {
+        this.data = (byte[]) bArr.clone();
+        return true;
+    }
+
+    /* access modifiers changed from: protected */
+    public void readParcel(Parcel parcel) {
+        this.data = parcel.createByteArray();
+    }
+
+    public String toString() {
+        StringBuffer stringBuffer = new StringBuffer();
+        stringBuffer.append("<MpAutoTestResponse(");
+        stringBuffer.append("0x" + Integer.toHexString(eIVIMessage.MP_AUTO_TEST_RESPONSE.getID()));
+        stringBuffer.append("): ");
+        stringBuffer.append("data=" + Arrays.toString(this.data));
+        stringBuffer.append(">");
+        return stringBuffer.toString();
+    }
+
+    public IVIMessage update(IVIMessage iVIMessage) {
+        if (iVIMessage != null) {
+            MpAutoTestResponse mpAutoTestResponse = (MpAutoTestResponse) iVIMessage;
+            if (mpAutoTestResponse.data != null) {
+                this.data = (byte[]) mpAutoTestResponse.data.clone();
+            }
+        }
+        return this;
+    }
+
+    public void writeToParcel(Parcel parcel, int i) {
+        super.writeToParcel(parcel, i);
+        parcel.writeByteArray(this.data);
+    }
+}
