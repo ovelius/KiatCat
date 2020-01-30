@@ -24,6 +24,13 @@ class MainActivity : Activity() {
         refreshButton = findViewById(R.id.refresh_button)
         forceCheck = findViewById(R.id.force_check)
 
+        findViewById<Button>(R.id.log_button).setOnClickListener {
+            mainTextView.text = FileLogger.ReadLog()
+        }
+        findViewById<Button>(R.id.test_log_button).setOnClickListener {
+            FileLogger.LogToFile("${Util.FormattedTime()}: test line :)")
+        }
+
 
         refreshButton.setOnClickListener {
             try {
