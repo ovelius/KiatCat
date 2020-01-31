@@ -8,7 +8,7 @@ public class IVIMessageFactory {
             return null;
         }
         try {
-            iVIMessage = (IVIMessage) eClass.f380c.newInstance();
+            iVIMessage = (IVIMessage) eClass.clazz.newInstance();
         } catch (IllegalAccessException e) {
             iVIMessage = null;
         } catch (InstantiationException e2) {

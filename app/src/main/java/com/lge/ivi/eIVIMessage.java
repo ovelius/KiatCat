@@ -238,19 +238,19 @@ public enum eIVIMessage {
     
 
     /* renamed from: e */
-    private static HashMap f376e;
+    private static HashMap<Integer, eIVIMessage> message_id_to_message  = new HashMap<>();
 
     /* renamed from: a */
-    int f378a;
+    int message_id;
 
     /* renamed from: b */
-    String f379b;
+    String message_name;
 
     /* renamed from: c */
-    Class f380c;
+    Class clazz;
 
     /* renamed from: d */
-    eMessageType f381d;
+    eMessageType messageType;
 
     public enum eMessageType {
         CAN("CAN", 1),
@@ -267,15 +267,11 @@ public enum eIVIMessage {
         }
     }
 
-    static {
-        f376e = new HashMap();
-    }
-
-    private eIVIMessage(int i, String str, Class cls, eMessageType emessagetype) {
-        this.f378a = i;
-        this.f379b = str;
-        this.f380c = cls;
-        this.f381d = emessagetype;
+    private eIVIMessage(int message_id, String str, Class cls, eMessageType emessagetype) {
+        this.message_id = message_id;
+        this.message_name = str;
+        this.clazz = cls;
+        this.messageType = emessagetype;
     }
 
     public static int[] getCanIds() {
@@ -283,8 +279,8 @@ public enum eIVIMessage {
         int i = 0;
         ArrayList arrayList = new ArrayList();
         for (eIVIMessage eivimessage : values()) {
-            if (eivimessage.f381d == eMessageType.CAN) {
-                arrayList.add(Integer.valueOf(eivimessage.f378a));
+            if (eivimessage.messageType == eMessageType.CAN) {
+                arrayList.add(Integer.valueOf(eivimessage.message_id));
             }
         }
         if (arrayList.size() <= 0) {
@@ -302,7 +298,7 @@ public enum eIVIMessage {
     }
 
     public static eIVIMessage getEClass(int i) {
-        eIVIMessage eivimessage = (eIVIMessage) f376e.get(Integer.valueOf(i));
+        eIVIMessage eivimessage = (eIVIMessage) message_id_to_message.get(Integer.valueOf(i));
         if (eivimessage != null) {
             return eivimessage;
         }
@@ -312,14 +308,14 @@ public enum eIVIMessage {
         eIVIMessage eivimessage2 = eivimessage;
         while (i2 < length) {
             eIVIMessage eivimessage3 = values[i2];
-            if (eivimessage3.f378a != i) {
+            if (eivimessage3.message_id != i) {
                 eivimessage3 = eivimessage2;
             }
             i2++;
             eivimessage2 = eivimessage3;
         }
         if (eivimessage2 != null) {
-            f376e.put(Integer.valueOf(i), eivimessage2);
+            message_id_to_message.put(Integer.valueOf(i), eivimessage2);
         }
         return eivimessage2;
     }
@@ -327,8 +323,8 @@ public enum eIVIMessage {
     public static String getName(int i) {
         eIVIMessage[] values;
         for (eIVIMessage eivimessage : values()) {
-            if (eivimessage.f378a == i) {
-                return eivimessage.f379b;
+            if (eivimessage.message_id == i) {
+                return eivimessage.message_name;
             }
         }
         return IviUpgrade.STR_BLANK;
@@ -337,18 +333,18 @@ public enum eIVIMessage {
     public static eMessageType getType(int i) {
         eIVIMessage[] values;
         for (eIVIMessage eivimessage : values()) {
-            if (eivimessage.f378a == i) {
-                return eivimessage.f381d;
+            if (eivimessage.message_id == i) {
+                return eivimessage.messageType;
             }
         }
         return eMessageType.TYPE_ERROR;
     }
 
     public int getID() {
-        return this.f378a;
+        return this.message_id;
     }
 
     public eMessageType getType() {
-        return this.f381d;
+        return this.messageType;
     }
 }
