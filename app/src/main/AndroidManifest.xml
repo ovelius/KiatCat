@@ -50,7 +50,6 @@
             android:enabled="true"
             android:exported="true">
             <intent-filter>
-                <action android:name="com.lge.ivi.GreenCar.mymenu_action_eco2.0"/>
                 <action android:name="android.intent.action.BOOT_COMPLETED"/>
                 <action android:name="com.lge.ivi.config.INIT_ALL"/>
                 <action android:name="com.lge.ivi.action.Sync"/>
