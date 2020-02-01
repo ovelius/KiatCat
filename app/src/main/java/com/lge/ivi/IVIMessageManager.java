@@ -1,0 +1,305 @@
+package com.lge.ivi;
+
+import android.content.Context;
+import android.os.RemoteException;
+import android.os.ServiceManager;
+import android.util.Log;
+import com.lge.ivi.IIVIMessageService.Stub;
+import java.util.HashMap;
+import java.util.List;
+
+public class IVIMessageManager extends ManagerBase {
+    public static final boolean DEBUG = getDebugState("micom");
+
+    /* renamed from: a */
+    private static Object f10a = new Object();
+
+    /* renamed from: b */
+    private static IVIMessageManager f11b = null;
+
+    /* renamed from: c */
+    private IIVIMessageService f12c;
+
+    /* renamed from: d */
+    private HashMap f13d = new HashMap();
+    /* access modifiers changed from: private */
+
+    /* renamed from: e */
+    public Runnable f14e = new C0231y(this);
+
+    /* renamed from: f */
+    private HashMap f15f = new HashMap();
+
+    public class DISABLE_REASON {
+        public static final int FACTORY_RESET = 1;
+        public static final int NONE = 0;
+        public static final int UPGRADE_MODE = 2;
+    }
+
+    public interface IVIMessageReadyListener {
+        void onIVIMessageReady();
+    }
+
+    public class MessageNotReceivedException extends Exception {
+    }
+
+    private IVIMessageManager(Context context) {
+    }
+
+    /* access modifiers changed from: private */
+    /* renamed from: a */
+    public void m3a() {
+        synchronized (this) {
+            this.f12c = null;
+        }
+        if (this.mHandler == null) {
+            Log.e("IVIMessageManager", "clearService, has no handlers.");
+            return;
+        }
+        Log.i("IVIMessageManager", "clearService, try re-initializing after 300 ms.");
+        this.mHandler.removeCallbacks(this.f14e);
+        this.mHandler.postDelayed(this.f14e, 300);
+    }
+
+    /* renamed from: a */
+    private void m4a(int[] iArr, OnIVIMessageListener onIVIMessageListener) {
+        IIVIMessageService b = m5b();
+        if (this.f13d.containsKey(onIVIMessageListener)) {
+            throw new IllegalArgumentException("Already registered listener: l = " + onIVIMessageListener);
+        }
+        C0232z zVar = new C0232z(this, iArr, onIVIMessageListener, null);
+        this.f13d.put(onIVIMessageListener, zVar);
+        if (b == null) {
+            Log.e("IVIMessageManager", "registerIVIMessageListener, service is null.");
+            return;
+        }
+        try {
+            b.registerIVIMessageDispatcher(iArr, zVar, zVar.mo3011c());
+        } catch (RemoteException e) {
+            Log.e("IVIMessageManager", "registerIVIMessageListener: remote exception");
+            m3a();
+        }
+    }
+
+    /* access modifiers changed from: private */
+    /* renamed from: b */
+    public synchronized IIVIMessageService m5b() {
+        IIVIMessageService iIVIMessageService;
+        if (this.f12c == null) {
+            this.f12c = Stub.asInterface(ServiceManager.getService(Services.MICOM));
+            if (this.f12c == null) {
+                Log.e("IVIMessageManager", "getServiceInterface, failed to obtain the IIVIMessageService.", new RuntimeException());
+                iIVIMessageService = null;
+            } else {
+                try {
+                    this.f12c.asBinder().linkToDeath(new C0013ad(this, this.f12c), 0);
+                    if (this.mHandler != null) {
+                        this.mHandler.removeCallbacks(this.f14e);
+                    }
+                    for (C0232z zVar : this.f13d.values()) {
+                        try {
+                            this.f12c.registerIVIMessageDispatcher(zVar.mo3010b(), zVar, zVar.mo3011c());
+                        } catch (RemoteException e) {
+                            Log.e("IVIMessageManager", "getServiceInterface, registerIVIMessageMessageDispatcher is Failed.", e);
+                            m3a();
+                            iIVIMessageService = null;
+                        }
+                    }
+                } catch (RemoteException e2) {
+                    Log.e("IVIMessageManager", "getServiceInterface, failed to link to death.", e2);
+                    m3a();
+                    iIVIMessageService = null;
+                }
+            }
+        }
+        iIVIMessageService = this.f12c;
+        return iIVIMessageService;
+    }
+
+    public static IVIMessageManager getInstance(Context context) {
+        IVIMessageManager iVIMessageManager;
+        synchronized (f10a) {
+            if (f11b == null) {
+                f11b = new IVIMessageManager(context.getApplicationContext());
+            }
+            iVIMessageManager = f11b;
+        }
+        return iVIMessageManager;
+    }
+
+    public void disableWatchdog(int i) {
+        Log.v("IVIMessageManager", "disableWatchdog() : " + i);
+        IIVIMessageService b = m5b();
+        if (b == null) {
+            Log.e("IVIMessageManager", "sendList, service is null.");
+            return;
+        }
+        try {
+            b.disableWatchdog(i);
+        } catch (RemoteException e) {
+            Log.e("IVIMessageManager", "disableWatchdog(): Fails", e);
+        }
+    }
+
+    public IVIMessage getLastMessage(int i) {
+        IVIMessage iVIMessage = null;
+        Log.v("IVIMessageManager", "getLastMessage(id=" + eIVIMessage.getName(i) + ")");
+        IIVIMessageService b = m5b();
+        if (b == null) {
+            Log.e("IVIMessageManager", "getLastMessage, service is null.");
+        } else {
+            try {
+                iVIMessage = b.getLastMessage(i);
+                if (iVIMessage == null) {
+                    throw new MessageNotReceivedException();
+                }
+            } catch (RemoteException e) {
+                Log.e("IVIMessageManager", "getLastMessage() failed", e);
+            }
+        }
+        return iVIMessage;
+    }
+
+    public boolean isIVIMessageReady() {
+        boolean z = false;
+        IIVIMessageService b = m5b();
+        if (b == null) {
+            Log.e("IVIMessageManager", "Failed to call isIVIMessageReady. service is null");
+            return z;
+        }
+        try {
+            return b.isIVIMessageReady();
+        } catch (RemoteException e) {
+            Log.e("IVIMessageManager", "Failed to call isIVIMessageReady", e);
+            m3a();
+            return z;
+        }
+    }
+
+    public void registerIVIMessageListener(int i, OnIVIMessageListener onIVIMessageListener) {
+        Log.v("IVIMessageManager", "registerIVIMessageListener:id = " + Integer.toHexString(i) + ", l = " + onIVIMessageListener);
+        m4a(new int[]{i}, onIVIMessageListener);
+    }
+
+    public void registerIVIMessageListener(int[] iArr, OnIVIMessageListener onIVIMessageListener) {
+        StringBuffer stringBuffer = new StringBuffer();
+        for (int valueOf : iArr) {
+            stringBuffer.append(String.format("%04X ", new Object[]{Integer.valueOf(valueOf)}));
+        }
+        Log.v("IVIMessageManager", "registerIVIMessageListener:id = " + stringBuffer.toString() + ", l = " + onIVIMessageListener);
+        m4a(iArr, onIVIMessageListener);
+    }
+
+    public void registerIVIMessageReadyListener(IVIMessageReadyListener iVIMessageReadyListener) {
+        C0011ab abVar;
+        IIVIMessageService b = m5b();
+        synchronized (this) {
+            if (this.f15f.containsKey(iVIMessageReadyListener)) {
+                throw new IllegalArgumentException("registerIVIMessageListener, already registered listener = " + iVIMessageReadyListener);
+            }
+            abVar = new C0011ab(this, iVIMessageReadyListener, null);
+            this.f15f.put(iVIMessageReadyListener, abVar);
+        }
+        if (b == null) {
+            Log.e("IVIMessageManager", "registerIVIMessageReadyListener, service is null.");
+            return;
+        }
+        try {
+            b.registerIVIMessageReadyListener(abVar);
+        } catch (RemoteException e) {
+            Log.e("IVIMessageManager", "registerIVIMessageReadyDispatcher is failed.", e);
+            m3a();
+        }
+    }
+
+    public void send(int i, byte[] bArr) {
+        Log.v("IVIMessageManager", "send(id=0x" + Integer.toHexString(i) + ")");
+        if (DEBUG) {
+            Log.d("IVIMessageManager", "send(): stack trace", new Exception());
+        }
+        IIVIMessageService b = m5b();
+        if (b == null) {
+            Log.e("IVIMessageManager", "sendRaw, service is null.");
+            return;
+        }
+        try {
+            b.sendRaw(i, bArr);
+        } catch (RemoteException e) {
+            Log.e("IVIMessageManager", "send: remote exception", e);
+        }
+    }
+
+    public void send(IVIMessage iVIMessage) {
+        Log.v("IVIMessageManager", "send(messageId=0x" + Integer.toHexString(iVIMessage.mo171id()) + ")");
+        if (iVIMessage.isCan()) {
+            Log.v("IVIMessageManager", "send(): Sending CanMessage");
+            IIVIMessageService b = m5b();
+            if (b == null) {
+                Log.e("IVIMessageManager", "send, service is null.");
+                return;
+            }
+            try {
+                b.sendObject(iVIMessage);
+            } catch (RemoteException e) {
+                Log.e("IVIMessageManager", "send(): Fails", e);
+            }
+        } else {
+            send(iVIMessage.mo171id(), iVIMessage.compose());
+        }
+    }
+
+    public void send(List list) {
+        Log.v("IVIMessageManager", "send(list)");
+        IIVIMessageService b = m5b();
+        if (b == null) {
+            Log.e("IVIMessageManager", "sendList, service is null.");
+            return;
+        }
+        try {
+            b.sendObjects(list);
+        } catch (RemoteException e) {
+            Log.e("IVIMessageManager", "send(): Fails", e);
+        }
+    }
+
+    public void unregisterIVIMessageListener(OnIVIMessageListener onIVIMessageListener) {
+        Log.v("IVIMessageManager", "unregisterIVIMessageListener: l = " + onIVIMessageListener);
+        C0232z zVar = (C0232z) this.f13d.remove(onIVIMessageListener);
+        if (zVar == null) {
+            throw new IllegalArgumentException("No such listener");
+        }
+        zVar.mo3009a();
+        IIVIMessageService b = m5b();
+        if (b == null) {
+            Log.e("IVIMessageManager", "unregisterIVIMessageListener, service is null.");
+            return;
+        }
+        try {
+            b.unregisterIVIMessageDispatcher(zVar, zVar.mo3011c());
+        } catch (RemoteException e) {
+            Log.e("IVIMessageManager", "unregisterIVIMessageListener: remote exception");
+            m3a();
+        }
+    }
+
+    public void unregisterIVIMessageReadyListener(IVIMessageReadyListener iVIMessageReadyListener) {
+        C0011ab abVar;
+        synchronized (this) {
+            abVar = (C0011ab) this.f15f.remove(iVIMessageReadyListener);
+            if (abVar == null) {
+                throw new IllegalArgumentException("unregisterIVIMessageReadyListener, No such listener.");
+            }
+        }
+        IIVIMessageService b = m5b();
+        if (b == null) {
+            Log.e("IVIMessageManager", "unregisterIVIMessageReadyListener, service is null.");
+            return;
+        }
+        try {
+            b.unregisterIVIMessageReadyListener(abVar);
+        } catch (RemoteException e) {
+            Log.e("IVIMessageManager", "unregisterIVIMessageReadyDispatcher is Failed.", e);
+            m3a();
+        }
+    }
+}
