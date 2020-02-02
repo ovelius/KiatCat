@@ -1,14 +1,18 @@
 package com.lge.ivi;
 
+import android.annotation.SuppressLint;
 import android.content.Context;
+import android.os.IBinder;
 import android.os.RemoteException;
-import android.os.ServiceManager;
 import android.util.Log;
 import com.lge.ivi.IIVIMessageService.Stub;
+
+import java.lang.reflect.Method;
 import java.util.HashMap;
 import java.util.List;
 
 public class IVIMessageManager extends ManagerBase {
+    private static final String SERVICE_NAME = "com.lge.ivi.server.Micom";
     public static final boolean DEBUG = getDebugState("micom");
 
     /* renamed from: a */
@@ -18,10 +22,10 @@ public class IVIMessageManager extends ManagerBase {
     private static IVIMessageManager f11b = null;
 
     /* renamed from: c */
-    private IIVIMessageService f12c;
+    private IIVIMessageService mIIVIMessageService;
 
     /* renamed from: d */
-    private HashMap f13d = new HashMap();
+    private HashMap<OnIVIMessageListener ,C0232z> f13d = new HashMap<>();
     /* access modifiers changed from: private */
 
     /* renamed from: e */
@@ -50,7 +54,7 @@ public class IVIMessageManager extends ManagerBase {
     /* renamed from: a */
     public void m3a() {
         synchronized (this) {
-            this.f12c = null;
+            this.mIIVIMessageService = null;
         }
         if (this.mHandler == null) {
             Log.e("IVIMessageManager", "clearService, has no handlers.");
@@ -75,30 +79,45 @@ public class IVIMessageManager extends ManagerBase {
         }
         try {
             b.registerIVIMessageDispatcher(iArr, zVar, zVar.mo3011c());
-        } catch (RemoteException e) {
+        } catch (Exception e) {
             Log.e("IVIMessageManager", "registerIVIMessageListener: remote exception");
             m3a();
         }
+    }
+
+    @SuppressLint("PrivateApi")
+    private IBinder reflectBinder() {
+        Method method = null;
+        try {
+            method = Class.forName("android.os.ServiceManager").getMethod("getService", String.class);
+            IBinder binder = (IBinder) method.invoke(null, SERVICE_NAME);
+            if(binder != null) {
+                return binder;
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return null;
     }
 
     /* access modifiers changed from: private */
     /* renamed from: b */
     public synchronized IIVIMessageService m5b() {
         IIVIMessageService iIVIMessageService;
-        if (this.f12c == null) {
-            this.f12c = Stub.asInterface(ServiceManager.getService(Services.MICOM));
-            if (this.f12c == null) {
+        if (this.mIIVIMessageService == null) {
+            this.mIIVIMessageService = Stub.asInterface(reflectBinder());
+            if (this.mIIVIMessageService == null) {
                 Log.e("IVIMessageManager", "getServiceInterface, failed to obtain the IIVIMessageService.", new RuntimeException());
                 iIVIMessageService = null;
             } else {
                 try {
-                    this.f12c.asBinder().linkToDeath(new C0013ad(this, this.f12c), 0);
+                    this.mIIVIMessageService.asBinder().linkToDeath(new C0013ad(this, this.mIIVIMessageService), 0);
                     if (this.mHandler != null) {
                         this.mHandler.removeCallbacks(this.f14e);
                     }
                     for (C0232z zVar : this.f13d.values()) {
                         try {
-                            this.f12c.registerIVIMessageDispatcher(zVar.mo3010b(), zVar, zVar.mo3011c());
+                            this.mIIVIMessageService.registerIVIMessageDispatcher(zVar.mo3010b(), zVar, zVar.mo3011c());
                         } catch (RemoteException e) {
                             Log.e("IVIMessageManager", "getServiceInterface, registerIVIMessageMessageDispatcher is Failed.", e);
                             m3a();
@@ -112,7 +131,7 @@ public class IVIMessageManager extends ManagerBase {
                 }
             }
         }
-        iIVIMessageService = this.f12c;
+        iIVIMessageService = this.mIIVIMessageService;
         return iIVIMessageService;
     }
 
@@ -151,7 +170,8 @@ public class IVIMessageManager extends ManagerBase {
             try {
                 iVIMessage = b.getLastMessage(i);
                 if (iVIMessage == null) {
-                    throw new MessageNotReceivedException();
+                    throw new RuntimeException("Message not received!");
+                    // MessageNotReceivedException();
                 }
             } catch (RemoteException e) {
                 Log.e("IVIMessageManager", "getLastMessage() failed", e);

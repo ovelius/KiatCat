@@ -16,12 +16,12 @@ import android.net.ConnectivityManager
 import android.net.NetworkInfo
 import android.support.v4.content.ContextCompat.getSystemService
 import android.icu.lang.UCharacter.GraphemeClusterBreak.T
-import com.lge.ivi.PowerStateManager
 import android.text.method.ScrollingMovementMethod
 import android.support.v4.content.ContextCompat.getSystemService
 import android.icu.lang.UCharacter.GraphemeClusterBreak.T
-
-
+import com.lge.ivi.*
+import com.lge.ivi.message.AudioVolumeUpdateEvent
+import java.io.File
 
 
 class MainActivity : Activity() {
@@ -56,6 +56,25 @@ class MainActivity : Activity() {
             } catch (e : Exception) {
                 mainTextView.text = "${e.message} ${e.stackTrace}"
                 e.printStackTrace()
+            }
+        }
+
+        val mm = IVIMessageManager.getInstance(this)
+        findViewById<Button>(R.id.listener_test).setOnClickListener {
+            if (mm.isIVIMessageReady) {
+                mm.registerIVIMessageListener(
+                    intArrayOf(eIVIMessage.AUDIO_VOLUME_UPDATE_EVENT.id),
+                    object :
+                        OnIVIMessageListener() {
+                        override fun onIVIMessage(m: IVIMessage?) {
+                            if (m is AudioVolumeUpdateEvent) {
+                                FileLogger.LogToFile("Volume event src ${m.source} step ${m.step}")
+                            }
+                        }
+                    }
+                )
+            } else {
+                mainTextView.text = "IVIMessageManager not read!"
             }
         }
     }
