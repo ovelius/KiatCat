@@ -37,13 +37,54 @@ public final class AskBootingType extends IVIMessage {
         }
     }
 
+    public enum BootingTypeEnum {
+        NORMAL, //0
+        POWER_INIT, //1
+        SURGE, // 2
+        KEYLESS, //3
+        CD_INSERT, //4
+        POWER_KEY,//5
+        UNKNOWN, //6
+        UNKNOWN2, //7
+        CD_EJECT,//8
+        DOOR_OPEN,// 9
+        CAN_DOOR_UNLOCK, // 10
+        CAN_DOOR_OPEN, // 11
+        CAN_VAN, // 12
+        UNKNOWN3, //13
+        UNKNOWN4, //14
+        TMU_MSG , // 15
+        WATCHDOG, // 16
+        SW_RESET, // 17
+        WELCOME_LIGHT, // 18
+        RR_RESET_REMIND, // 19
+        FAILURE;
+
+        public static BootingTypeEnum fromInt(int i) {
+            if (i < 0 || i >= 19) {
+                return BootingTypeEnum.UNKNOWN;
+            }
+            return BootingTypeEnum.values()[i];
+        }
+    }
+
     public static final class BootingType {
+        public static final int CAN_DOOR_OPEN = 11;
+        public static final int CAN_DOOR_UNLOCK = 10;
+        public static final int CAN_VAN = 12;
+        public static final int CD_EJECT = 8;
         public static final int CD_INSERT = 4;
+        public static final int DOOR_OPEN = 9;
         public static final int KEYLESS = 3;
-        public static final int LOGIN_ON = 5;
         public static final int NORMAL = 0;
         public static final int POWER_INIT = 1;
+        public static final int POWER_KEY = 5;
+        public static final int RR_RESET_REMIND = 19;
         public static final int SURGE = 2;
+        public static final int SW_RESET = 17;
+        public static final int TMU_MSG = 15;
+        public static final int WATCHDOG = 16;
+        public static final int WELCOME_LIGHT = 18;
 
         public static String valueToString(int i) {
             switch (i) {

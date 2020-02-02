@@ -10,6 +10,7 @@ import android.os.RemoteException;
 import android.util.Log;
 import com.lge.ivi.IVIMessage;
 import com.lge.ivi.greencar.IGreenCar.Stub;
+import com.lge.ivi.message.AskBootingType;
 import com.lge.ivi.message.CanCluP05.CluOdometer;
 
 import java.lang.reflect.Method;
@@ -457,20 +458,21 @@ public class GreenCarManager {
     /**
      * Always 10 so far..
      */
-    public int getBootingType() {
+    public AskBootingType.BootingTypeEnum getBootingType() {
         IGreenCar service = getServiceInterface();
         try {
             if (DBG) {
                 Log.d(TAG, "getBootingType");
             }
             if (service != null) {
-                return service.getBootingType();
+                int type = service.getBootingType();
+                return AskBootingType.BootingTypeEnum.fromInt(type);
             }
-            return 0;
+            return AskBootingType.BootingTypeEnum.UNKNOWN;
         } catch (RemoteException e) {
             Log.e(TAG, "getBootingType Error");
             reStartService();
-            return 0;
+            return AskBootingType.BootingTypeEnum.FAILURE;
         }
     }
 

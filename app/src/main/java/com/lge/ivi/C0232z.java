@@ -26,7 +26,7 @@ class C0232z extends Stub {
         this.f820c = onIVIMessageListener;
     }
 
-    /* synthetic */ C0232z(IVIMessageManager iVIMessageManager, int[] iArr, OnIVIMessageListener onIVIMessageListener, C0231y yVar) {
+    /* synthetic */ C0232z(IVIMessageManager iVIMessageManager, int[] iArr, OnIVIMessageListener onIVIMessageListener, RetryingInitRunnable yVar) {
         this(iVIMessageManager, iArr, onIVIMessageListener);
     }
 

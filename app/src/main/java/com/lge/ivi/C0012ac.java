@@ -4,13 +4,13 @@ package com.lge.ivi;
 class C0012ac implements Runnable {
 
     /* renamed from: a */
-    final /* synthetic */ C0011ab f138a;
+    final /* synthetic */ RetryableListenerCallbackRunnable f138a;
 
-    C0012ac(C0011ab abVar) {
+    C0012ac(RetryableListenerCallbackRunnable abVar) {
         this.f138a = abVar;
     }
 
     public void run() {
-        this.f138a.f137b.onIVIMessageReady();
+        this.f138a.readyListener.onIVIMessageReady();
     }
 }

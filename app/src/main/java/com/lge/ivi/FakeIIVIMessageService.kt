@@ -3,6 +3,7 @@ package com.lge.ivi
 import android.os.IBinder
 import android.os.IInterface
 import android.os.Parcel
+import android.util.Log
 import java.io.FileDescriptor
 
 class FakeIIVIMessageService : IIVIMessageService {
@@ -15,7 +16,7 @@ class FakeIIVIMessageService : IIVIMessageService {
     }
 
     override fun isIVIMessageReady(): Boolean {
-       return false
+       return true
     }
 
     override fun registerIVIMessageDispatcher(
@@ -23,7 +24,7 @@ class FakeIIVIMessageService : IIVIMessageService {
         iIVIMessageDispatcher: IIVIMessageDispatcher?,
         str: String?
     ) {
-
+        System.err.println("Register listener i: $iArr s: $str l: $iIVIMessageDispatcher")
     }
 
     override fun registerIVIMessageReadyListener(iIVIMessageReadyListener: IIVIMessageReadyListener?) {
@@ -45,7 +46,7 @@ class FakeIIVIMessageService : IIVIMessageService {
         iIVIMessageDispatcher: IIVIMessageDispatcher?,
         str: String?
     ) {
-        TODO("not implemented") //To change body of created functions use File | Settings | File Templates.
+        System.err.println("Unregister listener $str l $iIVIMessageDispatcher")
     }
 
     override fun unregisterIVIMessageReadyListener(iIVIMessageReadyListener: IIVIMessageReadyListener?) {

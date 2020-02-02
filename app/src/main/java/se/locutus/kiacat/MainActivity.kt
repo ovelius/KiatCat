@@ -25,10 +25,18 @@ import java.io.File
 
 
 class MainActivity : Activity() {
-
     private lateinit var mainTextView : TextView
     private lateinit var refreshButton : Button
     private lateinit var forceCheck : CheckBox
+
+    val msgListener = object : OnIVIMessageListener() {
+            override fun onIVIMessage(m: IVIMessage?) {
+                if (m is AudioVolumeUpdateEvent) {
+                    FileLogger.LogToFile("Volume event src ${m.source} step ${m.step}")
+                }
+            }
+    }
+    var listenerAdded = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -62,17 +70,15 @@ class MainActivity : Activity() {
         val mm = IVIMessageManager.getInstance(this)
         findViewById<Button>(R.id.listener_test).setOnClickListener {
             if (mm.isIVIMessageReady) {
-                mm.registerIVIMessageListener(
-                    intArrayOf(eIVIMessage.AUDIO_VOLUME_UPDATE_EVENT.id),
-                    object :
-                        OnIVIMessageListener() {
-                        override fun onIVIMessage(m: IVIMessage?) {
-                            if (m is AudioVolumeUpdateEvent) {
-                                FileLogger.LogToFile("Volume event src ${m.source} step ${m.step}")
-                            }
-                        }
-                    }
-                )
+                listenerAdded = if (listenerAdded) {
+                    mm.unregisterIVIMessageListener(msgListener)
+                    false
+                } else {
+                    mm.registerIVIMessageListener(
+                        intArrayOf(eIVIMessage.AUDIO_VOLUME_UPDATE_EVENT.id), msgListener
+                    )
+                    true
+                }
             } else {
                 mainTextView.text = "IVIMessageManager not read!"
             }
@@ -90,5 +96,13 @@ class MainActivity : Activity() {
                 "ChargeStatus: ${manager.chargeStatus} CarIF: $carIF \n" +
                 "VCUReady: ${manager.canCluPe00CfVcuRdy} \n EvReady: ${manager.canCluPe00CfVcuEvRdy} \n" +
                 "CANIF: $canIF PowerState: $ps"
+    }
+
+    override fun onPause() {
+        if (listenerAdded) {
+            val mm = IVIMessageManager.getInstance(this)
+            mm.unregisterIVIMessageListener(msgListener)
+        }
+        super.onPause()
     }
 }

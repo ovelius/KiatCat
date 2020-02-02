@@ -25,14 +25,14 @@ public class IVIMessageManager extends ManagerBase {
     private IIVIMessageService mIIVIMessageService;
 
     /* renamed from: d */
-    private HashMap<OnIVIMessageListener ,C0232z> f13d = new HashMap<>();
+    private HashMap<OnIVIMessageListener ,C0232z> listenerMap = new HashMap<>();
     /* access modifiers changed from: private */
 
     /* renamed from: e */
-    public Runnable f14e = new C0231y(this);
+    public Runnable initRunnable = new RetryingInitRunnable(this);
 
     /* renamed from: f */
-    private HashMap f15f = new HashMap();
+    private HashMap<IVIMessageReadyListener, RetryableListenerCallbackRunnable> readyListeners = new HashMap<>();
 
     public class DISABLE_REASON {
         public static final int FACTORY_RESET = 1;
@@ -61,18 +61,18 @@ public class IVIMessageManager extends ManagerBase {
             return;
         }
         Log.i("IVIMessageManager", "clearService, try re-initializing after 300 ms.");
-        this.mHandler.removeCallbacks(this.f14e);
-        this.mHandler.postDelayed(this.f14e, 300);
+        this.mHandler.removeCallbacks(this.initRunnable);
+        this.mHandler.postDelayed(this.initRunnable, 300);
     }
 
     /* renamed from: a */
     private void m4a(int[] iArr, OnIVIMessageListener onIVIMessageListener) {
-        IIVIMessageService b = m5b();
-        if (this.f13d.containsKey(onIVIMessageListener)) {
+        IIVIMessageService b = getOrBindService();
+        if (this.listenerMap.containsKey(onIVIMessageListener)) {
             throw new IllegalArgumentException("Already registered listener: l = " + onIVIMessageListener);
         }
         C0232z zVar = new C0232z(this, iArr, onIVIMessageListener, null);
-        this.f13d.put(onIVIMessageListener, zVar);
+        this.listenerMap.put(onIVIMessageListener, zVar);
         if (b == null) {
             Log.e("IVIMessageManager", "registerIVIMessageListener, service is null.");
             return;
@@ -102,7 +102,7 @@ public class IVIMessageManager extends ManagerBase {
 
     /* access modifiers changed from: private */
     /* renamed from: b */
-    public synchronized IIVIMessageService m5b() {
+    public synchronized IIVIMessageService getOrBindService() {
         IIVIMessageService iIVIMessageService;
         if (this.mIIVIMessageService == null) {
             this.mIIVIMessageService = Stub.asInterface(reflectBinder());
@@ -113,9 +113,9 @@ public class IVIMessageManager extends ManagerBase {
                 try {
                     this.mIIVIMessageService.asBinder().linkToDeath(new C0013ad(this, this.mIIVIMessageService), 0);
                     if (this.mHandler != null) {
-                        this.mHandler.removeCallbacks(this.f14e);
+                        this.mHandler.removeCallbacks(this.initRunnable);
                     }
-                    for (C0232z zVar : this.f13d.values()) {
+                    for (C0232z zVar : this.listenerMap.values()) {
                         try {
                             this.mIIVIMessageService.registerIVIMessageDispatcher(zVar.mo3010b(), zVar, zVar.mo3011c());
                         } catch (RemoteException e) {
@@ -148,7 +148,7 @@ public class IVIMessageManager extends ManagerBase {
 
     public void disableWatchdog(int i) {
         Log.v("IVIMessageManager", "disableWatchdog() : " + i);
-        IIVIMessageService b = m5b();
+        IIVIMessageService b = getOrBindService();
         if (b == null) {
             Log.e("IVIMessageManager", "sendList, service is null.");
             return;
@@ -163,7 +163,7 @@ public class IVIMessageManager extends ManagerBase {
     public IVIMessage getLastMessage(int i) {
         IVIMessage iVIMessage = null;
         Log.v("IVIMessageManager", "getLastMessage(id=" + eIVIMessage.getName(i) + ")");
-        IIVIMessageService b = m5b();
+        IIVIMessageService b = getOrBindService();
         if (b == null) {
             Log.e("IVIMessageManager", "getLastMessage, service is null.");
         } else {
@@ -182,7 +182,7 @@ public class IVIMessageManager extends ManagerBase {
 
     public boolean isIVIMessageReady() {
         boolean z = false;
-        IIVIMessageService b = m5b();
+        IIVIMessageService b = getOrBindService();
         if (b == null) {
             Log.e("IVIMessageManager", "Failed to call isIVIMessageReady. service is null");
             return z;
@@ -211,14 +211,14 @@ public class IVIMessageManager extends ManagerBase {
     }
 
     public void registerIVIMessageReadyListener(IVIMessageReadyListener iVIMessageReadyListener) {
-        C0011ab abVar;
-        IIVIMessageService b = m5b();
+        RetryableListenerCallbackRunnable abVar;
+        IIVIMessageService b = getOrBindService();
         synchronized (this) {
-            if (this.f15f.containsKey(iVIMessageReadyListener)) {
+            if (this.readyListeners.containsKey(iVIMessageReadyListener)) {
                 throw new IllegalArgumentException("registerIVIMessageListener, already registered listener = " + iVIMessageReadyListener);
             }
-            abVar = new C0011ab(this, iVIMessageReadyListener, null);
-            this.f15f.put(iVIMessageReadyListener, abVar);
+            abVar = new RetryableListenerCallbackRunnable(this, iVIMessageReadyListener, null);
+            this.readyListeners.put(iVIMessageReadyListener, abVar);
         }
         if (b == null) {
             Log.e("IVIMessageManager", "registerIVIMessageReadyListener, service is null.");
@@ -237,7 +237,7 @@ public class IVIMessageManager extends ManagerBase {
         if (DEBUG) {
             Log.d("IVIMessageManager", "send(): stack trace", new Exception());
         }
-        IIVIMessageService b = m5b();
+        IIVIMessageService b = getOrBindService();
         if (b == null) {
             Log.e("IVIMessageManager", "sendRaw, service is null.");
             return;
@@ -253,7 +253,7 @@ public class IVIMessageManager extends ManagerBase {
         Log.v("IVIMessageManager", "send(messageId=0x" + Integer.toHexString(iVIMessage.mo171id()) + ")");
         if (iVIMessage.isCan()) {
             Log.v("IVIMessageManager", "send(): Sending CanMessage");
-            IIVIMessageService b = m5b();
+            IIVIMessageService b = getOrBindService();
             if (b == null) {
                 Log.e("IVIMessageManager", "send, service is null.");
                 return;
@@ -270,7 +270,7 @@ public class IVIMessageManager extends ManagerBase {
 
     public void send(List list) {
         Log.v("IVIMessageManager", "send(list)");
-        IIVIMessageService b = m5b();
+        IIVIMessageService b = getOrBindService();
         if (b == null) {
             Log.e("IVIMessageManager", "sendList, service is null.");
             return;
@@ -284,12 +284,12 @@ public class IVIMessageManager extends ManagerBase {
 
     public void unregisterIVIMessageListener(OnIVIMessageListener onIVIMessageListener) {
         Log.v("IVIMessageManager", "unregisterIVIMessageListener: l = " + onIVIMessageListener);
-        C0232z zVar = (C0232z) this.f13d.remove(onIVIMessageListener);
+        C0232z zVar = (C0232z) this.listenerMap.remove(onIVIMessageListener);
         if (zVar == null) {
             throw new IllegalArgumentException("No such listener");
         }
         zVar.mo3009a();
-        IIVIMessageService b = m5b();
+        IIVIMessageService b = getOrBindService();
         if (b == null) {
             Log.e("IVIMessageManager", "unregisterIVIMessageListener, service is null.");
             return;
@@ -303,14 +303,14 @@ public class IVIMessageManager extends ManagerBase {
     }
 
     public void unregisterIVIMessageReadyListener(IVIMessageReadyListener iVIMessageReadyListener) {
-        C0011ab abVar;
+        RetryableListenerCallbackRunnable abVar;
         synchronized (this) {
-            abVar = (C0011ab) this.f15f.remove(iVIMessageReadyListener);
+            abVar = (RetryableListenerCallbackRunnable) this.readyListeners.remove(iVIMessageReadyListener);
             if (abVar == null) {
                 throw new IllegalArgumentException("unregisterIVIMessageReadyListener, No such listener.");
             }
         }
-        IIVIMessageService b = m5b();
+        IIVIMessageService b = getOrBindService();
         if (b == null) {
             Log.e("IVIMessageManager", "unregisterIVIMessageReadyListener, service is null.");
             return;
