@@ -2,6 +2,8 @@ package se.locutus.kiacat
 
 import android.app.Activity
 import android.content.Context
+import android.content.Intent
+import android.content.SharedPreferences
 import android.os.Bundle
 import android.os.PowerManager
 import android.widget.Button
@@ -20,7 +22,10 @@ import android.text.method.ScrollingMovementMethod
 import android.support.v4.content.ContextCompat.getSystemService
 import android.icu.lang.UCharacter.GraphemeClusterBreak.T
 import com.lge.ivi.*
+import com.lge.ivi.message.AudioChVolumeCtrl
 import com.lge.ivi.message.AudioVolumeUpdateEvent
+import com.lge.ivi.message.EtcPowerControl
+import se.locutus.kiacat.BackgroundManager.Companion.LOOPER_KEY
 import java.io.File
 
 
@@ -28,6 +33,7 @@ class MainActivity : Activity() {
     private lateinit var mainTextView : TextView
     private lateinit var refreshButton : Button
     private lateinit var forceCheck : CheckBox
+    private lateinit var prefs : SharedPreferences
 
     val msgListener = object : OnIVIMessageListener() {
             override fun onIVIMessage(m: IVIMessage?) {
@@ -45,19 +51,56 @@ class MainActivity : Activity() {
         mainTextView.movementMethod = ScrollingMovementMethod()
         refreshButton = findViewById(R.id.refresh_button)
         forceCheck = findViewById(R.id.force_check)
-
+        prefs = getSharedPreferences(BackgroundManager.PREFS, Context.MODE_PRIVATE)
         findViewById<Button>(R.id.log_button).setOnClickListener {
             mainTextView.text = FileLogger.ReadLog()
         }
         findViewById<Button>(R.id.test_log_button).setOnClickListener {
-            FileLogger.LogToFile("${Util.FormattedTime()}: test line :)")
+            if (!FileLogger.LogToFile("${Util.FormattedTime()}: test line :)")) {
+                mainTextView.text = "failed to log to file :/"
+            }
+        }
+        findViewById<Button>(R.id.kill_log).setOnClickListener{
+            FileLogger.RemoveLog()
+        }
+        findViewById<Button>(R.id.vol_test).setOnClickListener{
+            val mm = IVIMessageManager.getInstance(this)
+            if (mm.isIVIMessageReady) {
+                val m = AudioChVolumeCtrl()
+                m.step = 3
+                m.channel = AudioChVolumeCtrl.Channel.AV_VOL_DOWN
+                mm.send(m)
+            }
+        }
+        findViewById<Button>(R.id.power_off).setOnClickListener{
+            val mm = IVIMessageManager.getInstance(this)
+            if (mm.isIVIMessageReady) {
+                val m = EtcPowerControl()
+                m.setOn(EtcPowerControl.C0167On.NORMAL_POWER_OFF)
+                mm.send(m)
+            } else {
+                mainTextView.text = "not rdy"
+            }
         }
 
+        forceCheck.isChecked = prefs.getBoolean(LOOPER_KEY, false)
+        forceCheck.setOnClickListener{
+            prefs.edit().putBoolean(LOOPER_KEY, forceCheck.isChecked).apply()
+        }
+
+        findViewById<Button>(R.id.service_start).setOnClickListener{
+            val intent = Intent(this, BackgroundManager::class.java)
+            startService(intent)
+        }
 
         refreshButton.setOnClickListener {
             try {
-            if (!Utils.ignInvalid() || forceCheck.isChecked) {
-                mainTextView.text = formatText()
+            if (!Utils.ignInvalid()) {
+                try {
+                    mainTextView.text = formatText()
+                } catch (e : Exception) {
+                    mainTextView.text = "Error: ${e.stackTrace}"
+                }
             } else {
                 mainTextView.text = "Not available!"
             }

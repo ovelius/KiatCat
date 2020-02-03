@@ -45,20 +45,28 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/AppTheme">
+        <service
+            android:name=".BackgroundManager"
+            android:enabled="true"
+            android:exported="true"></service>
+
         <receiver
             android:name=".MyMenuEvCallReceiver"
             android:enabled="true"
             android:exported="true">
             <intent-filter>
-                <action android:name="android.intent.action.BOOT_COMPLETED"/>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <!--
                 <action android:name="com.lge.ivi.config.INIT_ALL"/>
                 <action android:name="com.lge.ivi.action.Sync"/>
+                -->
             </intent-filter>
         </receiver>
 
         <activity android:name=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
+
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>

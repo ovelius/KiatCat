@@ -415,7 +415,7 @@ public class PowerStateManager extends ManagerBase {
         }
         try {
             int state = service.getPowerState();
-            if (state >= 0 && state < STATE.values().length) {
+            if (state >= 0 && state <= STATE.values().length) {
                 return STATE.values()[state];
             }
             return STATE.UNKNOWN;
