@@ -25,7 +25,7 @@ import com.lge.ivi.*
 import com.lge.ivi.message.AudioChVolumeCtrl
 import com.lge.ivi.message.AudioVolumeUpdateEvent
 import com.lge.ivi.message.EtcPowerControl
-import se.locutus.kiacat.BackgroundManager.Companion.LOOPER_KEY
+import se.locutus.kiacat.BackgroundManager.Companion.WIFI_KEY
 import java.io.File
 
 
@@ -83,9 +83,9 @@ class MainActivity : Activity() {
             }
         }
 
-        forceCheck.isChecked = prefs.getBoolean(LOOPER_KEY, false)
+        forceCheck.isChecked = prefs.getBoolean(WIFI_KEY, false)
         forceCheck.setOnClickListener{
-            prefs.edit().putBoolean(LOOPER_KEY, forceCheck.isChecked).apply()
+            prefs.edit().putBoolean(WIFI_KEY, forceCheck.isChecked).apply()
         }
 
         findViewById<Button>(R.id.service_start).setOnClickListener{

@@ -6,63 +6,145 @@ import android.content.Intent
 import android.content.SharedPreferences
 import android.net.wifi.WifiManager
 import android.os.IBinder
+import java.io.IOException
+import java.lang.Exception
+import java.net.Socket
 import java.util.*
+import java.util.logging.Level
+import java.util.logging.Logger
 
 class BackgroundManager : Service() {
     companion object{
         const val PREFS = "default"
-        const val LOOPER_KEY = "run_looper"
-        const val LOOPER_DELAY = 5000L
+        const val WIFI_KEY = "wifi_key"
+        const val SERVER_ADDRESS_KEY = "server_address"
+        const val FILE_LOGGER_KEY = "use_file_logger"
+        const val TIME_DELAY_KEY = "time_delay"
+
+        const val DEFAULT_SERVER_ADDRESS = "anka.locutus.se"
+        const val TIME_DELAY_DEFAULT = 5000L
+        const val SERVER_PORT = 80
+
+        val LOG = Logger.getLogger(BackgroundManager::class.java.name)
     }
     private val timer = Timer()
     private var timerTask : TimerTask? = null
+    private var socketThread : SocketThread? = null
     private lateinit var prefs : SharedPreferences
 
     override fun onCreate() {
         prefs = getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-        FileLogger.LogToFile("Service created :)")
+        Log("Service created :)")
     }
 
     override fun onDestroy() {
         cancelSafe()
     }
 
-    private val wifiRunnable = Runnable{
-        FileLogger.LogToFile("Service Looper running")
+    private fun checkWifi(){
+        if (!prefs.getBoolean(WIFI_KEY, false)) {
+            return
+        }
+        Log("Service Looper running")
         val wifiManager = this.applicationContext.getSystemService(Context.WIFI_SERVICE) as WifiManager?
         if (wifiManager == null) {
-            FileLogger.LogToFile("No wifi manager :/")
+            Log("No wifi manager :/")
         } else {
             FileLogger.LogToFile("Wifi state ${wifiManager.isWifiEnabled}")
             if (!wifiManager.isWifiEnabled) {
                 wifiManager.isWifiEnabled = true
-                FileLogger.LogToFile("Enabled wifi :)")
+                Log("Enabled wifi :)")
+            }
+        }
+    }
+
+    private fun checkServerConnection() {
+        if (socketThread?.isSocketHealthy() != true) {
+            Log("Server connection unhealthy, restarting")
+            // TODO: Check network status before connect?
+            socketThread = SocketThread().apply {
+                start()
+            }
+        }
+    }
+
+    private inner class SocketThread : Thread("KiaCatNetworkThread") {
+        private lateinit var serverConnection : Socket
+        var running = false
+        override fun run() {
+            val address = prefs.getString(SERVER_ADDRESS_KEY, DEFAULT_SERVER_ADDRESS)
+            try {
+                serverConnection = Socket(address, SERVER_PORT)
+                serverConnection.keepAlive = true
+            } catch (e: IOException) {
+                Log("Failed to connect to $address : ${e.message}")
+                return
+            }
+            Log("Connected to $address")
+            running = true
+            while (running) {
+                try {
+                    val bytes = serverConnection.getInputStream()?.readBytes()
+                    if (bytes?.size == 0) {
+                        running = false
+                    } else if (bytes != null) {
+                        // Just echo back.
+                        Log("Got ${bytes.size} bytes echo:ing")
+                        serverConnection.getOutputStream().write(bytes)
+                    }
+
+                } catch (e: IOException) {
+                    Log("Socket IO error. Recycling socket.")
+                    recycleSocket()
+                }
             }
         }
 
-        if (!prefs.getBoolean(LOOPER_KEY, false)) {
-            cancelSafe()
+        fun isSocketHealthy() : Boolean {
+            return (running && serverConnection.isConnected && !serverConnection.isClosed)
+        }
+
+        private fun recycleSocket() {
+            try {
+                serverConnection.close()
+            } catch (ignore : Exception) {
+
+            }
+            running = false
         }
     }
 
     private fun cancelSafe() {
-        val task = timerTask
-        if (task != null) {
-            task.cancel()
-            timerTask = null
-        }
+        timerTask?.cancel()
+        timerTask = null
+        socketThread?.running = false
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
-        if (timerTask == null && prefs.getBoolean(LOOPER_KEY, false)) {
+        if (timerTask == null) {
             timerTask = object : TimerTask() {
                 override fun run() {
-                    wifiRunnable.run()
+                    checkWifi()
+                    checkServerConnection()
                 }
             }
-            timer.scheduleAtFixedRate(timerTask, LOOPER_DELAY, LOOPER_DELAY)
+            val delay = prefs.getLong(TIME_DELAY_KEY, TIME_DELAY_DEFAULT)
+            timer.scheduleAtFixedRate(timerTask, delay, delay)
+            Log("Scheduled new timer task at $delay millis")
         }
         return START_STICKY
+    }
+
+    fun Log(msg : String) {
+        Log(Level.INFO, msg)
+    }
+
+    fun Log(level : Level, msg : String) {
+        if (prefs.getBoolean(FILE_LOGGER_KEY, false)) {
+            FileLogger.LogToFile(msg)
+        } else {
+            LOG.log(level, msg)
+        }
     }
 
     override fun onBind(intent: Intent): IBinder {
