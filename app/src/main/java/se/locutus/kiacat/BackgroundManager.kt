@@ -18,12 +18,13 @@ class BackgroundManager : Service() {
         const val PREFS = "default"
         const val WIFI_KEY = "wifi_key"
         const val SERVER_ADDRESS_KEY = "server_address"
+        const val SERVER_PORT_KEY = "server_port"
         const val FILE_LOGGER_KEY = "use_file_logger"
         const val TIME_DELAY_KEY = "time_delay"
 
         const val DEFAULT_SERVER_ADDRESS = "anka.locutus.se"
         const val TIME_DELAY_DEFAULT = 5000L
-        const val SERVER_PORT = 80
+        const val SERVER_PORT = 445
 
         val LOG = Logger.getLogger(BackgroundManager::class.java.name)
     }
@@ -73,8 +74,10 @@ class BackgroundManager : Service() {
         var running = false
         override fun run() {
             val address = prefs.getString(SERVER_ADDRESS_KEY, DEFAULT_SERVER_ADDRESS)
+            val port = prefs.getInt(SERVER_PORT_KEY, SERVER_PORT)
+            Log("Connecting to $address:$port")
             try {
-                serverConnection = Socket(address, SERVER_PORT)
+                serverConnection = Socket(address, port)
                 serverConnection.keepAlive = true
             } catch (e: IOException) {
                 Log("Failed to connect to $address : ${e.message}")
@@ -94,7 +97,7 @@ class BackgroundManager : Service() {
                     }
 
                 } catch (e: IOException) {
-                    Log("Socket IO error. Recycling socket.")
+                    Log("Socket IO ${e.message} error. Recycling socket.")
                     recycleSocket()
                 }
             }
