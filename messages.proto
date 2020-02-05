@@ -1,0 +1,17 @@
+# protoc messages.proto --java_out=./app/src/main/java/
+syntax = "proto3";
+
+package se.locutus.kiacat.proto;
+
+message BaseCatRequest {
+  oneof request_type {
+    int32 ping_id = 1;
+  }
+}
+
+message BaseCatResponse {
+  oneof response_type {
+    int32 ping_id = 1;
+  }
+}
+

@@ -16,8 +16,8 @@ import se.locutus.kiacat.BackgroundManager.Companion.SERVER_ADDRESS_KEY
 import se.locutus.kiacat.BackgroundManager.Companion.SERVER_PORT_KEY
 import se.locutus.kiacat.BackgroundManager.Companion.TIME_DELAY_KEY
 import se.locutus.kiacat.BackgroundManager.Companion.WIFI_KEY
+import se.locutus.kiacat.proto.Messages
 import java.io.IOException
-import java.lang.Exception
 import java.net.ServerSocket
 import java.net.Socket
 import java.net.SocketException
@@ -70,6 +70,16 @@ class BackgroundManagerTest {
     }
 
     @Test
+    fun testSendPing() {
+        serviceController.startCommand(0,0)
+        waitFor(100) { socketThread.hasConnection() }
+
+        val msg = Messages.BaseCatRequest.newBuilder().setPingId(123).build()
+        socketThread.sendRequest(msg)
+        waitFor(100) { socketThread.hasResponse() }
+    }
+
+    @Test
     fun testEnabledWifi() {
         prefs.edit().putBoolean(WIFI_KEY, true).commit()
         wifiManager.isWifiEnabled = false
@@ -94,9 +104,20 @@ class BackgroundManagerTest {
     inner class SocketThread : Thread("TestSocketThread") {
         var byteReadCounter = 0
         var connection : Socket? = null
+        var lastResponse : Messages.BaseCatResponse? = null
+
+        fun sendRequest(req : Messages.BaseCatRequest) {
+            lastResponse = null
+            connection!!.getOutputStream().write(req.toByteArray())
+            connection!!.getOutputStream().flush()
+        }
 
         fun hasConnection() : Boolean {
           return connection?.isConnected == true
+        }
+
+        fun hasResponse() : Boolean {
+            return lastResponse != null
         }
 
         fun closeConnection() {
@@ -119,6 +140,7 @@ class BackgroundManagerTest {
                                 break
                             }
                             byteReadCounter += bytes.size
+                            lastResponse = Messages.BaseCatResponse.parseFrom(bytes)
                         } catch (e : IOException) {
                             break
                         }

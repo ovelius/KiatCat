@@ -6,6 +6,7 @@ import android.content.Intent
 import android.content.SharedPreferences
 import android.net.wifi.WifiManager
 import android.os.IBinder
+import se.locutus.kiacat.proto.Messages
 import java.io.IOException
 import java.lang.Exception
 import java.net.Socket
@@ -83,17 +84,21 @@ class BackgroundManager : Service() {
                 Log("Failed to connect to $address : ${e.message}")
                 return
             }
-            Log("Connected to $address")
+            Log("Connected to $address:$port")
             running = true
             while (running) {
                 try {
                     val bytes = serverConnection.getInputStream()?.readBytes()
+                    Log("Ogga bytes $bytes")
                     if (bytes?.size == 0) {
                         running = false
                     } else if (bytes != null) {
                         // Just echo back.
-                        Log("Got ${bytes.size} bytes echo:ing")
-                        serverConnection.getOutputStream().write(bytes)
+                        val request = Messages.BaseCatRequest.parseFrom(bytes)
+                        Log("Got request $request")
+                        // TODO: Trigger some handler.
+                        val response = Messages.BaseCatResponse.newBuilder().setPingId(request.pingId)
+                        serverConnection.getOutputStream().write(response.build().toByteArray())
                     }
 
                 } catch (e: IOException) {
