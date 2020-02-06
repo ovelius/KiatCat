@@ -4,6 +4,7 @@ import android.app.Service
 import android.content.Context
 import android.content.Intent
 import android.content.SharedPreferences
+import android.net.ConnectivityManager
 import android.net.wifi.WifiManager
 import android.os.IBinder
 import se.locutus.kiacat.proto.Messages
@@ -24,7 +25,7 @@ class BackgroundManager : Service() {
         const val TIME_DELAY_KEY = "time_delay"
 
         const val DEFAULT_SERVER_ADDRESS = "anka.locutus.se"
-        const val TIME_DELAY_DEFAULT = 5000L
+        const val TIME_DELAY_DEFAULT = 10000L
         const val SERVER_PORT = 445
 
         val LOG = Logger.getLogger(BackgroundManager::class.java.name)
@@ -60,12 +61,19 @@ class BackgroundManager : Service() {
         }
     }
 
+    private fun hasInternetConnection() : Boolean {
+        val cm = getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
+        return cm.activeNetworkInfo?.isConnected == true
+    }
+
     private fun checkServerConnection() {
         if (socketThread?.isSocketHealthy() != true) {
-            Log("Server connection unhealthy, restarting")
-            // TODO: Check network status before connect?
-            socketThread = SocketThread().apply {
-                start()
+            if (hasInternetConnection()) {
+                Log("Server connection unhealthy, restarting")
+                // TODO: Check network status before connect?
+                socketThread = SocketThread().apply {
+                    start()
+                }
             }
         }
     }

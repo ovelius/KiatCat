@@ -2,15 +2,20 @@ package se.locutus.kiacat
 
 import android.content.Context
 import android.content.SharedPreferences
+import android.net.ConnectivityManager
+import android.net.NetworkInfo
 import android.net.wifi.WifiManager
-import junit.framework.Assert.*
+import org.hamcrest.Matchers.`is`
 import org.junit.After
+import org.junit.Assert.*
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.Shadows.shadowOf
 import org.robolectric.android.controller.ServiceController
+import org.robolectric.shadows.ShadowNetworkInfo
 import se.locutus.kiacat.BackgroundManager.Companion.SERVER_ADDRESS_KEY
 import se.locutus.kiacat.BackgroundManager.Companion.SERVER_PORT_KEY
 import se.locutus.kiacat.BackgroundManager.Companion.TIME_DELAY_KEY
@@ -28,6 +33,7 @@ class BackgroundManagerTest {
     private lateinit var serverSocket : ServerSocket
     private lateinit var prefs : SharedPreferences
     private lateinit var wifiManager : WifiManager
+    private lateinit var connectivityManager: ConnectivityManager
     private val socketThread = SocketThread()
 
     @Before
@@ -38,6 +44,8 @@ class BackgroundManagerTest {
         service = serviceController.create().get()
         wifiManager =
             service.applicationContext.getSystemService(Context.WIFI_SERVICE) as WifiManager
+        connectivityManager =
+            service.applicationContext.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
         prefs = service.getSharedPreferences(BackgroundManager.PREFS,  Context.MODE_PRIVATE)
         prefs.edit().apply{
             putInt(SERVER_PORT_KEY, serverSocket.localPort)
@@ -87,6 +95,15 @@ class BackgroundManagerTest {
         wifiManager.isWifiEnabled = false
         serviceController.startCommand(0, 0)
         waitFor(100) { wifiManager.isWifiEnabled }
+    }
+
+    @Test
+    fun testNoInternet() {
+        val info = ShadowNetworkInfo.newInstance(null, 1, 1, true, NetworkInfo.State.CONNECTING)
+        shadowOf(connectivityManager).setActiveNetworkInfo(info)
+        serviceController.startCommand(0,0)
+        Thread.sleep(300)
+        assertThat(socketThread.hasConnection(), `is`(false))
     }
 
     private fun waitFor(millis : Long, condition : () -> Boolean) {
