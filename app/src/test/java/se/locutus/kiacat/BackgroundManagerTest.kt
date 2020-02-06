@@ -3,8 +3,7 @@ package se.locutus.kiacat
 import android.content.Context
 import android.content.SharedPreferences
 import android.net.wifi.WifiManager
-import junit.framework.Assert.assertFalse
-import junit.framework.Assert.assertTrue
+import junit.framework.Assert.*
 import org.junit.After
 import org.junit.Before
 import org.junit.Test
@@ -43,7 +42,7 @@ class BackgroundManagerTest {
         prefs.edit().apply{
             putInt(SERVER_PORT_KEY, serverSocket.localPort)
             putString(SERVER_ADDRESS_KEY, "localhost")
-            putLong(TIME_DELAY_KEY, 20)
+            putLong(TIME_DELAY_KEY, 30)
             apply()
         }
         socketThread.start()
@@ -62,7 +61,7 @@ class BackgroundManagerTest {
         waitFor(100) { socketThread.hasConnection() }
         assertTrue(socketThread.hasConnection())
         socketThread.closeConnection()
-        waitFor(10) { !socketThread.hasConnection() }
+        waitFor(50) { !socketThread.hasConnection() }
         assertFalse(socketThread.hasConnection())
         // We reconnect again!
         waitFor(100) { socketThread.hasConnection() }
@@ -76,7 +75,10 @@ class BackgroundManagerTest {
 
         val msg = Messages.BaseCatRequest.newBuilder().setPingId(123).build()
         socketThread.sendRequest(msg)
-        waitFor(100) { socketThread.hasResponse() }
+        waitFor(400) { socketThread.hasResponse() }
+
+        val response = Messages.BaseCatResponse.newBuilder().setPingId(123).build()
+        assertEquals(response, socketThread.lastResponse)
     }
 
     @Test
@@ -102,14 +104,13 @@ class BackgroundManagerTest {
     }
 
     inner class SocketThread : Thread("TestSocketThread") {
-        var byteReadCounter = 0
+        var messageReadCounter = 0
         var connection : Socket? = null
         var lastResponse : Messages.BaseCatResponse? = null
 
         fun sendRequest(req : Messages.BaseCatRequest) {
             lastResponse = null
-            connection!!.getOutputStream().write(req.toByteArray())
-            connection!!.getOutputStream().flush()
+            req.writeDelimitedTo(connection!!.getOutputStream())
         }
 
         fun hasConnection() : Boolean {
@@ -131,16 +132,13 @@ class BackgroundManagerTest {
                 } catch (e : SocketException) {
                     break
                 }
-                byteReadCounter = 0
+                messageReadCounter = 0
+                lastResponse = null
                 if (connection != null) {
                     while (true) {
                         try {
-                            val bytes = connection?.getInputStream()?.readBytes()
-                            if (bytes == null || bytes.isEmpty()) {
-                                break
-                            }
-                            byteReadCounter += bytes.size
-                            lastResponse = Messages.BaseCatResponse.parseFrom(bytes)
+                            lastResponse = Messages.BaseCatResponse.parseDelimitedFrom(connection?.getInputStream())
+                            messageReadCounter++
                         } catch (e : IOException) {
                             break
                         }

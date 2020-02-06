@@ -88,19 +88,17 @@ class BackgroundManager : Service() {
             running = true
             while (running) {
                 try {
-                    val bytes = serverConnection.getInputStream()?.readBytes()
-                    Log("Ogga bytes $bytes")
-                    if (bytes?.size == 0) {
+                    val request = Messages.BaseCatRequest.parseDelimitedFrom(serverConnection.getInputStream())
+                    if (request == null) {
+                        Log("Failed to read request")
                         running = false
-                    } else if (bytes != null) {
-                        // Just echo back.
-                        val request = Messages.BaseCatRequest.parseFrom(bytes)
+                    } else {
                         Log("Got request $request")
                         // TODO: Trigger some handler.
-                        val response = Messages.BaseCatResponse.newBuilder().setPingId(request.pingId)
-                        serverConnection.getOutputStream().write(response.build().toByteArray())
+                        val response =
+                            Messages.BaseCatResponse.newBuilder().setPingId(request.pingId).build()
+                        response.writeDelimitedTo(serverConnection.getOutputStream())
                     }
-
                 } catch (e: IOException) {
                     Log("Socket IO ${e.message} error. Recycling socket.")
                     recycleSocket()
