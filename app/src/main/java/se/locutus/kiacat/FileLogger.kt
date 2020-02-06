@@ -6,10 +6,10 @@ import java.lang.Exception
 
 class FileLogger {
     companion object {
-        val LOGFILE = "kia_cat_app_log.txt"
-        fun LogToFile(line : String) : Boolean{
+        const val LOGFILE = "kia_cat_app_log.txt"
+        fun logToFile(line : String) : Boolean{
             try {
-                val current = ReadLog()
+                val current = readLog()
                 File(
                     Environment.getExternalStorageDirectory(),
                     LOGFILE
@@ -21,18 +21,18 @@ class FileLogger {
             return true
         }
 
-        fun RemoveLog() {
+        fun removeLog() {
             File(
                 Environment.getExternalStorageDirectory(),
                 LOGFILE
             ).delete()
         }
 
-        fun ReadLog() : String {
-            try {
-                return File(Environment.getExternalStorageDirectory(), LOGFILE).readText()
+        fun readLog() : String {
+            return try {
+                File(Environment.getExternalStorageDirectory(), LOGFILE).readText()
             } catch (e : Exception) {
-                return ""
+                ""
             }
         }
     }

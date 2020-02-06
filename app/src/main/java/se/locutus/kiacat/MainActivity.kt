@@ -5,7 +5,6 @@ import android.content.Context
 import android.content.Intent
 import android.content.SharedPreferences
 import android.os.Bundle
-import android.os.PowerManager
 import android.widget.Button
 import android.widget.CheckBox
 import android.widget.TextView
@@ -14,19 +13,12 @@ import com.lge.ivi.greencar.GreenCarManager
 import com.lge.ivi.greencar.utils.ChargeLimitUtils.getChargeLimitBMSData
 import com.lge.ivi.greencar.utils.Utils
 import java.lang.Exception
-import android.net.ConnectivityManager
-import android.net.NetworkInfo
-import android.support.v4.content.ContextCompat.getSystemService
-import android.icu.lang.UCharacter.GraphemeClusterBreak.T
 import android.text.method.ScrollingMovementMethod
-import android.support.v4.content.ContextCompat.getSystemService
-import android.icu.lang.UCharacter.GraphemeClusterBreak.T
 import com.lge.ivi.*
 import com.lge.ivi.message.AudioChVolumeCtrl
 import com.lge.ivi.message.AudioVolumeUpdateEvent
 import com.lge.ivi.message.EtcPowerControl
 import se.locutus.kiacat.BackgroundManager.Companion.WIFI_KEY
-import java.io.File
 
 
 class MainActivity : Activity() {
@@ -38,7 +30,7 @@ class MainActivity : Activity() {
     val msgListener = object : OnIVIMessageListener() {
             override fun onIVIMessage(m: IVIMessage?) {
                 if (m is AudioVolumeUpdateEvent) {
-                    FileLogger.LogToFile("Volume event src ${m.source} step ${m.step}")
+                    FileLogger.logToFile("Volume event src ${m.source} step ${m.step}")
                 }
             }
     }
@@ -53,15 +45,15 @@ class MainActivity : Activity() {
         forceCheck = findViewById(R.id.force_check)
         prefs = getSharedPreferences(BackgroundManager.PREFS, Context.MODE_PRIVATE)
         findViewById<Button>(R.id.log_button).setOnClickListener {
-            mainTextView.text = FileLogger.ReadLog()
+            mainTextView.text = FileLogger.readLog()
         }
         findViewById<Button>(R.id.test_log_button).setOnClickListener {
-            if (!FileLogger.LogToFile("${Util.FormattedTime()}: test line :)")) {
+            if (!FileLogger.logToFile("${Util.formattedTime()}: test line :)")) {
                 mainTextView.text = "failed to log to file :/"
             }
         }
         findViewById<Button>(R.id.kill_log).setOnClickListener{
-            FileLogger.RemoveLog()
+            FileLogger.removeLog()
         }
         findViewById<Button>(R.id.vol_test).setOnClickListener{
             val mm = IVIMessageManager.getInstance(this)

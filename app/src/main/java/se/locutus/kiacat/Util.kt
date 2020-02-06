@@ -6,7 +6,7 @@ import java.util.*
 class Util {
     companion object{
 
-        fun FormattedTime() : String {
+        fun formattedTime() : String {
             val sdf = SimpleDateFormat("MM-dd HH:mm:ss")
             return sdf.format(Date())
         }

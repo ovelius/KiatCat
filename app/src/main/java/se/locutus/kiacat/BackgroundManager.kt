@@ -53,7 +53,7 @@ class BackgroundManager : Service() {
         if (wifiManager == null) {
             Log("No wifi manager :/")
         } else {
-            FileLogger.LogToFile("Wifi state ${wifiManager.isWifiEnabled}")
+            FileLogger.logToFile("Wifi state ${wifiManager.isWifiEnabled}")
             if (!wifiManager.isWifiEnabled) {
                 wifiManager.isWifiEnabled = true
                 Log("Enabled wifi :)")
@@ -155,7 +155,7 @@ class BackgroundManager : Service() {
 
     fun Log(level : Level, msg : String) {
         if (prefs.getBoolean(FILE_LOGGER_KEY, false)) {
-            FileLogger.LogToFile(msg)
+            FileLogger.logToFile(msg)
         } else {
             LOG.log(level, msg)
         }
