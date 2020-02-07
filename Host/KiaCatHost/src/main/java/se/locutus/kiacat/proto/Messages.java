@@ -579,7 +579,17 @@ public final class Messages {
       com.google.protobuf.MessageOrBuilder {
 
     /**
-     * <code>int32 ping_id = 1;</code>
+     * <code>string cat_id = 1;</code>
+     */
+    java.lang.String getCatId();
+    /**
+     * <code>string cat_id = 1;</code>
+     */
+    com.google.protobuf.ByteString
+        getCatIdBytes();
+
+    /**
+     * <code>int32 ping_id = 2;</code>
      */
     int getPingId();
 
@@ -598,6 +608,7 @@ public final class Messages {
       super(builder);
     }
     private BaseCatResponse() {
+      catId_ = "";
     }
 
     @java.lang.Override
@@ -624,8 +635,14 @@ public final class Messages {
             case 0:
               done = true;
               break;
-            case 8: {
-              responseTypeCase_ = 1;
+            case 10: {
+              java.lang.String s = input.readStringRequireUtf8();
+
+              catId_ = s;
+              break;
+            }
+            case 16: {
+              responseTypeCase_ = 2;
               responseType_ = input.readInt32();
               break;
             }
@@ -665,7 +682,7 @@ public final class Messages {
     private java.lang.Object responseType_;
     public enum ResponseTypeCase
         implements com.google.protobuf.Internal.EnumLite {
-      PING_ID(1),
+      PING_ID(2),
       RESPONSETYPE_NOT_SET(0);
       private final int value;
       private ResponseTypeCase(int value) {
@@ -681,7 +698,7 @@ public final class Messages {
 
       public static ResponseTypeCase forNumber(int value) {
         switch (value) {
-          case 1: return PING_ID;
+          case 2: return PING_ID;
           case 0: return RESPONSETYPE_NOT_SET;
           default: return null;
         }
@@ -697,12 +714,46 @@ public final class Messages {
           responseTypeCase_);
     }
 
-    public static final int PING_ID_FIELD_NUMBER = 1;
+    public static final int CAT_ID_FIELD_NUMBER = 1;
+    private volatile java.lang.Object catId_;
     /**
-     * <code>int32 ping_id = 1;</code>
+     * <code>string cat_id = 1;</code>
+     */
+    public java.lang.String getCatId() {
+      java.lang.Object ref = catId_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        catId_ = s;
+        return s;
+      }
+    }
+    /**
+     * <code>string cat_id = 1;</code>
+     */
+    public com.google.protobuf.ByteString
+        getCatIdBytes() {
+      java.lang.Object ref = catId_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        catId_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    public static final int PING_ID_FIELD_NUMBER = 2;
+    /**
+     * <code>int32 ping_id = 2;</code>
      */
     public int getPingId() {
-      if (responseTypeCase_ == 1) {
+      if (responseTypeCase_ == 2) {
         return (java.lang.Integer) responseType_;
       }
       return 0;
@@ -722,9 +773,12 @@ public final class Messages {
     @java.lang.Override
     public void writeTo(com.google.protobuf.CodedOutputStream output)
                         throws java.io.IOException {
-      if (responseTypeCase_ == 1) {
+      if (!getCatIdBytes().isEmpty()) {
+        com.google.protobuf.GeneratedMessageV3.writeString(output, 1, catId_);
+      }
+      if (responseTypeCase_ == 2) {
         output.writeInt32(
-            1, (int)((java.lang.Integer) responseType_));
+            2, (int)((java.lang.Integer) responseType_));
       }
       unknownFields.writeTo(output);
     }
@@ -735,10 +789,13 @@ public final class Messages {
       if (size != -1) return size;
 
       size = 0;
-      if (responseTypeCase_ == 1) {
+      if (!getCatIdBytes().isEmpty()) {
+        size += com.google.protobuf.GeneratedMessageV3.computeStringSize(1, catId_);
+      }
+      if (responseTypeCase_ == 2) {
         size += com.google.protobuf.CodedOutputStream
           .computeInt32Size(
-              1, (int)((java.lang.Integer) responseType_));
+              2, (int)((java.lang.Integer) responseType_));
       }
       size += unknownFields.getSerializedSize();
       memoizedSize = size;
@@ -756,11 +813,13 @@ public final class Messages {
       se.locutus.kiacat.proto.Messages.BaseCatResponse other = (se.locutus.kiacat.proto.Messages.BaseCatResponse) obj;
 
       boolean result = true;
+      result = result && getCatId()
+          .equals(other.getCatId());
       result = result && getResponseTypeCase().equals(
           other.getResponseTypeCase());
       if (!result) return false;
       switch (responseTypeCase_) {
-        case 1:
+        case 2:
           result = result && (getPingId()
               == other.getPingId());
           break;
@@ -778,8 +837,10 @@ public final class Messages {
       }
       int hash = 41;
       hash = (19 * hash) + getDescriptor().hashCode();
+      hash = (37 * hash) + CAT_ID_FIELD_NUMBER;
+      hash = (53 * hash) + getCatId().hashCode();
       switch (responseTypeCase_) {
-        case 1:
+        case 2:
           hash = (37 * hash) + PING_ID_FIELD_NUMBER;
           hash = (53 * hash) + getPingId();
           break;
@@ -919,6 +980,8 @@ public final class Messages {
       @java.lang.Override
       public Builder clear() {
         super.clear();
+        catId_ = "";
+
         responseTypeCase_ = 0;
         responseType_ = null;
         return this;
@@ -947,7 +1010,8 @@ public final class Messages {
       @java.lang.Override
       public se.locutus.kiacat.proto.Messages.BaseCatResponse buildPartial() {
         se.locutus.kiacat.proto.Messages.BaseCatResponse result = new se.locutus.kiacat.proto.Messages.BaseCatResponse(this);
-        if (responseTypeCase_ == 1) {
+        result.catId_ = catId_;
+        if (responseTypeCase_ == 2) {
           result.responseType_ = responseType_;
         }
         result.responseTypeCase_ = responseTypeCase_;
@@ -999,6 +1063,10 @@ public final class Messages {
 
       public Builder mergeFrom(se.locutus.kiacat.proto.Messages.BaseCatResponse other) {
         if (other == se.locutus.kiacat.proto.Messages.BaseCatResponse.getDefaultInstance()) return this;
+        if (!other.getCatId().isEmpty()) {
+          catId_ = other.catId_;
+          onChanged();
+        }
         switch (other.getResponseTypeCase()) {
           case PING_ID: {
             setPingId(other.getPingId());
@@ -1052,29 +1120,98 @@ public final class Messages {
       }
 
 
+      private java.lang.Object catId_ = "";
       /**
-       * <code>int32 ping_id = 1;</code>
+       * <code>string cat_id = 1;</code>
+       */
+      public java.lang.String getCatId() {
+        java.lang.Object ref = catId_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          catId_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>string cat_id = 1;</code>
+       */
+      public com.google.protobuf.ByteString
+          getCatIdBytes() {
+        java.lang.Object ref = catId_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          catId_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>string cat_id = 1;</code>
+       */
+      public Builder setCatId(
+          java.lang.String value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  
+        catId_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>string cat_id = 1;</code>
+       */
+      public Builder clearCatId() {
+        
+        catId_ = getDefaultInstance().getCatId();
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>string cat_id = 1;</code>
+       */
+      public Builder setCatIdBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  checkByteStringIsUtf8(value);
+        
+        catId_ = value;
+        onChanged();
+        return this;
+      }
+
+      /**
+       * <code>int32 ping_id = 2;</code>
        */
       public int getPingId() {
-        if (responseTypeCase_ == 1) {
+        if (responseTypeCase_ == 2) {
           return (java.lang.Integer) responseType_;
         }
         return 0;
       }
       /**
-       * <code>int32 ping_id = 1;</code>
+       * <code>int32 ping_id = 2;</code>
        */
       public Builder setPingId(int value) {
-        responseTypeCase_ = 1;
+        responseTypeCase_ = 2;
         responseType_ = value;
         onChanged();
         return this;
       }
       /**
-       * <code>int32 ping_id = 1;</code>
+       * <code>int32 ping_id = 2;</code>
        */
       public Builder clearPingId() {
-        if (responseTypeCase_ == 1) {
+        if (responseTypeCase_ == 2) {
           responseTypeCase_ = 0;
           responseType_ = null;
           onChanged();
@@ -1155,8 +1292,9 @@ public final class Messages {
     java.lang.String[] descriptorData = {
       "\n\016messages.proto\022\027se.locutus.kiacat.prot" +
       "o\"3\n\016BaseCatRequest\022\021\n\007ping_id\030\001 \001(\005H\000B\016" +
-      "\n\014request_type\"5\n\017BaseCatResponse\022\021\n\007pin" +
-      "g_id\030\001 \001(\005H\000B\017\n\rresponse_typeb\006proto3"
+      "\n\014request_type\"E\n\017BaseCatResponse\022\016\n\006cat" +
+      "_id\030\001 \001(\t\022\021\n\007ping_id\030\002 \001(\005H\000B\017\n\rresponse" +
+      "_typeb\006proto3"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
@@ -1181,7 +1319,7 @@ public final class Messages {
     internal_static_se_locutus_kiacat_proto_BaseCatResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_se_locutus_kiacat_proto_BaseCatResponse_descriptor,
-        new java.lang.String[] { "PingId", "ResponseType", });
+        new java.lang.String[] { "CatId", "PingId", "ResponseType", });
   }
 
   // @@protoc_insertion_point(outer_class_scope)

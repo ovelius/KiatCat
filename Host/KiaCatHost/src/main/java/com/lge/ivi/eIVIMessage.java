@@ -3,8 +3,12 @@ package com.lge.ivi;
 import com.lge.ivi.message.*;
 import com.lge.ivi.message.CanHuCluTpRx.CanTpId;
 import com.lge.ivi.radio.RadioIpc.IpcSubGroup;
+
+import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
+
 import com.lge.ivi.upgrade.IviUpgrade;
 
 public enum eIVIMessage {
@@ -296,6 +300,35 @@ public enum eIVIMessage {
             i = i2 + 1;
         }
     }
+
+    public static List<String> reflectFields(eIVIMessage msg) {
+        ArrayList<String> fields = new ArrayList<>();
+        Field[] allFields = msg.clazz.getDeclaredFields();
+        for (Field f : allFields) {
+            fields.add(f.getType() + " " + f.getName());
+        }
+        return fields;
+    }
+
+    public static List<String> reflectInnerClasses(eIVIMessage msg) {
+        ArrayList<String> fields = new ArrayList<>();
+        for (Class<?> c : msg.clazz.getClasses()) {
+            if (c.getSimpleName().equals("CommandGroup") || c.getSimpleName().equals("CommandGroupEnum")) {
+                continue;
+            }
+            fields.add("Class:" + c.getSimpleName());
+            for (Field f : c.getDeclaredFields()) {
+                try {
+                    fields.add(f.getName() + "=" + f.get(null));
+                } catch (Exception e) {
+
+                }
+            }
+        }
+        return fields;
+    }
+
+
 
     public static eIVIMessage getEClass(int i) {
         eIVIMessage eivimessage = (eIVIMessage) message_id_to_message.get(Integer.valueOf(i));

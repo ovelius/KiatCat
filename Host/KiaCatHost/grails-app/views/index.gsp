@@ -59,6 +59,7 @@
             whatever content you may choose. Below is a list of controllers that are currently deployed in
             this application, click on each to execute its default action:
         </p>
+        <p><g:link controller="message">Browse messages</g:link></p>
 
         <div id="controllers" role="navigation">
             <h2>Available Controllers:</h2>

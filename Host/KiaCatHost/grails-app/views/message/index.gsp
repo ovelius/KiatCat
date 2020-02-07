@@ -24,7 +24,7 @@
                 <tr><th>Name</th><th>Request</th><th>Command group</th></tr>
                 <g:each var="msg" in="${messages}">
                     <tr>
-                      <td>${msg}</td>
+                      <td><g:link action="show" id="${msg.getID()}">${msg}</g:link></td>
                       <td>${IVIMessage.isRequest(msg.getID())}</td>
                       <td>${IVIMessage.getCommandGroupEnum(msg.getID())}</td>
                     </tr>

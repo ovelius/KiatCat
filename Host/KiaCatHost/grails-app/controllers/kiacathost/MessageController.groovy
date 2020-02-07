@@ -6,17 +6,14 @@ import com.lge.ivi.IVIMessage
 class MessageController {
 
     def index() {
-        //def messages =
-
-        /*
-        def byGroup = [:]
-        messages.each{ it ->
-            int group = IVIMessage.getCommandGroup(it.getID())
-            if (!byGroup[group]) {
-                byGroup[group] = []
-            }
-            byGroup[group].add(IVIMessage.isRequest()it.)
-        }*/
         [messages:eIVIMessage.values()]
+    }
+
+    def show() {
+        Integer id = params["id"].toInteger()
+        def msg = eIVIMessage.getEClass(id)
+        def fields = eIVIMessage.reflectFields(msg)
+        def classes = eIVIMessage.reflectInnerClasses(msg)
+        [message: msg, fields:fields, classes:classes]
     }
 }

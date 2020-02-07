@@ -12,7 +12,6 @@ class TesterControllerSpec extends Specification implements ControllerUnitTest<S
     }
 
     void "test something"() {
-        expect:"fix me"
-            true == false
+
     }
 }
