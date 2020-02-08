@@ -15,7 +15,7 @@ class CatServerSocket(val serverPort : Int = SERVER_PORT) {
         var log = LoggerFactory.getLogger(CatServerSocket::class.java)
     }
     private lateinit var serverSocket : ServerSocket
-    private val connections : ConcurrentHashMap<String, Socket>()
+    private val connections = ConcurrentHashMap<String, Socket>()
 
     fun init() {
         serverSocket = ServerSocket(serverPort)
@@ -50,7 +50,7 @@ class CatServerSocket(val serverPort : Int = SERVER_PORT) {
     inner class ConnectionThread(val socket : Socket, val hostname : String) : Thread("ConnectionThread[$hostname]") {
         var catId : String = ""
         override fun run() {
-            val message = Messages.BaseCatResponse.parseDelimitedFrom(socket.getInputStream())
+            val message = Messages.BaseCatUpload.parseDelimitedFrom(socket.getInputStream())
             if (catId == message.catId && message.catId.isNotEmpty()) {
                 catId = message.catId
             }

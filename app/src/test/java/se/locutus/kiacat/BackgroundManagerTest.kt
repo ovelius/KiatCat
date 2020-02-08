@@ -35,6 +35,7 @@ class BackgroundManagerTest {
     private lateinit var wifiManager : WifiManager
     private lateinit var connectivityManager: ConnectivityManager
     private val socketThread = SocketThread()
+    private var apkVersion = 0
 
     @Before
     fun createService() {
@@ -53,6 +54,7 @@ class BackgroundManagerTest {
             putLong(TIME_DELAY_KEY, 30)
             apply()
         }
+        apkVersion = service.packageManager.getPackageInfo(service.packageName, 0).versionCode
         socketThread.start()
     }
 
@@ -66,7 +68,7 @@ class BackgroundManagerTest {
     @Test
     fun testCreateServerConnectionAndReconnect() {
         serviceController.startCommand(0,0)
-        waitFor(100) { socketThread.hasConnection() }
+        waitFor(200) { socketThread.hasConnection() }
         assertTrue(socketThread.hasConnection())
         socketThread.closeConnection()
         waitFor(50) { !socketThread.hasConnection() }
@@ -81,11 +83,13 @@ class BackgroundManagerTest {
         serviceController.startCommand(0,0)
         waitFor(100) { socketThread.hasConnection() }
 
-        val msg = Messages.BaseCatRequest.newBuilder().setPingId(123).build()
+        val msg = Messages.BaseCatDownload.newBuilder().setPingId(123).build()
         socketThread.sendRequest(msg)
         waitFor(400) { socketThread.hasResponse() }
 
-        val response = Messages.BaseCatResponse.newBuilder().setPingId(123).build()
+        val response = Messages.BaseCatUpload.newBuilder()
+            .setCatHeader(Messages.CatHeader.newBuilder().setApkVersion(apkVersion))
+            .setPingId(123).build()
         assertEquals(response, socketThread.lastResponse)
     }
 
@@ -123,9 +127,9 @@ class BackgroundManagerTest {
     inner class SocketThread : Thread("TestSocketThread") {
         var messageReadCounter = 0
         var connection : Socket? = null
-        var lastResponse : Messages.BaseCatResponse? = null
+        var lastResponse : Messages.BaseCatUpload? = null
 
-        fun sendRequest(req : Messages.BaseCatRequest) {
+        fun sendRequest(req : Messages.BaseCatDownload) {
             lastResponse = null
             req.writeDelimitedTo(connection!!.getOutputStream())
         }
@@ -154,7 +158,7 @@ class BackgroundManagerTest {
                 if (connection != null) {
                     while (true) {
                         try {
-                            lastResponse = Messages.BaseCatResponse.parseDelimitedFrom(connection?.getInputStream())
+                            lastResponse = Messages.BaseCatUpload.parseDelimitedFrom(connection?.getInputStream())
                             messageReadCounter++
                         } catch (e : IOException) {
                             break

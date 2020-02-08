@@ -4,16 +4,29 @@ syntax = "proto3";
 // protoc messages.proto --java_out=./Host/KiaCatHost/src/main/java/
 package se.locutus.kiacat.proto;
 
-message BaseCatRequest {
-  oneof request_type {
+// Request to download new APK.
+message ApkUpdate {
+  string url = 1;
+}
+
+// Message to car.
+message BaseCatDownload {
+  oneof download_data {
     int32 ping_id = 1;
+    ApkUpdate apk_update = 2;
   }
 }
 
-message BaseCatResponse {
-  string cat_id = 1;
-  oneof response_type {
-    int32 ping_id = 2;
+message CatHeader {
+  int32 apk_version = 1;
+}
+
+// Message from car.
+message BaseCatUpload {
+  CatHeader cat_header = 1;
+  oneof upload_type {
+    string cat_id = 2;
+    int32 ping_id = 3;
   }
 }
 

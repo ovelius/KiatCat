@@ -33,10 +33,12 @@ class BackgroundManager : Service() {
     private val timer = Timer()
     private var timerTask : TimerTask? = null
     private var socketThread : SocketThread? = null
+    private var apkVersion : Int = 0
     private lateinit var prefs : SharedPreferences
 
     override fun onCreate() {
         prefs = getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        apkVersion = packageManager.getPackageInfo(packageName, 0).versionCode
         Log("Service created :)")
     }
 
@@ -96,7 +98,7 @@ class BackgroundManager : Service() {
             running = true
             while (running) {
                 try {
-                    val request = Messages.BaseCatRequest.parseDelimitedFrom(serverConnection.getInputStream())
+                    val request = Messages.BaseCatDownload.parseDelimitedFrom(serverConnection.getInputStream())
                     if (request == null) {
                         Log("Failed to read request")
                         running = false
@@ -104,7 +106,9 @@ class BackgroundManager : Service() {
                         Log("Got request $request")
                         // TODO: Trigger some handler.
                         val response =
-                            Messages.BaseCatResponse.newBuilder().setPingId(request.pingId).build()
+                            Messages.BaseCatUpload.newBuilder()
+                                .setCatHeader(Messages.CatHeader.newBuilder().setApkVersion(apkVersion))
+                                .setPingId(request.pingId).build()
                         response.writeDelimitedTo(serverConnection.getOutputStream())
                     }
                 } catch (e: IOException) {
