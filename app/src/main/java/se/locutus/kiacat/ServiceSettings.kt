@@ -1,0 +1,67 @@
+package se.locutus.kiacat
+
+import android.app.Activity
+import android.content.Context
+import android.content.Intent
+import android.content.SharedPreferences
+import android.support.v7.app.AppCompatActivity
+import android.os.Bundle
+import android.widget.Button
+import android.widget.CheckBox
+import android.widget.TextView
+import kotlinx.android.synthetic.main.activity_service_settings.*
+import se.locutus.kiacat.BackgroundManager.Companion.DEFAULT_SERVER_ADDRESS
+import se.locutus.kiacat.BackgroundManager.Companion.DEFAULT_SERVER_PORT
+import se.locutus.kiacat.BackgroundManager.Companion.FILE_LOGGER_KEY
+import se.locutus.kiacat.BackgroundManager.Companion.SERVER_ADDRESS_KEY
+import se.locutus.kiacat.BackgroundManager.Companion.SERVER_PORT_KEY
+import se.locutus.kiacat.BackgroundManager.Companion.WIFI_KEY
+
+class ServiceSettings : Activity() {
+    private lateinit var wifiCheck : CheckBox
+    private lateinit var fileLogCheck : CheckBox
+    private lateinit var serverAddressTex : TextView
+    private lateinit var serverPortTex : TextView
+    private lateinit var prefs : SharedPreferences
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_service_settings)
+
+        wifiCheck = findViewById(R.id.try_wifi_check)
+        fileLogCheck = findViewById(R.id.log_to_file_check)
+        serverAddressTex = findViewById(R.id.server_address_text)
+        serverPortTex = findViewById(R.id.server_port_text)
+
+        prefs = getSharedPreferences(BackgroundManager.PREFS, Context.MODE_PRIVATE)
+
+        findViewById<Button>(R.id.service_btn).setOnClickListener{
+            saveSettings()
+            val intent = Intent(this, BackgroundManager::class.java)
+            startService(intent)
+        }
+    }
+
+    private fun saveSettings() {
+        prefs.edit().apply{
+            putBoolean(WIFI_KEY, wifiCheck.isChecked)
+            putBoolean(FILE_LOGGER_KEY, fileLogCheck.isChecked)
+            putString(SERVER_ADDRESS_KEY, serverAddressTex.text.toString())
+            putInt(SERVER_PORT_KEY, serverPortTex.text.toString().toInt())
+            apply()
+        }
+    }
+
+    override fun onPause() {
+        saveSettings()
+        super.onPause()
+    }
+
+    override fun onResume() {
+        wifiCheck.isChecked = prefs.getBoolean(WIFI_KEY, false)
+        fileLogCheck.isChecked = prefs.getBoolean(FILE_LOGGER_KEY, false)
+        serverAddressTex.text = prefs.getString(SERVER_ADDRESS_KEY, DEFAULT_SERVER_ADDRESS)
+        serverPortTex.text = prefs.getInt(SERVER_PORT_KEY, DEFAULT_SERVER_PORT).toString()
+        super.onResume()
+    }
+}

@@ -38,6 +38,11 @@ class CatServerSocket(val serverPort : Int = SERVER_PORT) {
         return connections[catId] ?: throw IllegalStateException("No connection to $catId")
     }
 
+    fun sendPing(catId : String) {
+        sendRequest(catId, Messages.BaseCatDownload.newBuilder()
+                .setPingId(System.currentTimeMillis().toInt()).build())
+    }
+
     fun sendRequest(catId : String, request : Messages.BaseCatDownload) {
         val thread = verifyKey(catId)
         thread.sendRequest(request)

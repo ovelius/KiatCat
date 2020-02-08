@@ -26,8 +26,8 @@ class BackgroundManager : Service() {
         const val KAT_ID_KEY = "kat_id_key"
 
         const val DEFAULT_SERVER_ADDRESS = "anka.locutus.se"
-        const val TIME_DELAY_DEFAULT = 10000L
-        const val SERVER_PORT = 445
+        const val DEFAULT_TIME_DELAY = 10000L
+        const val DEFAULT_SERVER_PORT = 445
 
         val LOG = Logger.getLogger(BackgroundManager::class.java.name)
     }
@@ -111,7 +111,7 @@ class BackgroundManager : Service() {
         var running = false
         override fun run() {
             val address = prefs.getString(SERVER_ADDRESS_KEY, DEFAULT_SERVER_ADDRESS)
-            val port = prefs.getInt(SERVER_PORT_KEY, SERVER_PORT)
+            val port = prefs.getInt(SERVER_PORT_KEY, DEFAULT_SERVER_PORT)
             Log("Connecting to $address:$port")
             try {
                 serverConnection = Socket(address, port)
@@ -173,7 +173,7 @@ class BackgroundManager : Service() {
                     checkServerConnection()
                 }
             }
-            val delay = prefs.getLong(TIME_DELAY_KEY, TIME_DELAY_DEFAULT)
+            val delay = prefs.getLong(TIME_DELAY_KEY, DEFAULT_TIME_DELAY)
             timer.scheduleAtFixedRate(timerTask, delay, delay)
             Log("Scheduled new timer task at $delay millis")
         }
