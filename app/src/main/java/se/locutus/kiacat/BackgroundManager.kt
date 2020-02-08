@@ -23,6 +23,7 @@ class BackgroundManager : Service() {
         const val SERVER_PORT_KEY = "server_port"
         const val FILE_LOGGER_KEY = "use_file_logger"
         const val TIME_DELAY_KEY = "time_delay"
+        const val KAT_ID_KEY = "kat_id_key"
 
         const val DEFAULT_SERVER_ADDRESS = "anka.locutus.se"
         const val TIME_DELAY_DEFAULT = 10000L
@@ -34,12 +35,22 @@ class BackgroundManager : Service() {
     private var timerTask : TimerTask? = null
     private var socketThread : SocketThread? = null
     private var apkVersion : Int = 0
+    private var catId = ""
     private lateinit var prefs : SharedPreferences
 
     override fun onCreate() {
         prefs = getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        catId = getOrCreateKatId()
         apkVersion = packageManager.getPackageInfo(packageName, 0).versionCode
         Log("Service created :)")
+    }
+
+    private fun getOrCreateKatId() : String {
+        if (!prefs.contains(KAT_ID_KEY)) {
+            val id = Random().nextLong().toString()
+            prefs.edit().putString(KAT_ID_KEY, id).apply()
+        }
+        return prefs.getString(KAT_ID_KEY, "")!!
     }
 
     override fun onDestroy() {
@@ -81,6 +92,21 @@ class BackgroundManager : Service() {
     }
 
     private inner class SocketThread : Thread("KiaCatNetworkThread") {
+
+        private fun createHeader() : Messages.CatHeader.Builder {
+            return Messages.CatHeader.newBuilder()
+                .setApkVersion(apkVersion)
+        }
+
+        private fun sendHello() {
+            val response =
+                Messages.BaseCatUpload.newBuilder()
+                    .setCatHeader(createHeader())
+                    .setCatId(catId)
+                    .build()
+            response.writeDelimitedTo(serverConnection.getOutputStream())
+        }
+
         private lateinit var serverConnection : Socket
         var running = false
         override fun run() {
@@ -95,6 +121,7 @@ class BackgroundManager : Service() {
                 return
             }
             Log("Connected to $address:$port")
+            sendHello()
             running = true
             while (running) {
                 try {
@@ -104,10 +131,10 @@ class BackgroundManager : Service() {
                         running = false
                     } else {
                         Log("Got request $request")
-                        // TODO: Trigger some handler.
+                        // TODO: Trigger some handler ?
                         val response =
                             Messages.BaseCatUpload.newBuilder()
-                                .setCatHeader(Messages.CatHeader.newBuilder().setApkVersion(apkVersion))
+                                .setCatHeader(createHeader())
                                 .setPingId(request.pingId).build()
                         response.writeDelimitedTo(serverConnection.getOutputStream())
                     }

@@ -71,7 +71,7 @@ class BackgroundManagerTest {
         waitFor(200) { socketThread.hasConnection() }
         assertTrue(socketThread.hasConnection())
         socketThread.closeConnection()
-        waitFor(50) { !socketThread.hasConnection() }
+        waitFor(100) { !socketThread.hasConnection() }
         assertFalse(socketThread.hasConnection())
         // We reconnect again!
         waitFor(100) { socketThread.hasConnection() }
