@@ -3,12 +3,17 @@ package kiacathost
 import org.hamcrest.CoreMatchers.`is`
 import org.hamcrest.CoreMatchers.notNullValue
 import org.junit.After
+import org.junit.Assert
 import org.junit.Assert.assertThat
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
+import se.locutus.kiacat.proto.Messages
+import java.net.Socket
 
 class CatServerSocketTest {
 
+    val KAT_ID = "good_cat"
     private lateinit var socket : CatServerSocket;
 
     @Before
@@ -26,4 +31,60 @@ class CatServerSocketTest {
     fun testCreateSocket() {
         assertThat(socket, notNullValue())
     }
+
+    @Test
+    fun testCreateConnectionDestroyConnection() {
+        val clientSocket = Socket("localhost", socket.getLocalPort())
+        waitFor(200) { clientSocket.isConnected}
+
+        val msg = Messages.BaseCatUpload.newBuilder().setCatId(KAT_ID).build()
+        msg.writeDelimitedTo(clientSocket.getOutputStream())
+
+        waitFor(200) { socket.getAllConnections().isNotEmpty()}
+
+        assertTrue(socket.getAllConnections().containsKey(KAT_ID))
+
+        clientSocket.close()
+        waitFor(200) { socket.getAllConnections().isEmpty()}
+    }
+
+    @Test
+    fun testListenForMessages() {
+        val clientSocket = Socket("localhost", socket.getLocalPort())
+        waitFor(200) { clientSocket.isConnected}
+
+        val msg = Messages.BaseCatUpload.newBuilder().setCatId(KAT_ID).build()
+        msg.writeDelimitedTo(clientSocket.getOutputStream())
+
+        waitFor(200) { socket.getAllConnections().isNotEmpty()}
+
+        var request : Messages.BaseCatUpload? = null
+        val listener = object : CatServerSocket.MessageListener {
+            override fun onMessage(message: Messages.BaseCatUpload) {
+                request = message
+            }
+        }
+        socket.registerListener(KAT_ID, listener)
+
+        msg.writeDelimitedTo(clientSocket.getOutputStream())
+        waitFor(200) { request != null }
+        assertThat(request, `is`(msg))
+
+        assertTrue(socket.removeListener(KAT_ID, listener))
+    }
+
+    private fun waitFor(millis : Long, condition : () -> Boolean) {
+        val giveUpTime = System.currentTimeMillis() + millis
+        while (true) {
+            if (condition()) {
+                break
+            }
+            Thread.sleep(1)
+            if (System.currentTimeMillis() > giveUpTime) {
+                Assert.assertTrue("Failed to wait for $condition in $millis", false)
+                break
+            }
+        }
+    }
+
 }

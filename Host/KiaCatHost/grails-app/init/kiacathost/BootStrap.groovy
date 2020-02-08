@@ -1,13 +1,12 @@
 package kiacathost
 
 class BootStrap {
-    def catServerSocket
+    def catService
 
     def init = { servletContext ->
-        catServerSocket = new CatServerSocket()
-        catServerSocket.init()
+        catService.init()
     }
     def destroy = {
-        catServerSocket.destroy()
+        catService.destroy()
     }
 }

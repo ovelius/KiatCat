@@ -3,10 +3,13 @@ package kiacathost
 import org.slf4j.LoggerFactory
 import se.locutus.kiacat.proto.Messages
 import java.io.IOException
+import java.lang.IllegalStateException
 import java.net.ServerSocket
 import java.net.Socket
+import java.util.*
 import java.util.concurrent.ConcurrentHashMap
-
+import java.util.concurrent.CopyOnWriteArrayList
+import kotlin.collections.HashMap
 
 class CatServerSocket(val serverPort : Int = SERVER_PORT) {
     private lateinit var socketThread : SocketThread
@@ -15,7 +18,34 @@ class CatServerSocket(val serverPort : Int = SERVER_PORT) {
         var log = LoggerFactory.getLogger(CatServerSocket::class.java)
     }
     private lateinit var serverSocket : ServerSocket
-    private val connections = ConcurrentHashMap<String, Socket>()
+    private val connections = ConcurrentHashMap<String, ConnectionThread>()
+    private val listeners = ConcurrentHashMap<String, CopyOnWriteArrayList<MessageListener>>()
+
+    interface MessageListener {
+        fun onMessage(message : Messages.BaseCatUpload);
+    }
+
+    fun registerListener(catId : String, listener : MessageListener) {
+        verifyKey(catId)
+        listeners[catId]!!.add(listener)
+    }
+
+    fun removeListener(catId : String, listener : MessageListener) : Boolean {
+        return listeners[catId]?.remove(listener) != null
+    }
+
+    fun verifyKey(catId : String) : ConnectionThread {
+        return connections[catId] ?: throw IllegalStateException("No connection to $catId")
+    }
+
+    fun sendRequest(catId : String, request : Messages.BaseCatDownload) {
+        val thread = verifyKey(catId)
+        thread.sendRequest(request)
+    }
+
+    fun getAllConnections() : Map<String, ConnectionThread> {
+        return HashMap(connections)
+    }
 
     fun init() {
         serverSocket = ServerSocket(serverPort)
@@ -25,6 +55,10 @@ class CatServerSocket(val serverPort : Int = SERVER_PORT) {
         log.info("Main socket open at ${serverSocket.inetAddress}")
         socketThread = SocketThread()
         socketThread.start()
+    }
+
+    fun getLocalPort() : Int {
+        return serverSocket.localPort
     }
 
     fun destroy() {
@@ -47,18 +81,43 @@ class CatServerSocket(val serverPort : Int = SERVER_PORT) {
         }
     }
 
-    inner class ConnectionThread(val socket : Socket, val hostname : String) : Thread("ConnectionThread[$hostname]") {
+    inner class ConnectionThread(val socket : Socket, val hostname : String, val connectedAt : Long = System.currentTimeMillis()) : Thread("ConnectionThread[$hostname]") {
+        var running = true
         var catId : String = ""
+        var messagesIn = 0
+        var messagesOut = 0
+        var lastMessage = System.currentTimeMillis()
+
         override fun run() {
-            val message = Messages.BaseCatUpload.parseDelimitedFrom(socket.getInputStream())
-            if (catId == message.catId && message.catId.isNotEmpty()) {
-                catId = message.catId
+            while (running) {
+                val message = Messages.BaseCatUpload.parseDelimitedFrom(socket.getInputStream())
+                if (message == null) {
+                    log.info("Closing connection $this")
+                    connections.remove(catId)
+                    // TODO: Signal removal.
+                    listeners.remove(catId)
+                    running = false
+                } else {
+                    messagesIn++
+                    lastMessage = System.currentTimeMillis()
+                    if (catId != message.catId && message.catId.isNotEmpty()) {
+                        catId = message.catId
+                    }
+                    if (!connections.containsKey(catId)) {
+                        connections[catId] = this
+                        listeners[catId] = CopyOnWriteArrayList<MessageListener>()
+                    }
+                    log.info("Got message $message")
+                    for (listener in listeners[catId]!!) {
+                        listener.onMessage(message)
+                    }
+                }
             }
-            if (!connections.containsKey(catId)) {
-                connections[catId] = socket
-            }
-            log.info("Got message $message")
-            // TODO: Trigger handlers etc.
+        }
+
+        fun sendRequest(req : Messages.BaseCatDownload) {
+            messagesOut++
+            req.writeDelimitedTo(socket.getOutputStream())
         }
     }
 }
