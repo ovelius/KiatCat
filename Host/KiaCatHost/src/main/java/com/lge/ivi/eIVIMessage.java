@@ -4,10 +4,12 @@ import com.lge.ivi.message.*;
 import com.lge.ivi.message.CanHuCluTpRx.CanTpId;
 import com.lge.ivi.radio.RadioIpc.IpcSubGroup;
 
+import java.lang.reflect.Array;
 import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import com.lge.ivi.upgrade.IviUpgrade;
 
@@ -310,6 +312,18 @@ public enum eIVIMessage {
         return fields;
     }
 
+    public static List<String> reflectFieldNames(eIVIMessage msg) {
+        ArrayList<String> fields = new ArrayList<>();
+        Field[] allFields = msg.clazz.getDeclaredFields();
+        for (Field f : allFields) {
+            if (!java.lang.reflect.Modifier.isStatic(f.getModifiers())
+               && f.getType().toString().equals("int")) {
+                fields.add(f.getName());
+            }
+        }
+        return fields;
+    }
+
     public static List<String> reflectInnerClasses(eIVIMessage msg) {
         ArrayList<String> fields = new ArrayList<>();
         for (Class<?> c : msg.clazz.getClasses()) {
@@ -320,6 +334,25 @@ public enum eIVIMessage {
             for (Field f : c.getDeclaredFields()) {
                 try {
                     fields.add(f.getName() + "=" + f.get(null));
+                } catch (Exception e) {
+
+                }
+            }
+        }
+        return fields;
+    }
+
+    public static Map<String, List<String>> reflectInnerClassesWithValues(eIVIMessage msg) {
+        HashMap<String, List<String>> fields = new HashMap<>();
+        for (Class<?> c : msg.clazz.getClasses()) {
+            if (c.getSimpleName().equals("CommandGroup") || c.getSimpleName().equals("CommandGroupEnum")) {
+                continue;
+            }
+            String name = c.getSimpleName().toLowerCase();
+            fields.put(name, new ArrayList<>());
+            for (Field f : c.getDeclaredFields()) {
+                try {
+                    fields.get(name).add(f.getName() + "=" + f.get(null));
                 } catch (Exception e) {
 
                 }

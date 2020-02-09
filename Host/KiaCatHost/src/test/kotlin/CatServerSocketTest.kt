@@ -15,6 +15,7 @@ class CatServerSocketTest {
 
     val KAT_ID = "good_cat"
     private lateinit var socket : CatServerSocket;
+    private lateinit var clientSocket : Socket;
 
     @Before
     fun setup() {
@@ -32,11 +33,14 @@ class CatServerSocketTest {
         assertThat(socket, notNullValue())
     }
 
+    private fun connectClientSocket() {
+        clientSocket = Socket("localhost", socket.getLocalPort())
+        waitFor(200) { clientSocket.isConnected}
+    }
+
     @Test
     fun testCreateConnectionDestroyConnection() {
-        val clientSocket = Socket("localhost", socket.getLocalPort())
-        waitFor(200) { clientSocket.isConnected}
-
+        connectClientSocket()
         val msg = Messages.BaseCatUpload.newBuilder().setCatId(KAT_ID).build()
         msg.writeDelimitedTo(clientSocket.getOutputStream())
 
@@ -50,8 +54,7 @@ class CatServerSocketTest {
 
     @Test
     fun testListenForMessages() {
-        val clientSocket = Socket("localhost", socket.getLocalPort())
-        waitFor(200) { clientSocket.isConnected}
+        connectClientSocket()
 
         val msg = Messages.BaseCatUpload.newBuilder().setCatId(KAT_ID).build()
         msg.writeDelimitedTo(clientSocket.getOutputStream())

@@ -18,6 +18,7 @@
             <p>isRequest: ${IVIMessage.isRequest(message.getID())}</p>
             <p>CommandGroup: ${IVIMessage.getCommandGroupEnum(message.getID())}</p>
             <p>SubGroup: ${IVIMessage.getSubGroup(message.getID())}</p>
+            <g:link action="compose" params="[id: message.getID()]">Compose message </g:link>
             <h2>Fields:</h2>
             <ul>
                 <g:each var="f" in="${fields}">

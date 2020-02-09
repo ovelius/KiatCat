@@ -12,6 +12,7 @@ public final class HuGwP00 extends IVIMessage {
     public int cfTmuBfslp = -1;
     public int cfTmuCharCancel = -1;
     public int cfTmuChargeCtr = -1;
+    // Defrost activate/deactivate?
     public int cfTmuDefrostCtr = -1;
     public int cfTmuFailConfirmed = -1;
     public int cfTmuIg3Rly = -1;
