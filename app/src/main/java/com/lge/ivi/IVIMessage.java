@@ -2,10 +2,9 @@ package com.lge.ivi;
 
 import android.os.Parcel;
 import android.os.Parcelable;
-import android.os.Parcelable.Creator;
 
 public abstract class IVIMessage implements Parcelable {
-    public static final Creator CREATOR = new C0230x();
+    public static final Creator CREATOR = new IVIMessageCreator();
 
     public class CommandGroup {
         public static final int ASK_STATUS = 2;

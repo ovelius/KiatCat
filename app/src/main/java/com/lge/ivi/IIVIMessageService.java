@@ -21,7 +21,7 @@ public interface IIVIMessageService extends IInterface {
                 return new FakeIIVIMessageService();
             }
             IInterface queryLocalInterface = iBinder.queryLocalInterface("com.lge.ivi.IIVIMessageService");
-            return (queryLocalInterface == null || !(queryLocalInterface instanceof IIVIMessageService)) ? new C0123f(iBinder) : (IIVIMessageService) queryLocalInterface;
+            return (queryLocalInterface == null || !(queryLocalInterface instanceof IIVIMessageService)) ? new IIVIMessageServiceImpl(iBinder) : (IIVIMessageService) queryLocalInterface;
         }
 
         public IBinder asBinder() {

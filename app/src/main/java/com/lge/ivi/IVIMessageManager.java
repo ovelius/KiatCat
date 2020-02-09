@@ -16,7 +16,7 @@ public class IVIMessageManager extends ManagerBase {
     public static final boolean DEBUG = getDebugState("micom");
 
     /* renamed from: a */
-    private static Object f10a = new Object();
+    private static Object instanceLock = new Object();
 
     /* renamed from: b */
     private static IVIMessageManager f11b = null;
@@ -25,7 +25,7 @@ public class IVIMessageManager extends ManagerBase {
     private IIVIMessageService mIIVIMessageService;
 
     /* renamed from: d */
-    private HashMap<OnIVIMessageListener ,C0232z> listenerMap = new HashMap<>();
+    private HashMap<OnIVIMessageListener , IVIMessageCallbackWrapper> listenerMap = new HashMap<>();
     /* access modifiers changed from: private */
 
     /* renamed from: e */
@@ -66,19 +66,19 @@ public class IVIMessageManager extends ManagerBase {
     }
 
     /* renamed from: a */
-    private void m4a(int[] iArr, OnIVIMessageListener onIVIMessageListener) {
+    private void registerIVIListenerInternal(int[] iArr, OnIVIMessageListener onIVIMessageListener) {
         IIVIMessageService b = getOrBindService();
         if (this.listenerMap.containsKey(onIVIMessageListener)) {
             throw new IllegalArgumentException("Already registered listener: l = " + onIVIMessageListener);
         }
-        C0232z zVar = new C0232z(this, iArr, onIVIMessageListener, null);
+        IVIMessageCallbackWrapper zVar = new IVIMessageCallbackWrapper(this, iArr, onIVIMessageListener);
         this.listenerMap.put(onIVIMessageListener, zVar);
         if (b == null) {
             Log.e("IVIMessageManager", "registerIVIMessageListener, service is null.");
             return;
         }
         try {
-            b.registerIVIMessageDispatcher(iArr, zVar, zVar.mo3011c());
+            b.registerIVIMessageDispatcher(iArr, zVar, zVar.listenerKey());
         } catch (Exception e) {
             Log.e("IVIMessageManager", "registerIVIMessageListener: remote exception");
             m3a();
@@ -111,13 +111,13 @@ public class IVIMessageManager extends ManagerBase {
                 iIVIMessageService = null;
             } else {
                 try {
-                    this.mIIVIMessageService.asBinder().linkToDeath(new C0013ad(this, this.mIIVIMessageService), 0);
+                    this.mIIVIMessageService.asBinder().linkToDeath(new IVIServiceDeathRecipient(this, this.mIIVIMessageService), 0);
                     if (this.mHandler != null) {
                         this.mHandler.removeCallbacks(this.initRunnable);
                     }
-                    for (C0232z zVar : this.listenerMap.values()) {
+                    for (IVIMessageCallbackWrapper zVar : this.listenerMap.values()) {
                         try {
-                            this.mIIVIMessageService.registerIVIMessageDispatcher(zVar.mo3010b(), zVar, zVar.mo3011c());
+                            this.mIIVIMessageService.registerIVIMessageDispatcher(zVar.mo3010b(), zVar, zVar.listenerKey());
                         } catch (RemoteException e) {
                             Log.e("IVIMessageManager", "getServiceInterface, registerIVIMessageMessageDispatcher is Failed.", e);
                             m3a();
@@ -137,7 +137,7 @@ public class IVIMessageManager extends ManagerBase {
 
     public static IVIMessageManager getInstance(Context context) {
         IVIMessageManager iVIMessageManager;
-        synchronized (f10a) {
+        synchronized (instanceLock) {
             if (f11b == null) {
                 f11b = new IVIMessageManager(context.getApplicationContext());
             }
@@ -198,7 +198,7 @@ public class IVIMessageManager extends ManagerBase {
 
     public void registerIVIMessageListener(int i, OnIVIMessageListener onIVIMessageListener) {
         Log.v("IVIMessageManager", "registerIVIMessageListener:id = " + Integer.toHexString(i) + ", l = " + onIVIMessageListener);
-        m4a(new int[]{i}, onIVIMessageListener);
+        registerIVIListenerInternal(new int[]{i}, onIVIMessageListener);
     }
 
     public void registerIVIMessageListener(int[] iArr, OnIVIMessageListener onIVIMessageListener) {
@@ -207,7 +207,7 @@ public class IVIMessageManager extends ManagerBase {
             stringBuffer.append(String.format("%04X ", new Object[]{Integer.valueOf(valueOf)}));
         }
         Log.v("IVIMessageManager", "registerIVIMessageListener:id = " + stringBuffer.toString() + ", l = " + onIVIMessageListener);
-        m4a(iArr, onIVIMessageListener);
+        registerIVIListenerInternal(iArr, onIVIMessageListener);
     }
 
     public void registerIVIMessageReadyListener(IVIMessageReadyListener iVIMessageReadyListener) {
@@ -284,7 +284,7 @@ public class IVIMessageManager extends ManagerBase {
 
     public void unregisterIVIMessageListener(OnIVIMessageListener onIVIMessageListener) {
         Log.v("IVIMessageManager", "unregisterIVIMessageListener: l = " + onIVIMessageListener);
-        C0232z zVar = (C0232z) this.listenerMap.remove(onIVIMessageListener);
+        IVIMessageCallbackWrapper zVar = (IVIMessageCallbackWrapper) this.listenerMap.remove(onIVIMessageListener);
         if (zVar == null) {
             throw new IllegalArgumentException("No such listener");
         }
@@ -295,7 +295,7 @@ public class IVIMessageManager extends ManagerBase {
             return;
         }
         try {
-            b.unregisterIVIMessageDispatcher(zVar, zVar.mo3011c());
+            b.unregisterIVIMessageDispatcher(zVar, zVar.listenerKey());
         } catch (RemoteException e) {
             Log.e("IVIMessageManager", "unregisterIVIMessageListener: remote exception");
             m3a();

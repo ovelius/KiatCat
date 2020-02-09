@@ -4,8 +4,8 @@ import android.os.Parcel;
 import android.os.Parcelable.Creator;
 
 /* renamed from: com.lge.ivi.x */
-final class C0230x implements Creator {
-    C0230x() {
+final class IVIMessageCreator implements Creator {
+    IVIMessageCreator() {
     }
 
     /* renamed from: a */

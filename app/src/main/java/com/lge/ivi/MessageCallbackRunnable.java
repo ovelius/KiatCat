@@ -3,10 +3,10 @@ package com.lge.ivi;
 import android.util.Log;
 
 /* renamed from: com.lge.ivi.aa */
-class C0010aa implements Runnable {
+class MessageCallbackRunnable implements Runnable {
 
     /* renamed from: a */
-    final /* synthetic */ OnIVIMessageListener f132a;
+    final /* synthetic */ OnIVIMessageListener listener;
 
     /* renamed from: b */
     final /* synthetic */ int f133b;
@@ -15,11 +15,11 @@ class C0010aa implements Runnable {
     final /* synthetic */ byte[] f134c;
 
     /* renamed from: d */
-    final /* synthetic */ C0232z f135d;
+    final /* synthetic */ IVIMessageCallbackWrapper f135d;
 
-    C0010aa(C0232z zVar, OnIVIMessageListener onIVIMessageListener, int i, byte[] bArr) {
+    MessageCallbackRunnable(IVIMessageCallbackWrapper zVar, OnIVIMessageListener onIVIMessageListener, int i, byte[] bArr) {
         this.f135d = zVar;
-        this.f132a = onIVIMessageListener;
+        this.listener = onIVIMessageListener;
         this.f133b = i;
         this.f134c = bArr;
     }
@@ -29,7 +29,7 @@ class C0010aa implements Runnable {
             if (this.f135d.f821d) {
                 Log.v("IVIMessageManager", "dispatchIVIMessage: canceled");
             } else {
-                this.f132a.onIVIRawMessage(this.f133b, this.f134c, this.f134c.length);
+                this.listener.onIVIRawMessage(this.f133b, this.f134c, this.f134c.length);
             }
         }
     }

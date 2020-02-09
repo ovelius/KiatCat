@@ -4,7 +4,7 @@ import android.os.IBinder.DeathRecipient;
 import android.util.Log;
 
 /* renamed from: com.lge.ivi.ad */
-class C0013ad implements DeathRecipient {
+class IVIServiceDeathRecipient implements DeathRecipient {
 
     /* renamed from: a */
     final /* synthetic */ IVIMessageManager f139a;
@@ -12,7 +12,7 @@ class C0013ad implements DeathRecipient {
     /* renamed from: b */
     private final IIVIMessageService f140b;
 
-    public C0013ad(IVIMessageManager iVIMessageManager, IIVIMessageService iIVIMessageService) {
+    public IVIServiceDeathRecipient(IVIMessageManager iVIMessageManager, IIVIMessageService iIVIMessageService) {
         this.f139a = iVIMessageManager;
         this.f140b = iIVIMessageService;
     }
