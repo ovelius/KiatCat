@@ -68,7 +68,7 @@ public final class DiagnosticInfoResponseFm extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int mo171id() {
+    public int messageID() {
         return eIVIMessage.DIAGNOSTIC_INFO_RESPONSE_FM.getID();
     }
 

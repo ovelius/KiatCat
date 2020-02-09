@@ -165,7 +165,7 @@ public final class CanCluNaviE00Evt extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int mo171id() {
+    public int messageID() {
         return eIVIMessage.CAN_CLU_NAVI_E_00_EVT.getID();
     }
 

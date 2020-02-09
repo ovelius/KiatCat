@@ -114,7 +114,7 @@ public final class AskAudioLastMemory extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int mo171id() {
+    public int messageID() {
         return eIVIMessage.ASK_AUDIO_LAST_MEMORY.getID();
     }
 

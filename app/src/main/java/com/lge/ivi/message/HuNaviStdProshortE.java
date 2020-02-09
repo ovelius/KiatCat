@@ -240,7 +240,7 @@ public final class HuNaviStdProshortE extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int mo171id() {
+    public int messageID() {
         return eIVIMessage.HU_NAVI_STD_PROSHORT_E.getID();
     }
 

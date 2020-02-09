@@ -28,7 +28,7 @@ public final class MsgSelfResetResponse extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int mo171id() {
+    public int messageID() {
         return eIVIMessage.MSG_SELF_RESET_RESPONSE.getID();
     }
 

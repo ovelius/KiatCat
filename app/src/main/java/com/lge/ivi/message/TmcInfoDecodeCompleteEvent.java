@@ -23,7 +23,7 @@ public final class TmcInfoDecodeCompleteEvent extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int mo171id() {
+    public int messageID() {
         return eIVIMessage.TMC_INFO_DECODE_COMPLETE_EVENT.getID();
     }
 

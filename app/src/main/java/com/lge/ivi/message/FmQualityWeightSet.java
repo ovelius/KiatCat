@@ -44,7 +44,7 @@ public final class FmQualityWeightSet extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int mo171id() {
+    public int messageID() {
         return eIVIMessage.FM_QUALITY_WEIGHT_SET.getID();
     }
 

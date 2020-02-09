@@ -31,7 +31,7 @@ public final class DabFmLinkingStatus extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int mo171id() {
+    public int messageID() {
         return eIVIMessage.DAB_FM_LINKING_STATUS.getID();
     }
 

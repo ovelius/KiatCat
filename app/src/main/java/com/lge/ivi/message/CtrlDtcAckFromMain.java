@@ -26,7 +26,7 @@ public final class CtrlDtcAckFromMain extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int mo171id() {
+    public int messageID() {
         return eIVIMessage.CTRL_DTC_ACK_FROM_MAIN.getID();
     }
 

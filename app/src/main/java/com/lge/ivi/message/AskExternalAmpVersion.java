@@ -34,7 +34,7 @@ public final class AskExternalAmpVersion extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int mo171id() {
+    public int messageID() {
         return eIVIMessage.ASK_EXTERNAL_AMP_VERSION.getID();
     }
 

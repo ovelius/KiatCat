@@ -29,7 +29,7 @@ public final class TestModeControl extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int mo171id() {
+    public int messageID() {
         return eIVIMessage.TEST_MODE_CONTROL.getID();
     }
 

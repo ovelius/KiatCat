@@ -183,7 +183,7 @@ public final class HuNaviStdProlongE extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int mo171id() {
+    public int messageID() {
         return eIVIMessage.HU_NAVI_STD_PROLONG_E.getID();
     }
 

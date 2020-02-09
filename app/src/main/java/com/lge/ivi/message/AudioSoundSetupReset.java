@@ -11,7 +11,7 @@ public final class AudioSoundSetupReset extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int mo171id() {
+    public int messageID() {
         return eIVIMessage.AUDIO_SOUND_SETUP_RESET.getID();
     }
 

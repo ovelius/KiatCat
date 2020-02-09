@@ -13,7 +13,7 @@ public final class AskRdsOption extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int mo171id() {
+    public int messageID() {
         return eIVIMessage.ASK_RDS_OPTION.getID();
     }
 

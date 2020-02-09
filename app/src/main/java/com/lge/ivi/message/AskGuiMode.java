@@ -30,7 +30,7 @@ public final class AskGuiMode extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int mo171id() {
+    public int messageID() {
         return eIVIMessage.ASK_GUI_MODE.getID();
     }
 

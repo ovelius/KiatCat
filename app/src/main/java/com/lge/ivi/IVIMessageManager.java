@@ -250,7 +250,7 @@ public class IVIMessageManager extends ManagerBase {
     }
 
     public void send(IVIMessage iVIMessage) {
-        Log.v("IVIMessageManager", "send(messageId=0x" + Integer.toHexString(iVIMessage.mo171id()) + ")");
+        Log.v("IVIMessageManager", "send(messageId=0x" + Integer.toHexString(iVIMessage.messageID()) + ")");
         if (iVIMessage.isCan()) {
             Log.v("IVIMessageManager", "send(): Sending CanMessage");
             IIVIMessageService b = getOrBindService();
@@ -264,7 +264,7 @@ public class IVIMessageManager extends ManagerBase {
                 Log.e("IVIMessageManager", "send(): Fails", e);
             }
         } else {
-            send(iVIMessage.mo171id(), iVIMessage.compose());
+            send(iVIMessage.messageID(), iVIMessage.compose());
         }
     }
 

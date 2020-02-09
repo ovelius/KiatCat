@@ -29,7 +29,7 @@ public final class MsgSelfEpvResponse extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int mo171id() {
+    public int messageID() {
         return eIVIMessage.MSG_SELF_EPV_RESPONSE.getID();
     }
 

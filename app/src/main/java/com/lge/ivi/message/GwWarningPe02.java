@@ -11,7 +11,7 @@ public final class GwWarningPe02 extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int mo171id() {
+    public int messageID() {
         return eIVIMessage.GW_WARNING_PE_02.getID();
     }
 

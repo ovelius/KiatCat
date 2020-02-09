@@ -33,7 +33,7 @@ public final class EtcTemperatureUnitSet extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int mo171id() {
+    public int messageID() {
         return eIVIMessage.ETC_TEMPERATURE_UNIT_SET.getID();
     }
 

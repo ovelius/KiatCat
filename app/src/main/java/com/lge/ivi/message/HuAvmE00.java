@@ -369,7 +369,7 @@ public final class HuAvmE00 extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int mo171id() {
+    public int messageID() {
         return eIVIMessage.HU_AVM_E_00.getID();
     }
 

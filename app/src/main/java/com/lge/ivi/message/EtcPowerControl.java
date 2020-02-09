@@ -53,7 +53,7 @@ public final class EtcPowerControl extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int mo171id() {
+    public int messageID() {
         return eIVIMessage.ETC_POWER_CONTROL.getID();
     }
 

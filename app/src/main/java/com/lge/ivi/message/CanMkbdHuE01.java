@@ -51,7 +51,7 @@ public final class CanMkbdHuE01 extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int mo171id() {
+    public int messageID() {
         return eIVIMessage.CAN_MKBD_HU_E_01.getID();
     }
 

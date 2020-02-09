@@ -31,7 +31,7 @@ public final class CanSccSyncTimer extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int mo171id() {
+    public int messageID() {
         return eIVIMessage.CAN_SCC_SYNC_TIMER.getID();
     }
 

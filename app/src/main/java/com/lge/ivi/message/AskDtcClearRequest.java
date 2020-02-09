@@ -26,7 +26,7 @@ public final class AskDtcClearRequest extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int mo171id() {
+    public int messageID() {
         return eIVIMessage.ASK_DTC_CLEAR_REQUEST.getID();
     }
 

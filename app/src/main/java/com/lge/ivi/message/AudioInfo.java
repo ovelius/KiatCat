@@ -11,7 +11,7 @@ public final class AudioInfo extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int mo171id() {
+    public int messageID() {
         return eIVIMessage.AUDIO_INFO.getID();
     }
 

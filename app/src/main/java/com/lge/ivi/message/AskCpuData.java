@@ -23,7 +23,7 @@ public final class AskCpuData extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int mo171id() {
+    public int messageID() {
         return eIVIMessage.ASK_CPU_DATA.getID();
     }
 

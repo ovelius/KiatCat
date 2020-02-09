@@ -390,7 +390,7 @@ public final class HuNaviStdStubE extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int mo171id() {
+    public int messageID() {
         return eIVIMessage.HU_NAVI_STD_STUB_E.getID();
     }
 

@@ -91,7 +91,7 @@ public final class HuAvmPe00 extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int mo171id() {
+    public int messageID() {
         return eIVIMessage.HU_AVM_PE_00.getID();
     }
 

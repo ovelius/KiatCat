@@ -39,7 +39,7 @@ public abstract class IVIMessage implements Parcelable {
     }
 
     /* renamed from: id */
-    public abstract int mo171id();
+    public abstract int messageID();
 
     public abstract boolean isCan();
 
@@ -53,6 +53,6 @@ public abstract class IVIMessage implements Parcelable {
     public abstract IVIMessage update(IVIMessage iVIMessage);
 
     public void writeToParcel(Parcel parcel, int i) {
-        parcel.writeInt(mo171id());
+        parcel.writeInt(messageID());
     }
 }

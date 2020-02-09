@@ -29,7 +29,7 @@ public final class EtcRrcDisableControl extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int mo171id() {
+    public int messageID() {
         return eIVIMessage.ETC_RRC_DISABLE_CONTROL.getID();
     }
 
