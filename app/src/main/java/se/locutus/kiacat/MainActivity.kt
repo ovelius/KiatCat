@@ -124,7 +124,7 @@ class MainActivity : Activity() {
         val manager = GreenCarManager.getInstance(this)
         val carIF = CarInfoManager.getInstance().carIF
         val canIF = CarInfoManager.getInstance().canif
-        val ps = PowerStateManager.getInstance(this).powerState
+        val ps = PowerStateManager.STATE.UNKNOWN// PowerStateManager.getInstance(this).powerState
         val bmsData = getChargeLimitBMSData(this)
         return "Battery: ${manager.batteryChargePersent} \n BootType:${manager.bootingType} \n " +
                 "ChargeLevelNormal: ${bmsData.normal} ChargeLevelFast:${bmsData.fast} \n" +

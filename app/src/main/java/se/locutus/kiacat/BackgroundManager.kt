@@ -62,9 +62,6 @@ class BackgroundManager : Service() {
     }
 
     private fun checkWifi(){
-        if (!prefs.getBoolean(WIFI_KEY, false)) {
-            return
-        }
         try {
             Log("Service Looper running")
             val wifiManager =
@@ -72,8 +69,8 @@ class BackgroundManager : Service() {
             if (wifiManager == null) {
                 Log("No wifi manager :/")
             } else {
-                FileLogger.logToFile("Wifi state ${wifiManager.isWifiEnabled}")
-                if (!wifiManager.isWifiEnabled) {
+                Log("Wifi state ${wifiManager.isWifiEnabled}")
+                if (!wifiManager.isWifiEnabled && prefs.getBoolean(WIFI_KEY, false)) {
                     wifiManager.isWifiEnabled = true
                     Log("Enabled wifi :)")
                 }

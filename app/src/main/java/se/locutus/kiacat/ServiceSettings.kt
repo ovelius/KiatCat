@@ -40,6 +40,12 @@ class ServiceSettings : Activity() {
             val intent = Intent(this, BackgroundManager::class.java)
             startService(intent)
         }
+
+        findViewById<Button>(R.id.start_debug).setOnClickListener{
+            saveSettings()
+            val intent = Intent(this, MainActivity::class.java)
+            startActivity(intent)
+        }
     }
 
     private fun saveSettings() {
