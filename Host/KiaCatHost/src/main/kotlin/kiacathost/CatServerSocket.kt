@@ -6,9 +6,7 @@ import java.io.IOException
 import java.lang.IllegalStateException
 import java.net.ServerSocket
 import java.net.Socket
-import java.util.*
-import java.util.concurrent.ConcurrentHashMap
-import java.util.concurrent.CopyOnWriteArrayList
+import java.util.concurrent.*
 import kotlin.collections.HashMap
 
 class CatServerSocket(val serverPort : Int = SERVER_PORT) {
@@ -38,15 +36,24 @@ class CatServerSocket(val serverPort : Int = SERVER_PORT) {
         return connections[catId] ?: throw IllegalStateException("No connection to $catId")
     }
 
-    fun sendPing(catId : String) {
-        sendRequest(catId, Messages.BaseCatDownload.newBuilder()
+    fun sendPing(catId : String) : String {
+        return sendRequest(catId, Messages.BaseCatDownload.newBuilder()
                 .setPing(true)
-                .setTransactId(System.currentTimeMillis().toInt()).build())
+                .setTransactId(System.currentTimeMillis().toInt()).build(), true)
     }
 
-    fun sendRequest(catId : String, request : Messages.BaseCatDownload) {
+    fun sendRequest(catId : String, request : Messages.BaseCatDownload, waiForReply: Boolean = false) : String {
+        check(request.transactId != 0) { "TransactionID required!" }
         val thread = verifyKey(catId)
-        thread.sendRequest(request)
+        if (waiForReply) {
+            val queue = LinkedBlockingQueue<String>()
+            thread.transactionCallbacks[request.transactId] = queue
+            thread.sendRequest(request)
+            return queue.poll(10, TimeUnit.SECONDS) ?: return "Timed out waiting for reply!"
+        } else {
+            thread.sendRequest(request)
+        }
+        return ""
     }
 
     fun getAllConnections() : Map<String, ConnectionThread> {
@@ -93,6 +100,7 @@ class CatServerSocket(val serverPort : Int = SERVER_PORT) {
         var messagesIn = 0
         var messagesOut = 0
         var lastMessage = System.currentTimeMillis()
+        val transactionCallbacks = ConcurrentHashMap<Int, BlockingQueue<String>>()
 
         override fun run() {
             while (running) {
@@ -117,6 +125,7 @@ class CatServerSocket(val serverPort : Int = SERVER_PORT) {
                     for (listener in listeners[catId]!!) {
                         listener.onMessage(message)
                     }
+                    transactionCallbacks[message.transactId]?.add(message.errorResponse)
                 }
             }
         }
