@@ -40,7 +40,8 @@ class CatServerSocket(val serverPort : Int = SERVER_PORT) {
 
     fun sendPing(catId : String) {
         sendRequest(catId, Messages.BaseCatDownload.newBuilder()
-                .setPingId(System.currentTimeMillis().toInt()).build())
+                .setPing(true)
+                .setTransactId(System.currentTimeMillis().toInt()).build())
     }
 
     fun sendRequest(catId : String, request : Messages.BaseCatDownload) {

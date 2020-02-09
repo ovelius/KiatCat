@@ -9,11 +9,26 @@ message ApkUpdate {
   string url = 1;
 }
 
+// Request to send a IVI Message.
+message RawIVIMessage {
+  int32 id = 1;
+  bytes data = 2;
+}
+
+message ListenForMessage {
+  repeated int32 message_ids = 1;
+}
+
 // Message to car.
 message BaseCatDownload {
+  int32 transact_id = 1;
+  // Set to response of Upload request if something went wrong.
+  string error_response = 2;
   oneof download_data {
-    int32 ping_id = 1;
-    ApkUpdate apk_update = 2;
+    bool ping = 3;
+    ApkUpdate apk_update = 4;
+    RawIVIMessage raw_ivi_message = 5;
+    ListenForMessage listen_for_messages = 6;
   }
 }
 
@@ -24,9 +39,13 @@ message CatHeader {
 // Message from car.
 message BaseCatUpload {
   CatHeader cat_header = 1;
+  // Set to indentify a download transaction.
+  int32 transact_id = 2;
+  // Set to any error occuring during transaction.
+  string error_response = 3;
   oneof upload_type {
-    string cat_id = 2;
-    int32 ping_id = 3;
+    string cat_id = 4;
+    bool ping_response = 5;
   }
 }
 

@@ -5,6 +5,10 @@ import android.content.SharedPreferences
 import android.net.ConnectivityManager
 import android.net.NetworkInfo
 import android.net.wifi.WifiManager
+import com.google.protobuf.ByteString
+import com.lge.ivi.FakeIIVIMessageService
+import com.lge.ivi.IVIMessageManager
+import com.lge.ivi.message.AudioChVolumeCtrl
 import org.hamcrest.Matchers.`is`
 import org.junit.After
 import org.junit.Assert.*
@@ -34,6 +38,8 @@ class BackgroundManagerTest {
     private lateinit var prefs : SharedPreferences
     private lateinit var wifiManager : WifiManager
     private lateinit var connectivityManager: ConnectivityManager
+    private lateinit var iVIMessageManager : IVIMessageManager
+    private lateinit var fakeService : FakeIIVIMessageService
     private val socketThread = SocketThread()
     private var apkVersion = 0
 
@@ -51,11 +57,20 @@ class BackgroundManagerTest {
         prefs.edit().apply{
             putInt(SERVER_PORT_KEY, serverSocket.localPort)
             putString(SERVER_ADDRESS_KEY, "localhost")
-            putLong(TIME_DELAY_KEY, 30)
+            putLong(TIME_DELAY_KEY, 100)
             apply()
         }
         apkVersion = service.packageManager.getPackageInfo(service.packageName, 0).versionCode
+        iVIMessageManager = IVIMessageManager.getInstance(service)
+        fakeService = iVIMessageManager.getOrBindService() as FakeIIVIMessageService
         socketThread.start()
+    }
+
+    private fun connectToBackend() {
+        serviceController.startCommand(0,0)
+        waitFor(300) { socketThread.hasConnection() }
+        // Wait for initial response.
+        waitFor(200) { socketThread.hasResponse() }
     }
 
     @After
@@ -67,8 +82,7 @@ class BackgroundManagerTest {
 
     @Test
     fun testCreateServerConnectionAndReconnect() {
-        serviceController.startCommand(0,0)
-        waitFor(200) { socketThread.hasConnection() }
+        connectToBackend()
         assertTrue(socketThread.hasConnection())
         socketThread.closeConnection()
         waitFor(100) { !socketThread.hasConnection() }
@@ -80,16 +94,18 @@ class BackgroundManagerTest {
 
     @Test
     fun testSendPing() {
-        serviceController.startCommand(0,0)
-        waitFor(100) { socketThread.hasConnection() }
+        connectToBackend()
 
-        val msg = Messages.BaseCatDownload.newBuilder().setPingId(123).build()
+        val msg = Messages.BaseCatDownload.newBuilder()
+            .setPing(true)
+            .setTransactId(123).build()
         socketThread.sendRequest(msg)
         waitFor(400) { socketThread.hasResponse() }
 
         val response = Messages.BaseCatUpload.newBuilder()
             .setCatHeader(Messages.CatHeader.newBuilder().setApkVersion(apkVersion))
-            .setPingId(123).build()
+            .setPingResponse(true)
+            .setTransactId(123).build()
         assertEquals(response, socketThread.lastResponse)
     }
 
@@ -97,7 +113,7 @@ class BackgroundManagerTest {
     fun testEnabledWifi() {
         prefs.edit().putBoolean(WIFI_KEY, true).commit()
         wifiManager.isWifiEnabled = false
-        serviceController.startCommand(0, 0)
+        connectToBackend()
         waitFor(100) { wifiManager.isWifiEnabled }
     }
 
@@ -108,6 +124,37 @@ class BackgroundManagerTest {
         serviceController.startCommand(0,0)
         Thread.sleep(300)
         assertThat(socketThread.hasConnection(), `is`(false))
+    }
+
+    @Test
+    fun testSendRawMessage() {
+        connectToBackend()
+
+        val m = AudioChVolumeCtrl()
+        m.step = 3
+        m.channel = AudioChVolumeCtrl.Channel.AV_VOL_DOWN
+
+        val data = m.compose()
+        val msg = Messages.BaseCatDownload.newBuilder()
+            .setTransactId(123)
+            .setRawIviMessage(Messages.RawIVIMessage.newBuilder()
+                .setId(m.messageID())
+                .setData(ByteString.copyFrom(data)))
+            .build()
+        socketThread.sendRequest(msg)
+
+        waitFor(200) { fakeService.getReievedObjects().isNotEmpty() }
+
+        val receivedMsg = fakeService.getReievedObjects()[0] as AudioChVolumeCtrl
+        assertThat(receivedMsg.step, `is`(m.step))
+        assertThat(receivedMsg.channel, `is`(m.channel))
+
+        waitFor(200) { socketThread.hasResponse() }
+
+        val response = Messages.BaseCatUpload.newBuilder()
+            .setCatHeader(Messages.CatHeader.newBuilder().setApkVersion(apkVersion))
+            .setTransactId(123).build()
+        assertEquals(response, socketThread.lastResponse)
     }
 
     private fun waitFor(millis : Long, condition : () -> Boolean) {

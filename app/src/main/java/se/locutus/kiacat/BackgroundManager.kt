@@ -7,6 +7,10 @@ import android.content.SharedPreferences
 import android.net.ConnectivityManager
 import android.net.wifi.WifiManager
 import android.os.IBinder
+import com.lge.ivi.IVIMessage
+import com.lge.ivi.IVIMessageFactory
+import com.lge.ivi.IVIMessageManager
+import se.locutus.kiacat.Util.Companion.formatStackTrace
 import se.locutus.kiacat.proto.Messages
 import java.io.IOException
 import java.lang.Exception
@@ -61,16 +65,21 @@ class BackgroundManager : Service() {
         if (!prefs.getBoolean(WIFI_KEY, false)) {
             return
         }
-        Log("Service Looper running")
-        val wifiManager = this.applicationContext.getSystemService(Context.WIFI_SERVICE) as WifiManager?
-        if (wifiManager == null) {
-            Log("No wifi manager :/")
-        } else {
-            FileLogger.logToFile("Wifi state ${wifiManager.isWifiEnabled}")
-            if (!wifiManager.isWifiEnabled) {
-                wifiManager.isWifiEnabled = true
-                Log("Enabled wifi :)")
+        try {
+            Log("Service Looper running")
+            val wifiManager =
+                this.applicationContext.getSystemService(Context.WIFI_SERVICE) as WifiManager?
+            if (wifiManager == null) {
+                Log("No wifi manager :/")
+            } else {
+                FileLogger.logToFile("Wifi state ${wifiManager.isWifiEnabled}")
+                if (!wifiManager.isWifiEnabled) {
+                    wifiManager.isWifiEnabled = true
+                    Log("Enabled wifi :)")
+                }
             }
+        } catch (e : Exception) {
+            Log("Failed to enable wifi ${e.message} - ${e.stackTrace}")
         }
     }
 
@@ -130,19 +139,82 @@ class BackgroundManager : Service() {
                         Log("Failed to read request")
                         running = false
                     } else {
-                        Log("Got request $request")
-                        // TODO: Trigger some handler ?
-                        val response =
-                            Messages.BaseCatUpload.newBuilder()
-                                .setCatHeader(createHeader())
-                                .setPingId(request.pingId).build()
-                        response.writeDelimitedTo(serverConnection.getOutputStream())
+                        if (request.ping) {
+                            val response =
+                                Messages.BaseCatUpload.newBuilder()
+                                    .setCatHeader(createHeader())
+                                    .setPingResponse(true)
+                                    .setTransactId(request.transactId)
+                                    .build()
+                            response.writeDelimitedTo(serverConnection.getOutputStream())
+                        } else {
+                            try {
+                                if (!handleMessage(request)) {
+                                    Logw("Unable to handle message $request")
+                                }
+                            } catch (e: Exception) {
+                                // Be super defensive here.
+                                Logw("Exception handling message $e : ${formatStackTrace(e.stackTrace)}")
+                                errorReply(request.transactId,
+                                    "Failed to handle message $e trace: ${formatStackTrace(e.stackTrace)}")
+                            }
+                        }
                     }
                 } catch (e: IOException) {
                     Log("Socket IO ${e.message} error. Recycling socket.")
                     recycleSocket()
                 }
             }
+        }
+
+        fun errorReply(transId : Int, msg : String) {
+            val response =
+                Messages.BaseCatUpload.newBuilder()
+                    .setCatHeader(createHeader())
+                    .setTransactId(transId)
+                    .setErrorResponse(msg)
+                    .build()
+            try {
+                response.writeDelimitedTo(serverConnection.getOutputStream())
+            } catch (e : Exception) {
+                // Super defensive!
+                Logw("Failed to send error reply: $e ${formatStackTrace(e.stackTrace)}")
+            }
+        }
+
+        fun goodReply(transId: Int) {
+            val response =
+                Messages.BaseCatUpload.newBuilder()
+                    .setCatHeader(createHeader())
+                    .setTransactId(transId)
+                    .setErrorResponse("")
+                    .build()
+            try {
+                response.writeDelimitedTo(serverConnection.getOutputStream())
+            } catch (e : Exception) {
+                // Super defensive!
+                Logw("Failed to send reply: $e ${formatStackTrace(e.stackTrace)}")
+            }
+        }
+
+        fun handleMessage(msg : Messages.BaseCatDownload) : Boolean {
+            if (msg.rawIviMessage.id != 0) {
+                val message = IVIMessageFactory.getInstance(msg.rawIviMessage.id)
+                val data = msg.rawIviMessage.data.toByteArray()
+                if (message == null) {
+                    Logw("Received unknown IVIMessage ${msg.rawIviMessage.id}")
+                    errorReply(msg.transactId, "Unknown IVIMessage  ${msg.rawIviMessage.id}")
+                } else if (!message.parse(data, data.size)) {
+                    Logw("Received malformed IVIMessage ${msg.rawIviMessage}")
+                    errorReply(msg.transactId, "Message ${message.javaClass} failed to parse ${data.size} bytes")
+                } else {
+                    val manager = IVIMessageManager.getInstance(this@BackgroundManager)
+                    manager.send(message)
+                    goodReply(msg.transactId)
+                }
+                return true
+            }
+            return false
         }
 
         fun isSocketHealthy() : Boolean {
@@ -184,9 +256,17 @@ class BackgroundManager : Service() {
         Log(Level.INFO, msg)
     }
 
+    fun Logw(msg : String) {
+        Log(Level.WARNING, msg)
+    }
+
     fun Log(level : Level, msg : String) {
         if (prefs.getBoolean(FILE_LOGGER_KEY, false)) {
-            FileLogger.logToFile(msg)
+            if (level == Level.WARNING) {
+                FileLogger.logToFile("WARNING: $msg")
+            } else {
+                FileLogger.logToFile(msg)
+            }
         } else {
             LOG.log(level, msg)
         }

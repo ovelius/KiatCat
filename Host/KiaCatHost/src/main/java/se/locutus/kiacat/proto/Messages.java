@@ -572,27 +572,1213 @@ public final class Messages {
 
   }
 
+  public interface RawIVIMessageOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:se.locutus.kiacat.proto.RawIVIMessage)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>int32 id = 1;</code>
+     */
+    int getId();
+
+    /**
+     * <code>bytes data = 2;</code>
+     */
+    com.google.protobuf.ByteString getData();
+  }
+  /**
+   * <pre>
+   * Request to send a IVI Message.
+   * </pre>
+   *
+   * Protobuf type {@code se.locutus.kiacat.proto.RawIVIMessage}
+   */
+  public  static final class RawIVIMessage extends
+      com.google.protobuf.GeneratedMessageV3 implements
+      // @@protoc_insertion_point(message_implements:se.locutus.kiacat.proto.RawIVIMessage)
+      RawIVIMessageOrBuilder {
+  private static final long serialVersionUID = 0L;
+    // Use RawIVIMessage.newBuilder() to construct.
+    private RawIVIMessage(com.google.protobuf.GeneratedMessageV3.Builder<?> builder) {
+      super(builder);
+    }
+    private RawIVIMessage() {
+      id_ = 0;
+      data_ = com.google.protobuf.ByteString.EMPTY;
+    }
+
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+    getUnknownFields() {
+      return this.unknownFields;
+    }
+    private RawIVIMessage(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      this();
+      if (extensionRegistry == null) {
+        throw new java.lang.NullPointerException();
+      }
+      int mutable_bitField0_ = 0;
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            case 8: {
+
+              id_ = input.readInt32();
+              break;
+            }
+            case 18: {
+
+              data_ = input.readBytes();
+              break;
+            }
+            default: {
+              if (!parseUnknownFieldProto3(
+                  input, unknownFields, extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e).setUnfinishedMessage(this);
+      } finally {
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return se.locutus.kiacat.proto.Messages.internal_static_se_locutus_kiacat_proto_RawIVIMessage_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return se.locutus.kiacat.proto.Messages.internal_static_se_locutus_kiacat_proto_RawIVIMessage_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              se.locutus.kiacat.proto.Messages.RawIVIMessage.class, se.locutus.kiacat.proto.Messages.RawIVIMessage.Builder.class);
+    }
+
+    public static final int ID_FIELD_NUMBER = 1;
+    private int id_;
+    /**
+     * <code>int32 id = 1;</code>
+     */
+    public int getId() {
+      return id_;
+    }
+
+    public static final int DATA_FIELD_NUMBER = 2;
+    private com.google.protobuf.ByteString data_;
+    /**
+     * <code>bytes data = 2;</code>
+     */
+    public com.google.protobuf.ByteString getData() {
+      return data_;
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      if (id_ != 0) {
+        output.writeInt32(1, id_);
+      }
+      if (!data_.isEmpty()) {
+        output.writeBytes(2, data_);
+      }
+      unknownFields.writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (id_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(1, id_);
+      }
+      if (!data_.isEmpty()) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBytesSize(2, data_);
+      }
+      size += unknownFields.getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof se.locutus.kiacat.proto.Messages.RawIVIMessage)) {
+        return super.equals(obj);
+      }
+      se.locutus.kiacat.proto.Messages.RawIVIMessage other = (se.locutus.kiacat.proto.Messages.RawIVIMessage) obj;
+
+      boolean result = true;
+      result = result && (getId()
+          == other.getId());
+      result = result && getData()
+          .equals(other.getData());
+      result = result && unknownFields.equals(other.unknownFields);
+      return result;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      hash = (37 * hash) + ID_FIELD_NUMBER;
+      hash = (53 * hash) + getId();
+      hash = (37 * hash) + DATA_FIELD_NUMBER;
+      hash = (53 * hash) + getData().hashCode();
+      hash = (29 * hash) + unknownFields.hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static se.locutus.kiacat.proto.Messages.RawIVIMessage parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static se.locutus.kiacat.proto.Messages.RawIVIMessage parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static se.locutus.kiacat.proto.Messages.RawIVIMessage parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static se.locutus.kiacat.proto.Messages.RawIVIMessage parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static se.locutus.kiacat.proto.Messages.RawIVIMessage parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static se.locutus.kiacat.proto.Messages.RawIVIMessage parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static se.locutus.kiacat.proto.Messages.RawIVIMessage parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input);
+    }
+    public static se.locutus.kiacat.proto.Messages.RawIVIMessage parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static se.locutus.kiacat.proto.Messages.RawIVIMessage parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+    public static se.locutus.kiacat.proto.Messages.RawIVIMessage parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static se.locutus.kiacat.proto.Messages.RawIVIMessage parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input);
+    }
+    public static se.locutus.kiacat.proto.Messages.RawIVIMessage parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(se.locutus.kiacat.proto.Messages.RawIVIMessage prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * <pre>
+     * Request to send a IVI Message.
+     * </pre>
+     *
+     * Protobuf type {@code se.locutus.kiacat.proto.RawIVIMessage}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessageV3.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:se.locutus.kiacat.proto.RawIVIMessage)
+        se.locutus.kiacat.proto.Messages.RawIVIMessageOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return se.locutus.kiacat.proto.Messages.internal_static_se_locutus_kiacat_proto_RawIVIMessage_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return se.locutus.kiacat.proto.Messages.internal_static_se_locutus_kiacat_proto_RawIVIMessage_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                se.locutus.kiacat.proto.Messages.RawIVIMessage.class, se.locutus.kiacat.proto.Messages.RawIVIMessage.Builder.class);
+      }
+
+      // Construct using se.locutus.kiacat.proto.Messages.RawIVIMessage.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessageV3
+                .alwaysUseFieldBuilders) {
+        }
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        id_ = 0;
+
+        data_ = com.google.protobuf.ByteString.EMPTY;
+
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return se.locutus.kiacat.proto.Messages.internal_static_se_locutus_kiacat_proto_RawIVIMessage_descriptor;
+      }
+
+      @java.lang.Override
+      public se.locutus.kiacat.proto.Messages.RawIVIMessage getDefaultInstanceForType() {
+        return se.locutus.kiacat.proto.Messages.RawIVIMessage.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public se.locutus.kiacat.proto.Messages.RawIVIMessage build() {
+        se.locutus.kiacat.proto.Messages.RawIVIMessage result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public se.locutus.kiacat.proto.Messages.RawIVIMessage buildPartial() {
+        se.locutus.kiacat.proto.Messages.RawIVIMessage result = new se.locutus.kiacat.proto.Messages.RawIVIMessage(this);
+        result.id_ = id_;
+        result.data_ = data_;
+        onBuilt();
+        return result;
+      }
+
+      @java.lang.Override
+      public Builder clone() {
+        return (Builder) super.clone();
+      }
+      @java.lang.Override
+      public Builder setField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          java.lang.Object value) {
+        return (Builder) super.setField(field, value);
+      }
+      @java.lang.Override
+      public Builder clearField(
+          com.google.protobuf.Descriptors.FieldDescriptor field) {
+        return (Builder) super.clearField(field);
+      }
+      @java.lang.Override
+      public Builder clearOneof(
+          com.google.protobuf.Descriptors.OneofDescriptor oneof) {
+        return (Builder) super.clearOneof(oneof);
+      }
+      @java.lang.Override
+      public Builder setRepeatedField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          int index, java.lang.Object value) {
+        return (Builder) super.setRepeatedField(field, index, value);
+      }
+      @java.lang.Override
+      public Builder addRepeatedField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          java.lang.Object value) {
+        return (Builder) super.addRepeatedField(field, value);
+      }
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof se.locutus.kiacat.proto.Messages.RawIVIMessage) {
+          return mergeFrom((se.locutus.kiacat.proto.Messages.RawIVIMessage)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(se.locutus.kiacat.proto.Messages.RawIVIMessage other) {
+        if (other == se.locutus.kiacat.proto.Messages.RawIVIMessage.getDefaultInstance()) return this;
+        if (other.getId() != 0) {
+          setId(other.getId());
+        }
+        if (other.getData() != com.google.protobuf.ByteString.EMPTY) {
+          setData(other.getData());
+        }
+        this.mergeUnknownFields(other.unknownFields);
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        se.locutus.kiacat.proto.Messages.RawIVIMessage parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (se.locutus.kiacat.proto.Messages.RawIVIMessage) e.getUnfinishedMessage();
+          throw e.unwrapIOException();
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
+        return this;
+      }
+
+      private int id_ ;
+      /**
+       * <code>int32 id = 1;</code>
+       */
+      public int getId() {
+        return id_;
+      }
+      /**
+       * <code>int32 id = 1;</code>
+       */
+      public Builder setId(int value) {
+        
+        id_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>int32 id = 1;</code>
+       */
+      public Builder clearId() {
+        
+        id_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private com.google.protobuf.ByteString data_ = com.google.protobuf.ByteString.EMPTY;
+      /**
+       * <code>bytes data = 2;</code>
+       */
+      public com.google.protobuf.ByteString getData() {
+        return data_;
+      }
+      /**
+       * <code>bytes data = 2;</code>
+       */
+      public Builder setData(com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  
+        data_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>bytes data = 2;</code>
+       */
+      public Builder clearData() {
+        
+        data_ = getDefaultInstance().getData();
+        onChanged();
+        return this;
+      }
+      @java.lang.Override
+      public final Builder setUnknownFields(
+          final com.google.protobuf.UnknownFieldSet unknownFields) {
+        return super.setUnknownFieldsProto3(unknownFields);
+      }
+
+      @java.lang.Override
+      public final Builder mergeUnknownFields(
+          final com.google.protobuf.UnknownFieldSet unknownFields) {
+        return super.mergeUnknownFields(unknownFields);
+      }
+
+
+      // @@protoc_insertion_point(builder_scope:se.locutus.kiacat.proto.RawIVIMessage)
+    }
+
+    // @@protoc_insertion_point(class_scope:se.locutus.kiacat.proto.RawIVIMessage)
+    private static final se.locutus.kiacat.proto.Messages.RawIVIMessage DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new se.locutus.kiacat.proto.Messages.RawIVIMessage();
+    }
+
+    public static se.locutus.kiacat.proto.Messages.RawIVIMessage getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<RawIVIMessage>
+        PARSER = new com.google.protobuf.AbstractParser<RawIVIMessage>() {
+      @java.lang.Override
+      public RawIVIMessage parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        return new RawIVIMessage(input, extensionRegistry);
+      }
+    };
+
+    public static com.google.protobuf.Parser<RawIVIMessage> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<RawIVIMessage> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public se.locutus.kiacat.proto.Messages.RawIVIMessage getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
+  public interface ListenForMessageOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:se.locutus.kiacat.proto.ListenForMessage)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>repeated int32 message_ids = 1;</code>
+     */
+    java.util.List<java.lang.Integer> getMessageIdsList();
+    /**
+     * <code>repeated int32 message_ids = 1;</code>
+     */
+    int getMessageIdsCount();
+    /**
+     * <code>repeated int32 message_ids = 1;</code>
+     */
+    int getMessageIds(int index);
+  }
+  /**
+   * Protobuf type {@code se.locutus.kiacat.proto.ListenForMessage}
+   */
+  public  static final class ListenForMessage extends
+      com.google.protobuf.GeneratedMessageV3 implements
+      // @@protoc_insertion_point(message_implements:se.locutus.kiacat.proto.ListenForMessage)
+      ListenForMessageOrBuilder {
+  private static final long serialVersionUID = 0L;
+    // Use ListenForMessage.newBuilder() to construct.
+    private ListenForMessage(com.google.protobuf.GeneratedMessageV3.Builder<?> builder) {
+      super(builder);
+    }
+    private ListenForMessage() {
+      messageIds_ = java.util.Collections.emptyList();
+    }
+
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+    getUnknownFields() {
+      return this.unknownFields;
+    }
+    private ListenForMessage(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      this();
+      if (extensionRegistry == null) {
+        throw new java.lang.NullPointerException();
+      }
+      int mutable_bitField0_ = 0;
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            case 8: {
+              if (!((mutable_bitField0_ & 0x00000001) == 0x00000001)) {
+                messageIds_ = new java.util.ArrayList<java.lang.Integer>();
+                mutable_bitField0_ |= 0x00000001;
+              }
+              messageIds_.add(input.readInt32());
+              break;
+            }
+            case 10: {
+              int length = input.readRawVarint32();
+              int limit = input.pushLimit(length);
+              if (!((mutable_bitField0_ & 0x00000001) == 0x00000001) && input.getBytesUntilLimit() > 0) {
+                messageIds_ = new java.util.ArrayList<java.lang.Integer>();
+                mutable_bitField0_ |= 0x00000001;
+              }
+              while (input.getBytesUntilLimit() > 0) {
+                messageIds_.add(input.readInt32());
+              }
+              input.popLimit(limit);
+              break;
+            }
+            default: {
+              if (!parseUnknownFieldProto3(
+                  input, unknownFields, extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e).setUnfinishedMessage(this);
+      } finally {
+        if (((mutable_bitField0_ & 0x00000001) == 0x00000001)) {
+          messageIds_ = java.util.Collections.unmodifiableList(messageIds_);
+        }
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return se.locutus.kiacat.proto.Messages.internal_static_se_locutus_kiacat_proto_ListenForMessage_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return se.locutus.kiacat.proto.Messages.internal_static_se_locutus_kiacat_proto_ListenForMessage_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              se.locutus.kiacat.proto.Messages.ListenForMessage.class, se.locutus.kiacat.proto.Messages.ListenForMessage.Builder.class);
+    }
+
+    public static final int MESSAGE_IDS_FIELD_NUMBER = 1;
+    private java.util.List<java.lang.Integer> messageIds_;
+    /**
+     * <code>repeated int32 message_ids = 1;</code>
+     */
+    public java.util.List<java.lang.Integer>
+        getMessageIdsList() {
+      return messageIds_;
+    }
+    /**
+     * <code>repeated int32 message_ids = 1;</code>
+     */
+    public int getMessageIdsCount() {
+      return messageIds_.size();
+    }
+    /**
+     * <code>repeated int32 message_ids = 1;</code>
+     */
+    public int getMessageIds(int index) {
+      return messageIds_.get(index);
+    }
+    private int messageIdsMemoizedSerializedSize = -1;
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      getSerializedSize();
+      if (getMessageIdsList().size() > 0) {
+        output.writeUInt32NoTag(10);
+        output.writeUInt32NoTag(messageIdsMemoizedSerializedSize);
+      }
+      for (int i = 0; i < messageIds_.size(); i++) {
+        output.writeInt32NoTag(messageIds_.get(i));
+      }
+      unknownFields.writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      {
+        int dataSize = 0;
+        for (int i = 0; i < messageIds_.size(); i++) {
+          dataSize += com.google.protobuf.CodedOutputStream
+            .computeInt32SizeNoTag(messageIds_.get(i));
+        }
+        size += dataSize;
+        if (!getMessageIdsList().isEmpty()) {
+          size += 1;
+          size += com.google.protobuf.CodedOutputStream
+              .computeInt32SizeNoTag(dataSize);
+        }
+        messageIdsMemoizedSerializedSize = dataSize;
+      }
+      size += unknownFields.getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof se.locutus.kiacat.proto.Messages.ListenForMessage)) {
+        return super.equals(obj);
+      }
+      se.locutus.kiacat.proto.Messages.ListenForMessage other = (se.locutus.kiacat.proto.Messages.ListenForMessage) obj;
+
+      boolean result = true;
+      result = result && getMessageIdsList()
+          .equals(other.getMessageIdsList());
+      result = result && unknownFields.equals(other.unknownFields);
+      return result;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      if (getMessageIdsCount() > 0) {
+        hash = (37 * hash) + MESSAGE_IDS_FIELD_NUMBER;
+        hash = (53 * hash) + getMessageIdsList().hashCode();
+      }
+      hash = (29 * hash) + unknownFields.hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static se.locutus.kiacat.proto.Messages.ListenForMessage parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static se.locutus.kiacat.proto.Messages.ListenForMessage parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static se.locutus.kiacat.proto.Messages.ListenForMessage parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static se.locutus.kiacat.proto.Messages.ListenForMessage parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static se.locutus.kiacat.proto.Messages.ListenForMessage parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static se.locutus.kiacat.proto.Messages.ListenForMessage parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static se.locutus.kiacat.proto.Messages.ListenForMessage parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input);
+    }
+    public static se.locutus.kiacat.proto.Messages.ListenForMessage parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static se.locutus.kiacat.proto.Messages.ListenForMessage parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+    public static se.locutus.kiacat.proto.Messages.ListenForMessage parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static se.locutus.kiacat.proto.Messages.ListenForMessage parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input);
+    }
+    public static se.locutus.kiacat.proto.Messages.ListenForMessage parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(se.locutus.kiacat.proto.Messages.ListenForMessage prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code se.locutus.kiacat.proto.ListenForMessage}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessageV3.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:se.locutus.kiacat.proto.ListenForMessage)
+        se.locutus.kiacat.proto.Messages.ListenForMessageOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return se.locutus.kiacat.proto.Messages.internal_static_se_locutus_kiacat_proto_ListenForMessage_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return se.locutus.kiacat.proto.Messages.internal_static_se_locutus_kiacat_proto_ListenForMessage_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                se.locutus.kiacat.proto.Messages.ListenForMessage.class, se.locutus.kiacat.proto.Messages.ListenForMessage.Builder.class);
+      }
+
+      // Construct using se.locutus.kiacat.proto.Messages.ListenForMessage.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessageV3
+                .alwaysUseFieldBuilders) {
+        }
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        messageIds_ = java.util.Collections.emptyList();
+        bitField0_ = (bitField0_ & ~0x00000001);
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return se.locutus.kiacat.proto.Messages.internal_static_se_locutus_kiacat_proto_ListenForMessage_descriptor;
+      }
+
+      @java.lang.Override
+      public se.locutus.kiacat.proto.Messages.ListenForMessage getDefaultInstanceForType() {
+        return se.locutus.kiacat.proto.Messages.ListenForMessage.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public se.locutus.kiacat.proto.Messages.ListenForMessage build() {
+        se.locutus.kiacat.proto.Messages.ListenForMessage result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public se.locutus.kiacat.proto.Messages.ListenForMessage buildPartial() {
+        se.locutus.kiacat.proto.Messages.ListenForMessage result = new se.locutus.kiacat.proto.Messages.ListenForMessage(this);
+        int from_bitField0_ = bitField0_;
+        if (((bitField0_ & 0x00000001) == 0x00000001)) {
+          messageIds_ = java.util.Collections.unmodifiableList(messageIds_);
+          bitField0_ = (bitField0_ & ~0x00000001);
+        }
+        result.messageIds_ = messageIds_;
+        onBuilt();
+        return result;
+      }
+
+      @java.lang.Override
+      public Builder clone() {
+        return (Builder) super.clone();
+      }
+      @java.lang.Override
+      public Builder setField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          java.lang.Object value) {
+        return (Builder) super.setField(field, value);
+      }
+      @java.lang.Override
+      public Builder clearField(
+          com.google.protobuf.Descriptors.FieldDescriptor field) {
+        return (Builder) super.clearField(field);
+      }
+      @java.lang.Override
+      public Builder clearOneof(
+          com.google.protobuf.Descriptors.OneofDescriptor oneof) {
+        return (Builder) super.clearOneof(oneof);
+      }
+      @java.lang.Override
+      public Builder setRepeatedField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          int index, java.lang.Object value) {
+        return (Builder) super.setRepeatedField(field, index, value);
+      }
+      @java.lang.Override
+      public Builder addRepeatedField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          java.lang.Object value) {
+        return (Builder) super.addRepeatedField(field, value);
+      }
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof se.locutus.kiacat.proto.Messages.ListenForMessage) {
+          return mergeFrom((se.locutus.kiacat.proto.Messages.ListenForMessage)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(se.locutus.kiacat.proto.Messages.ListenForMessage other) {
+        if (other == se.locutus.kiacat.proto.Messages.ListenForMessage.getDefaultInstance()) return this;
+        if (!other.messageIds_.isEmpty()) {
+          if (messageIds_.isEmpty()) {
+            messageIds_ = other.messageIds_;
+            bitField0_ = (bitField0_ & ~0x00000001);
+          } else {
+            ensureMessageIdsIsMutable();
+            messageIds_.addAll(other.messageIds_);
+          }
+          onChanged();
+        }
+        this.mergeUnknownFields(other.unknownFields);
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        se.locutus.kiacat.proto.Messages.ListenForMessage parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (se.locutus.kiacat.proto.Messages.ListenForMessage) e.getUnfinishedMessage();
+          throw e.unwrapIOException();
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
+        return this;
+      }
+      private int bitField0_;
+
+      private java.util.List<java.lang.Integer> messageIds_ = java.util.Collections.emptyList();
+      private void ensureMessageIdsIsMutable() {
+        if (!((bitField0_ & 0x00000001) == 0x00000001)) {
+          messageIds_ = new java.util.ArrayList<java.lang.Integer>(messageIds_);
+          bitField0_ |= 0x00000001;
+         }
+      }
+      /**
+       * <code>repeated int32 message_ids = 1;</code>
+       */
+      public java.util.List<java.lang.Integer>
+          getMessageIdsList() {
+        return java.util.Collections.unmodifiableList(messageIds_);
+      }
+      /**
+       * <code>repeated int32 message_ids = 1;</code>
+       */
+      public int getMessageIdsCount() {
+        return messageIds_.size();
+      }
+      /**
+       * <code>repeated int32 message_ids = 1;</code>
+       */
+      public int getMessageIds(int index) {
+        return messageIds_.get(index);
+      }
+      /**
+       * <code>repeated int32 message_ids = 1;</code>
+       */
+      public Builder setMessageIds(
+          int index, int value) {
+        ensureMessageIdsIsMutable();
+        messageIds_.set(index, value);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>repeated int32 message_ids = 1;</code>
+       */
+      public Builder addMessageIds(int value) {
+        ensureMessageIdsIsMutable();
+        messageIds_.add(value);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>repeated int32 message_ids = 1;</code>
+       */
+      public Builder addAllMessageIds(
+          java.lang.Iterable<? extends java.lang.Integer> values) {
+        ensureMessageIdsIsMutable();
+        com.google.protobuf.AbstractMessageLite.Builder.addAll(
+            values, messageIds_);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>repeated int32 message_ids = 1;</code>
+       */
+      public Builder clearMessageIds() {
+        messageIds_ = java.util.Collections.emptyList();
+        bitField0_ = (bitField0_ & ~0x00000001);
+        onChanged();
+        return this;
+      }
+      @java.lang.Override
+      public final Builder setUnknownFields(
+          final com.google.protobuf.UnknownFieldSet unknownFields) {
+        return super.setUnknownFieldsProto3(unknownFields);
+      }
+
+      @java.lang.Override
+      public final Builder mergeUnknownFields(
+          final com.google.protobuf.UnknownFieldSet unknownFields) {
+        return super.mergeUnknownFields(unknownFields);
+      }
+
+
+      // @@protoc_insertion_point(builder_scope:se.locutus.kiacat.proto.ListenForMessage)
+    }
+
+    // @@protoc_insertion_point(class_scope:se.locutus.kiacat.proto.ListenForMessage)
+    private static final se.locutus.kiacat.proto.Messages.ListenForMessage DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new se.locutus.kiacat.proto.Messages.ListenForMessage();
+    }
+
+    public static se.locutus.kiacat.proto.Messages.ListenForMessage getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<ListenForMessage>
+        PARSER = new com.google.protobuf.AbstractParser<ListenForMessage>() {
+      @java.lang.Override
+      public ListenForMessage parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        return new ListenForMessage(input, extensionRegistry);
+      }
+    };
+
+    public static com.google.protobuf.Parser<ListenForMessage> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<ListenForMessage> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public se.locutus.kiacat.proto.Messages.ListenForMessage getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
   public interface BaseCatDownloadOrBuilder extends
       // @@protoc_insertion_point(interface_extends:se.locutus.kiacat.proto.BaseCatDownload)
       com.google.protobuf.MessageOrBuilder {
 
     /**
-     * <code>int32 ping_id = 1;</code>
+     * <code>int32 transact_id = 1;</code>
      */
-    int getPingId();
+    int getTransactId();
 
     /**
-     * <code>.se.locutus.kiacat.proto.ApkUpdate apk_update = 2;</code>
+     * <pre>
+     * Set to response of Upload request if something went wrong.
+     * </pre>
+     *
+     * <code>string error_response = 2;</code>
+     */
+    java.lang.String getErrorResponse();
+    /**
+     * <pre>
+     * Set to response of Upload request if something went wrong.
+     * </pre>
+     *
+     * <code>string error_response = 2;</code>
+     */
+    com.google.protobuf.ByteString
+        getErrorResponseBytes();
+
+    /**
+     * <code>bool ping = 3;</code>
+     */
+    boolean getPing();
+
+    /**
+     * <code>.se.locutus.kiacat.proto.ApkUpdate apk_update = 4;</code>
      */
     boolean hasApkUpdate();
     /**
-     * <code>.se.locutus.kiacat.proto.ApkUpdate apk_update = 2;</code>
+     * <code>.se.locutus.kiacat.proto.ApkUpdate apk_update = 4;</code>
      */
     se.locutus.kiacat.proto.Messages.ApkUpdate getApkUpdate();
     /**
-     * <code>.se.locutus.kiacat.proto.ApkUpdate apk_update = 2;</code>
+     * <code>.se.locutus.kiacat.proto.ApkUpdate apk_update = 4;</code>
      */
     se.locutus.kiacat.proto.Messages.ApkUpdateOrBuilder getApkUpdateOrBuilder();
+
+    /**
+     * <code>.se.locutus.kiacat.proto.RawIVIMessage raw_ivi_message = 5;</code>
+     */
+    boolean hasRawIviMessage();
+    /**
+     * <code>.se.locutus.kiacat.proto.RawIVIMessage raw_ivi_message = 5;</code>
+     */
+    se.locutus.kiacat.proto.Messages.RawIVIMessage getRawIviMessage();
+    /**
+     * <code>.se.locutus.kiacat.proto.RawIVIMessage raw_ivi_message = 5;</code>
+     */
+    se.locutus.kiacat.proto.Messages.RawIVIMessageOrBuilder getRawIviMessageOrBuilder();
+
+    /**
+     * <code>.se.locutus.kiacat.proto.ListenForMessage listen_for_messages = 6;</code>
+     */
+    boolean hasListenForMessages();
+    /**
+     * <code>.se.locutus.kiacat.proto.ListenForMessage listen_for_messages = 6;</code>
+     */
+    se.locutus.kiacat.proto.Messages.ListenForMessage getListenForMessages();
+    /**
+     * <code>.se.locutus.kiacat.proto.ListenForMessage listen_for_messages = 6;</code>
+     */
+    se.locutus.kiacat.proto.Messages.ListenForMessageOrBuilder getListenForMessagesOrBuilder();
 
     public se.locutus.kiacat.proto.Messages.BaseCatDownload.DownloadDataCase getDownloadDataCase();
   }
@@ -613,6 +1799,8 @@ public final class Messages {
       super(builder);
     }
     private BaseCatDownload() {
+      transactId_ = 0;
+      errorResponse_ = "";
     }
 
     @java.lang.Override
@@ -640,13 +1828,24 @@ public final class Messages {
               done = true;
               break;
             case 8: {
-              downloadDataCase_ = 1;
-              downloadData_ = input.readInt32();
+
+              transactId_ = input.readInt32();
               break;
             }
             case 18: {
+              java.lang.String s = input.readStringRequireUtf8();
+
+              errorResponse_ = s;
+              break;
+            }
+            case 24: {
+              downloadDataCase_ = 3;
+              downloadData_ = input.readBool();
+              break;
+            }
+            case 34: {
               se.locutus.kiacat.proto.Messages.ApkUpdate.Builder subBuilder = null;
-              if (downloadDataCase_ == 2) {
+              if (downloadDataCase_ == 4) {
                 subBuilder = ((se.locutus.kiacat.proto.Messages.ApkUpdate) downloadData_).toBuilder();
               }
               downloadData_ =
@@ -655,7 +1854,35 @@ public final class Messages {
                 subBuilder.mergeFrom((se.locutus.kiacat.proto.Messages.ApkUpdate) downloadData_);
                 downloadData_ = subBuilder.buildPartial();
               }
-              downloadDataCase_ = 2;
+              downloadDataCase_ = 4;
+              break;
+            }
+            case 42: {
+              se.locutus.kiacat.proto.Messages.RawIVIMessage.Builder subBuilder = null;
+              if (downloadDataCase_ == 5) {
+                subBuilder = ((se.locutus.kiacat.proto.Messages.RawIVIMessage) downloadData_).toBuilder();
+              }
+              downloadData_ =
+                  input.readMessage(se.locutus.kiacat.proto.Messages.RawIVIMessage.parser(), extensionRegistry);
+              if (subBuilder != null) {
+                subBuilder.mergeFrom((se.locutus.kiacat.proto.Messages.RawIVIMessage) downloadData_);
+                downloadData_ = subBuilder.buildPartial();
+              }
+              downloadDataCase_ = 5;
+              break;
+            }
+            case 50: {
+              se.locutus.kiacat.proto.Messages.ListenForMessage.Builder subBuilder = null;
+              if (downloadDataCase_ == 6) {
+                subBuilder = ((se.locutus.kiacat.proto.Messages.ListenForMessage) downloadData_).toBuilder();
+              }
+              downloadData_ =
+                  input.readMessage(se.locutus.kiacat.proto.Messages.ListenForMessage.parser(), extensionRegistry);
+              if (subBuilder != null) {
+                subBuilder.mergeFrom((se.locutus.kiacat.proto.Messages.ListenForMessage) downloadData_);
+                downloadData_ = subBuilder.buildPartial();
+              }
+              downloadDataCase_ = 6;
               break;
             }
             default: {
@@ -694,8 +1921,10 @@ public final class Messages {
     private java.lang.Object downloadData_;
     public enum DownloadDataCase
         implements com.google.protobuf.Internal.EnumLite {
-      PING_ID(1),
-      APK_UPDATE(2),
+      PING(3),
+      APK_UPDATE(4),
+      RAW_IVI_MESSAGE(5),
+      LISTEN_FOR_MESSAGES(6),
       DOWNLOADDATA_NOT_SET(0);
       private final int value;
       private DownloadDataCase(int value) {
@@ -711,8 +1940,10 @@ public final class Messages {
 
       public static DownloadDataCase forNumber(int value) {
         switch (value) {
-          case 1: return PING_ID;
-          case 2: return APK_UPDATE;
+          case 3: return PING;
+          case 4: return APK_UPDATE;
+          case 5: return RAW_IVI_MESSAGE;
+          case 6: return LISTEN_FOR_MESSAGES;
           case 0: return DOWNLOADDATA_NOT_SET;
           default: return null;
         }
@@ -728,41 +1959,144 @@ public final class Messages {
           downloadDataCase_);
     }
 
-    public static final int PING_ID_FIELD_NUMBER = 1;
+    public static final int TRANSACT_ID_FIELD_NUMBER = 1;
+    private int transactId_;
     /**
-     * <code>int32 ping_id = 1;</code>
+     * <code>int32 transact_id = 1;</code>
      */
-    public int getPingId() {
-      if (downloadDataCase_ == 1) {
-        return (java.lang.Integer) downloadData_;
-      }
-      return 0;
+    public int getTransactId() {
+      return transactId_;
     }
 
-    public static final int APK_UPDATE_FIELD_NUMBER = 2;
+    public static final int ERROR_RESPONSE_FIELD_NUMBER = 2;
+    private volatile java.lang.Object errorResponse_;
     /**
-     * <code>.se.locutus.kiacat.proto.ApkUpdate apk_update = 2;</code>
+     * <pre>
+     * Set to response of Upload request if something went wrong.
+     * </pre>
+     *
+     * <code>string error_response = 2;</code>
+     */
+    public java.lang.String getErrorResponse() {
+      java.lang.Object ref = errorResponse_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        errorResponse_ = s;
+        return s;
+      }
+    }
+    /**
+     * <pre>
+     * Set to response of Upload request if something went wrong.
+     * </pre>
+     *
+     * <code>string error_response = 2;</code>
+     */
+    public com.google.protobuf.ByteString
+        getErrorResponseBytes() {
+      java.lang.Object ref = errorResponse_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        errorResponse_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    public static final int PING_FIELD_NUMBER = 3;
+    /**
+     * <code>bool ping = 3;</code>
+     */
+    public boolean getPing() {
+      if (downloadDataCase_ == 3) {
+        return (java.lang.Boolean) downloadData_;
+      }
+      return false;
+    }
+
+    public static final int APK_UPDATE_FIELD_NUMBER = 4;
+    /**
+     * <code>.se.locutus.kiacat.proto.ApkUpdate apk_update = 4;</code>
      */
     public boolean hasApkUpdate() {
-      return downloadDataCase_ == 2;
+      return downloadDataCase_ == 4;
     }
     /**
-     * <code>.se.locutus.kiacat.proto.ApkUpdate apk_update = 2;</code>
+     * <code>.se.locutus.kiacat.proto.ApkUpdate apk_update = 4;</code>
      */
     public se.locutus.kiacat.proto.Messages.ApkUpdate getApkUpdate() {
-      if (downloadDataCase_ == 2) {
+      if (downloadDataCase_ == 4) {
          return (se.locutus.kiacat.proto.Messages.ApkUpdate) downloadData_;
       }
       return se.locutus.kiacat.proto.Messages.ApkUpdate.getDefaultInstance();
     }
     /**
-     * <code>.se.locutus.kiacat.proto.ApkUpdate apk_update = 2;</code>
+     * <code>.se.locutus.kiacat.proto.ApkUpdate apk_update = 4;</code>
      */
     public se.locutus.kiacat.proto.Messages.ApkUpdateOrBuilder getApkUpdateOrBuilder() {
-      if (downloadDataCase_ == 2) {
+      if (downloadDataCase_ == 4) {
          return (se.locutus.kiacat.proto.Messages.ApkUpdate) downloadData_;
       }
       return se.locutus.kiacat.proto.Messages.ApkUpdate.getDefaultInstance();
+    }
+
+    public static final int RAW_IVI_MESSAGE_FIELD_NUMBER = 5;
+    /**
+     * <code>.se.locutus.kiacat.proto.RawIVIMessage raw_ivi_message = 5;</code>
+     */
+    public boolean hasRawIviMessage() {
+      return downloadDataCase_ == 5;
+    }
+    /**
+     * <code>.se.locutus.kiacat.proto.RawIVIMessage raw_ivi_message = 5;</code>
+     */
+    public se.locutus.kiacat.proto.Messages.RawIVIMessage getRawIviMessage() {
+      if (downloadDataCase_ == 5) {
+         return (se.locutus.kiacat.proto.Messages.RawIVIMessage) downloadData_;
+      }
+      return se.locutus.kiacat.proto.Messages.RawIVIMessage.getDefaultInstance();
+    }
+    /**
+     * <code>.se.locutus.kiacat.proto.RawIVIMessage raw_ivi_message = 5;</code>
+     */
+    public se.locutus.kiacat.proto.Messages.RawIVIMessageOrBuilder getRawIviMessageOrBuilder() {
+      if (downloadDataCase_ == 5) {
+         return (se.locutus.kiacat.proto.Messages.RawIVIMessage) downloadData_;
+      }
+      return se.locutus.kiacat.proto.Messages.RawIVIMessage.getDefaultInstance();
+    }
+
+    public static final int LISTEN_FOR_MESSAGES_FIELD_NUMBER = 6;
+    /**
+     * <code>.se.locutus.kiacat.proto.ListenForMessage listen_for_messages = 6;</code>
+     */
+    public boolean hasListenForMessages() {
+      return downloadDataCase_ == 6;
+    }
+    /**
+     * <code>.se.locutus.kiacat.proto.ListenForMessage listen_for_messages = 6;</code>
+     */
+    public se.locutus.kiacat.proto.Messages.ListenForMessage getListenForMessages() {
+      if (downloadDataCase_ == 6) {
+         return (se.locutus.kiacat.proto.Messages.ListenForMessage) downloadData_;
+      }
+      return se.locutus.kiacat.proto.Messages.ListenForMessage.getDefaultInstance();
+    }
+    /**
+     * <code>.se.locutus.kiacat.proto.ListenForMessage listen_for_messages = 6;</code>
+     */
+    public se.locutus.kiacat.proto.Messages.ListenForMessageOrBuilder getListenForMessagesOrBuilder() {
+      if (downloadDataCase_ == 6) {
+         return (se.locutus.kiacat.proto.Messages.ListenForMessage) downloadData_;
+      }
+      return se.locutus.kiacat.proto.Messages.ListenForMessage.getDefaultInstance();
     }
 
     private byte memoizedIsInitialized = -1;
@@ -779,12 +2113,24 @@ public final class Messages {
     @java.lang.Override
     public void writeTo(com.google.protobuf.CodedOutputStream output)
                         throws java.io.IOException {
-      if (downloadDataCase_ == 1) {
-        output.writeInt32(
-            1, (int)((java.lang.Integer) downloadData_));
+      if (transactId_ != 0) {
+        output.writeInt32(1, transactId_);
       }
-      if (downloadDataCase_ == 2) {
-        output.writeMessage(2, (se.locutus.kiacat.proto.Messages.ApkUpdate) downloadData_);
+      if (!getErrorResponseBytes().isEmpty()) {
+        com.google.protobuf.GeneratedMessageV3.writeString(output, 2, errorResponse_);
+      }
+      if (downloadDataCase_ == 3) {
+        output.writeBool(
+            3, (boolean)((java.lang.Boolean) downloadData_));
+      }
+      if (downloadDataCase_ == 4) {
+        output.writeMessage(4, (se.locutus.kiacat.proto.Messages.ApkUpdate) downloadData_);
+      }
+      if (downloadDataCase_ == 5) {
+        output.writeMessage(5, (se.locutus.kiacat.proto.Messages.RawIVIMessage) downloadData_);
+      }
+      if (downloadDataCase_ == 6) {
+        output.writeMessage(6, (se.locutus.kiacat.proto.Messages.ListenForMessage) downloadData_);
       }
       unknownFields.writeTo(output);
     }
@@ -795,14 +2141,29 @@ public final class Messages {
       if (size != -1) return size;
 
       size = 0;
-      if (downloadDataCase_ == 1) {
+      if (transactId_ != 0) {
         size += com.google.protobuf.CodedOutputStream
-          .computeInt32Size(
-              1, (int)((java.lang.Integer) downloadData_));
+          .computeInt32Size(1, transactId_);
       }
-      if (downloadDataCase_ == 2) {
+      if (!getErrorResponseBytes().isEmpty()) {
+        size += com.google.protobuf.GeneratedMessageV3.computeStringSize(2, errorResponse_);
+      }
+      if (downloadDataCase_ == 3) {
         size += com.google.protobuf.CodedOutputStream
-          .computeMessageSize(2, (se.locutus.kiacat.proto.Messages.ApkUpdate) downloadData_);
+          .computeBoolSize(
+              3, (boolean)((java.lang.Boolean) downloadData_));
+      }
+      if (downloadDataCase_ == 4) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(4, (se.locutus.kiacat.proto.Messages.ApkUpdate) downloadData_);
+      }
+      if (downloadDataCase_ == 5) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(5, (se.locutus.kiacat.proto.Messages.RawIVIMessage) downloadData_);
+      }
+      if (downloadDataCase_ == 6) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(6, (se.locutus.kiacat.proto.Messages.ListenForMessage) downloadData_);
       }
       size += unknownFields.getSerializedSize();
       memoizedSize = size;
@@ -820,17 +2181,29 @@ public final class Messages {
       se.locutus.kiacat.proto.Messages.BaseCatDownload other = (se.locutus.kiacat.proto.Messages.BaseCatDownload) obj;
 
       boolean result = true;
+      result = result && (getTransactId()
+          == other.getTransactId());
+      result = result && getErrorResponse()
+          .equals(other.getErrorResponse());
       result = result && getDownloadDataCase().equals(
           other.getDownloadDataCase());
       if (!result) return false;
       switch (downloadDataCase_) {
-        case 1:
-          result = result && (getPingId()
-              == other.getPingId());
+        case 3:
+          result = result && (getPing()
+              == other.getPing());
           break;
-        case 2:
+        case 4:
           result = result && getApkUpdate()
               .equals(other.getApkUpdate());
+          break;
+        case 5:
+          result = result && getRawIviMessage()
+              .equals(other.getRawIviMessage());
+          break;
+        case 6:
+          result = result && getListenForMessages()
+              .equals(other.getListenForMessages());
           break;
         case 0:
         default:
@@ -846,14 +2219,27 @@ public final class Messages {
       }
       int hash = 41;
       hash = (19 * hash) + getDescriptor().hashCode();
+      hash = (37 * hash) + TRANSACT_ID_FIELD_NUMBER;
+      hash = (53 * hash) + getTransactId();
+      hash = (37 * hash) + ERROR_RESPONSE_FIELD_NUMBER;
+      hash = (53 * hash) + getErrorResponse().hashCode();
       switch (downloadDataCase_) {
-        case 1:
-          hash = (37 * hash) + PING_ID_FIELD_NUMBER;
-          hash = (53 * hash) + getPingId();
+        case 3:
+          hash = (37 * hash) + PING_FIELD_NUMBER;
+          hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(
+              getPing());
           break;
-        case 2:
+        case 4:
           hash = (37 * hash) + APK_UPDATE_FIELD_NUMBER;
           hash = (53 * hash) + getApkUpdate().hashCode();
+          break;
+        case 5:
+          hash = (37 * hash) + RAW_IVI_MESSAGE_FIELD_NUMBER;
+          hash = (53 * hash) + getRawIviMessage().hashCode();
+          break;
+        case 6:
+          hash = (37 * hash) + LISTEN_FOR_MESSAGES_FIELD_NUMBER;
+          hash = (53 * hash) + getListenForMessages().hashCode();
           break;
         case 0:
         default:
@@ -995,6 +2381,10 @@ public final class Messages {
       @java.lang.Override
       public Builder clear() {
         super.clear();
+        transactId_ = 0;
+
+        errorResponse_ = "";
+
         downloadDataCase_ = 0;
         downloadData_ = null;
         return this;
@@ -1023,14 +2413,30 @@ public final class Messages {
       @java.lang.Override
       public se.locutus.kiacat.proto.Messages.BaseCatDownload buildPartial() {
         se.locutus.kiacat.proto.Messages.BaseCatDownload result = new se.locutus.kiacat.proto.Messages.BaseCatDownload(this);
-        if (downloadDataCase_ == 1) {
+        result.transactId_ = transactId_;
+        result.errorResponse_ = errorResponse_;
+        if (downloadDataCase_ == 3) {
           result.downloadData_ = downloadData_;
         }
-        if (downloadDataCase_ == 2) {
+        if (downloadDataCase_ == 4) {
           if (apkUpdateBuilder_ == null) {
             result.downloadData_ = downloadData_;
           } else {
             result.downloadData_ = apkUpdateBuilder_.build();
+          }
+        }
+        if (downloadDataCase_ == 5) {
+          if (rawIviMessageBuilder_ == null) {
+            result.downloadData_ = downloadData_;
+          } else {
+            result.downloadData_ = rawIviMessageBuilder_.build();
+          }
+        }
+        if (downloadDataCase_ == 6) {
+          if (listenForMessagesBuilder_ == null) {
+            result.downloadData_ = downloadData_;
+          } else {
+            result.downloadData_ = listenForMessagesBuilder_.build();
           }
         }
         result.downloadDataCase_ = downloadDataCase_;
@@ -1082,13 +2488,28 @@ public final class Messages {
 
       public Builder mergeFrom(se.locutus.kiacat.proto.Messages.BaseCatDownload other) {
         if (other == se.locutus.kiacat.proto.Messages.BaseCatDownload.getDefaultInstance()) return this;
+        if (other.getTransactId() != 0) {
+          setTransactId(other.getTransactId());
+        }
+        if (!other.getErrorResponse().isEmpty()) {
+          errorResponse_ = other.errorResponse_;
+          onChanged();
+        }
         switch (other.getDownloadDataCase()) {
-          case PING_ID: {
-            setPingId(other.getPingId());
+          case PING: {
+            setPing(other.getPing());
             break;
           }
           case APK_UPDATE: {
             mergeApkUpdate(other.getApkUpdate());
+            break;
+          }
+          case RAW_IVI_MESSAGE: {
+            mergeRawIviMessage(other.getRawIviMessage());
+            break;
+          }
+          case LISTEN_FOR_MESSAGES: {
+            mergeListenForMessages(other.getListenForMessages());
             break;
           }
           case DOWNLOADDATA_NOT_SET: {
@@ -1139,29 +2560,144 @@ public final class Messages {
       }
 
 
+      private int transactId_ ;
       /**
-       * <code>int32 ping_id = 1;</code>
+       * <code>int32 transact_id = 1;</code>
        */
-      public int getPingId() {
-        if (downloadDataCase_ == 1) {
-          return (java.lang.Integer) downloadData_;
-        }
-        return 0;
+      public int getTransactId() {
+        return transactId_;
       }
       /**
-       * <code>int32 ping_id = 1;</code>
+       * <code>int32 transact_id = 1;</code>
        */
-      public Builder setPingId(int value) {
-        downloadDataCase_ = 1;
+      public Builder setTransactId(int value) {
+        
+        transactId_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>int32 transact_id = 1;</code>
+       */
+      public Builder clearTransactId() {
+        
+        transactId_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private java.lang.Object errorResponse_ = "";
+      /**
+       * <pre>
+       * Set to response of Upload request if something went wrong.
+       * </pre>
+       *
+       * <code>string error_response = 2;</code>
+       */
+      public java.lang.String getErrorResponse() {
+        java.lang.Object ref = errorResponse_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          errorResponse_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <pre>
+       * Set to response of Upload request if something went wrong.
+       * </pre>
+       *
+       * <code>string error_response = 2;</code>
+       */
+      public com.google.protobuf.ByteString
+          getErrorResponseBytes() {
+        java.lang.Object ref = errorResponse_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          errorResponse_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <pre>
+       * Set to response of Upload request if something went wrong.
+       * </pre>
+       *
+       * <code>string error_response = 2;</code>
+       */
+      public Builder setErrorResponse(
+          java.lang.String value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  
+        errorResponse_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Set to response of Upload request if something went wrong.
+       * </pre>
+       *
+       * <code>string error_response = 2;</code>
+       */
+      public Builder clearErrorResponse() {
+        
+        errorResponse_ = getDefaultInstance().getErrorResponse();
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Set to response of Upload request if something went wrong.
+       * </pre>
+       *
+       * <code>string error_response = 2;</code>
+       */
+      public Builder setErrorResponseBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  checkByteStringIsUtf8(value);
+        
+        errorResponse_ = value;
+        onChanged();
+        return this;
+      }
+
+      /**
+       * <code>bool ping = 3;</code>
+       */
+      public boolean getPing() {
+        if (downloadDataCase_ == 3) {
+          return (java.lang.Boolean) downloadData_;
+        }
+        return false;
+      }
+      /**
+       * <code>bool ping = 3;</code>
+       */
+      public Builder setPing(boolean value) {
+        downloadDataCase_ = 3;
         downloadData_ = value;
         onChanged();
         return this;
       }
       /**
-       * <code>int32 ping_id = 1;</code>
+       * <code>bool ping = 3;</code>
        */
-      public Builder clearPingId() {
-        if (downloadDataCase_ == 1) {
+      public Builder clearPing() {
+        if (downloadDataCase_ == 3) {
           downloadDataCase_ = 0;
           downloadData_ = null;
           onChanged();
@@ -1172,29 +2708,29 @@ public final class Messages {
       private com.google.protobuf.SingleFieldBuilderV3<
           se.locutus.kiacat.proto.Messages.ApkUpdate, se.locutus.kiacat.proto.Messages.ApkUpdate.Builder, se.locutus.kiacat.proto.Messages.ApkUpdateOrBuilder> apkUpdateBuilder_;
       /**
-       * <code>.se.locutus.kiacat.proto.ApkUpdate apk_update = 2;</code>
+       * <code>.se.locutus.kiacat.proto.ApkUpdate apk_update = 4;</code>
        */
       public boolean hasApkUpdate() {
-        return downloadDataCase_ == 2;
+        return downloadDataCase_ == 4;
       }
       /**
-       * <code>.se.locutus.kiacat.proto.ApkUpdate apk_update = 2;</code>
+       * <code>.se.locutus.kiacat.proto.ApkUpdate apk_update = 4;</code>
        */
       public se.locutus.kiacat.proto.Messages.ApkUpdate getApkUpdate() {
         if (apkUpdateBuilder_ == null) {
-          if (downloadDataCase_ == 2) {
+          if (downloadDataCase_ == 4) {
             return (se.locutus.kiacat.proto.Messages.ApkUpdate) downloadData_;
           }
           return se.locutus.kiacat.proto.Messages.ApkUpdate.getDefaultInstance();
         } else {
-          if (downloadDataCase_ == 2) {
+          if (downloadDataCase_ == 4) {
             return apkUpdateBuilder_.getMessage();
           }
           return se.locutus.kiacat.proto.Messages.ApkUpdate.getDefaultInstance();
         }
       }
       /**
-       * <code>.se.locutus.kiacat.proto.ApkUpdate apk_update = 2;</code>
+       * <code>.se.locutus.kiacat.proto.ApkUpdate apk_update = 4;</code>
        */
       public Builder setApkUpdate(se.locutus.kiacat.proto.Messages.ApkUpdate value) {
         if (apkUpdateBuilder_ == null) {
@@ -1206,11 +2742,11 @@ public final class Messages {
         } else {
           apkUpdateBuilder_.setMessage(value);
         }
-        downloadDataCase_ = 2;
+        downloadDataCase_ = 4;
         return this;
       }
       /**
-       * <code>.se.locutus.kiacat.proto.ApkUpdate apk_update = 2;</code>
+       * <code>.se.locutus.kiacat.proto.ApkUpdate apk_update = 4;</code>
        */
       public Builder setApkUpdate(
           se.locutus.kiacat.proto.Messages.ApkUpdate.Builder builderForValue) {
@@ -1220,15 +2756,15 @@ public final class Messages {
         } else {
           apkUpdateBuilder_.setMessage(builderForValue.build());
         }
-        downloadDataCase_ = 2;
+        downloadDataCase_ = 4;
         return this;
       }
       /**
-       * <code>.se.locutus.kiacat.proto.ApkUpdate apk_update = 2;</code>
+       * <code>.se.locutus.kiacat.proto.ApkUpdate apk_update = 4;</code>
        */
       public Builder mergeApkUpdate(se.locutus.kiacat.proto.Messages.ApkUpdate value) {
         if (apkUpdateBuilder_ == null) {
-          if (downloadDataCase_ == 2 &&
+          if (downloadDataCase_ == 4 &&
               downloadData_ != se.locutus.kiacat.proto.Messages.ApkUpdate.getDefaultInstance()) {
             downloadData_ = se.locutus.kiacat.proto.Messages.ApkUpdate.newBuilder((se.locutus.kiacat.proto.Messages.ApkUpdate) downloadData_)
                 .mergeFrom(value).buildPartial();
@@ -1237,26 +2773,26 @@ public final class Messages {
           }
           onChanged();
         } else {
-          if (downloadDataCase_ == 2) {
+          if (downloadDataCase_ == 4) {
             apkUpdateBuilder_.mergeFrom(value);
           }
           apkUpdateBuilder_.setMessage(value);
         }
-        downloadDataCase_ = 2;
+        downloadDataCase_ = 4;
         return this;
       }
       /**
-       * <code>.se.locutus.kiacat.proto.ApkUpdate apk_update = 2;</code>
+       * <code>.se.locutus.kiacat.proto.ApkUpdate apk_update = 4;</code>
        */
       public Builder clearApkUpdate() {
         if (apkUpdateBuilder_ == null) {
-          if (downloadDataCase_ == 2) {
+          if (downloadDataCase_ == 4) {
             downloadDataCase_ = 0;
             downloadData_ = null;
             onChanged();
           }
         } else {
-          if (downloadDataCase_ == 2) {
+          if (downloadDataCase_ == 4) {
             downloadDataCase_ = 0;
             downloadData_ = null;
           }
@@ -1265,32 +2801,32 @@ public final class Messages {
         return this;
       }
       /**
-       * <code>.se.locutus.kiacat.proto.ApkUpdate apk_update = 2;</code>
+       * <code>.se.locutus.kiacat.proto.ApkUpdate apk_update = 4;</code>
        */
       public se.locutus.kiacat.proto.Messages.ApkUpdate.Builder getApkUpdateBuilder() {
         return getApkUpdateFieldBuilder().getBuilder();
       }
       /**
-       * <code>.se.locutus.kiacat.proto.ApkUpdate apk_update = 2;</code>
+       * <code>.se.locutus.kiacat.proto.ApkUpdate apk_update = 4;</code>
        */
       public se.locutus.kiacat.proto.Messages.ApkUpdateOrBuilder getApkUpdateOrBuilder() {
-        if ((downloadDataCase_ == 2) && (apkUpdateBuilder_ != null)) {
+        if ((downloadDataCase_ == 4) && (apkUpdateBuilder_ != null)) {
           return apkUpdateBuilder_.getMessageOrBuilder();
         } else {
-          if (downloadDataCase_ == 2) {
+          if (downloadDataCase_ == 4) {
             return (se.locutus.kiacat.proto.Messages.ApkUpdate) downloadData_;
           }
           return se.locutus.kiacat.proto.Messages.ApkUpdate.getDefaultInstance();
         }
       }
       /**
-       * <code>.se.locutus.kiacat.proto.ApkUpdate apk_update = 2;</code>
+       * <code>.se.locutus.kiacat.proto.ApkUpdate apk_update = 4;</code>
        */
       private com.google.protobuf.SingleFieldBuilderV3<
           se.locutus.kiacat.proto.Messages.ApkUpdate, se.locutus.kiacat.proto.Messages.ApkUpdate.Builder, se.locutus.kiacat.proto.Messages.ApkUpdateOrBuilder> 
           getApkUpdateFieldBuilder() {
         if (apkUpdateBuilder_ == null) {
-          if (!(downloadDataCase_ == 2)) {
+          if (!(downloadDataCase_ == 4)) {
             downloadData_ = se.locutus.kiacat.proto.Messages.ApkUpdate.getDefaultInstance();
           }
           apkUpdateBuilder_ = new com.google.protobuf.SingleFieldBuilderV3<
@@ -1300,9 +2836,281 @@ public final class Messages {
                   isClean());
           downloadData_ = null;
         }
-        downloadDataCase_ = 2;
+        downloadDataCase_ = 4;
         onChanged();;
         return apkUpdateBuilder_;
+      }
+
+      private com.google.protobuf.SingleFieldBuilderV3<
+          se.locutus.kiacat.proto.Messages.RawIVIMessage, se.locutus.kiacat.proto.Messages.RawIVIMessage.Builder, se.locutus.kiacat.proto.Messages.RawIVIMessageOrBuilder> rawIviMessageBuilder_;
+      /**
+       * <code>.se.locutus.kiacat.proto.RawIVIMessage raw_ivi_message = 5;</code>
+       */
+      public boolean hasRawIviMessage() {
+        return downloadDataCase_ == 5;
+      }
+      /**
+       * <code>.se.locutus.kiacat.proto.RawIVIMessage raw_ivi_message = 5;</code>
+       */
+      public se.locutus.kiacat.proto.Messages.RawIVIMessage getRawIviMessage() {
+        if (rawIviMessageBuilder_ == null) {
+          if (downloadDataCase_ == 5) {
+            return (se.locutus.kiacat.proto.Messages.RawIVIMessage) downloadData_;
+          }
+          return se.locutus.kiacat.proto.Messages.RawIVIMessage.getDefaultInstance();
+        } else {
+          if (downloadDataCase_ == 5) {
+            return rawIviMessageBuilder_.getMessage();
+          }
+          return se.locutus.kiacat.proto.Messages.RawIVIMessage.getDefaultInstance();
+        }
+      }
+      /**
+       * <code>.se.locutus.kiacat.proto.RawIVIMessage raw_ivi_message = 5;</code>
+       */
+      public Builder setRawIviMessage(se.locutus.kiacat.proto.Messages.RawIVIMessage value) {
+        if (rawIviMessageBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          downloadData_ = value;
+          onChanged();
+        } else {
+          rawIviMessageBuilder_.setMessage(value);
+        }
+        downloadDataCase_ = 5;
+        return this;
+      }
+      /**
+       * <code>.se.locutus.kiacat.proto.RawIVIMessage raw_ivi_message = 5;</code>
+       */
+      public Builder setRawIviMessage(
+          se.locutus.kiacat.proto.Messages.RawIVIMessage.Builder builderForValue) {
+        if (rawIviMessageBuilder_ == null) {
+          downloadData_ = builderForValue.build();
+          onChanged();
+        } else {
+          rawIviMessageBuilder_.setMessage(builderForValue.build());
+        }
+        downloadDataCase_ = 5;
+        return this;
+      }
+      /**
+       * <code>.se.locutus.kiacat.proto.RawIVIMessage raw_ivi_message = 5;</code>
+       */
+      public Builder mergeRawIviMessage(se.locutus.kiacat.proto.Messages.RawIVIMessage value) {
+        if (rawIviMessageBuilder_ == null) {
+          if (downloadDataCase_ == 5 &&
+              downloadData_ != se.locutus.kiacat.proto.Messages.RawIVIMessage.getDefaultInstance()) {
+            downloadData_ = se.locutus.kiacat.proto.Messages.RawIVIMessage.newBuilder((se.locutus.kiacat.proto.Messages.RawIVIMessage) downloadData_)
+                .mergeFrom(value).buildPartial();
+          } else {
+            downloadData_ = value;
+          }
+          onChanged();
+        } else {
+          if (downloadDataCase_ == 5) {
+            rawIviMessageBuilder_.mergeFrom(value);
+          }
+          rawIviMessageBuilder_.setMessage(value);
+        }
+        downloadDataCase_ = 5;
+        return this;
+      }
+      /**
+       * <code>.se.locutus.kiacat.proto.RawIVIMessage raw_ivi_message = 5;</code>
+       */
+      public Builder clearRawIviMessage() {
+        if (rawIviMessageBuilder_ == null) {
+          if (downloadDataCase_ == 5) {
+            downloadDataCase_ = 0;
+            downloadData_ = null;
+            onChanged();
+          }
+        } else {
+          if (downloadDataCase_ == 5) {
+            downloadDataCase_ = 0;
+            downloadData_ = null;
+          }
+          rawIviMessageBuilder_.clear();
+        }
+        return this;
+      }
+      /**
+       * <code>.se.locutus.kiacat.proto.RawIVIMessage raw_ivi_message = 5;</code>
+       */
+      public se.locutus.kiacat.proto.Messages.RawIVIMessage.Builder getRawIviMessageBuilder() {
+        return getRawIviMessageFieldBuilder().getBuilder();
+      }
+      /**
+       * <code>.se.locutus.kiacat.proto.RawIVIMessage raw_ivi_message = 5;</code>
+       */
+      public se.locutus.kiacat.proto.Messages.RawIVIMessageOrBuilder getRawIviMessageOrBuilder() {
+        if ((downloadDataCase_ == 5) && (rawIviMessageBuilder_ != null)) {
+          return rawIviMessageBuilder_.getMessageOrBuilder();
+        } else {
+          if (downloadDataCase_ == 5) {
+            return (se.locutus.kiacat.proto.Messages.RawIVIMessage) downloadData_;
+          }
+          return se.locutus.kiacat.proto.Messages.RawIVIMessage.getDefaultInstance();
+        }
+      }
+      /**
+       * <code>.se.locutus.kiacat.proto.RawIVIMessage raw_ivi_message = 5;</code>
+       */
+      private com.google.protobuf.SingleFieldBuilderV3<
+          se.locutus.kiacat.proto.Messages.RawIVIMessage, se.locutus.kiacat.proto.Messages.RawIVIMessage.Builder, se.locutus.kiacat.proto.Messages.RawIVIMessageOrBuilder> 
+          getRawIviMessageFieldBuilder() {
+        if (rawIviMessageBuilder_ == null) {
+          if (!(downloadDataCase_ == 5)) {
+            downloadData_ = se.locutus.kiacat.proto.Messages.RawIVIMessage.getDefaultInstance();
+          }
+          rawIviMessageBuilder_ = new com.google.protobuf.SingleFieldBuilderV3<
+              se.locutus.kiacat.proto.Messages.RawIVIMessage, se.locutus.kiacat.proto.Messages.RawIVIMessage.Builder, se.locutus.kiacat.proto.Messages.RawIVIMessageOrBuilder>(
+                  (se.locutus.kiacat.proto.Messages.RawIVIMessage) downloadData_,
+                  getParentForChildren(),
+                  isClean());
+          downloadData_ = null;
+        }
+        downloadDataCase_ = 5;
+        onChanged();;
+        return rawIviMessageBuilder_;
+      }
+
+      private com.google.protobuf.SingleFieldBuilderV3<
+          se.locutus.kiacat.proto.Messages.ListenForMessage, se.locutus.kiacat.proto.Messages.ListenForMessage.Builder, se.locutus.kiacat.proto.Messages.ListenForMessageOrBuilder> listenForMessagesBuilder_;
+      /**
+       * <code>.se.locutus.kiacat.proto.ListenForMessage listen_for_messages = 6;</code>
+       */
+      public boolean hasListenForMessages() {
+        return downloadDataCase_ == 6;
+      }
+      /**
+       * <code>.se.locutus.kiacat.proto.ListenForMessage listen_for_messages = 6;</code>
+       */
+      public se.locutus.kiacat.proto.Messages.ListenForMessage getListenForMessages() {
+        if (listenForMessagesBuilder_ == null) {
+          if (downloadDataCase_ == 6) {
+            return (se.locutus.kiacat.proto.Messages.ListenForMessage) downloadData_;
+          }
+          return se.locutus.kiacat.proto.Messages.ListenForMessage.getDefaultInstance();
+        } else {
+          if (downloadDataCase_ == 6) {
+            return listenForMessagesBuilder_.getMessage();
+          }
+          return se.locutus.kiacat.proto.Messages.ListenForMessage.getDefaultInstance();
+        }
+      }
+      /**
+       * <code>.se.locutus.kiacat.proto.ListenForMessage listen_for_messages = 6;</code>
+       */
+      public Builder setListenForMessages(se.locutus.kiacat.proto.Messages.ListenForMessage value) {
+        if (listenForMessagesBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          downloadData_ = value;
+          onChanged();
+        } else {
+          listenForMessagesBuilder_.setMessage(value);
+        }
+        downloadDataCase_ = 6;
+        return this;
+      }
+      /**
+       * <code>.se.locutus.kiacat.proto.ListenForMessage listen_for_messages = 6;</code>
+       */
+      public Builder setListenForMessages(
+          se.locutus.kiacat.proto.Messages.ListenForMessage.Builder builderForValue) {
+        if (listenForMessagesBuilder_ == null) {
+          downloadData_ = builderForValue.build();
+          onChanged();
+        } else {
+          listenForMessagesBuilder_.setMessage(builderForValue.build());
+        }
+        downloadDataCase_ = 6;
+        return this;
+      }
+      /**
+       * <code>.se.locutus.kiacat.proto.ListenForMessage listen_for_messages = 6;</code>
+       */
+      public Builder mergeListenForMessages(se.locutus.kiacat.proto.Messages.ListenForMessage value) {
+        if (listenForMessagesBuilder_ == null) {
+          if (downloadDataCase_ == 6 &&
+              downloadData_ != se.locutus.kiacat.proto.Messages.ListenForMessage.getDefaultInstance()) {
+            downloadData_ = se.locutus.kiacat.proto.Messages.ListenForMessage.newBuilder((se.locutus.kiacat.proto.Messages.ListenForMessage) downloadData_)
+                .mergeFrom(value).buildPartial();
+          } else {
+            downloadData_ = value;
+          }
+          onChanged();
+        } else {
+          if (downloadDataCase_ == 6) {
+            listenForMessagesBuilder_.mergeFrom(value);
+          }
+          listenForMessagesBuilder_.setMessage(value);
+        }
+        downloadDataCase_ = 6;
+        return this;
+      }
+      /**
+       * <code>.se.locutus.kiacat.proto.ListenForMessage listen_for_messages = 6;</code>
+       */
+      public Builder clearListenForMessages() {
+        if (listenForMessagesBuilder_ == null) {
+          if (downloadDataCase_ == 6) {
+            downloadDataCase_ = 0;
+            downloadData_ = null;
+            onChanged();
+          }
+        } else {
+          if (downloadDataCase_ == 6) {
+            downloadDataCase_ = 0;
+            downloadData_ = null;
+          }
+          listenForMessagesBuilder_.clear();
+        }
+        return this;
+      }
+      /**
+       * <code>.se.locutus.kiacat.proto.ListenForMessage listen_for_messages = 6;</code>
+       */
+      public se.locutus.kiacat.proto.Messages.ListenForMessage.Builder getListenForMessagesBuilder() {
+        return getListenForMessagesFieldBuilder().getBuilder();
+      }
+      /**
+       * <code>.se.locutus.kiacat.proto.ListenForMessage listen_for_messages = 6;</code>
+       */
+      public se.locutus.kiacat.proto.Messages.ListenForMessageOrBuilder getListenForMessagesOrBuilder() {
+        if ((downloadDataCase_ == 6) && (listenForMessagesBuilder_ != null)) {
+          return listenForMessagesBuilder_.getMessageOrBuilder();
+        } else {
+          if (downloadDataCase_ == 6) {
+            return (se.locutus.kiacat.proto.Messages.ListenForMessage) downloadData_;
+          }
+          return se.locutus.kiacat.proto.Messages.ListenForMessage.getDefaultInstance();
+        }
+      }
+      /**
+       * <code>.se.locutus.kiacat.proto.ListenForMessage listen_for_messages = 6;</code>
+       */
+      private com.google.protobuf.SingleFieldBuilderV3<
+          se.locutus.kiacat.proto.Messages.ListenForMessage, se.locutus.kiacat.proto.Messages.ListenForMessage.Builder, se.locutus.kiacat.proto.Messages.ListenForMessageOrBuilder> 
+          getListenForMessagesFieldBuilder() {
+        if (listenForMessagesBuilder_ == null) {
+          if (!(downloadDataCase_ == 6)) {
+            downloadData_ = se.locutus.kiacat.proto.Messages.ListenForMessage.getDefaultInstance();
+          }
+          listenForMessagesBuilder_ = new com.google.protobuf.SingleFieldBuilderV3<
+              se.locutus.kiacat.proto.Messages.ListenForMessage, se.locutus.kiacat.proto.Messages.ListenForMessage.Builder, se.locutus.kiacat.proto.Messages.ListenForMessageOrBuilder>(
+                  (se.locutus.kiacat.proto.Messages.ListenForMessage) downloadData_,
+                  getParentForChildren(),
+                  isClean());
+          downloadData_ = null;
+        }
+        downloadDataCase_ = 6;
+        onChanged();;
+        return listenForMessagesBuilder_;
       }
       @java.lang.Override
       public final Builder setUnknownFields(
@@ -1851,19 +3659,46 @@ public final class Messages {
     se.locutus.kiacat.proto.Messages.CatHeaderOrBuilder getCatHeaderOrBuilder();
 
     /**
-     * <code>string cat_id = 2;</code>
+     * <pre>
+     * Set to indentify a download transaction.
+     * </pre>
+     *
+     * <code>int32 transact_id = 2;</code>
+     */
+    int getTransactId();
+
+    /**
+     * <pre>
+     * Set to any error occuring during transaction.
+     * </pre>
+     *
+     * <code>string error_response = 3;</code>
+     */
+    java.lang.String getErrorResponse();
+    /**
+     * <pre>
+     * Set to any error occuring during transaction.
+     * </pre>
+     *
+     * <code>string error_response = 3;</code>
+     */
+    com.google.protobuf.ByteString
+        getErrorResponseBytes();
+
+    /**
+     * <code>string cat_id = 4;</code>
      */
     java.lang.String getCatId();
     /**
-     * <code>string cat_id = 2;</code>
+     * <code>string cat_id = 4;</code>
      */
     com.google.protobuf.ByteString
         getCatIdBytes();
 
     /**
-     * <code>int32 ping_id = 3;</code>
+     * <code>bool ping_response = 5;</code>
      */
-    int getPingId();
+    boolean getPingResponse();
 
     public se.locutus.kiacat.proto.Messages.BaseCatUpload.UploadTypeCase getUploadTypeCase();
   }
@@ -1884,6 +3719,8 @@ public final class Messages {
       super(builder);
     }
     private BaseCatUpload() {
+      transactId_ = 0;
+      errorResponse_ = "";
     }
 
     @java.lang.Override
@@ -1923,15 +3760,26 @@ public final class Messages {
 
               break;
             }
-            case 18: {
+            case 16: {
+
+              transactId_ = input.readInt32();
+              break;
+            }
+            case 26: {
               java.lang.String s = input.readStringRequireUtf8();
-              uploadTypeCase_ = 2;
+
+              errorResponse_ = s;
+              break;
+            }
+            case 34: {
+              java.lang.String s = input.readStringRequireUtf8();
+              uploadTypeCase_ = 4;
               uploadType_ = s;
               break;
             }
-            case 24: {
-              uploadTypeCase_ = 3;
-              uploadType_ = input.readInt32();
+            case 40: {
+              uploadTypeCase_ = 5;
+              uploadType_ = input.readBool();
               break;
             }
             default: {
@@ -1970,8 +3818,8 @@ public final class Messages {
     private java.lang.Object uploadType_;
     public enum UploadTypeCase
         implements com.google.protobuf.Internal.EnumLite {
-      CAT_ID(2),
-      PING_ID(3),
+      CAT_ID(4),
+      PING_RESPONSE(5),
       UPLOADTYPE_NOT_SET(0);
       private final int value;
       private UploadTypeCase(int value) {
@@ -1987,8 +3835,8 @@ public final class Messages {
 
       public static UploadTypeCase forNumber(int value) {
         switch (value) {
-          case 2: return CAT_ID;
-          case 3: return PING_ID;
+          case 4: return CAT_ID;
+          case 5: return PING_RESPONSE;
           case 0: return UPLOADTYPE_NOT_SET;
           default: return null;
         }
@@ -2025,13 +3873,68 @@ public final class Messages {
       return getCatHeader();
     }
 
-    public static final int CAT_ID_FIELD_NUMBER = 2;
+    public static final int TRANSACT_ID_FIELD_NUMBER = 2;
+    private int transactId_;
     /**
-     * <code>string cat_id = 2;</code>
+     * <pre>
+     * Set to indentify a download transaction.
+     * </pre>
+     *
+     * <code>int32 transact_id = 2;</code>
+     */
+    public int getTransactId() {
+      return transactId_;
+    }
+
+    public static final int ERROR_RESPONSE_FIELD_NUMBER = 3;
+    private volatile java.lang.Object errorResponse_;
+    /**
+     * <pre>
+     * Set to any error occuring during transaction.
+     * </pre>
+     *
+     * <code>string error_response = 3;</code>
+     */
+    public java.lang.String getErrorResponse() {
+      java.lang.Object ref = errorResponse_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        errorResponse_ = s;
+        return s;
+      }
+    }
+    /**
+     * <pre>
+     * Set to any error occuring during transaction.
+     * </pre>
+     *
+     * <code>string error_response = 3;</code>
+     */
+    public com.google.protobuf.ByteString
+        getErrorResponseBytes() {
+      java.lang.Object ref = errorResponse_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        errorResponse_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    public static final int CAT_ID_FIELD_NUMBER = 4;
+    /**
+     * <code>string cat_id = 4;</code>
      */
     public java.lang.String getCatId() {
       java.lang.Object ref = "";
-      if (uploadTypeCase_ == 2) {
+      if (uploadTypeCase_ == 4) {
         ref = uploadType_;
       }
       if (ref instanceof java.lang.String) {
@@ -2040,26 +3943,26 @@ public final class Messages {
         com.google.protobuf.ByteString bs = 
             (com.google.protobuf.ByteString) ref;
         java.lang.String s = bs.toStringUtf8();
-        if (uploadTypeCase_ == 2) {
+        if (uploadTypeCase_ == 4) {
           uploadType_ = s;
         }
         return s;
       }
     }
     /**
-     * <code>string cat_id = 2;</code>
+     * <code>string cat_id = 4;</code>
      */
     public com.google.protobuf.ByteString
         getCatIdBytes() {
       java.lang.Object ref = "";
-      if (uploadTypeCase_ == 2) {
+      if (uploadTypeCase_ == 4) {
         ref = uploadType_;
       }
       if (ref instanceof java.lang.String) {
         com.google.protobuf.ByteString b = 
             com.google.protobuf.ByteString.copyFromUtf8(
                 (java.lang.String) ref);
-        if (uploadTypeCase_ == 2) {
+        if (uploadTypeCase_ == 4) {
           uploadType_ = b;
         }
         return b;
@@ -2068,15 +3971,15 @@ public final class Messages {
       }
     }
 
-    public static final int PING_ID_FIELD_NUMBER = 3;
+    public static final int PING_RESPONSE_FIELD_NUMBER = 5;
     /**
-     * <code>int32 ping_id = 3;</code>
+     * <code>bool ping_response = 5;</code>
      */
-    public int getPingId() {
-      if (uploadTypeCase_ == 3) {
-        return (java.lang.Integer) uploadType_;
+    public boolean getPingResponse() {
+      if (uploadTypeCase_ == 5) {
+        return (java.lang.Boolean) uploadType_;
       }
-      return 0;
+      return false;
     }
 
     private byte memoizedIsInitialized = -1;
@@ -2096,12 +3999,18 @@ public final class Messages {
       if (catHeader_ != null) {
         output.writeMessage(1, getCatHeader());
       }
-      if (uploadTypeCase_ == 2) {
-        com.google.protobuf.GeneratedMessageV3.writeString(output, 2, uploadType_);
+      if (transactId_ != 0) {
+        output.writeInt32(2, transactId_);
       }
-      if (uploadTypeCase_ == 3) {
-        output.writeInt32(
-            3, (int)((java.lang.Integer) uploadType_));
+      if (!getErrorResponseBytes().isEmpty()) {
+        com.google.protobuf.GeneratedMessageV3.writeString(output, 3, errorResponse_);
+      }
+      if (uploadTypeCase_ == 4) {
+        com.google.protobuf.GeneratedMessageV3.writeString(output, 4, uploadType_);
+      }
+      if (uploadTypeCase_ == 5) {
+        output.writeBool(
+            5, (boolean)((java.lang.Boolean) uploadType_));
       }
       unknownFields.writeTo(output);
     }
@@ -2116,13 +4025,20 @@ public final class Messages {
         size += com.google.protobuf.CodedOutputStream
           .computeMessageSize(1, getCatHeader());
       }
-      if (uploadTypeCase_ == 2) {
-        size += com.google.protobuf.GeneratedMessageV3.computeStringSize(2, uploadType_);
-      }
-      if (uploadTypeCase_ == 3) {
+      if (transactId_ != 0) {
         size += com.google.protobuf.CodedOutputStream
-          .computeInt32Size(
-              3, (int)((java.lang.Integer) uploadType_));
+          .computeInt32Size(2, transactId_);
+      }
+      if (!getErrorResponseBytes().isEmpty()) {
+        size += com.google.protobuf.GeneratedMessageV3.computeStringSize(3, errorResponse_);
+      }
+      if (uploadTypeCase_ == 4) {
+        size += com.google.protobuf.GeneratedMessageV3.computeStringSize(4, uploadType_);
+      }
+      if (uploadTypeCase_ == 5) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBoolSize(
+              5, (boolean)((java.lang.Boolean) uploadType_));
       }
       size += unknownFields.getSerializedSize();
       memoizedSize = size;
@@ -2145,17 +4061,21 @@ public final class Messages {
         result = result && getCatHeader()
             .equals(other.getCatHeader());
       }
+      result = result && (getTransactId()
+          == other.getTransactId());
+      result = result && getErrorResponse()
+          .equals(other.getErrorResponse());
       result = result && getUploadTypeCase().equals(
           other.getUploadTypeCase());
       if (!result) return false;
       switch (uploadTypeCase_) {
-        case 2:
+        case 4:
           result = result && getCatId()
               .equals(other.getCatId());
           break;
-        case 3:
-          result = result && (getPingId()
-              == other.getPingId());
+        case 5:
+          result = result && (getPingResponse()
+              == other.getPingResponse());
           break;
         case 0:
         default:
@@ -2175,14 +4095,19 @@ public final class Messages {
         hash = (37 * hash) + CAT_HEADER_FIELD_NUMBER;
         hash = (53 * hash) + getCatHeader().hashCode();
       }
+      hash = (37 * hash) + TRANSACT_ID_FIELD_NUMBER;
+      hash = (53 * hash) + getTransactId();
+      hash = (37 * hash) + ERROR_RESPONSE_FIELD_NUMBER;
+      hash = (53 * hash) + getErrorResponse().hashCode();
       switch (uploadTypeCase_) {
-        case 2:
+        case 4:
           hash = (37 * hash) + CAT_ID_FIELD_NUMBER;
           hash = (53 * hash) + getCatId().hashCode();
           break;
-        case 3:
-          hash = (37 * hash) + PING_ID_FIELD_NUMBER;
-          hash = (53 * hash) + getPingId();
+        case 5:
+          hash = (37 * hash) + PING_RESPONSE_FIELD_NUMBER;
+          hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(
+              getPingResponse());
           break;
         case 0:
         default:
@@ -2330,6 +4255,10 @@ public final class Messages {
           catHeader_ = null;
           catHeaderBuilder_ = null;
         }
+        transactId_ = 0;
+
+        errorResponse_ = "";
+
         uploadTypeCase_ = 0;
         uploadType_ = null;
         return this;
@@ -2363,10 +4292,12 @@ public final class Messages {
         } else {
           result.catHeader_ = catHeaderBuilder_.build();
         }
-        if (uploadTypeCase_ == 2) {
+        result.transactId_ = transactId_;
+        result.errorResponse_ = errorResponse_;
+        if (uploadTypeCase_ == 4) {
           result.uploadType_ = uploadType_;
         }
-        if (uploadTypeCase_ == 3) {
+        if (uploadTypeCase_ == 5) {
           result.uploadType_ = uploadType_;
         }
         result.uploadTypeCase_ = uploadTypeCase_;
@@ -2421,15 +4352,22 @@ public final class Messages {
         if (other.hasCatHeader()) {
           mergeCatHeader(other.getCatHeader());
         }
+        if (other.getTransactId() != 0) {
+          setTransactId(other.getTransactId());
+        }
+        if (!other.getErrorResponse().isEmpty()) {
+          errorResponse_ = other.errorResponse_;
+          onChanged();
+        }
         switch (other.getUploadTypeCase()) {
           case CAT_ID: {
-            uploadTypeCase_ = 2;
+            uploadTypeCase_ = 4;
             uploadType_ = other.uploadType_;
             onChanged();
             break;
           }
-          case PING_ID: {
-            setPingId(other.getPingId());
+          case PING_RESPONSE: {
+            setPingResponse(other.getPingResponse());
             break;
           }
           case UPLOADTYPE_NOT_SET: {
@@ -2597,19 +4535,146 @@ public final class Messages {
         return catHeaderBuilder_;
       }
 
+      private int transactId_ ;
       /**
-       * <code>string cat_id = 2;</code>
+       * <pre>
+       * Set to indentify a download transaction.
+       * </pre>
+       *
+       * <code>int32 transact_id = 2;</code>
+       */
+      public int getTransactId() {
+        return transactId_;
+      }
+      /**
+       * <pre>
+       * Set to indentify a download transaction.
+       * </pre>
+       *
+       * <code>int32 transact_id = 2;</code>
+       */
+      public Builder setTransactId(int value) {
+        
+        transactId_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Set to indentify a download transaction.
+       * </pre>
+       *
+       * <code>int32 transact_id = 2;</code>
+       */
+      public Builder clearTransactId() {
+        
+        transactId_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private java.lang.Object errorResponse_ = "";
+      /**
+       * <pre>
+       * Set to any error occuring during transaction.
+       * </pre>
+       *
+       * <code>string error_response = 3;</code>
+       */
+      public java.lang.String getErrorResponse() {
+        java.lang.Object ref = errorResponse_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          errorResponse_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <pre>
+       * Set to any error occuring during transaction.
+       * </pre>
+       *
+       * <code>string error_response = 3;</code>
+       */
+      public com.google.protobuf.ByteString
+          getErrorResponseBytes() {
+        java.lang.Object ref = errorResponse_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          errorResponse_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <pre>
+       * Set to any error occuring during transaction.
+       * </pre>
+       *
+       * <code>string error_response = 3;</code>
+       */
+      public Builder setErrorResponse(
+          java.lang.String value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  
+        errorResponse_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Set to any error occuring during transaction.
+       * </pre>
+       *
+       * <code>string error_response = 3;</code>
+       */
+      public Builder clearErrorResponse() {
+        
+        errorResponse_ = getDefaultInstance().getErrorResponse();
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Set to any error occuring during transaction.
+       * </pre>
+       *
+       * <code>string error_response = 3;</code>
+       */
+      public Builder setErrorResponseBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  checkByteStringIsUtf8(value);
+        
+        errorResponse_ = value;
+        onChanged();
+        return this;
+      }
+
+      /**
+       * <code>string cat_id = 4;</code>
        */
       public java.lang.String getCatId() {
         java.lang.Object ref = "";
-        if (uploadTypeCase_ == 2) {
+        if (uploadTypeCase_ == 4) {
           ref = uploadType_;
         }
         if (!(ref instanceof java.lang.String)) {
           com.google.protobuf.ByteString bs =
               (com.google.protobuf.ByteString) ref;
           java.lang.String s = bs.toStringUtf8();
-          if (uploadTypeCase_ == 2) {
+          if (uploadTypeCase_ == 4) {
             uploadType_ = s;
           }
           return s;
@@ -2618,19 +4683,19 @@ public final class Messages {
         }
       }
       /**
-       * <code>string cat_id = 2;</code>
+       * <code>string cat_id = 4;</code>
        */
       public com.google.protobuf.ByteString
           getCatIdBytes() {
         java.lang.Object ref = "";
-        if (uploadTypeCase_ == 2) {
+        if (uploadTypeCase_ == 4) {
           ref = uploadType_;
         }
         if (ref instanceof String) {
           com.google.protobuf.ByteString b = 
               com.google.protobuf.ByteString.copyFromUtf8(
                   (java.lang.String) ref);
-          if (uploadTypeCase_ == 2) {
+          if (uploadTypeCase_ == 4) {
             uploadType_ = b;
           }
           return b;
@@ -2639,23 +4704,23 @@ public final class Messages {
         }
       }
       /**
-       * <code>string cat_id = 2;</code>
+       * <code>string cat_id = 4;</code>
        */
       public Builder setCatId(
           java.lang.String value) {
         if (value == null) {
     throw new NullPointerException();
   }
-  uploadTypeCase_ = 2;
+  uploadTypeCase_ = 4;
         uploadType_ = value;
         onChanged();
         return this;
       }
       /**
-       * <code>string cat_id = 2;</code>
+       * <code>string cat_id = 4;</code>
        */
       public Builder clearCatId() {
-        if (uploadTypeCase_ == 2) {
+        if (uploadTypeCase_ == 4) {
           uploadTypeCase_ = 0;
           uploadType_ = null;
           onChanged();
@@ -2663,7 +4728,7 @@ public final class Messages {
         return this;
       }
       /**
-       * <code>string cat_id = 2;</code>
+       * <code>string cat_id = 4;</code>
        */
       public Builder setCatIdBytes(
           com.google.protobuf.ByteString value) {
@@ -2671,35 +4736,35 @@ public final class Messages {
     throw new NullPointerException();
   }
   checkByteStringIsUtf8(value);
-        uploadTypeCase_ = 2;
+        uploadTypeCase_ = 4;
         uploadType_ = value;
         onChanged();
         return this;
       }
 
       /**
-       * <code>int32 ping_id = 3;</code>
+       * <code>bool ping_response = 5;</code>
        */
-      public int getPingId() {
-        if (uploadTypeCase_ == 3) {
-          return (java.lang.Integer) uploadType_;
+      public boolean getPingResponse() {
+        if (uploadTypeCase_ == 5) {
+          return (java.lang.Boolean) uploadType_;
         }
-        return 0;
+        return false;
       }
       /**
-       * <code>int32 ping_id = 3;</code>
+       * <code>bool ping_response = 5;</code>
        */
-      public Builder setPingId(int value) {
-        uploadTypeCase_ = 3;
+      public Builder setPingResponse(boolean value) {
+        uploadTypeCase_ = 5;
         uploadType_ = value;
         onChanged();
         return this;
       }
       /**
-       * <code>int32 ping_id = 3;</code>
+       * <code>bool ping_response = 5;</code>
        */
-      public Builder clearPingId() {
-        if (uploadTypeCase_ == 3) {
+      public Builder clearPingResponse() {
+        if (uploadTypeCase_ == 5) {
           uploadTypeCase_ = 0;
           uploadType_ = null;
           onChanged();
@@ -2765,6 +4830,16 @@ public final class Messages {
     com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
       internal_static_se_locutus_kiacat_proto_ApkUpdate_fieldAccessorTable;
   private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_se_locutus_kiacat_proto_RawIVIMessage_descriptor;
+  private static final 
+    com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+      internal_static_se_locutus_kiacat_proto_RawIVIMessage_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_se_locutus_kiacat_proto_ListenForMessage_descriptor;
+  private static final 
+    com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+      internal_static_se_locutus_kiacat_proto_ListenForMessage_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
     internal_static_se_locutus_kiacat_proto_BaseCatDownload_descriptor;
   private static final 
     com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
@@ -2789,14 +4864,22 @@ public final class Messages {
   static {
     java.lang.String[] descriptorData = {
       "\n\016messages.proto\022\027se.locutus.kiacat.prot" +
-      "o\"\030\n\tApkUpdate\022\013\n\003url\030\001 \001(\t\"o\n\017BaseCatDo" +
-      "wnload\022\021\n\007ping_id\030\001 \001(\005H\000\0228\n\napk_update\030" +
-      "\002 \001(\0132\".se.locutus.kiacat.proto.ApkUpdat" +
-      "eH\000B\017\n\rdownload_data\" \n\tCatHeader\022\023\n\013apk" +
-      "_version\030\001 \001(\005\"{\n\rBaseCatUpload\0226\n\ncat_h" +
-      "eader\030\001 \001(\0132\".se.locutus.kiacat.proto.Ca" +
-      "tHeader\022\020\n\006cat_id\030\002 \001(\tH\000\022\021\n\007ping_id\030\003 \001" +
-      "(\005H\000B\r\n\013upload_typeb\006proto3"
+      "o\"\030\n\tApkUpdate\022\013\n\003url\030\001 \001(\t\")\n\rRawIVIMes" +
+      "sage\022\n\n\002id\030\001 \001(\005\022\014\n\004data\030\002 \001(\014\"\'\n\020Listen" +
+      "ForMessage\022\023\n\013message_ids\030\001 \003(\005\"\246\002\n\017Base" +
+      "CatDownload\022\023\n\013transact_id\030\001 \001(\005\022\026\n\016erro" +
+      "r_response\030\002 \001(\t\022\016\n\004ping\030\003 \001(\010H\000\0228\n\napk_" +
+      "update\030\004 \001(\0132\".se.locutus.kiacat.proto.A" +
+      "pkUpdateH\000\022A\n\017raw_ivi_message\030\005 \001(\0132&.se" +
+      ".locutus.kiacat.proto.RawIVIMessageH\000\022H\n" +
+      "\023listen_for_messages\030\006 \001(\0132).se.locutus." +
+      "kiacat.proto.ListenForMessageH\000B\017\n\rdownl" +
+      "oad_data\" \n\tCatHeader\022\023\n\013apk_version\030\001 \001" +
+      "(\005\"\256\001\n\rBaseCatUpload\0226\n\ncat_header\030\001 \001(\013" +
+      "2\".se.locutus.kiacat.proto.CatHeader\022\023\n\013" +
+      "transact_id\030\002 \001(\005\022\026\n\016error_response\030\003 \001(" +
+      "\t\022\020\n\006cat_id\030\004 \001(\tH\000\022\027\n\rping_response\030\005 \001" +
+      "(\010H\000B\r\n\013upload_typeb\006proto3"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
@@ -2816,24 +4899,36 @@ public final class Messages {
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_se_locutus_kiacat_proto_ApkUpdate_descriptor,
         new java.lang.String[] { "Url", });
-    internal_static_se_locutus_kiacat_proto_BaseCatDownload_descriptor =
+    internal_static_se_locutus_kiacat_proto_RawIVIMessage_descriptor =
       getDescriptor().getMessageTypes().get(1);
+    internal_static_se_locutus_kiacat_proto_RawIVIMessage_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
+        internal_static_se_locutus_kiacat_proto_RawIVIMessage_descriptor,
+        new java.lang.String[] { "Id", "Data", });
+    internal_static_se_locutus_kiacat_proto_ListenForMessage_descriptor =
+      getDescriptor().getMessageTypes().get(2);
+    internal_static_se_locutus_kiacat_proto_ListenForMessage_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
+        internal_static_se_locutus_kiacat_proto_ListenForMessage_descriptor,
+        new java.lang.String[] { "MessageIds", });
+    internal_static_se_locutus_kiacat_proto_BaseCatDownload_descriptor =
+      getDescriptor().getMessageTypes().get(3);
     internal_static_se_locutus_kiacat_proto_BaseCatDownload_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_se_locutus_kiacat_proto_BaseCatDownload_descriptor,
-        new java.lang.String[] { "PingId", "ApkUpdate", "DownloadData", });
+        new java.lang.String[] { "TransactId", "ErrorResponse", "Ping", "ApkUpdate", "RawIviMessage", "ListenForMessages", "DownloadData", });
     internal_static_se_locutus_kiacat_proto_CatHeader_descriptor =
-      getDescriptor().getMessageTypes().get(2);
+      getDescriptor().getMessageTypes().get(4);
     internal_static_se_locutus_kiacat_proto_CatHeader_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_se_locutus_kiacat_proto_CatHeader_descriptor,
         new java.lang.String[] { "ApkVersion", });
     internal_static_se_locutus_kiacat_proto_BaseCatUpload_descriptor =
-      getDescriptor().getMessageTypes().get(3);
+      getDescriptor().getMessageTypes().get(5);
     internal_static_se_locutus_kiacat_proto_BaseCatUpload_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_se_locutus_kiacat_proto_BaseCatUpload_descriptor,
-        new java.lang.String[] { "CatHeader", "CatId", "PingId", "UploadType", });
+        new java.lang.String[] { "CatHeader", "TransactId", "ErrorResponse", "CatId", "PingResponse", "UploadType", });
   }
 
   // @@protoc_insertion_point(outer_class_scope)

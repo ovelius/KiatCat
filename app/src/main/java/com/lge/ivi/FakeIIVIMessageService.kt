@@ -5,14 +5,24 @@ import android.os.IInterface
 import android.os.Parcel
 import android.util.Log
 import java.io.FileDescriptor
+import java.lang.IllegalArgumentException
+import java.lang.IllegalStateException
+import java.util.concurrent.ConcurrentHashMap
 
 class FakeIIVIMessageService : IIVIMessageService {
     override fun disableWatchdog(i: Int) {
         TODO("not implemented") //To change body of created functions use File | Settings | File Templates.
     }
 
+    val lastMessages = ConcurrentHashMap<Int, IVIMessage>()
+
+    fun putMessage(i: Int, msg: IVIMessage) {
+        lastMessages[i] = msg
+    }
+
     override fun getLastMessage(i: Int): IVIMessage {
-        TODO("not implemented") //To change body of created functions use File | Settings | File Templates.
+        check(lastMessages.containsKey(i)) { "No IVIMessage message for id $i" }
+        return lastMessages[i]!!
     }
 
     override fun isIVIMessageReady(): Boolean {
@@ -30,8 +40,19 @@ class FakeIIVIMessageService : IIVIMessageService {
     override fun registerIVIMessageReadyListener(iIVIMessageReadyListener: IIVIMessageReadyListener?) {
     }
 
-    override fun sendObject(iVIMessage: IVIMessage?) {
+    private val objectsReceived = ArrayList<IVIMessage>()
 
+    override fun sendObject(iVIMessage: IVIMessage?) {
+        requireNotNull(iVIMessage) { "Null message not allowed!" }
+        synchronized(objectsReceived) {
+            objectsReceived.add(iVIMessage)
+        }
+    }
+
+    fun getReievedObjects() : List<IVIMessage> {
+        synchronized(objectsReceived) {
+            return ArrayList<IVIMessage>(objectsReceived)
+        }
     }
 
     override fun sendObjects(list: MutableList<Any?>?) {
@@ -39,7 +60,11 @@ class FakeIIVIMessageService : IIVIMessageService {
     }
 
     override fun sendRaw(i: Int, bArr: ByteArray?) {
-
+        val msg = IVIMessageFactory.getInstance(i)
+        check(msg.parse(bArr, bArr!!.size)) {"Unable to parse raw message!"}
+        synchronized(objectsReceived) {
+            objectsReceived.add(msg)
+        }
     }
 
     override fun unregisterIVIMessageDispatcher(
