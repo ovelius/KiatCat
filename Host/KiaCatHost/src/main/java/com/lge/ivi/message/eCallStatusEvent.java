@@ -44,7 +44,7 @@ public final class eCallStatusEvent extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int mo171id() {
+    public int messageID() {
         return eIVIMessage.ECALL_STATUS_EVENT.getID();
     }
 

@@ -105,7 +105,7 @@ public final class EtcStatusChangeEvent extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int mo171id() {
+    public int messageID() {
         return eIVIMessage.ETC_STATUS_CHANGE_EVENT.getID();
     }
 

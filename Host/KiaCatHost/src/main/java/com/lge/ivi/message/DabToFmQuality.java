@@ -19,7 +19,7 @@ public final class DabToFmQuality extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int mo171id() {
+    public int messageID() {
         return eIVIMessage.DAB_TO_FM_QUALITY.getID();
     }
 

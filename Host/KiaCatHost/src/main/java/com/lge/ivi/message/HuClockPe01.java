@@ -30,7 +30,7 @@ public final class HuClockPe01 extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int mo171id() {
+    public int messageID() {
         return eIVIMessage.HU_CLOCK_PE_01.getID();
     }
 

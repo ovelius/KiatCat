@@ -109,7 +109,7 @@ public final class SoundSourceScaleCtrl extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int mo171id() {
+    public int messageID() {
         return eIVIMessage.SOUND_SOURCE_SCALE_CTRL.getID();
     }
 

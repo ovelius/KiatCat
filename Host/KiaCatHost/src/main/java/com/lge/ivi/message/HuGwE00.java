@@ -33,7 +33,7 @@ public final class HuGwE00 extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int mo171id() {
+    public int messageID() {
         return eIVIMessage.HU_GW_E_00.getID();
     }
 

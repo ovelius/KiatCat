@@ -139,7 +139,7 @@ public final class MicomKeyEvent extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int mo171id() {
+    public int messageID() {
         return eIVIMessage.MICOM_KEY_EVENT.getID();
     }
 

@@ -37,7 +37,7 @@ public final class RadioPresetRecall extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int mo171id() {
+    public int messageID() {
         return eIVIMessage.RADIO_PRESET_RECALL.getID();
     }
 

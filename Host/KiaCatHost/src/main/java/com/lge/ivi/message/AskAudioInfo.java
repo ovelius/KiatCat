@@ -113,7 +113,7 @@ public final class AskAudioInfo extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int mo171id() {
+    public int messageID() {
         return eIVIMessage.ASK_AUDIO_INFO.getID();
     }
 

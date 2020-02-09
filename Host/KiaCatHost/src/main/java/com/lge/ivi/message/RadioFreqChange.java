@@ -39,7 +39,7 @@ public final class RadioFreqChange extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int mo171id() {
+    public int messageID() {
         return eIVIMessage.RADIO_FREQ_CHANGE.getID();
     }
 

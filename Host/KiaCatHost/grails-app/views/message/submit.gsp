@@ -1,11 +1,10 @@
 <!doctype html>
 <html>
     <head>
-        <title><g:if env="development">Grails Runtime Exception</g:if><g:else>Error</g:else></title>
-        <meta name="layout" content="main">
-        <g:if env="development"><asset:stylesheet src="errors.css"/></g:if>
+          <meta name="layout" content="main" />
+          <title>Message sent to ${catId}</title>
     </head>
     <body>
-        ${flash.message}
+        <div class="message" role="status">${flash.message}</div>
     </body>
 </html>

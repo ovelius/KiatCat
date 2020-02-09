@@ -1,7 +1,5 @@
 package com.lge.ivi;
 
-import com.lge.ivi.Parcel;
-
 public abstract class IVIMessage {
 
     public class CommandGroup {
@@ -59,7 +57,7 @@ public abstract class IVIMessage {
     }
 
     /* renamed from: id */
-    public abstract int mo171id();
+    public abstract int messageID();
 
     public abstract boolean isCan();
 
@@ -73,6 +71,6 @@ public abstract class IVIMessage {
     public abstract IVIMessage update(IVIMessage iVIMessage);
 
     public void writeToParcel(Parcel parcel, int i) {
-        parcel.writeInt(mo171id());
+        parcel.writeInt(messageID());
     }
 }

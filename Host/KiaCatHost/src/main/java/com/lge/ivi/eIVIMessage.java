@@ -342,6 +342,23 @@ public enum eIVIMessage {
         return fields;
     }
 
+    public static IVIMessage createMessageWithData(eIVIMessage msg, HashMap<String, String> values) throws Exception {
+        IVIMessage message = (IVIMessage)msg.clazz.getDeclaredConstructor().newInstance();
+        Field[] allFields = msg.clazz.getDeclaredFields();
+        for (Field f : allFields) {
+            if (!java.lang.reflect.Modifier.isStatic(f.getModifiers())
+                    && f.getType().toString().equals("int")) {
+                if (values.containsKey(f.getName())) {
+                    Integer val = Integer.valueOf(values.get(f.getName()));
+                    f.setInt(message, val);
+                } else {
+                    System.err.println("No value for: " + f.getName());
+                }
+            }
+        }
+        return message;
+    }
+
     public static Map<String, List<String>> reflectInnerClassesWithValues(eIVIMessage msg) {
         HashMap<String, List<String>> fields = new HashMap<>();
         for (Class<?> c : msg.clazz.getClasses()) {

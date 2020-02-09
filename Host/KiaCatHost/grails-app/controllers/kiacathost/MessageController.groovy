@@ -28,6 +28,24 @@ class MessageController {
     }
 
     def submit() {
-        println("Params it $params")
+        CatServerSocket socket = catService.getServer()
+        Integer messageId = params["messageId"].toInteger()
+        String catId = params["catId"]
+        if (catId) {
+            def msg = eIVIMessage.getEClass(messageId)
+            HashMap<String, String> values = new HashMap<String, String>()
+            params.each {
+                values[it.key] = it.value
+            }
+            def messageInstance = eIVIMessage.createMessageWithData(msg, values)
+            def time = System.currentTimeMillis()
+            def reply = socket.sendIVIMessage(catId, messageInstance)
+            def taken = System.currentTimeMillis() - time
+            flash.message = "Message ${messageInstance} sent to $catId with result $reply in $taken millis :)"
+        } else {
+            flash.message = "Invalid catId"
+            redirect(action: 'compose', params: [id:messageId])
+        }
+        [:]
     }
 }

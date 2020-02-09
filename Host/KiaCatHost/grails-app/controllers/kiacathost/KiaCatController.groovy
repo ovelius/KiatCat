@@ -1,0 +1,99 @@
+package kiacathost
+
+import grails.validation.ValidationException
+import static org.springframework.http.HttpStatus.*
+
+class KiaCatController {
+
+    KiaCatService kiaCatService
+
+    static allowedMethods = [save: "POST", update: "PUT", delete: "DELETE"]
+
+    def index(Integer max) {
+        params.max = Math.min(max ?: 10, 100)
+        respond kiaCatService.list(params), model:[kiaCatCount: kiaCatService.count()]
+    }
+
+    def show(Long id) {
+        respond kiaCatService.get(id)
+    }
+
+    def create() {
+        respond new KiaCat(params)
+    }
+
+    def save(KiaCat kiaCat) {
+        if (kiaCat == null) {
+            notFound()
+            return
+        }
+
+        try {
+            kiaCatService.save(kiaCat)
+        } catch (ValidationException e) {
+            respond kiaCat.errors, view:'create'
+            return
+        }
+
+        request.withFormat {
+            form multipartForm {
+                flash.message = message(code: 'default.created.message', args: [message(code: 'kiaCat.label', default: 'KiaCat'), kiaCat.id])
+                redirect kiaCat
+            }
+            '*' { respond kiaCat, [status: CREATED] }
+        }
+    }
+
+    def edit(Long id) {
+        respond kiaCatService.get(id)
+    }
+
+    def update(KiaCat kiaCat) {
+        if (kiaCat == null) {
+            notFound()
+            return
+        }
+
+        try {
+            kiaCatService.save(kiaCat)
+        } catch (ValidationException e) {
+            respond kiaCat.errors, view:'edit'
+            return
+        }
+
+        request.withFormat {
+            form multipartForm {
+                flash.message = message(code: 'default.updated.message', args: [message(code: 'kiaCat.label', default: 'KiaCat'), kiaCat.id])
+                redirect kiaCat
+            }
+            '*'{ respond kiaCat, [status: OK] }
+        }
+    }
+
+    def delete(Long id) {
+        if (id == null) {
+            notFound()
+            return
+        }
+
+        kiaCatService.delete(id)
+
+        request.withFormat {
+            form multipartForm {
+                flash.message = message(code: 'default.deleted.message', args: [message(code: 'kiaCat.label', default: 'KiaCat'), id])
+                redirect action:"index", method:"GET"
+            }
+            '*'{ render status: NO_CONTENT }
+        }
+    }
+
+    protected void notFound() {
+        request.withFormat {
+            form multipartForm {
+                flash.message = message(code: 'default.not.found.message', args: [message(code: 'kiaCat.label', default: 'KiaCat'), params.id])
+                redirect action: "index", method: "GET"
+            }
+            '*'{ render status: NOT_FOUND }
+        }
+    }
+}

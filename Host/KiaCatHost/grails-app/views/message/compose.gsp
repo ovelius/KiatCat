@@ -11,12 +11,16 @@
 
 
 <div id="content" role="main">
+    <g:if test="${flash.message}">
+      <div class="message" role="status">${flash.message}</div>
+    </g:if>
     <section class="row colset-2-its">
         <g:form action="submit">
+        <g:hiddenField name="messageId" value="${message.getID()}" />
         <h1>Message ${message}</h1>
         <div id="controllers" role="navigation">
             <h2>Destination cat:</h2>
-            <g:select name="cat"
+            <g:select name="catId"
                       from="${cats}"
                        />
             <h2>Data</h2>

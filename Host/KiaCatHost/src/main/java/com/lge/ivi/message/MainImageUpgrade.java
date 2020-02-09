@@ -32,7 +32,7 @@ public final class MainImageUpgrade extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int mo171id() {
+    public int messageID() {
         return eIVIMessage.MAIN_IMAGE_UPGRADE.getID();
     }
 

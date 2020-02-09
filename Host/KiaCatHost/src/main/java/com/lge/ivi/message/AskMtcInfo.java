@@ -13,7 +13,7 @@ public final class AskMtcInfo extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int mo171id() {
+    public int messageID() {
         return eIVIMessage.ASK_MTC_INFO.getID();
     }
 

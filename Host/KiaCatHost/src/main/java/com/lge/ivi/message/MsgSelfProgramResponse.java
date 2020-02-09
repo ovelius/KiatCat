@@ -33,7 +33,7 @@ public final class MsgSelfProgramResponse extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int mo171id() {
+    public int messageID() {
         return eIVIMessage.MSG_SELF_PROGRAM_RESPONSE.getID();
     }
 

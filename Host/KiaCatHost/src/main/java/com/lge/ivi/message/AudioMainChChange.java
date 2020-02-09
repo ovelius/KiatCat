@@ -110,7 +110,7 @@ public final class AudioMainChChange extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int mo171id() {
+    public int messageID() {
         return eIVIMessage.AUDIO_MAIN_CH_CHANGE.getID();
     }
 

@@ -136,7 +136,7 @@ public final class CanGwChassisPe1 extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int mo171id() {
+    public int messageID() {
         return eIVIMessage.CAN_GW_CHASSIS_PE_1.getID();
     }
 

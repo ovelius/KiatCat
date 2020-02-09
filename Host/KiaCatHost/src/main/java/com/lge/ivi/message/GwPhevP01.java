@@ -251,7 +251,7 @@ public final class GwPhevP01 extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int mo171id() {
+    public int messageID() {
         return eIVIMessage.GW_PHEV_P_01.getID();
     }
 

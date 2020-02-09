@@ -11,7 +11,7 @@ public final class MainImageUpgradeResponse extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int mo171id() {
+    public int messageID() {
         return eIVIMessage.MAIN_IMAGE_UPGRADE_RESPONSE.getID();
     }
 

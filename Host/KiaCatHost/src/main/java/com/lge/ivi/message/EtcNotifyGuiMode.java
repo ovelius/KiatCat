@@ -13,7 +13,7 @@ public final class EtcNotifyGuiMode extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int mo171id() {
+    public int messageID() {
         return eIVIMessage.ETC_NOTIFY_GUI_MODE.getID();
     }
 

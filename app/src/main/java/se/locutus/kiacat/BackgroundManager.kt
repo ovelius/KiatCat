@@ -63,13 +63,11 @@ class BackgroundManager : Service() {
 
     private fun checkWifi(){
         try {
-            Log("Service Looper running")
             val wifiManager =
                 this.applicationContext.getSystemService(Context.WIFI_SERVICE) as WifiManager?
             if (wifiManager == null) {
                 Log("No wifi manager :/")
             } else {
-                Log("Wifi state ${wifiManager.isWifiEnabled}")
                 if (!wifiManager.isWifiEnabled && prefs.getBoolean(WIFI_KEY, false)) {
                     wifiManager.isWifiEnabled = true
                     Log("Enabled wifi :)")
@@ -145,6 +143,7 @@ class BackgroundManager : Service() {
                                     .build()
                             response.writeDelimitedTo(serverConnection.getOutputStream())
                         } else {
+                            Log("Handling $request")
                             try {
                                 if (!handleMessage(request)) {
                                     Logw("Unable to handle message $request")

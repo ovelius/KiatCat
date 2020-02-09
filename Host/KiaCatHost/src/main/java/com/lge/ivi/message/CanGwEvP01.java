@@ -369,7 +369,7 @@ public final class CanGwEvP01 extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int mo171id() {
+    public int messageID() {
         return eIVIMessage.CAN_GW_EV_P_01.getID();
     }
 

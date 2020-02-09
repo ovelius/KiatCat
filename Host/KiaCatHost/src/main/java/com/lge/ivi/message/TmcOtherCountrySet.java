@@ -14,7 +14,7 @@ public final class TmcOtherCountrySet extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int mo171id() {
+    public int messageID() {
         return eIVIMessage.TMC_OTHER_COUNTRY_SET.getID();
     }
 

@@ -37,7 +37,7 @@ public final class AskDtcReadRequest extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int mo171id() {
+    public int messageID() {
         return eIVIMessage.ASK_DTC_READ_REQUEST.getID();
     }
 

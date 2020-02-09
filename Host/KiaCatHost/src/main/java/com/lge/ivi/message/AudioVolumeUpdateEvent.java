@@ -90,7 +90,7 @@ public final class AudioVolumeUpdateEvent extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int mo171id() {
+    public int messageID() {
         return eIVIMessage.AUDIO_VOLUME_UPDATE_EVENT.getID();
     }
 

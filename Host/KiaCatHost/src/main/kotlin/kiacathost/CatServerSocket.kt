@@ -1,5 +1,7 @@
 package kiacathost
 
+import com.google.protobuf.ByteString
+import com.lge.ivi.IVIMessage
 import org.slf4j.LoggerFactory
 import se.locutus.kiacat.proto.Messages
 import java.io.IOException
@@ -34,6 +36,17 @@ class CatServerSocket(val serverPort : Int = SERVER_PORT) {
 
     fun verifyKey(catId : String) : ConnectionThread {
         return connections[catId] ?: throw IllegalStateException("No connection to $catId")
+    }
+
+    fun sendIVIMessage(catId: String, message : IVIMessage) : String {
+        val data = message.compose()
+        val msg = Messages.BaseCatDownload.newBuilder()
+                .setTransactId(System.currentTimeMillis().toInt())
+                .setRawIviMessage(Messages.RawIVIMessage.newBuilder()
+                        .setId(message.messageID())
+                        .setData(ByteString.copyFrom(data)))
+                .build()
+        return sendRequest(catId, msg, true)
     }
 
     fun sendPing(catId : String) : String {

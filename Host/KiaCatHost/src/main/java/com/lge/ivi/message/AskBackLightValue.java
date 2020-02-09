@@ -56,7 +56,7 @@ public final class AskBackLightValue extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int mo171id() {
+    public int messageID() {
         return eIVIMessage.ASK_BACK_LIGHT_VALUE.getID();
     }
 

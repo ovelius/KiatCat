@@ -38,7 +38,7 @@ public final class RadioSearchFinishEvent extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int mo171id() {
+    public int messageID() {
         return eIVIMessage.RADIO_SEARCH_FINISH_EVENT.getID();
     }
 
