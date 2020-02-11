@@ -1786,9 +1786,9 @@ public final class Messages {
     int getQueryIviMessage();
 
     /**
-     * <code>bool charge_data = 8;</code>
+     * <code>bool ask_charge_data = 8;</code>
      */
-    boolean getChargeData();
+    boolean getAskChargeData();
 
     public se.locutus.kiacat.proto.Messages.BaseCatDownload.DownloadDataCase getDownloadDataCase();
   }
@@ -1946,7 +1946,7 @@ public final class Messages {
       RAW_IVI_MESSAGE(5),
       LISTEN_FOR_MESSAGES(6),
       QUERY_IVI_MESSAGE(7),
-      CHARGE_DATA(8),
+      ASK_CHARGE_DATA(8),
       DOWNLOADDATA_NOT_SET(0);
       private final int value;
       private DownloadDataCase(int value) {
@@ -1967,7 +1967,7 @@ public final class Messages {
           case 5: return RAW_IVI_MESSAGE;
           case 6: return LISTEN_FOR_MESSAGES;
           case 7: return QUERY_IVI_MESSAGE;
-          case 8: return CHARGE_DATA;
+          case 8: return ASK_CHARGE_DATA;
           case 0: return DOWNLOADDATA_NOT_SET;
           default: return null;
         }
@@ -2134,11 +2134,11 @@ public final class Messages {
       return 0;
     }
 
-    public static final int CHARGE_DATA_FIELD_NUMBER = 8;
+    public static final int ASK_CHARGE_DATA_FIELD_NUMBER = 8;
     /**
-     * <code>bool charge_data = 8;</code>
+     * <code>bool ask_charge_data = 8;</code>
      */
-    public boolean getChargeData() {
+    public boolean getAskChargeData() {
       if (downloadDataCase_ == 8) {
         return (java.lang.Boolean) downloadData_;
       }
@@ -2274,8 +2274,8 @@ public final class Messages {
               == other.getQueryIviMessage());
           break;
         case 8:
-          result = result && (getChargeData()
-              == other.getChargeData());
+          result = result && (getAskChargeData()
+              == other.getAskChargeData());
           break;
         case 0:
         default:
@@ -2318,9 +2318,9 @@ public final class Messages {
           hash = (53 * hash) + getQueryIviMessage();
           break;
         case 8:
-          hash = (37 * hash) + CHARGE_DATA_FIELD_NUMBER;
+          hash = (37 * hash) + ASK_CHARGE_DATA_FIELD_NUMBER;
           hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(
-              getChargeData());
+              getAskChargeData());
           break;
         case 0:
         default:
@@ -2603,8 +2603,8 @@ public final class Messages {
             setQueryIviMessage(other.getQueryIviMessage());
             break;
           }
-          case CHARGE_DATA: {
-            setChargeData(other.getChargeData());
+          case ASK_CHARGE_DATA: {
+            setAskChargeData(other.getAskChargeData());
             break;
           }
           case DOWNLOADDATA_NOT_SET: {
@@ -3239,27 +3239,27 @@ public final class Messages {
       }
 
       /**
-       * <code>bool charge_data = 8;</code>
+       * <code>bool ask_charge_data = 8;</code>
        */
-      public boolean getChargeData() {
+      public boolean getAskChargeData() {
         if (downloadDataCase_ == 8) {
           return (java.lang.Boolean) downloadData_;
         }
         return false;
       }
       /**
-       * <code>bool charge_data = 8;</code>
+       * <code>bool ask_charge_data = 8;</code>
        */
-      public Builder setChargeData(boolean value) {
+      public Builder setAskChargeData(boolean value) {
         downloadDataCase_ = 8;
         downloadData_ = value;
         onChanged();
         return this;
       }
       /**
-       * <code>bool charge_data = 8;</code>
+       * <code>bool ask_charge_data = 8;</code>
        */
-      public Builder clearChargeData() {
+      public Builder clearAskChargeData() {
         if (downloadDataCase_ == 8) {
           downloadDataCase_ = 0;
           downloadData_ = null;
@@ -6062,7 +6062,7 @@ public final class Messages {
       "\n\016messages.proto\022\027se.locutus.kiacat.prot" +
       "o\"\030\n\tApkUpdate\022\013\n\003url\030\001 \001(\t\")\n\rRawIVIMes" +
       "sage\022\n\n\002id\030\001 \001(\005\022\014\n\004data\030\002 \001(\014\"\'\n\020Listen" +
-      "ForMessage\022\023\n\013message_ids\030\001 \003(\005\"\332\002\n\017Base" +
+      "ForMessage\022\023\n\013message_ids\030\001 \003(\005\"\336\002\n\017Base" +
       "CatDownload\022\023\n\013transact_id\030\001 \001(\005\022\026\n\016erro" +
       "r_response\030\002 \001(\t\022\016\n\004ping\030\003 \001(\010H\000\0228\n\napk_" +
       "update\030\004 \001(\0132\".se.locutus.kiacat.proto.A" +
@@ -6070,19 +6070,19 @@ public final class Messages {
       ".locutus.kiacat.proto.RawIVIMessageH\000\022H\n" +
       "\023listen_for_messages\030\006 \001(\0132).se.locutus." +
       "kiacat.proto.ListenForMessageH\000\022\033\n\021query" +
-      "_ivi_message\030\007 \001(\005H\000\022\025\n\013charge_data\030\010 \001(" +
-      "\010H\000B\017\n\rdownload_data\" \n\tCatHeader\022\023\n\013apk" +
-      "_version\030\001 \001(\005\"M\n\nChargeData\022\027\n\017battery_" +
-      "percent\030\001 \001(\005\022\022\n\ndc_percent\030\002 \001(\005\022\022\n\nac_" +
-      "percent\030\003 \001(\005\"\254\002\n\rBaseCatUpload\0226\n\ncat_h" +
-      "eader\030\001 \001(\0132\".se.locutus.kiacat.proto.Ca" +
-      "tHeader\022\023\n\013transact_id\030\002 \001(\005\022\026\n\016error_re" +
-      "sponse\030\003 \001(\t\022\020\n\006cat_id\030\004 \001(\tH\000\022\027\n\rping_r" +
-      "esponse\030\005 \001(\010H\000\022@\n\016query_response\030\006 \001(\0132" +
-      "&.se.locutus.kiacat.proto.RawIVIMessageH" +
-      "\000\022:\n\013charge_data\030\007 \001(\0132#.se.locutus.kiac" +
-      "at.proto.ChargeDataH\000B\r\n\013upload_typeb\006pr" +
-      "oto3"
+      "_ivi_message\030\007 \001(\005H\000\022\031\n\017ask_charge_data\030" +
+      "\010 \001(\010H\000B\017\n\rdownload_data\" \n\tCatHeader\022\023\n" +
+      "\013apk_version\030\001 \001(\005\"M\n\nChargeData\022\027\n\017batt" +
+      "ery_percent\030\001 \001(\005\022\022\n\ndc_percent\030\002 \001(\005\022\022\n" +
+      "\nac_percent\030\003 \001(\005\"\254\002\n\rBaseCatUpload\0226\n\nc" +
+      "at_header\030\001 \001(\0132\".se.locutus.kiacat.prot" +
+      "o.CatHeader\022\023\n\013transact_id\030\002 \001(\005\022\026\n\016erro" +
+      "r_response\030\003 \001(\t\022\020\n\006cat_id\030\004 \001(\tH\000\022\027\n\rpi" +
+      "ng_response\030\005 \001(\010H\000\022@\n\016query_response\030\006 " +
+      "\001(\0132&.se.locutus.kiacat.proto.RawIVIMess" +
+      "ageH\000\022:\n\013charge_data\030\007 \001(\0132#.se.locutus." +
+      "kiacat.proto.ChargeDataH\000B\r\n\013upload_type" +
+      "b\006proto3"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
@@ -6119,7 +6119,7 @@ public final class Messages {
     internal_static_se_locutus_kiacat_proto_BaseCatDownload_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_se_locutus_kiacat_proto_BaseCatDownload_descriptor,
-        new java.lang.String[] { "TransactId", "ErrorResponse", "Ping", "ApkUpdate", "RawIviMessage", "ListenForMessages", "QueryIviMessage", "ChargeData", "DownloadData", });
+        new java.lang.String[] { "TransactId", "ErrorResponse", "Ping", "ApkUpdate", "RawIviMessage", "ListenForMessages", "QueryIviMessage", "AskChargeData", "DownloadData", });
     internal_static_se_locutus_kiacat_proto_CatHeader_descriptor =
       getDescriptor().getMessageTypes().get(4);
     internal_static_se_locutus_kiacat_proto_CatHeader_fieldAccessorTable = new

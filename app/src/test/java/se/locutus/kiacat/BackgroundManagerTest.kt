@@ -152,6 +152,32 @@ class BackgroundManagerTest {
     }
 
     @Test
+    fun testQueryChargeData() {
+        connectToBackend()
+
+        val transId = 123
+
+        val expectedResponse = Messages.BaseCatUpload.newBuilder()
+            .setCatHeader(Messages.CatHeader.newBuilder().setApkVersion(apkVersion))
+            .setTransactId(transId)
+            .setChargeData(Messages.ChargeData.newBuilder()
+                .setAcPercent(66)
+                .setBatteryPercent(33)
+                .setDcPercent(81))
+            .build()
+
+        val msg = Messages.BaseCatDownload.newBuilder()
+            .setTransactId(transId)
+            .setAskChargeData(true)
+            .build()
+
+        socketThread.sendRequest(msg)
+
+        waitFor(200) { socketThread.hasResponse() }
+        assertThat(socketThread.lastResponse, `is`(expectedResponse))
+    }
+
+    @Test
     fun testQueryMessage() {
         connectToBackend()
 

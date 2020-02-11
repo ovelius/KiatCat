@@ -122,15 +122,15 @@ class MainActivity : Activity() {
 
     private fun formatText() : String {
         val manager = GreenCarManager.getInstance(this)
-        val carIF = CarInfoManager.getInstance().carIF
-        val canIF = CarInfoManager.getInstance().canif
+       // val carIF = CarInfoManager.getInstance().carIF
+      //  val canIF = CarInfoManager.getInstance().canif
         val ps = PowerStateManager.STATE.UNKNOWN// PowerStateManager.getInstance(this).powerState
         val bmsData = getChargeLimitBMSData(this)
         return "Battery: ${manager.batteryChargePersent} \n BootType:${manager.bootingType} \n " +
                 "ChargeLevelNormal: ${bmsData.normal} ChargeLevelFast:${bmsData.fast} \n" +
-                "ChargeStatus: ${manager.chargeStatus} CarIF: $carIF \n" +
+                "ChargeStatus: ${manager.chargeStatus} CarIF: nn \n" +
                 "VCUReady: ${manager.canCluPe00CfVcuRdy} \n EvReady: ${manager.canCluPe00CfVcuEvRdy} \n" +
-                "CANIF: $canIF PowerState: $ps"
+                "CANIF: nn PowerState: $ps"
     }
 
     override fun onPause() {

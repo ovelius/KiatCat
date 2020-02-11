@@ -30,7 +30,7 @@ message BaseCatDownload {
     RawIVIMessage raw_ivi_message = 5;
     ListenForMessage listen_for_messages = 6;
     int32 query_ivi_message = 7;
-    bool charge_data = 8;
+    bool ask_charge_data = 8;
   }
 }
 

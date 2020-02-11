@@ -12,6 +12,8 @@ import android.os.Looper
 import com.google.protobuf.ByteString
 import com.lge.ivi.IVIMessageFactory
 import com.lge.ivi.IVIMessageManager
+import com.lge.ivi.greencar.GreenCarManager
+import com.lge.ivi.greencar.utils.ChargeLimitUtils
 import se.locutus.kiacat.Util.Companion.downloadAndInstallPackage
 import se.locutus.kiacat.Util.Companion.formatStackTrace
 import se.locutus.kiacat.proto.Messages
@@ -247,6 +249,20 @@ class BackgroundManager : Service() {
                 sendReply(response.build())
                 return true
 
+            }
+            if (msg.askChargeData) {
+                val manager = GreenCarManager.getInstance(this@BackgroundManager)
+                val bmsData = ChargeLimitUtils.getChargeLimitBMSData(this@BackgroundManager)
+                val response =
+                    Messages.BaseCatUpload.newBuilder()
+                        .setCatHeader(createHeader())
+                        .setTransactId(msg.transactId)
+                        .setChargeData(Messages.ChargeData.newBuilder()
+                            .setDcPercent(bmsData.fast)
+                            .setBatteryPercent(manager.batteryChargePersent)
+                            .setAcPercent(bmsData.normal))
+                sendReply(response.build())
+                return true
             }
             return false
         }
