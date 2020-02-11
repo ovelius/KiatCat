@@ -1780,6 +1780,16 @@ public final class Messages {
      */
     se.locutus.kiacat.proto.Messages.ListenForMessageOrBuilder getListenForMessagesOrBuilder();
 
+    /**
+     * <code>int32 query_ivi_message = 7;</code>
+     */
+    int getQueryIviMessage();
+
+    /**
+     * <code>bool charge_data = 8;</code>
+     */
+    boolean getChargeData();
+
     public se.locutus.kiacat.proto.Messages.BaseCatDownload.DownloadDataCase getDownloadDataCase();
   }
   /**
@@ -1885,6 +1895,16 @@ public final class Messages {
               downloadDataCase_ = 6;
               break;
             }
+            case 56: {
+              downloadDataCase_ = 7;
+              downloadData_ = input.readInt32();
+              break;
+            }
+            case 64: {
+              downloadDataCase_ = 8;
+              downloadData_ = input.readBool();
+              break;
+            }
             default: {
               if (!parseUnknownFieldProto3(
                   input, unknownFields, extensionRegistry, tag)) {
@@ -1925,6 +1945,8 @@ public final class Messages {
       APK_UPDATE(4),
       RAW_IVI_MESSAGE(5),
       LISTEN_FOR_MESSAGES(6),
+      QUERY_IVI_MESSAGE(7),
+      CHARGE_DATA(8),
       DOWNLOADDATA_NOT_SET(0);
       private final int value;
       private DownloadDataCase(int value) {
@@ -1944,6 +1966,8 @@ public final class Messages {
           case 4: return APK_UPDATE;
           case 5: return RAW_IVI_MESSAGE;
           case 6: return LISTEN_FOR_MESSAGES;
+          case 7: return QUERY_IVI_MESSAGE;
+          case 8: return CHARGE_DATA;
           case 0: return DOWNLOADDATA_NOT_SET;
           default: return null;
         }
@@ -2099,6 +2123,28 @@ public final class Messages {
       return se.locutus.kiacat.proto.Messages.ListenForMessage.getDefaultInstance();
     }
 
+    public static final int QUERY_IVI_MESSAGE_FIELD_NUMBER = 7;
+    /**
+     * <code>int32 query_ivi_message = 7;</code>
+     */
+    public int getQueryIviMessage() {
+      if (downloadDataCase_ == 7) {
+        return (java.lang.Integer) downloadData_;
+      }
+      return 0;
+    }
+
+    public static final int CHARGE_DATA_FIELD_NUMBER = 8;
+    /**
+     * <code>bool charge_data = 8;</code>
+     */
+    public boolean getChargeData() {
+      if (downloadDataCase_ == 8) {
+        return (java.lang.Boolean) downloadData_;
+      }
+      return false;
+    }
+
     private byte memoizedIsInitialized = -1;
     @java.lang.Override
     public final boolean isInitialized() {
@@ -2132,6 +2178,14 @@ public final class Messages {
       if (downloadDataCase_ == 6) {
         output.writeMessage(6, (se.locutus.kiacat.proto.Messages.ListenForMessage) downloadData_);
       }
+      if (downloadDataCase_ == 7) {
+        output.writeInt32(
+            7, (int)((java.lang.Integer) downloadData_));
+      }
+      if (downloadDataCase_ == 8) {
+        output.writeBool(
+            8, (boolean)((java.lang.Boolean) downloadData_));
+      }
       unknownFields.writeTo(output);
     }
 
@@ -2164,6 +2218,16 @@ public final class Messages {
       if (downloadDataCase_ == 6) {
         size += com.google.protobuf.CodedOutputStream
           .computeMessageSize(6, (se.locutus.kiacat.proto.Messages.ListenForMessage) downloadData_);
+      }
+      if (downloadDataCase_ == 7) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(
+              7, (int)((java.lang.Integer) downloadData_));
+      }
+      if (downloadDataCase_ == 8) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBoolSize(
+              8, (boolean)((java.lang.Boolean) downloadData_));
       }
       size += unknownFields.getSerializedSize();
       memoizedSize = size;
@@ -2205,6 +2269,14 @@ public final class Messages {
           result = result && getListenForMessages()
               .equals(other.getListenForMessages());
           break;
+        case 7:
+          result = result && (getQueryIviMessage()
+              == other.getQueryIviMessage());
+          break;
+        case 8:
+          result = result && (getChargeData()
+              == other.getChargeData());
+          break;
         case 0:
         default:
       }
@@ -2240,6 +2312,15 @@ public final class Messages {
         case 6:
           hash = (37 * hash) + LISTEN_FOR_MESSAGES_FIELD_NUMBER;
           hash = (53 * hash) + getListenForMessages().hashCode();
+          break;
+        case 7:
+          hash = (37 * hash) + QUERY_IVI_MESSAGE_FIELD_NUMBER;
+          hash = (53 * hash) + getQueryIviMessage();
+          break;
+        case 8:
+          hash = (37 * hash) + CHARGE_DATA_FIELD_NUMBER;
+          hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(
+              getChargeData());
           break;
         case 0:
         default:
@@ -2439,6 +2520,12 @@ public final class Messages {
             result.downloadData_ = listenForMessagesBuilder_.build();
           }
         }
+        if (downloadDataCase_ == 7) {
+          result.downloadData_ = downloadData_;
+        }
+        if (downloadDataCase_ == 8) {
+          result.downloadData_ = downloadData_;
+        }
         result.downloadDataCase_ = downloadDataCase_;
         onBuilt();
         return result;
@@ -2510,6 +2597,14 @@ public final class Messages {
           }
           case LISTEN_FOR_MESSAGES: {
             mergeListenForMessages(other.getListenForMessages());
+            break;
+          }
+          case QUERY_IVI_MESSAGE: {
+            setQueryIviMessage(other.getQueryIviMessage());
+            break;
+          }
+          case CHARGE_DATA: {
+            setChargeData(other.getChargeData());
             break;
           }
           case DOWNLOADDATA_NOT_SET: {
@@ -3112,6 +3207,66 @@ public final class Messages {
         onChanged();;
         return listenForMessagesBuilder_;
       }
+
+      /**
+       * <code>int32 query_ivi_message = 7;</code>
+       */
+      public int getQueryIviMessage() {
+        if (downloadDataCase_ == 7) {
+          return (java.lang.Integer) downloadData_;
+        }
+        return 0;
+      }
+      /**
+       * <code>int32 query_ivi_message = 7;</code>
+       */
+      public Builder setQueryIviMessage(int value) {
+        downloadDataCase_ = 7;
+        downloadData_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>int32 query_ivi_message = 7;</code>
+       */
+      public Builder clearQueryIviMessage() {
+        if (downloadDataCase_ == 7) {
+          downloadDataCase_ = 0;
+          downloadData_ = null;
+          onChanged();
+        }
+        return this;
+      }
+
+      /**
+       * <code>bool charge_data = 8;</code>
+       */
+      public boolean getChargeData() {
+        if (downloadDataCase_ == 8) {
+          return (java.lang.Boolean) downloadData_;
+        }
+        return false;
+      }
+      /**
+       * <code>bool charge_data = 8;</code>
+       */
+      public Builder setChargeData(boolean value) {
+        downloadDataCase_ = 8;
+        downloadData_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>bool charge_data = 8;</code>
+       */
+      public Builder clearChargeData() {
+        if (downloadDataCase_ == 8) {
+          downloadDataCase_ = 0;
+          downloadData_ = null;
+          onChanged();
+        }
+        return this;
+      }
       @java.lang.Override
       public final Builder setUnknownFields(
           final com.google.protobuf.UnknownFieldSet unknownFields) {
@@ -3641,6 +3796,608 @@ public final class Messages {
 
   }
 
+  public interface ChargeDataOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:se.locutus.kiacat.proto.ChargeData)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>int32 battery_percent = 1;</code>
+     */
+    int getBatteryPercent();
+
+    /**
+     * <code>int32 dc_percent = 2;</code>
+     */
+    int getDcPercent();
+
+    /**
+     * <code>int32 ac_percent = 3;</code>
+     */
+    int getAcPercent();
+  }
+  /**
+   * Protobuf type {@code se.locutus.kiacat.proto.ChargeData}
+   */
+  public  static final class ChargeData extends
+      com.google.protobuf.GeneratedMessageV3 implements
+      // @@protoc_insertion_point(message_implements:se.locutus.kiacat.proto.ChargeData)
+      ChargeDataOrBuilder {
+  private static final long serialVersionUID = 0L;
+    // Use ChargeData.newBuilder() to construct.
+    private ChargeData(com.google.protobuf.GeneratedMessageV3.Builder<?> builder) {
+      super(builder);
+    }
+    private ChargeData() {
+      batteryPercent_ = 0;
+      dcPercent_ = 0;
+      acPercent_ = 0;
+    }
+
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+    getUnknownFields() {
+      return this.unknownFields;
+    }
+    private ChargeData(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      this();
+      if (extensionRegistry == null) {
+        throw new java.lang.NullPointerException();
+      }
+      int mutable_bitField0_ = 0;
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            case 8: {
+
+              batteryPercent_ = input.readInt32();
+              break;
+            }
+            case 16: {
+
+              dcPercent_ = input.readInt32();
+              break;
+            }
+            case 24: {
+
+              acPercent_ = input.readInt32();
+              break;
+            }
+            default: {
+              if (!parseUnknownFieldProto3(
+                  input, unknownFields, extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e).setUnfinishedMessage(this);
+      } finally {
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return se.locutus.kiacat.proto.Messages.internal_static_se_locutus_kiacat_proto_ChargeData_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return se.locutus.kiacat.proto.Messages.internal_static_se_locutus_kiacat_proto_ChargeData_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              se.locutus.kiacat.proto.Messages.ChargeData.class, se.locutus.kiacat.proto.Messages.ChargeData.Builder.class);
+    }
+
+    public static final int BATTERY_PERCENT_FIELD_NUMBER = 1;
+    private int batteryPercent_;
+    /**
+     * <code>int32 battery_percent = 1;</code>
+     */
+    public int getBatteryPercent() {
+      return batteryPercent_;
+    }
+
+    public static final int DC_PERCENT_FIELD_NUMBER = 2;
+    private int dcPercent_;
+    /**
+     * <code>int32 dc_percent = 2;</code>
+     */
+    public int getDcPercent() {
+      return dcPercent_;
+    }
+
+    public static final int AC_PERCENT_FIELD_NUMBER = 3;
+    private int acPercent_;
+    /**
+     * <code>int32 ac_percent = 3;</code>
+     */
+    public int getAcPercent() {
+      return acPercent_;
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      if (batteryPercent_ != 0) {
+        output.writeInt32(1, batteryPercent_);
+      }
+      if (dcPercent_ != 0) {
+        output.writeInt32(2, dcPercent_);
+      }
+      if (acPercent_ != 0) {
+        output.writeInt32(3, acPercent_);
+      }
+      unknownFields.writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (batteryPercent_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(1, batteryPercent_);
+      }
+      if (dcPercent_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(2, dcPercent_);
+      }
+      if (acPercent_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(3, acPercent_);
+      }
+      size += unknownFields.getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof se.locutus.kiacat.proto.Messages.ChargeData)) {
+        return super.equals(obj);
+      }
+      se.locutus.kiacat.proto.Messages.ChargeData other = (se.locutus.kiacat.proto.Messages.ChargeData) obj;
+
+      boolean result = true;
+      result = result && (getBatteryPercent()
+          == other.getBatteryPercent());
+      result = result && (getDcPercent()
+          == other.getDcPercent());
+      result = result && (getAcPercent()
+          == other.getAcPercent());
+      result = result && unknownFields.equals(other.unknownFields);
+      return result;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      hash = (37 * hash) + BATTERY_PERCENT_FIELD_NUMBER;
+      hash = (53 * hash) + getBatteryPercent();
+      hash = (37 * hash) + DC_PERCENT_FIELD_NUMBER;
+      hash = (53 * hash) + getDcPercent();
+      hash = (37 * hash) + AC_PERCENT_FIELD_NUMBER;
+      hash = (53 * hash) + getAcPercent();
+      hash = (29 * hash) + unknownFields.hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static se.locutus.kiacat.proto.Messages.ChargeData parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static se.locutus.kiacat.proto.Messages.ChargeData parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static se.locutus.kiacat.proto.Messages.ChargeData parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static se.locutus.kiacat.proto.Messages.ChargeData parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static se.locutus.kiacat.proto.Messages.ChargeData parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static se.locutus.kiacat.proto.Messages.ChargeData parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static se.locutus.kiacat.proto.Messages.ChargeData parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input);
+    }
+    public static se.locutus.kiacat.proto.Messages.ChargeData parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static se.locutus.kiacat.proto.Messages.ChargeData parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+    public static se.locutus.kiacat.proto.Messages.ChargeData parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static se.locutus.kiacat.proto.Messages.ChargeData parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input);
+    }
+    public static se.locutus.kiacat.proto.Messages.ChargeData parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(se.locutus.kiacat.proto.Messages.ChargeData prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code se.locutus.kiacat.proto.ChargeData}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessageV3.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:se.locutus.kiacat.proto.ChargeData)
+        se.locutus.kiacat.proto.Messages.ChargeDataOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return se.locutus.kiacat.proto.Messages.internal_static_se_locutus_kiacat_proto_ChargeData_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return se.locutus.kiacat.proto.Messages.internal_static_se_locutus_kiacat_proto_ChargeData_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                se.locutus.kiacat.proto.Messages.ChargeData.class, se.locutus.kiacat.proto.Messages.ChargeData.Builder.class);
+      }
+
+      // Construct using se.locutus.kiacat.proto.Messages.ChargeData.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessageV3
+                .alwaysUseFieldBuilders) {
+        }
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        batteryPercent_ = 0;
+
+        dcPercent_ = 0;
+
+        acPercent_ = 0;
+
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return se.locutus.kiacat.proto.Messages.internal_static_se_locutus_kiacat_proto_ChargeData_descriptor;
+      }
+
+      @java.lang.Override
+      public se.locutus.kiacat.proto.Messages.ChargeData getDefaultInstanceForType() {
+        return se.locutus.kiacat.proto.Messages.ChargeData.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public se.locutus.kiacat.proto.Messages.ChargeData build() {
+        se.locutus.kiacat.proto.Messages.ChargeData result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public se.locutus.kiacat.proto.Messages.ChargeData buildPartial() {
+        se.locutus.kiacat.proto.Messages.ChargeData result = new se.locutus.kiacat.proto.Messages.ChargeData(this);
+        result.batteryPercent_ = batteryPercent_;
+        result.dcPercent_ = dcPercent_;
+        result.acPercent_ = acPercent_;
+        onBuilt();
+        return result;
+      }
+
+      @java.lang.Override
+      public Builder clone() {
+        return (Builder) super.clone();
+      }
+      @java.lang.Override
+      public Builder setField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          java.lang.Object value) {
+        return (Builder) super.setField(field, value);
+      }
+      @java.lang.Override
+      public Builder clearField(
+          com.google.protobuf.Descriptors.FieldDescriptor field) {
+        return (Builder) super.clearField(field);
+      }
+      @java.lang.Override
+      public Builder clearOneof(
+          com.google.protobuf.Descriptors.OneofDescriptor oneof) {
+        return (Builder) super.clearOneof(oneof);
+      }
+      @java.lang.Override
+      public Builder setRepeatedField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          int index, java.lang.Object value) {
+        return (Builder) super.setRepeatedField(field, index, value);
+      }
+      @java.lang.Override
+      public Builder addRepeatedField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          java.lang.Object value) {
+        return (Builder) super.addRepeatedField(field, value);
+      }
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof se.locutus.kiacat.proto.Messages.ChargeData) {
+          return mergeFrom((se.locutus.kiacat.proto.Messages.ChargeData)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(se.locutus.kiacat.proto.Messages.ChargeData other) {
+        if (other == se.locutus.kiacat.proto.Messages.ChargeData.getDefaultInstance()) return this;
+        if (other.getBatteryPercent() != 0) {
+          setBatteryPercent(other.getBatteryPercent());
+        }
+        if (other.getDcPercent() != 0) {
+          setDcPercent(other.getDcPercent());
+        }
+        if (other.getAcPercent() != 0) {
+          setAcPercent(other.getAcPercent());
+        }
+        this.mergeUnknownFields(other.unknownFields);
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        se.locutus.kiacat.proto.Messages.ChargeData parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (se.locutus.kiacat.proto.Messages.ChargeData) e.getUnfinishedMessage();
+          throw e.unwrapIOException();
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
+        return this;
+      }
+
+      private int batteryPercent_ ;
+      /**
+       * <code>int32 battery_percent = 1;</code>
+       */
+      public int getBatteryPercent() {
+        return batteryPercent_;
+      }
+      /**
+       * <code>int32 battery_percent = 1;</code>
+       */
+      public Builder setBatteryPercent(int value) {
+        
+        batteryPercent_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>int32 battery_percent = 1;</code>
+       */
+      public Builder clearBatteryPercent() {
+        
+        batteryPercent_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private int dcPercent_ ;
+      /**
+       * <code>int32 dc_percent = 2;</code>
+       */
+      public int getDcPercent() {
+        return dcPercent_;
+      }
+      /**
+       * <code>int32 dc_percent = 2;</code>
+       */
+      public Builder setDcPercent(int value) {
+        
+        dcPercent_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>int32 dc_percent = 2;</code>
+       */
+      public Builder clearDcPercent() {
+        
+        dcPercent_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private int acPercent_ ;
+      /**
+       * <code>int32 ac_percent = 3;</code>
+       */
+      public int getAcPercent() {
+        return acPercent_;
+      }
+      /**
+       * <code>int32 ac_percent = 3;</code>
+       */
+      public Builder setAcPercent(int value) {
+        
+        acPercent_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>int32 ac_percent = 3;</code>
+       */
+      public Builder clearAcPercent() {
+        
+        acPercent_ = 0;
+        onChanged();
+        return this;
+      }
+      @java.lang.Override
+      public final Builder setUnknownFields(
+          final com.google.protobuf.UnknownFieldSet unknownFields) {
+        return super.setUnknownFieldsProto3(unknownFields);
+      }
+
+      @java.lang.Override
+      public final Builder mergeUnknownFields(
+          final com.google.protobuf.UnknownFieldSet unknownFields) {
+        return super.mergeUnknownFields(unknownFields);
+      }
+
+
+      // @@protoc_insertion_point(builder_scope:se.locutus.kiacat.proto.ChargeData)
+    }
+
+    // @@protoc_insertion_point(class_scope:se.locutus.kiacat.proto.ChargeData)
+    private static final se.locutus.kiacat.proto.Messages.ChargeData DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new se.locutus.kiacat.proto.Messages.ChargeData();
+    }
+
+    public static se.locutus.kiacat.proto.Messages.ChargeData getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<ChargeData>
+        PARSER = new com.google.protobuf.AbstractParser<ChargeData>() {
+      @java.lang.Override
+      public ChargeData parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        return new ChargeData(input, extensionRegistry);
+      }
+    };
+
+    public static com.google.protobuf.Parser<ChargeData> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<ChargeData> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public se.locutus.kiacat.proto.Messages.ChargeData getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
   public interface BaseCatUploadOrBuilder extends
       // @@protoc_insertion_point(interface_extends:se.locutus.kiacat.proto.BaseCatUpload)
       com.google.protobuf.MessageOrBuilder {
@@ -3699,6 +4456,32 @@ public final class Messages {
      * <code>bool ping_response = 5;</code>
      */
     boolean getPingResponse();
+
+    /**
+     * <code>.se.locutus.kiacat.proto.RawIVIMessage query_response = 6;</code>
+     */
+    boolean hasQueryResponse();
+    /**
+     * <code>.se.locutus.kiacat.proto.RawIVIMessage query_response = 6;</code>
+     */
+    se.locutus.kiacat.proto.Messages.RawIVIMessage getQueryResponse();
+    /**
+     * <code>.se.locutus.kiacat.proto.RawIVIMessage query_response = 6;</code>
+     */
+    se.locutus.kiacat.proto.Messages.RawIVIMessageOrBuilder getQueryResponseOrBuilder();
+
+    /**
+     * <code>.se.locutus.kiacat.proto.ChargeData charge_data = 7;</code>
+     */
+    boolean hasChargeData();
+    /**
+     * <code>.se.locutus.kiacat.proto.ChargeData charge_data = 7;</code>
+     */
+    se.locutus.kiacat.proto.Messages.ChargeData getChargeData();
+    /**
+     * <code>.se.locutus.kiacat.proto.ChargeData charge_data = 7;</code>
+     */
+    se.locutus.kiacat.proto.Messages.ChargeDataOrBuilder getChargeDataOrBuilder();
 
     public se.locutus.kiacat.proto.Messages.BaseCatUpload.UploadTypeCase getUploadTypeCase();
   }
@@ -3782,6 +4565,34 @@ public final class Messages {
               uploadType_ = input.readBool();
               break;
             }
+            case 50: {
+              se.locutus.kiacat.proto.Messages.RawIVIMessage.Builder subBuilder = null;
+              if (uploadTypeCase_ == 6) {
+                subBuilder = ((se.locutus.kiacat.proto.Messages.RawIVIMessage) uploadType_).toBuilder();
+              }
+              uploadType_ =
+                  input.readMessage(se.locutus.kiacat.proto.Messages.RawIVIMessage.parser(), extensionRegistry);
+              if (subBuilder != null) {
+                subBuilder.mergeFrom((se.locutus.kiacat.proto.Messages.RawIVIMessage) uploadType_);
+                uploadType_ = subBuilder.buildPartial();
+              }
+              uploadTypeCase_ = 6;
+              break;
+            }
+            case 58: {
+              se.locutus.kiacat.proto.Messages.ChargeData.Builder subBuilder = null;
+              if (uploadTypeCase_ == 7) {
+                subBuilder = ((se.locutus.kiacat.proto.Messages.ChargeData) uploadType_).toBuilder();
+              }
+              uploadType_ =
+                  input.readMessage(se.locutus.kiacat.proto.Messages.ChargeData.parser(), extensionRegistry);
+              if (subBuilder != null) {
+                subBuilder.mergeFrom((se.locutus.kiacat.proto.Messages.ChargeData) uploadType_);
+                uploadType_ = subBuilder.buildPartial();
+              }
+              uploadTypeCase_ = 7;
+              break;
+            }
             default: {
               if (!parseUnknownFieldProto3(
                   input, unknownFields, extensionRegistry, tag)) {
@@ -3820,6 +4631,8 @@ public final class Messages {
         implements com.google.protobuf.Internal.EnumLite {
       CAT_ID(4),
       PING_RESPONSE(5),
+      QUERY_RESPONSE(6),
+      CHARGE_DATA(7),
       UPLOADTYPE_NOT_SET(0);
       private final int value;
       private UploadTypeCase(int value) {
@@ -3837,6 +4650,8 @@ public final class Messages {
         switch (value) {
           case 4: return CAT_ID;
           case 5: return PING_RESPONSE;
+          case 6: return QUERY_RESPONSE;
+          case 7: return CHARGE_DATA;
           case 0: return UPLOADTYPE_NOT_SET;
           default: return null;
         }
@@ -3982,6 +4797,58 @@ public final class Messages {
       return false;
     }
 
+    public static final int QUERY_RESPONSE_FIELD_NUMBER = 6;
+    /**
+     * <code>.se.locutus.kiacat.proto.RawIVIMessage query_response = 6;</code>
+     */
+    public boolean hasQueryResponse() {
+      return uploadTypeCase_ == 6;
+    }
+    /**
+     * <code>.se.locutus.kiacat.proto.RawIVIMessage query_response = 6;</code>
+     */
+    public se.locutus.kiacat.proto.Messages.RawIVIMessage getQueryResponse() {
+      if (uploadTypeCase_ == 6) {
+         return (se.locutus.kiacat.proto.Messages.RawIVIMessage) uploadType_;
+      }
+      return se.locutus.kiacat.proto.Messages.RawIVIMessage.getDefaultInstance();
+    }
+    /**
+     * <code>.se.locutus.kiacat.proto.RawIVIMessage query_response = 6;</code>
+     */
+    public se.locutus.kiacat.proto.Messages.RawIVIMessageOrBuilder getQueryResponseOrBuilder() {
+      if (uploadTypeCase_ == 6) {
+         return (se.locutus.kiacat.proto.Messages.RawIVIMessage) uploadType_;
+      }
+      return se.locutus.kiacat.proto.Messages.RawIVIMessage.getDefaultInstance();
+    }
+
+    public static final int CHARGE_DATA_FIELD_NUMBER = 7;
+    /**
+     * <code>.se.locutus.kiacat.proto.ChargeData charge_data = 7;</code>
+     */
+    public boolean hasChargeData() {
+      return uploadTypeCase_ == 7;
+    }
+    /**
+     * <code>.se.locutus.kiacat.proto.ChargeData charge_data = 7;</code>
+     */
+    public se.locutus.kiacat.proto.Messages.ChargeData getChargeData() {
+      if (uploadTypeCase_ == 7) {
+         return (se.locutus.kiacat.proto.Messages.ChargeData) uploadType_;
+      }
+      return se.locutus.kiacat.proto.Messages.ChargeData.getDefaultInstance();
+    }
+    /**
+     * <code>.se.locutus.kiacat.proto.ChargeData charge_data = 7;</code>
+     */
+    public se.locutus.kiacat.proto.Messages.ChargeDataOrBuilder getChargeDataOrBuilder() {
+      if (uploadTypeCase_ == 7) {
+         return (se.locutus.kiacat.proto.Messages.ChargeData) uploadType_;
+      }
+      return se.locutus.kiacat.proto.Messages.ChargeData.getDefaultInstance();
+    }
+
     private byte memoizedIsInitialized = -1;
     @java.lang.Override
     public final boolean isInitialized() {
@@ -4012,6 +4879,12 @@ public final class Messages {
         output.writeBool(
             5, (boolean)((java.lang.Boolean) uploadType_));
       }
+      if (uploadTypeCase_ == 6) {
+        output.writeMessage(6, (se.locutus.kiacat.proto.Messages.RawIVIMessage) uploadType_);
+      }
+      if (uploadTypeCase_ == 7) {
+        output.writeMessage(7, (se.locutus.kiacat.proto.Messages.ChargeData) uploadType_);
+      }
       unknownFields.writeTo(output);
     }
 
@@ -4039,6 +4912,14 @@ public final class Messages {
         size += com.google.protobuf.CodedOutputStream
           .computeBoolSize(
               5, (boolean)((java.lang.Boolean) uploadType_));
+      }
+      if (uploadTypeCase_ == 6) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(6, (se.locutus.kiacat.proto.Messages.RawIVIMessage) uploadType_);
+      }
+      if (uploadTypeCase_ == 7) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(7, (se.locutus.kiacat.proto.Messages.ChargeData) uploadType_);
       }
       size += unknownFields.getSerializedSize();
       memoizedSize = size;
@@ -4077,6 +4958,14 @@ public final class Messages {
           result = result && (getPingResponse()
               == other.getPingResponse());
           break;
+        case 6:
+          result = result && getQueryResponse()
+              .equals(other.getQueryResponse());
+          break;
+        case 7:
+          result = result && getChargeData()
+              .equals(other.getChargeData());
+          break;
         case 0:
         default:
       }
@@ -4108,6 +4997,14 @@ public final class Messages {
           hash = (37 * hash) + PING_RESPONSE_FIELD_NUMBER;
           hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(
               getPingResponse());
+          break;
+        case 6:
+          hash = (37 * hash) + QUERY_RESPONSE_FIELD_NUMBER;
+          hash = (53 * hash) + getQueryResponse().hashCode();
+          break;
+        case 7:
+          hash = (37 * hash) + CHARGE_DATA_FIELD_NUMBER;
+          hash = (53 * hash) + getChargeData().hashCode();
           break;
         case 0:
         default:
@@ -4300,6 +5197,20 @@ public final class Messages {
         if (uploadTypeCase_ == 5) {
           result.uploadType_ = uploadType_;
         }
+        if (uploadTypeCase_ == 6) {
+          if (queryResponseBuilder_ == null) {
+            result.uploadType_ = uploadType_;
+          } else {
+            result.uploadType_ = queryResponseBuilder_.build();
+          }
+        }
+        if (uploadTypeCase_ == 7) {
+          if (chargeDataBuilder_ == null) {
+            result.uploadType_ = uploadType_;
+          } else {
+            result.uploadType_ = chargeDataBuilder_.build();
+          }
+        }
         result.uploadTypeCase_ = uploadTypeCase_;
         onBuilt();
         return result;
@@ -4368,6 +5279,14 @@ public final class Messages {
           }
           case PING_RESPONSE: {
             setPingResponse(other.getPingResponse());
+            break;
+          }
+          case QUERY_RESPONSE: {
+            mergeQueryResponse(other.getQueryResponse());
+            break;
+          }
+          case CHARGE_DATA: {
+            mergeChargeData(other.getChargeData());
             break;
           }
           case UPLOADTYPE_NOT_SET: {
@@ -4771,6 +5690,278 @@ public final class Messages {
         }
         return this;
       }
+
+      private com.google.protobuf.SingleFieldBuilderV3<
+          se.locutus.kiacat.proto.Messages.RawIVIMessage, se.locutus.kiacat.proto.Messages.RawIVIMessage.Builder, se.locutus.kiacat.proto.Messages.RawIVIMessageOrBuilder> queryResponseBuilder_;
+      /**
+       * <code>.se.locutus.kiacat.proto.RawIVIMessage query_response = 6;</code>
+       */
+      public boolean hasQueryResponse() {
+        return uploadTypeCase_ == 6;
+      }
+      /**
+       * <code>.se.locutus.kiacat.proto.RawIVIMessage query_response = 6;</code>
+       */
+      public se.locutus.kiacat.proto.Messages.RawIVIMessage getQueryResponse() {
+        if (queryResponseBuilder_ == null) {
+          if (uploadTypeCase_ == 6) {
+            return (se.locutus.kiacat.proto.Messages.RawIVIMessage) uploadType_;
+          }
+          return se.locutus.kiacat.proto.Messages.RawIVIMessage.getDefaultInstance();
+        } else {
+          if (uploadTypeCase_ == 6) {
+            return queryResponseBuilder_.getMessage();
+          }
+          return se.locutus.kiacat.proto.Messages.RawIVIMessage.getDefaultInstance();
+        }
+      }
+      /**
+       * <code>.se.locutus.kiacat.proto.RawIVIMessage query_response = 6;</code>
+       */
+      public Builder setQueryResponse(se.locutus.kiacat.proto.Messages.RawIVIMessage value) {
+        if (queryResponseBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          uploadType_ = value;
+          onChanged();
+        } else {
+          queryResponseBuilder_.setMessage(value);
+        }
+        uploadTypeCase_ = 6;
+        return this;
+      }
+      /**
+       * <code>.se.locutus.kiacat.proto.RawIVIMessage query_response = 6;</code>
+       */
+      public Builder setQueryResponse(
+          se.locutus.kiacat.proto.Messages.RawIVIMessage.Builder builderForValue) {
+        if (queryResponseBuilder_ == null) {
+          uploadType_ = builderForValue.build();
+          onChanged();
+        } else {
+          queryResponseBuilder_.setMessage(builderForValue.build());
+        }
+        uploadTypeCase_ = 6;
+        return this;
+      }
+      /**
+       * <code>.se.locutus.kiacat.proto.RawIVIMessage query_response = 6;</code>
+       */
+      public Builder mergeQueryResponse(se.locutus.kiacat.proto.Messages.RawIVIMessage value) {
+        if (queryResponseBuilder_ == null) {
+          if (uploadTypeCase_ == 6 &&
+              uploadType_ != se.locutus.kiacat.proto.Messages.RawIVIMessage.getDefaultInstance()) {
+            uploadType_ = se.locutus.kiacat.proto.Messages.RawIVIMessage.newBuilder((se.locutus.kiacat.proto.Messages.RawIVIMessage) uploadType_)
+                .mergeFrom(value).buildPartial();
+          } else {
+            uploadType_ = value;
+          }
+          onChanged();
+        } else {
+          if (uploadTypeCase_ == 6) {
+            queryResponseBuilder_.mergeFrom(value);
+          }
+          queryResponseBuilder_.setMessage(value);
+        }
+        uploadTypeCase_ = 6;
+        return this;
+      }
+      /**
+       * <code>.se.locutus.kiacat.proto.RawIVIMessage query_response = 6;</code>
+       */
+      public Builder clearQueryResponse() {
+        if (queryResponseBuilder_ == null) {
+          if (uploadTypeCase_ == 6) {
+            uploadTypeCase_ = 0;
+            uploadType_ = null;
+            onChanged();
+          }
+        } else {
+          if (uploadTypeCase_ == 6) {
+            uploadTypeCase_ = 0;
+            uploadType_ = null;
+          }
+          queryResponseBuilder_.clear();
+        }
+        return this;
+      }
+      /**
+       * <code>.se.locutus.kiacat.proto.RawIVIMessage query_response = 6;</code>
+       */
+      public se.locutus.kiacat.proto.Messages.RawIVIMessage.Builder getQueryResponseBuilder() {
+        return getQueryResponseFieldBuilder().getBuilder();
+      }
+      /**
+       * <code>.se.locutus.kiacat.proto.RawIVIMessage query_response = 6;</code>
+       */
+      public se.locutus.kiacat.proto.Messages.RawIVIMessageOrBuilder getQueryResponseOrBuilder() {
+        if ((uploadTypeCase_ == 6) && (queryResponseBuilder_ != null)) {
+          return queryResponseBuilder_.getMessageOrBuilder();
+        } else {
+          if (uploadTypeCase_ == 6) {
+            return (se.locutus.kiacat.proto.Messages.RawIVIMessage) uploadType_;
+          }
+          return se.locutus.kiacat.proto.Messages.RawIVIMessage.getDefaultInstance();
+        }
+      }
+      /**
+       * <code>.se.locutus.kiacat.proto.RawIVIMessage query_response = 6;</code>
+       */
+      private com.google.protobuf.SingleFieldBuilderV3<
+          se.locutus.kiacat.proto.Messages.RawIVIMessage, se.locutus.kiacat.proto.Messages.RawIVIMessage.Builder, se.locutus.kiacat.proto.Messages.RawIVIMessageOrBuilder> 
+          getQueryResponseFieldBuilder() {
+        if (queryResponseBuilder_ == null) {
+          if (!(uploadTypeCase_ == 6)) {
+            uploadType_ = se.locutus.kiacat.proto.Messages.RawIVIMessage.getDefaultInstance();
+          }
+          queryResponseBuilder_ = new com.google.protobuf.SingleFieldBuilderV3<
+              se.locutus.kiacat.proto.Messages.RawIVIMessage, se.locutus.kiacat.proto.Messages.RawIVIMessage.Builder, se.locutus.kiacat.proto.Messages.RawIVIMessageOrBuilder>(
+                  (se.locutus.kiacat.proto.Messages.RawIVIMessage) uploadType_,
+                  getParentForChildren(),
+                  isClean());
+          uploadType_ = null;
+        }
+        uploadTypeCase_ = 6;
+        onChanged();;
+        return queryResponseBuilder_;
+      }
+
+      private com.google.protobuf.SingleFieldBuilderV3<
+          se.locutus.kiacat.proto.Messages.ChargeData, se.locutus.kiacat.proto.Messages.ChargeData.Builder, se.locutus.kiacat.proto.Messages.ChargeDataOrBuilder> chargeDataBuilder_;
+      /**
+       * <code>.se.locutus.kiacat.proto.ChargeData charge_data = 7;</code>
+       */
+      public boolean hasChargeData() {
+        return uploadTypeCase_ == 7;
+      }
+      /**
+       * <code>.se.locutus.kiacat.proto.ChargeData charge_data = 7;</code>
+       */
+      public se.locutus.kiacat.proto.Messages.ChargeData getChargeData() {
+        if (chargeDataBuilder_ == null) {
+          if (uploadTypeCase_ == 7) {
+            return (se.locutus.kiacat.proto.Messages.ChargeData) uploadType_;
+          }
+          return se.locutus.kiacat.proto.Messages.ChargeData.getDefaultInstance();
+        } else {
+          if (uploadTypeCase_ == 7) {
+            return chargeDataBuilder_.getMessage();
+          }
+          return se.locutus.kiacat.proto.Messages.ChargeData.getDefaultInstance();
+        }
+      }
+      /**
+       * <code>.se.locutus.kiacat.proto.ChargeData charge_data = 7;</code>
+       */
+      public Builder setChargeData(se.locutus.kiacat.proto.Messages.ChargeData value) {
+        if (chargeDataBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          uploadType_ = value;
+          onChanged();
+        } else {
+          chargeDataBuilder_.setMessage(value);
+        }
+        uploadTypeCase_ = 7;
+        return this;
+      }
+      /**
+       * <code>.se.locutus.kiacat.proto.ChargeData charge_data = 7;</code>
+       */
+      public Builder setChargeData(
+          se.locutus.kiacat.proto.Messages.ChargeData.Builder builderForValue) {
+        if (chargeDataBuilder_ == null) {
+          uploadType_ = builderForValue.build();
+          onChanged();
+        } else {
+          chargeDataBuilder_.setMessage(builderForValue.build());
+        }
+        uploadTypeCase_ = 7;
+        return this;
+      }
+      /**
+       * <code>.se.locutus.kiacat.proto.ChargeData charge_data = 7;</code>
+       */
+      public Builder mergeChargeData(se.locutus.kiacat.proto.Messages.ChargeData value) {
+        if (chargeDataBuilder_ == null) {
+          if (uploadTypeCase_ == 7 &&
+              uploadType_ != se.locutus.kiacat.proto.Messages.ChargeData.getDefaultInstance()) {
+            uploadType_ = se.locutus.kiacat.proto.Messages.ChargeData.newBuilder((se.locutus.kiacat.proto.Messages.ChargeData) uploadType_)
+                .mergeFrom(value).buildPartial();
+          } else {
+            uploadType_ = value;
+          }
+          onChanged();
+        } else {
+          if (uploadTypeCase_ == 7) {
+            chargeDataBuilder_.mergeFrom(value);
+          }
+          chargeDataBuilder_.setMessage(value);
+        }
+        uploadTypeCase_ = 7;
+        return this;
+      }
+      /**
+       * <code>.se.locutus.kiacat.proto.ChargeData charge_data = 7;</code>
+       */
+      public Builder clearChargeData() {
+        if (chargeDataBuilder_ == null) {
+          if (uploadTypeCase_ == 7) {
+            uploadTypeCase_ = 0;
+            uploadType_ = null;
+            onChanged();
+          }
+        } else {
+          if (uploadTypeCase_ == 7) {
+            uploadTypeCase_ = 0;
+            uploadType_ = null;
+          }
+          chargeDataBuilder_.clear();
+        }
+        return this;
+      }
+      /**
+       * <code>.se.locutus.kiacat.proto.ChargeData charge_data = 7;</code>
+       */
+      public se.locutus.kiacat.proto.Messages.ChargeData.Builder getChargeDataBuilder() {
+        return getChargeDataFieldBuilder().getBuilder();
+      }
+      /**
+       * <code>.se.locutus.kiacat.proto.ChargeData charge_data = 7;</code>
+       */
+      public se.locutus.kiacat.proto.Messages.ChargeDataOrBuilder getChargeDataOrBuilder() {
+        if ((uploadTypeCase_ == 7) && (chargeDataBuilder_ != null)) {
+          return chargeDataBuilder_.getMessageOrBuilder();
+        } else {
+          if (uploadTypeCase_ == 7) {
+            return (se.locutus.kiacat.proto.Messages.ChargeData) uploadType_;
+          }
+          return se.locutus.kiacat.proto.Messages.ChargeData.getDefaultInstance();
+        }
+      }
+      /**
+       * <code>.se.locutus.kiacat.proto.ChargeData charge_data = 7;</code>
+       */
+      private com.google.protobuf.SingleFieldBuilderV3<
+          se.locutus.kiacat.proto.Messages.ChargeData, se.locutus.kiacat.proto.Messages.ChargeData.Builder, se.locutus.kiacat.proto.Messages.ChargeDataOrBuilder> 
+          getChargeDataFieldBuilder() {
+        if (chargeDataBuilder_ == null) {
+          if (!(uploadTypeCase_ == 7)) {
+            uploadType_ = se.locutus.kiacat.proto.Messages.ChargeData.getDefaultInstance();
+          }
+          chargeDataBuilder_ = new com.google.protobuf.SingleFieldBuilderV3<
+              se.locutus.kiacat.proto.Messages.ChargeData, se.locutus.kiacat.proto.Messages.ChargeData.Builder, se.locutus.kiacat.proto.Messages.ChargeDataOrBuilder>(
+                  (se.locutus.kiacat.proto.Messages.ChargeData) uploadType_,
+                  getParentForChildren(),
+                  isClean());
+          uploadType_ = null;
+        }
+        uploadTypeCase_ = 7;
+        onChanged();;
+        return chargeDataBuilder_;
+      }
       @java.lang.Override
       public final Builder setUnknownFields(
           final com.google.protobuf.UnknownFieldSet unknownFields) {
@@ -4850,6 +6041,11 @@ public final class Messages {
     com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
       internal_static_se_locutus_kiacat_proto_CatHeader_fieldAccessorTable;
   private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_se_locutus_kiacat_proto_ChargeData_descriptor;
+  private static final 
+    com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+      internal_static_se_locutus_kiacat_proto_ChargeData_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
     internal_static_se_locutus_kiacat_proto_BaseCatUpload_descriptor;
   private static final 
     com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
@@ -4866,20 +6062,27 @@ public final class Messages {
       "\n\016messages.proto\022\027se.locutus.kiacat.prot" +
       "o\"\030\n\tApkUpdate\022\013\n\003url\030\001 \001(\t\")\n\rRawIVIMes" +
       "sage\022\n\n\002id\030\001 \001(\005\022\014\n\004data\030\002 \001(\014\"\'\n\020Listen" +
-      "ForMessage\022\023\n\013message_ids\030\001 \003(\005\"\246\002\n\017Base" +
+      "ForMessage\022\023\n\013message_ids\030\001 \003(\005\"\332\002\n\017Base" +
       "CatDownload\022\023\n\013transact_id\030\001 \001(\005\022\026\n\016erro" +
       "r_response\030\002 \001(\t\022\016\n\004ping\030\003 \001(\010H\000\0228\n\napk_" +
       "update\030\004 \001(\0132\".se.locutus.kiacat.proto.A" +
       "pkUpdateH\000\022A\n\017raw_ivi_message\030\005 \001(\0132&.se" +
       ".locutus.kiacat.proto.RawIVIMessageH\000\022H\n" +
       "\023listen_for_messages\030\006 \001(\0132).se.locutus." +
-      "kiacat.proto.ListenForMessageH\000B\017\n\rdownl" +
-      "oad_data\" \n\tCatHeader\022\023\n\013apk_version\030\001 \001" +
-      "(\005\"\256\001\n\rBaseCatUpload\0226\n\ncat_header\030\001 \001(\013" +
-      "2\".se.locutus.kiacat.proto.CatHeader\022\023\n\013" +
-      "transact_id\030\002 \001(\005\022\026\n\016error_response\030\003 \001(" +
-      "\t\022\020\n\006cat_id\030\004 \001(\tH\000\022\027\n\rping_response\030\005 \001" +
-      "(\010H\000B\r\n\013upload_typeb\006proto3"
+      "kiacat.proto.ListenForMessageH\000\022\033\n\021query" +
+      "_ivi_message\030\007 \001(\005H\000\022\025\n\013charge_data\030\010 \001(" +
+      "\010H\000B\017\n\rdownload_data\" \n\tCatHeader\022\023\n\013apk" +
+      "_version\030\001 \001(\005\"M\n\nChargeData\022\027\n\017battery_" +
+      "percent\030\001 \001(\005\022\022\n\ndc_percent\030\002 \001(\005\022\022\n\nac_" +
+      "percent\030\003 \001(\005\"\254\002\n\rBaseCatUpload\0226\n\ncat_h" +
+      "eader\030\001 \001(\0132\".se.locutus.kiacat.proto.Ca" +
+      "tHeader\022\023\n\013transact_id\030\002 \001(\005\022\026\n\016error_re" +
+      "sponse\030\003 \001(\t\022\020\n\006cat_id\030\004 \001(\tH\000\022\027\n\rping_r" +
+      "esponse\030\005 \001(\010H\000\022@\n\016query_response\030\006 \001(\0132" +
+      "&.se.locutus.kiacat.proto.RawIVIMessageH" +
+      "\000\022:\n\013charge_data\030\007 \001(\0132#.se.locutus.kiac" +
+      "at.proto.ChargeDataH\000B\r\n\013upload_typeb\006pr" +
+      "oto3"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
@@ -4916,19 +6119,25 @@ public final class Messages {
     internal_static_se_locutus_kiacat_proto_BaseCatDownload_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_se_locutus_kiacat_proto_BaseCatDownload_descriptor,
-        new java.lang.String[] { "TransactId", "ErrorResponse", "Ping", "ApkUpdate", "RawIviMessage", "ListenForMessages", "DownloadData", });
+        new java.lang.String[] { "TransactId", "ErrorResponse", "Ping", "ApkUpdate", "RawIviMessage", "ListenForMessages", "QueryIviMessage", "ChargeData", "DownloadData", });
     internal_static_se_locutus_kiacat_proto_CatHeader_descriptor =
       getDescriptor().getMessageTypes().get(4);
     internal_static_se_locutus_kiacat_proto_CatHeader_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_se_locutus_kiacat_proto_CatHeader_descriptor,
         new java.lang.String[] { "ApkVersion", });
-    internal_static_se_locutus_kiacat_proto_BaseCatUpload_descriptor =
+    internal_static_se_locutus_kiacat_proto_ChargeData_descriptor =
       getDescriptor().getMessageTypes().get(5);
+    internal_static_se_locutus_kiacat_proto_ChargeData_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
+        internal_static_se_locutus_kiacat_proto_ChargeData_descriptor,
+        new java.lang.String[] { "BatteryPercent", "DcPercent", "AcPercent", });
+    internal_static_se_locutus_kiacat_proto_BaseCatUpload_descriptor =
+      getDescriptor().getMessageTypes().get(6);
     internal_static_se_locutus_kiacat_proto_BaseCatUpload_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_se_locutus_kiacat_proto_BaseCatUpload_descriptor,
-        new java.lang.String[] { "CatHeader", "TransactId", "ErrorResponse", "CatId", "PingResponse", "UploadType", });
+        new java.lang.String[] { "CatHeader", "TransactId", "ErrorResponse", "CatId", "PingResponse", "QueryResponse", "ChargeData", "UploadType", });
   }
 
   // @@protoc_insertion_point(outer_class_scope)

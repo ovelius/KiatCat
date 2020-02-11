@@ -29,11 +29,19 @@ message BaseCatDownload {
     ApkUpdate apk_update = 4;
     RawIVIMessage raw_ivi_message = 5;
     ListenForMessage listen_for_messages = 6;
+    int32 query_ivi_message = 7;
+    bool charge_data = 8;
   }
 }
 
 message CatHeader {
   int32 apk_version = 1;
+}
+
+message ChargeData {
+  int32 battery_percent = 1;
+  int32 dc_percent = 2;
+  int32 ac_percent = 3;
 }
 
 // Message from car.
@@ -46,6 +54,8 @@ message BaseCatUpload {
   oneof upload_type {
     string cat_id = 4;
     bool ping_response = 5;
+    RawIVIMessage query_response = 6;
+    ChargeData charge_data = 7;
   }
 }
 
