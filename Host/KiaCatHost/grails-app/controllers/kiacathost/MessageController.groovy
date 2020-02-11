@@ -3,6 +3,8 @@ package kiacathost
 import com.lge.ivi.eIVIMessage
 import com.lge.ivi.IVIMessage
 
+import static kiacathost.RequestUtilKt.upgradRequest
+
 class MessageController {
     def catService
 
@@ -25,6 +27,15 @@ class MessageController {
         def fields = eIVIMessage.reflectFieldNames(msg)
         def classAndValues = eIVIMessage.reflectInnerClassesWithValues(msg)
         [message: msg, fields:fields, classes:classAndValues, cats: socket.allConnections.keySet()]
+    }
+
+    def upgrade() {
+        CatServerSocket socket = catService.getServer()
+        if (params.catId && params.url) {
+            def response = socket.sendRequest(params.catId, upgradRequest(params.url), true)
+            flash.message = "Upgrade response: $response"
+        }
+        [cats: socket.allConnections.keySet()]
     }
 
     def submit() {

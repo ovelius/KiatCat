@@ -34,11 +34,11 @@ class CatServerSocket(val serverPort : Int = SERVER_PORT) {
         return listeners[catId]?.remove(listener) != null
     }
 
-    fun verifyKey(catId : String) : ConnectionThread {
+    private fun verifyKey(catId : String) : ConnectionThread {
         return connections[catId] ?: throw IllegalStateException("No connection to $catId")
     }
 
-    fun sendIVIMessage(catId: String, message : IVIMessage) : String {
+    fun sendIVIMessage(catId: String, message : IVIMessage) : Messages.BaseCatUpload? {
         val data = message.compose()
         val msg = Messages.BaseCatDownload.newBuilder()
                 .setTransactId(System.currentTimeMillis().toInt())
@@ -50,24 +50,24 @@ class CatServerSocket(val serverPort : Int = SERVER_PORT) {
         return sendRequest(catId, msg.build(), true)
     }
 
-    fun sendPing(catId : String) : String {
+    fun sendPing(catId : String) : Messages.BaseCatUpload? {
         return sendRequest(catId, Messages.BaseCatDownload.newBuilder()
                 .setPing(true)
                 .setTransactId(System.currentTimeMillis().toInt()).build(), true)
     }
 
-    fun sendRequest(catId : String, request : Messages.BaseCatDownload, waiForReply: Boolean = false) : String {
+    fun sendRequest(catId : String, request : Messages.BaseCatDownload, waiForReply: Boolean = false) : Messages.BaseCatUpload? {
         check(request.transactId != 0) { "TransactionID required!" }
         val thread = verifyKey(catId)
         if (waiForReply) {
-            val queue = LinkedBlockingQueue<String>()
+            val queue = LinkedBlockingQueue<Messages.BaseCatUpload>()
             thread.transactionCallbacks[request.transactId] = queue
             thread.sendRequest(request)
-            return queue.poll(10, TimeUnit.SECONDS) ?: return "Timed out waiting for reply!"
+            return queue.poll(8, TimeUnit.SECONDS) ?: return errorResponse("Timed out waiting for reply!")
         } else {
             thread.sendRequest(request)
         }
-        return ""
+        return null
     }
 
     fun getAllConnections() : Map<String, ConnectionThread> {
@@ -114,7 +114,7 @@ class CatServerSocket(val serverPort : Int = SERVER_PORT) {
         var messagesIn = 0
         var messagesOut = 0
         var lastMessage = System.currentTimeMillis()
-        val transactionCallbacks = ConcurrentHashMap<Int, BlockingQueue<String>>()
+        val transactionCallbacks = ConcurrentHashMap<Int, BlockingQueue<Messages.BaseCatUpload>>()
 
         fun remotePort() : Int {
             return socket.port
@@ -143,7 +143,7 @@ class CatServerSocket(val serverPort : Int = SERVER_PORT) {
                         for (listener in listeners[catId]!!) {
                             listener.onMessage(message)
                         }
-                        transactionCallbacks[message.transactId]?.add(message.errorResponse)
+                        transactionCallbacks[message.transactId]?.add(message)
                     }
                 } catch (e : IOException) {
                     log.warn("Socket error", e)
