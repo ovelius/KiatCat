@@ -53,6 +53,31 @@ class CatServerSocketTest {
     }
 
     @Test
+    fun testCreateTwoSockets() {
+        val clientSocket1 = Socket("localhost", socket.getLocalPort())
+        waitFor(200) { clientSocket1.isConnected}
+
+        val clientSocket2 = Socket("localhost", socket.getLocalPort())
+        waitFor(200) { clientSocket2.isConnected}
+
+        val msg = Messages.BaseCatUpload.newBuilder().setCatId(KAT_ID).build()
+        msg.writeDelimitedTo(clientSocket1.getOutputStream())
+
+        waitFor(200) { socket.getAllConnections().isNotEmpty()}
+
+        var clientConnection = socket.getAllConnections()[KAT_ID]
+        assertThat(clientConnection!!.remotePort(), `is`(clientSocket1.localPort))
+
+        msg.writeDelimitedTo(clientSocket2.getOutputStream())
+        // This closes the first connection.
+        waitFor(200) { clientSocket1.getInputStream().read() != 0 }
+
+        // Second connection now the active one :)
+        clientConnection = socket.getAllConnections()[KAT_ID]
+        assertThat(clientConnection!!.remotePort(), `is`(clientSocket2.localPort))
+    }
+
+    @Test
     fun testListenForMessages() {
         connectClientSocket()
 

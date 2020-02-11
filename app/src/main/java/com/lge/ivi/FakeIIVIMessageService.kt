@@ -61,7 +61,9 @@ class FakeIIVIMessageService : IIVIMessageService {
 
     override fun sendRaw(i: Int, bArr: ByteArray?) {
         val msg = IVIMessageFactory.getInstance(i)
-        check(msg.parse(bArr, bArr!!.size)) {"Unable to parse raw message!"}
+        if (bArr != null) {
+            check(msg.parse(bArr, bArr.size)) { "Unable to parse raw message!" }
+        }
         synchronized(objectsReceived) {
             objectsReceived.add(msg)
         }

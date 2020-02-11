@@ -43,10 +43,11 @@ class CatServerSocket(val serverPort : Int = SERVER_PORT) {
         val msg = Messages.BaseCatDownload.newBuilder()
                 .setTransactId(System.currentTimeMillis().toInt())
                 .setRawIviMessage(Messages.RawIVIMessage.newBuilder()
-                        .setId(message.messageID())
-                        .setData(ByteString.copyFrom(data)))
-                .build()
-        return sendRequest(catId, msg, true)
+                        .setId(message.messageID()))
+        if (data != null) {
+            msg.rawIviMessageBuilder.data = ByteString.copyFrom(data)
+        }
+        return sendRequest(catId, msg.build(), true)
     }
 
     fun sendPing(catId : String) : String {
@@ -115,37 +116,74 @@ class CatServerSocket(val serverPort : Int = SERVER_PORT) {
         var lastMessage = System.currentTimeMillis()
         val transactionCallbacks = ConcurrentHashMap<Int, BlockingQueue<String>>()
 
+        fun remotePort() : Int {
+            return socket.port
+        }
+
         override fun run() {
             while (running) {
-                val message = Messages.BaseCatUpload.parseDelimitedFrom(socket.getInputStream())
-                if (message == null) {
-                    log.info("Closing connection $this")
-                    connections.remove(catId)
-                    // TODO: Signal removal.
-                    listeners.remove(catId)
+                try {
+                    val message = Messages.BaseCatUpload.parseDelimitedFrom(socket.getInputStream())
+                    if (message == null) {
+                        close()
+                    } else {
+                        messagesIn++
+                        lastMessage = System.currentTimeMillis()
+                        if (catId != message.catId && message.catId.isNotEmpty()) {
+                            catId = message.catId
+                        }
+                        val existing = connections[catId]
+                        if (catId.isNotEmpty() && existing != this) {
+                            // Close any existing connection with the same ID.
+                            existing?.close()
+                            connections[catId] = this
+                            listeners[catId] = CopyOnWriteArrayList<MessageListener>()
+                        }
+                        log.info("Got message $message")
+                        for (listener in listeners[catId]!!) {
+                            listener.onMessage(message)
+                        }
+                        transactionCallbacks[message.transactId]?.add(message.errorResponse)
+                    }
+                } catch (e : IOException) {
+                    log.warn("Socket error", e)
                     running = false
-                } else {
-                    messagesIn++
-                    lastMessage = System.currentTimeMillis()
-                    if (catId != message.catId && message.catId.isNotEmpty()) {
-                        catId = message.catId
-                    }
-                    if (!connections.containsKey(catId)) {
-                        connections[catId] = this
-                        listeners[catId] = CopyOnWriteArrayList<MessageListener>()
-                    }
-                    log.info("Got message $message")
-                    for (listener in listeners[catId]!!) {
-                        listener.onMessage(message)
-                    }
-                    transactionCallbacks[message.transactId]?.add(message.errorResponse)
                 }
+            }
+
+
+        }
+
+        override fun toString() : String {
+            return "ConnectionThread [${socket.inetAddress}:${socket.port}]"
+        }
+
+        fun close() {
+            running = false
+            log.info("Closing connection $this")
+            val existing = connections.remove(catId)
+            // Race?
+            if (existing != null && existing != this) {
+                log.warn("A new connection with same ID already exists..")
+                connections[catId] = existing
+            }
+            // TODO: Signal removal.
+            listeners.remove(catId)
+            try {
+                socket.close()
+            } catch (e : IOException) {
+                log.warn("Socket error during close", e)
             }
         }
 
         fun sendRequest(req : Messages.BaseCatDownload) {
             messagesOut++
-            req.writeDelimitedTo(socket.getOutputStream())
+            try {
+                req.writeDelimitedTo(socket.getOutputStream())
+            } catch (e : java.net.SocketException) {
+                close()
+                throw e
+            }
         }
     }
 }

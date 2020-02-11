@@ -38,10 +38,15 @@ class MessageController {
                 values[it.key] = it.value
             }
             def messageInstance = eIVIMessage.createMessageWithData(msg, values)
-            def time = System.currentTimeMillis()
-            def reply = socket.sendIVIMessage(catId, messageInstance)
-            def taken = System.currentTimeMillis() - time
-            flash.message = "Message ${messageInstance} sent to $catId with result $reply in $taken millis :)"
+            if (!messageInstance) {
+                flash.message = "Can't create message with ID $messageId "
+                redirect(action: 'compose', params: [id:messageId])
+            } else {
+                def time = System.currentTimeMillis()
+                def reply = socket.sendIVIMessage(catId, messageInstance)
+                def taken = System.currentTimeMillis() - time
+                flash.message = "Message ${messageInstance} sent to $catId with result $reply in $taken millis :)"
+            }
         } else {
             flash.message = "Invalid catId"
             redirect(action: 'compose', params: [id:messageId])
