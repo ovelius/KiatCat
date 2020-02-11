@@ -9,7 +9,7 @@ import android.net.wifi.WifiManager
 import android.os.Handler
 import android.os.IBinder
 import android.os.Looper
-import com.lge.ivi.IVIMessage
+import com.google.protobuf.ByteString
 import com.lge.ivi.IVIMessageFactory
 import com.lge.ivi.IVIMessageManager
 import se.locutus.kiacat.Util.Companion.downloadAndInstallPackage
@@ -192,8 +192,12 @@ class BackgroundManager : Service() {
                     .setTransactId(transId)
                     .setErrorResponse("")
                     .build()
+            sendReply(response)
+        }
+
+        fun sendReply(msg : Messages.BaseCatUpload) {
             try {
-                response.writeDelimitedTo(serverConnection.getOutputStream())
+                msg.writeDelimitedTo(serverConnection.getOutputStream())
             } catch (e : Exception) {
                 // Super defensive!
                 Logw("Failed to send reply: $e ${formatStackTrace(e.stackTrace)}")
@@ -225,6 +229,24 @@ class BackgroundManager : Service() {
                 } catch (e : Exception) {
                     errorReply(msg.transactId, "Upgrade failed: ${e.message} : ${formatStackTrace(e.stackTrace)}")
                 }
+                return true
+            }
+            if (msg.queryIviMessage != 0) {
+                val manager = IVIMessageManager.getInstance(this@BackgroundManager)
+                val iviMessage = manager.getLastMessage(msg.queryIviMessage)
+                val response =
+                    Messages.BaseCatUpload.newBuilder()
+                        .setCatHeader(createHeader())
+                        .setTransactId(msg.transactId)
+                        .setQueryResponse(Messages.RawIVIMessage.newBuilder()
+                            .setId(iviMessage.messageID()))
+                val data = iviMessage.compose()
+                if (data != null) {
+                    response.queryResponseBuilder.data = ByteString.copyFrom(data)
+                }
+                sendReply(response.build())
+                return true
+
             }
             return false
         }

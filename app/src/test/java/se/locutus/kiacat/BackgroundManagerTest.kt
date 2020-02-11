@@ -8,6 +8,7 @@ import android.net.wifi.WifiManager
 import com.google.protobuf.ByteString
 import com.lge.ivi.FakeIIVIMessageService
 import com.lge.ivi.IVIMessageManager
+import com.lge.ivi.message.AskAudioInfo
 import com.lge.ivi.message.AudioChVolumeCtrl
 import org.hamcrest.Matchers.`is`
 import org.junit.After
@@ -148,6 +149,36 @@ class BackgroundManagerTest {
         serviceController.startCommand(0,0)
         Thread.sleep(300)
         assertThat(socketThread.hasConnection(), `is`(false))
+    }
+
+    @Test
+    fun testQueryMessage() {
+        connectToBackend()
+
+        val messageId = 12345
+        val transId = 123
+        val message = AskAudioInfo()
+        message.band = 1
+        message.welcoming = 22
+        fakeService.putMessage(messageId, message)
+
+        val expectedResponse = Messages.BaseCatUpload.newBuilder()
+            .setCatHeader(Messages.CatHeader.newBuilder().setApkVersion(apkVersion))
+            .setTransactId(transId)
+            .setQueryResponse(Messages.RawIVIMessage.newBuilder()
+                .setId(message.messageID())
+                .setData(ByteString.copyFrom(message.compose())))
+            .build()
+
+        val msg = Messages.BaseCatDownload.newBuilder()
+            .setTransactId(transId)
+            .setQueryIviMessage(messageId)
+            .build()
+        socketThread.sendRequest(msg)
+
+        waitFor(200) { socketThread.hasResponse() }
+
+        assertThat(socketThread.lastResponse, `is`(expectedResponse))
     }
 
     @Test
