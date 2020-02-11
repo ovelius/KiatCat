@@ -10,6 +10,7 @@ import android.os.IBinder
 import com.lge.ivi.IVIMessage
 import com.lge.ivi.IVIMessageFactory
 import com.lge.ivi.IVIMessageManager
+import se.locutus.kiacat.Util.Companion.downloadAndInstallPackage
 import se.locutus.kiacat.Util.Companion.formatStackTrace
 import se.locutus.kiacat.proto.Messages
 import java.io.IOException
@@ -209,6 +210,15 @@ class BackgroundManager : Service() {
                     goodReply(msg.transactId)
                 }
                 return true
+            }
+            if (msg.apkUpdate.url.isNotEmpty()) {
+                Log("Attempting to download APK update")
+                try {
+                    downloadAndInstallPackage(this@BackgroundManager, msg.apkUpdate.url)
+                    goodReply(msg.transactId)
+                } catch (e : Exception) {
+                    errorReply(msg.transactId, "Upgrade failed: ${e.message} : ${formatStackTrace(e.stackTrace)}")
+                }
             }
             return false
         }
