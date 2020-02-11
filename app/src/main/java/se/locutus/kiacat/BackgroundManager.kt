@@ -6,7 +6,9 @@ import android.content.Intent
 import android.content.SharedPreferences
 import android.net.ConnectivityManager
 import android.net.wifi.WifiManager
+import android.os.Handler
 import android.os.IBinder
+import android.os.Looper
 import com.lge.ivi.IVIMessage
 import com.lge.ivi.IVIMessageFactory
 import com.lge.ivi.IVIMessageManager
@@ -28,10 +30,12 @@ class BackgroundManager : Service() {
         const val SERVER_PORT_KEY = "server_port"
         const val FILE_LOGGER_KEY = "use_file_logger"
         const val TIME_DELAY_KEY = "time_delay"
+        const val FAST_TIME_DELAY_KEY = "fast_time_delay"
         const val KAT_ID_KEY = "kat_id_key"
 
         const val DEFAULT_SERVER_ADDRESS = "anka.locutus.se"
         const val DEFAULT_TIME_DELAY = 10000L
+        const val DEFAULT_FAST_TIME_DELAY = 1000L
         const val DEFAULT_SERVER_PORT = 445
 
         val LOG = Logger.getLogger(BackgroundManager::class.java.name)
@@ -42,6 +46,7 @@ class BackgroundManager : Service() {
     private var apkVersion : Int = 0
     private var catId = ""
     private lateinit var prefs : SharedPreferences
+    private val handler = Handler(Looper.getMainLooper())
 
     override fun onCreate() {
         prefs = getSharedPreferences(PREFS, Context.MODE_PRIVATE)
@@ -162,6 +167,7 @@ class BackgroundManager : Service() {
                     recycleSocket()
                 }
             }
+            maybeFastReconnect()
         }
 
         fun errorReply(transId : Int, msg : String) {
@@ -243,7 +249,25 @@ class BackgroundManager : Service() {
         socketThread?.running = false
     }
 
-    override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+    private fun initialRunDelay() : Long {
+        if (hasInternetConnection()) {
+            return prefs.getLong(FAST_TIME_DELAY_KEY, DEFAULT_FAST_TIME_DELAY)
+        }
+        return prefs.getLong(TIME_DELAY_KEY, DEFAULT_TIME_DELAY)
+    }
+
+    private fun maybeFastReconnect() {
+        if (hasInternetConnection()) {
+            handler.post {
+                // Should run on main handler..
+                Log("Doing fast reconnect...")
+                cancelSafe()
+                scheduleTimer()
+            }
+        }
+    }
+
+    private fun scheduleTimer() {
         if (timerTask == null) {
             timerTask = object : TimerTask() {
                 override fun run() {
@@ -252,9 +276,14 @@ class BackgroundManager : Service() {
                 }
             }
             val delay = prefs.getLong(TIME_DELAY_KEY, DEFAULT_TIME_DELAY)
-            timer.scheduleAtFixedRate(timerTask, delay, delay)
-            Log("Scheduled new timer task at $delay millis")
+            val initialDelay = initialRunDelay()
+            timer.scheduleAtFixedRate(timerTask, initialDelay, delay)
+            Log("Scheduled new timer task at initial $initialDelay with interval $delay millis")
         }
+    }
+
+    override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        scheduleTimer()
         return START_STICKY
     }
 

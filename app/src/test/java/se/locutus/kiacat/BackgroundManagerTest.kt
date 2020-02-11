@@ -16,10 +16,13 @@ import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.Robolectric
+import org.robolectric.Robolectric.flushForegroundThreadScheduler
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.android.controller.ServiceController
+import org.robolectric.shadows.ShadowLooper.runUiThreadTasksIncludingDelayedTasks
 import org.robolectric.shadows.ShadowNetworkInfo
+import se.locutus.kiacat.BackgroundManager.Companion.FAST_TIME_DELAY_KEY
 import se.locutus.kiacat.BackgroundManager.Companion.SERVER_ADDRESS_KEY
 import se.locutus.kiacat.BackgroundManager.Companion.SERVER_PORT_KEY
 import se.locutus.kiacat.BackgroundManager.Companion.TIME_DELAY_KEY
@@ -58,6 +61,7 @@ class BackgroundManagerTest {
             putInt(SERVER_PORT_KEY, serverSocket.localPort)
             putString(SERVER_ADDRESS_KEY, "localhost")
             putLong(TIME_DELAY_KEY, 100)
+            putLong(FAST_TIME_DELAY_KEY, 100)
             apply()
         }
         apkVersion = service.packageManager.getPackageInfo(service.packageName, 0).versionCode
@@ -76,7 +80,8 @@ class BackgroundManagerTest {
     @After
     fun tearDown() {
         serverSocket.close()
-        prefs.edit().clear().apply()
+        // We can't clear between tests here :/
+        // prefs.edit().clear().apply()
         serviceController.destroy()
     }
 
@@ -88,7 +93,26 @@ class BackgroundManagerTest {
         waitFor(100) { !socketThread.hasConnection() }
         assertFalse(socketThread.hasConnection())
         // We reconnect again!
-        waitFor(100) { socketThread.hasConnection() }
+        waitFor(200) { socketThread.hasConnection() }
+        assertTrue(socketThread.hasConnection())
+    }
+
+    @Test
+    fun testFastReconnect() {
+        prefs.edit().apply{
+            putLong(TIME_DELAY_KEY, 100000)
+            putLong(FAST_TIME_DELAY_KEY, 100)
+            commit()
+        }
+
+        connectToBackend()
+        assertTrue(socketThread.hasConnection())
+        socketThread.closeConnection()
+
+        waitFor(100) { !socketThread.hasConnection() }
+        assertFalse(socketThread.hasConnection())
+
+        waitFor(300) { socketThread.hasConnection() }
         assertTrue(socketThread.hasConnection())
     }
 
@@ -163,6 +187,7 @@ class BackgroundManagerTest {
             if (condition()) {
                 break
             }
+            flushForegroundThreadScheduler()
             Thread.sleep(1)
             if (System.currentTimeMillis() > giveUpTime) {
                 assertTrue("Failed to wait for $condition in $millis",false)
@@ -198,6 +223,7 @@ class BackgroundManagerTest {
                 try {
                     connection = serverSocket.accept()
                 } catch (e : SocketException) {
+                    e.printStackTrace()
                     break
                 }
                 messageReadCounter = 0
@@ -214,6 +240,7 @@ class BackgroundManagerTest {
                     connection = null
                 }
             }
+            System.err.println("ServerSocket closed...")
         }
     }
 }

@@ -68,7 +68,7 @@ class Util {
                 output.close()
                 input.close()
 
-                }
+            }
             catch (e:Exception) {
               Log.e("Error: ", e.message)
                 return null
