@@ -5,6 +5,5 @@
           <title>Message sent to ${catId}</title>
     </head>
     <body>
-        <div class="message" role="status">${flash.message}</div>
     </body>
 </html>

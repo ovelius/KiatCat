@@ -2,6 +2,7 @@ package kiacathost
 
 import com.google.protobuf.ByteString
 import com.lge.ivi.IVIMessage
+import org.codehaus.groovy.runtime.InvokerHelper;
 import org.slf4j.LoggerFactory
 import se.locutus.kiacat.proto.Messages
 import java.io.IOException
@@ -74,6 +75,10 @@ class CatServerSocket(val serverPort : Int = SERVER_PORT) {
         return HashMap(connections)
     }
 
+    fun hasConnectionTo(catId : String) : Boolean {
+        return connections.containsKey(catId)
+    }
+
     fun init() {
         serverSocket = ServerSocket(serverPort)
         if (!serverSocket.isBound) {
@@ -138,6 +143,13 @@ class CatServerSocket(val serverPort : Int = SERVER_PORT) {
                             existing?.close()
                             connections[catId] = this
                             listeners[catId] = CopyOnWriteArrayList<MessageListener>()
+                            try {
+                                // Ugly reflection :)
+                                InvokerHelper.invokeMethod(Class.forName("kiacathost.KiaCatController"),
+                                        "reportOpenConnection", message)
+                            } catch (e : Exception) {
+                                log.error("Failed to report new connection", e)
+                            }
                         }
                         log.info("Got message $message")
                         for (listener in listeners[catId]!!) {

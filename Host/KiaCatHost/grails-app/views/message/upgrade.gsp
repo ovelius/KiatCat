@@ -11,9 +11,6 @@
 
 
 <div id="content" role="main">
-    <g:if test="${flash.message}">
-      <div class="message" role="status">${flash.message}</div>
-    </g:if>
     <section class="row colset-2-its">
         <g:form action="upgrade">
         <h1>Message ${message}</h1>

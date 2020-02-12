@@ -9,12 +9,6 @@
 <content tag="nav">
 </content>
 
-<div class="svg" role="presentation">
-    <div class="grails-logo-container">
-        <asset:image src="grails-cupsonly-logo-white.svg" class="grails-logo"/>
-    </div>
-</div>
-
 <div id="content" role="main">
     <section class="row colset-2-its">
         <h1>IVI messages</h1>
@@ -26,10 +20,11 @@
                     <tr>
                       <td><g:link action="compose" id="${msg.getID()}">${msg}</g:link></td>
                       <td>${IVIMessage.isRequest(msg.getID())}</td>
-                      <td>${IVIMessage.getCommandGroupEnum(msg.getID())}</td>
+                      <td><g:link params="${['filter':IVIMessage.getCommandGroupEnum(msg.getID()).toString()]}">${IVIMessage.getCommandGroupEnum(msg.getID())}</g:link></td>
                     </tr>
                 </g:each>
             </table>
+            ${        Class.forName("kiacathost.KiaCatController")}
         </div>
     </section>
 </div>

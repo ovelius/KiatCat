@@ -11,21 +11,20 @@
 
 
 <div id="content" role="main">
-    <g:if test="${flash.message}">
-      <div class="message" role="status">${flash.message}</div>
-    </g:if>
     <section class="row colset-2-its">
         <g:form action="submit">
         <g:hiddenField name="messageId" value="${message.getID()}" />
         <h1>Message ${message}</h1>
         <div id="controllers" role="navigation">
-            <h2>Destination cat:</h2>
-            <g:select name="catId"
-                      from="${cats}"
-                       />
+            <h2>Destination cat: <g:link controller='login'>${session.catId} ${catOnline ? "[ONLINE]" : "[OFFLINE]"}</g:link></h2>
             <h2>Data</h2>
             <p>isRequest: ${IVIMessage.isRequest(message.getID())}</p>
-            <p>CommandGroup: ${IVIMessage.getCommandGroupEnum(message.getID())}</p>
+            <g:if test="${group == IVIMessage.CommandGroupEnum.ASK_STATUS}">
+              <p>CommandGroup: <g:link action="status" id="${message.getID()}">${group}</g:link></p>
+            </g:if>
+            <g:else>
+              <p>CommandGroup: ${group}</p>
+            </g:else>
             <p>SubGroup: ${IVIMessage.getSubGroup(message.getID())}</p>
             <h2>Fields:</h2>
             <table>
@@ -38,6 +37,8 @@
                 </g:each>
             <table>
             <g:submitButton name="update" value="Post message" />
+            <h2>All values:</h2>
+            ${classes}
         </div>
         </g:form>
     </section>

@@ -3,13 +3,28 @@ package kiacathost
 import com.lge.ivi.eIVIMessage
 import com.lge.ivi.IVIMessage
 
+import static kiacathost.RequestUtilKt.statusAsk
 import static kiacathost.RequestUtilKt.upgradRequest
 
 class MessageController {
     def catService
 
     def index() {
-        [messages:eIVIMessage.values()]
+        def messages = []
+        def filterGroup = null
+        if (params.filter) {
+            filterGroup = IVIMessage.CommandGroupEnum.valueOf(params.filter)
+        }
+        for (msg in eIVIMessage.values()) {
+            if (filterGroup != null) {
+                def cmdGroup = IVIMessage.getCommandGroupEnum(msg.getID())
+                if (filterGroup != cmdGroup) {
+                    continue
+                }
+            }
+            messages.add(msg)
+        }
+        [messages:messages]
     }
 
     def show() {
@@ -21,46 +36,66 @@ class MessageController {
     }
 
     def compose() {
-        CatServerSocket socket = catService.getServer()
         Integer id = params["id"].toInteger()
         def msg = eIVIMessage.getEClass(id)
         def fields = eIVIMessage.reflectFieldNames(msg)
         def classAndValues = eIVIMessage.reflectInnerClassesWithValues(msg)
-        [message: msg, fields:fields, classes:classAndValues, cats: socket.allConnections.keySet()]
+        def cmdGroup = IVIMessage.getCommandGroupEnum(msg.getID())
+        [message: msg, fields:fields, classes:classAndValues, group:cmdGroup]
     }
 
     def upgrade() {
         CatServerSocket socket = catService.getServer()
         if (params.catId && params.url) {
-            def response = socket.sendRequest(params.catId, upgradRequest(params.url), true)
+            def response = socket.sendRequest(session.catId, upgradRequest(params.url), true)
             flash.message = "Upgrade response: $response"
         }
-        [cats: socket.allConnections.keySet()]
+        [:]
+    }
+
+    def status() {
+        CatServerSocket socket = catService.getServer()
+        Integer messageId = params["id"].toInteger()
+        try {
+            def response = socket.sendRequest(session.catId, statusAsk(messageId), true)
+        } catch (Exception e) {
+            flash.error = "Failed to ask message: ${e.message}"
+            redirect(action: 'compose', params: [id:messageId])
+            return
+        }
+        def msg = null
+        if (response.queryResponse.id != 0) {
+            msg = createIviMessage(response.queryResponse)
+        } else {
+            flash.message = "Response without message: $response"
+        }
+        [message:msg]
     }
 
     def submit() {
         CatServerSocket socket = catService.getServer()
         Integer messageId = params["messageId"].toInteger()
-        String catId = params["catId"]
-        if (catId) {
-            def msg = eIVIMessage.getEClass(messageId)
-            HashMap<String, String> values = new HashMap<String, String>()
-            params.each {
-                values[it.key] = it.value
-            }
-            def messageInstance = eIVIMessage.createMessageWithData(msg, values)
-            if (!messageInstance) {
-                flash.message = "Can't create message with ID $messageId "
-                redirect(action: 'compose', params: [id:messageId])
-            } else {
-                def time = System.currentTimeMillis()
+        String catId = session.catId
+        def msg = eIVIMessage.getEClass(messageId)
+        HashMap<String, String> values = new HashMap<String, String>()
+        params.each {
+            values[it.key] = it.value
+        }
+        def messageInstance = eIVIMessage.createMessageWithData(msg, values)
+        if (!messageInstance) {
+            flash.message = "Can't create message with ID $messageId "
+            redirect(action: 'compose', params: [id:messageId])
+        } else {
+            def time = System.currentTimeMillis()
+            try {
                 def reply = socket.sendIVIMessage(catId, messageInstance)
                 def taken = System.currentTimeMillis() - time
                 flash.message = "Message ${messageInstance} sent to $catId with result $reply in $taken millis :)"
+            } catch (Exception e) {
+                flash.error = "Error sending message ${e.message}"
+                redirect(action: 'compose', params: [id:messageId])
+                return
             }
-        } else {
-            flash.message = "Invalid catId"
-            redirect(action: 'compose', params: [id:messageId])
         }
         [:]
     }

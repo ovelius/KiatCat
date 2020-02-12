@@ -27,8 +27,15 @@
             <g:pageProperty name="page.nav"/>
         </ul>
     </div>
-
 </nav>
+
+<g:if test="${flash.message}">
+  <div class="message" role="status">${flash.message}</div>
+</g:if>
+
+<g:if test="${flash.error}">
+  <div class="errors" role="alert">${flash.error}</div>
+</g:if>
 
 <g:layoutBody/>
 
