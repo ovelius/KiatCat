@@ -2,6 +2,7 @@ package kiacathost
 
 import grails.validation.ValidationException
 import se.locutus.kiacat.proto.Messages
+import static grails.async.Promises.*
 
 import static org.springframework.http.HttpStatus.*
 
@@ -25,17 +26,19 @@ class KiaCatController {
     }
 
     static reportOpenConnection(Messages.BaseCatUpload message) {
-        // Fails because we don't have a hibernate session attached to thread.
-        String catId = message.catId
-        def cat = KiaCat.findByCatId(catId)
-        if (cat == null) {
-            cat = new KiaCat()
-            cat.registered = System.currentTimeMillis()
+        KiaCat.withTransaction {
+            // Fails because we don't have a hibernate session attached to thread.
+            String catId = message.catId
+            def cat = KiaCat.findByCatId(catId)
+            if (cat == null) {
+                cat = new KiaCat()
+                cat.registered = System.currentTimeMillis()
+            }
+            cat.lastSeen = System.currentTimeMillis()
+            cat.catId = catId
+            cat.owner = catId
+            cat.save()
         }
-        cat.lastSeen = System.currentTimeMillis()
-        cat.catId = catId
-        cat.owner = catId
-        cat.save()
     }
 
     def save(KiaCat kiaCat) {

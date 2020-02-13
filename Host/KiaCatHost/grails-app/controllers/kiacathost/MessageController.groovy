@@ -56,18 +56,19 @@ class MessageController {
     def status() {
         CatServerSocket socket = catService.getServer()
         Integer messageId = params["id"].toInteger()
+        def responseMsg
         try {
-            def response = socket.sendRequest(session.catId, statusAsk(messageId), true)
+            responseMsg = socket.sendRequest(session.catId, statusAsk(messageId), true)
         } catch (Exception e) {
             flash.error = "Failed to ask message: ${e.message}"
             redirect(action: 'compose', params: [id:messageId])
             return
         }
         def msg = null
-        if (response.queryResponse.id != 0) {
-            msg = createIviMessage(response.queryResponse)
+        if (responseMsg.queryResponse.id != 0) {
+            msg = createIviMessage(responseMsg.queryResponse)
         } else {
-            flash.message = "Response without message: $response"
+            flash.message = "Response without message: $responseMsg"
         }
         [message:msg]
     }
@@ -93,10 +94,9 @@ class MessageController {
                 flash.message = "Message ${messageInstance} sent to $catId with result $reply in $taken millis :)"
             } catch (Exception e) {
                 flash.error = "Error sending message ${e.message}"
-                redirect(action: 'compose', params: [id:messageId])
                 return
             }
         }
-        [:]
+        redirect(action: 'compose', params: [id:messageId])
     }
 }

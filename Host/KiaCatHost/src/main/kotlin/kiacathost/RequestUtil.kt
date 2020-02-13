@@ -22,6 +22,13 @@ fun statusAsk(messageId: Int) : Messages.BaseCatDownload {
             .build()
 }
 
+fun askChargeData() : Messages.BaseCatDownload {
+    return Messages.BaseCatDownload.newBuilder()
+            .setTransactId(transactId())
+            .setAskChargeData(true)
+            .build()
+}
+
 fun createIviMessage(raw : Messages.RawIVIMessage) : IVIMessage {
     val bytes = raw.data.toByteArray()
     return IVIMessageFactory.parse(raw.id, bytes, bytes.size)
