@@ -3,6 +3,7 @@ package com.lge.ivi
 import android.os.IBinder
 import android.os.IInterface
 import android.os.Parcel
+import android.os.RemoteException
 import android.util.Log
 import java.io.FileDescriptor
 import java.lang.IllegalArgumentException
@@ -29,12 +30,32 @@ class FakeIIVIMessageService : IIVIMessageService {
        return true
     }
 
+    val listenerMap = HashMap<String, IIVIMessageDispatcher>()
+    val subscriptionMap = HashMap<String, ArrayList<Int>>()
+
     override fun registerIVIMessageDispatcher(
         iArr: IntArray?,
         iIVIMessageDispatcher: IIVIMessageDispatcher?,
         str: String?
     ) {
-        System.err.println("Register listener i: $iArr s: $str l: $iIVIMessageDispatcher")
+        check(iArr != null && iIVIMessageDispatcher != null && str != null) {"Invalid arguments!"}
+        listenerMap[str] = iIVIMessageDispatcher!!
+        subscriptionMap[str] = ArrayList()
+        for (i in iArr) {
+            subscriptionMap[str]?.add(i)
+        }
+    }
+
+    @Throws(RemoteException::class)
+    fun testDispatchIVIMessage(input: Int, bArr: ByteArray?) {
+        for (entry in subscriptionMap.entries) {
+            for (i in entry.value) {
+                if (input == i) {
+                    val disp = listenerMap[entry.key]!!
+                    disp.dispatchIVIMessage(input, bArr)
+                }
+            }
+        }
     }
 
     override fun registerIVIMessageReadyListener(iIVIMessageReadyListener: IIVIMessageReadyListener?) {
@@ -73,7 +94,9 @@ class FakeIIVIMessageService : IIVIMessageService {
         iIVIMessageDispatcher: IIVIMessageDispatcher?,
         str: String?
     ) {
-        System.err.println("Unregister listener $str l $iIVIMessageDispatcher")
+        check(str != null) {"Invalid arguments!"}
+        listenerMap.remove(str)
+        subscriptionMap.remove(str)
     }
 
     override fun unregisterIVIMessageReadyListener(iIVIMessageReadyListener: IIVIMessageReadyListener?) {

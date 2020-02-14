@@ -12,8 +12,10 @@ import android.os.Looper
 import com.google.protobuf.ByteString
 import com.lge.ivi.IVIMessageFactory
 import com.lge.ivi.IVIMessageManager
+import com.lge.ivi.OnIVIMessageListener
 import com.lge.ivi.greencar.GreenCarManager
 import com.lge.ivi.greencar.utils.ChargeLimitUtils
+import se.locutus.kiacat.FileLogger.Companion.readLog
 import se.locutus.kiacat.Util.Companion.downloadAndInstallPackage
 import se.locutus.kiacat.Util.Companion.formatStackTrace
 import se.locutus.kiacat.proto.Messages
@@ -23,6 +25,7 @@ import java.net.Socket
 import java.util.*
 import java.util.logging.Level
 import java.util.logging.Logger
+import kotlin.collections.HashMap
 
 class BackgroundManager : Service() {
     companion object{
@@ -155,6 +158,7 @@ class BackgroundManager : Service() {
                             try {
                                 if (!handleMessage(request)) {
                                     Logw("Unable to handle message $request")
+                                    errorReply(request.transactId, "Unable to handle message $request")
                                 }
                             } catch (e: Exception) {
                                 // Be super defensive here.
@@ -165,10 +169,11 @@ class BackgroundManager : Service() {
                         }
                     }
                 } catch (e: IOException) {
-                    Log("Socket IO ${e.message} error. Recycling socket.")
-                    recycleSocket()
+                    Log("Socket IO ${e.message} error.")
+                    running = false
                 }
             }
+            recycleSocket()
             maybeFastReconnect()
         }
 
@@ -264,20 +269,84 @@ class BackgroundManager : Service() {
                 sendReply(response.build())
                 return true
             }
+            if (msg.askFileLog) {
+                val log = readLog()
+                val response =
+                    Messages.BaseCatUpload.newBuilder()
+                        .setCatHeader(createHeader())
+                        .setTransactId(msg.transactId)
+                        .setFileLog(log)
+                sendReply(response.build())
+                return true
+            }
+            if (msg.listenForMessages.listenerId.isNotEmpty()) {
+                return handleMessageListenerRequest(msg)
+            }
             return false
         }
+
+        val messageListeners = HashMap<String, RemoteIviMessageListener>()
+
+        fun handleMessageListenerRequest(msg : Messages.BaseCatDownload) : Boolean {
+            val listenMsg = msg.listenForMessages
+            val manager = IVIMessageManager.getInstance(
+                this@BackgroundManager)
+
+            if (listenMsg.stopListener) {
+                val listener = messageListeners.remove(listenMsg.listenerId)
+                if (listener != null) {
+                    manager.unregisterIVIMessageListener(listener)
+                }
+            } else {
+                val listener = RemoteIviMessageListener(listenMsg.listenerId, this)
+                manager.registerIVIMessageListener(listenMsg.messageIdsList.toIntArray(), listener)
+                messageListeners[listenMsg.listenerId] = listener
+            }
+            goodReply(msg.transactId)
+            return true
+        }
+
 
         fun isSocketHealthy() : Boolean {
             return (running && serverConnection.isConnected && !serverConnection.isClosed)
         }
 
         private fun recycleSocket() {
+            Log("Recycling socket. Have ${messageListeners.size} listeners.")
             try {
                 serverConnection.close()
             } catch (ignore : Exception) {
 
             }
+            try {
+                val manager = IVIMessageManager.getInstance(
+                    this@BackgroundManager
+                )
+                for (listener in messageListeners.values) {
+                    manager.unregisterIVIMessageListener(listener)
+                }
+            } catch (ignore : Exception) {
+
+            }
             running = false
+        }
+
+        inner class RemoteIviMessageListener(val listenerId : String, val thread : SocketThread) : OnIVIMessageListener() {
+            override fun onIVIRawMessage(cmd: Int, data: ByteArray?, len: Int) {
+                Log("onIVIRawMessage ${cmd}")
+                val iviMessage = Messages.RawIVIMessage.newBuilder()
+                    .setId(cmd)
+                if (data != null) {
+                    iviMessage.setData(ByteString.copyFrom(data))
+                }
+                val msg = Messages.BaseCatUpload.newBuilder()
+                    .setCatHeader(createHeader())
+                    .setTransactId(listenerId.hashCode())
+                    .setListenerMessage(iviMessage)
+                    .build()
+                thread.sendReply(msg)
+            }
+
         }
     }
 
@@ -297,7 +366,6 @@ class BackgroundManager : Service() {
     private fun maybeFastReconnect() {
         if (hasInternetConnection()) {
             handler.post {
-                // Should run on main handler..
                 Log("Doing fast reconnect...")
                 cancelSafe()
                 scheduleTimer()

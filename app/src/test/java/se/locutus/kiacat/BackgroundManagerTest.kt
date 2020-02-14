@@ -28,6 +28,8 @@ import se.locutus.kiacat.BackgroundManager.Companion.SERVER_ADDRESS_KEY
 import se.locutus.kiacat.BackgroundManager.Companion.SERVER_PORT_KEY
 import se.locutus.kiacat.BackgroundManager.Companion.TIME_DELAY_KEY
 import se.locutus.kiacat.BackgroundManager.Companion.WIFI_KEY
+import se.locutus.kiacat.FileLogger.Companion.logToFile
+import se.locutus.kiacat.FileLogger.Companion.removeLog
 import se.locutus.kiacat.proto.Messages
 import java.io.IOException
 import java.net.ServerSocket
@@ -143,6 +145,83 @@ class BackgroundManagerTest {
     }
 
     @Test
+    fun testGetLog() {
+        connectToBackend()
+        val transId = 123
+
+        logToFile("test1")
+
+        val expectedResponse = Messages.BaseCatUpload.newBuilder()
+            .setCatHeader(Messages.CatHeader.newBuilder().setApkVersion(apkVersion))
+            .setTransactId(transId)
+            .setFileLog("test1\n")
+            .build()
+
+        val msg = Messages.BaseCatDownload.newBuilder()
+            .setTransactId(transId)
+            .setAskFileLog(true)
+            .build()
+
+        socketThread.sendRequest(msg)
+
+        waitFor(200) { socketThread.hasResponse() }
+        assertThat(socketThread.lastResponse, `is`(expectedResponse))
+
+        removeLog()
+    }
+
+    @Test
+    fun testListenForMessage() {
+        connectToBackend()
+        val transId = 123
+
+        val msg = Messages.BaseCatDownload.newBuilder()
+            .setTransactId(transId)
+            .setListenForMessages(Messages.ListenForMessage.newBuilder()
+                .setListenerId("test1")
+                .addMessageIds(134).addMessageIds(456))
+            .build()
+
+        socketThread.sendRequest(msg)
+
+        waitFor(300) { socketThread.hasResponse() }
+        assertThat(socketThread.lastResponse!!.transactId, `is`(transId))
+
+        socketThread.clearLastResponse()
+
+        val bytes = byteArrayOf(1, 2, 3)
+        val expected = Messages.BaseCatUpload.newBuilder()
+            .setCatHeader(Messages.CatHeader.newBuilder().setApkVersion(apkVersion))
+            .setTransactId(110251487)
+            .setListenerMessage(Messages.RawIVIMessage.newBuilder()
+                .setId(134)
+                .setData(ByteString.copyFrom(bytes)))
+            .build()
+
+        fakeService.testDispatchIVIMessage(134, bytes)
+        waitFor(300) { socketThread.hasResponse() }
+        assertThat(socketThread.lastResponse, `is`(expected))
+
+        val unregisterMsg = Messages.BaseCatDownload.newBuilder()
+            .setTransactId(transId)
+            .setListenForMessages(Messages.ListenForMessage.newBuilder()
+                .setListenerId("test1")
+                .setStopListener(true))
+            .build()
+
+        socketThread.sendRequest(unregisterMsg)
+
+        waitFor(300) { socketThread.hasResponse() }
+        assertThat(socketThread.lastResponse!!.transactId, `is`(transId))
+
+        socketThread.clearLastResponse()
+        fakeService.testDispatchIVIMessage(134, bytes)
+        // UGLY.
+        Thread.sleep(500)
+        assertThat(socketThread.hasResponse() , `is`(false))
+    }
+
+    @Test
     fun testNoInternet() {
         val info = ShadowNetworkInfo.newInstance(null, 1, 1, true, NetworkInfo.State.CONNECTING)
         shadowOf(connectivityManager).setActiveNetworkInfo(info)
@@ -173,7 +252,7 @@ class BackgroundManagerTest {
 
         socketThread.sendRequest(msg)
 
-        waitFor(200) { socketThread.hasResponse() }
+        waitFor(300) { socketThread.hasResponse() }
         assertThat(socketThread.lastResponse, `is`(expectedResponse))
     }
 
@@ -261,6 +340,10 @@ class BackgroundManagerTest {
         fun sendRequest(req : Messages.BaseCatDownload) {
             lastResponse = null
             req.writeDelimitedTo(connection!!.getOutputStream())
+        }
+
+        fun clearLastResponse() {
+            lastResponse = null
         }
 
         fun hasConnection() : Boolean {
