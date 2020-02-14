@@ -24,7 +24,6 @@ import se.locutus.kiacat.BackgroundManager.Companion.WIFI_KEY
 class MainActivity : Activity() {
     private lateinit var mainTextView : TextView
     private lateinit var refreshButton : Button
-    private lateinit var forceCheck : CheckBox
     private lateinit var prefs : SharedPreferences
 
     val msgListener = object : OnIVIMessageListener() {
@@ -42,7 +41,6 @@ class MainActivity : Activity() {
         mainTextView = findViewById(R.id.main_text)
         mainTextView.movementMethod = ScrollingMovementMethod()
         refreshButton = findViewById(R.id.refresh_button)
-        forceCheck = findViewById(R.id.force_check)
         prefs = getSharedPreferences(BackgroundManager.PREFS, Context.MODE_PRIVATE)
         findViewById<Button>(R.id.log_button).setOnClickListener {
             mainTextView.text = FileLogger.readLog()
@@ -75,11 +73,6 @@ class MainActivity : Activity() {
             }
         }
 
-        forceCheck.isChecked = prefs.getBoolean(WIFI_KEY, false)
-        forceCheck.setOnClickListener{
-            prefs.edit().putBoolean(WIFI_KEY, forceCheck.isChecked).apply()
-        }
-
         findViewById<Button>(R.id.service_start).setOnClickListener{
             val intent = Intent(this, BackgroundManager::class.java)
             startService(intent)
@@ -87,15 +80,7 @@ class MainActivity : Activity() {
 
         refreshButton.setOnClickListener {
             try {
-            if (!Utils.ignInvalid()) {
-                try {
-                    mainTextView.text = formatText()
-                } catch (e : Exception) {
-                    mainTextView.text = "Error: ${e.stackTrace}"
-                }
-            } else {
-                mainTextView.text = "Not available!"
-            }
+                mainTextView.text = formatText()
             } catch (e : Exception) {
                 mainTextView.text = "${e.message} ${e.stackTrace}"
                 e.printStackTrace()
@@ -124,7 +109,7 @@ class MainActivity : Activity() {
         val manager = GreenCarManager.getInstance(this)
        // val carIF = CarInfoManager.getInstance().carIF
       //  val canIF = CarInfoManager.getInstance().canif
-        val ps = PowerStateManager.STATE.UNKNOWN// PowerStateManager.getInstance(this).powerState
+        val ps = PowerStateManager.getInstance(this).powerState
         val bmsData = getChargeLimitBMSData(this)
         return "Battery: ${manager.batteryChargePersent} \n BootType:${manager.bootingType} \n " +
                 "ChargeLevelNormal: ${bmsData.normal} ChargeLevelFast:${bmsData.fast} \n" +

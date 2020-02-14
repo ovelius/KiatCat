@@ -17,6 +17,10 @@ message RawIVIMessage {
 
 message ListenForMessage {
   repeated int32 message_ids = 1;
+  // Stop this listener.
+  bool stop_listener = 2;
+  // ID of listener.
+  string listener_id = 3;
 }
 
 // Message to car.
@@ -31,6 +35,7 @@ message BaseCatDownload {
     ListenForMessage listen_for_messages = 6;
     int32 query_ivi_message = 7;
     bool ask_charge_data = 8;
+    bool ask_file_log = 9;
   }
 }
 
@@ -56,6 +61,8 @@ message BaseCatUpload {
     bool ping_response = 5;
     RawIVIMessage query_response = 6;
     ChargeData charge_data = 7;
+    string file_log = 8;
+    RawIVIMessage listener_message = 9;
   }
 }
 
