@@ -10,6 +10,11 @@ class MessageController {
     def catService
 
     def index() {
+        def messageNotes = MessageNotes.findAll()
+        def noteMap = [:]
+        for (note in messageNotes) {
+            noteMap[note.messageId.toInteger()] = note.notes
+        }
         def messages = []
         def filterGroup = null
         if (params.filter) {
@@ -24,7 +29,7 @@ class MessageController {
             }
             messages.add(msg)
         }
-        [messages:messages]
+        [messages:messages, notes:noteMap, all:messageNotes]
     }
 
     def show() {
@@ -35,13 +40,27 @@ class MessageController {
         [message: msg, fields:fields, classes:classes]
     }
 
+    def submitNote() {
+        Integer id = params["id"].toInteger()
+        def messageNote = MessageNotes.findWhere(messageId:  id.toLong())
+        if (!messageNote) {
+            messageNote = new MessageNotes(messageId: id)
+        }
+        messageNote.notes = params['notes']
+        messageNote.save()
+        flash.message = "Note saved!"
+        redirect(action: 'compose', params: [id:id])
+    }
+
     def compose() {
         Integer id = params["id"].toInteger()
+        def messageNote = MessageNotes.findWhere(messageId:  id.toLong())
         def msg = eIVIMessage.getEClass(id)
         def fields = eIVIMessage.reflectFieldNames(msg)
         def classAndValues = eIVIMessage.reflectInnerClassesWithValues(msg)
         def cmdGroup = IVIMessage.getCommandGroupEnum(msg.getID())
-        [message: msg, fields:fields, classes:classAndValues, group:cmdGroup]
+        def can = IVIMessage.isCanId(msg.getID())
+        [message: msg, fields:fields, classes:classAndValues, group:cmdGroup, can:can, note:messageNote?.notes]
     }
 
     def upgrade() {
@@ -56,17 +75,23 @@ class MessageController {
     def status() {
         CatServerSocket socket = catService.getServer()
         Integer messageId = params["id"].toInteger()
-        def responseMsg
+        def iviMessage = eIVIMessage.getEClass(messageId)
+        if (!IVIMessage.isCanId(iviMessage.getID())) {
+            flash.error = "Only CAN messages can be asked for"
+            redirect(action: 'compose', params: [id:messageId])
+            return
+        }
+        def responseMessage
         try {
-            responseMsg = socket.sendRequest(session.catId, statusAsk(messageId), true)
+            responseMessage = socket.sendRequest(session.catId, statusAsk(messageId), true)
         } catch (Exception e) {
             flash.error = "Failed to ask message: ${e.message}"
             redirect(action: 'compose', params: [id:messageId])
             return
         }
         def msg = null
-        if (responseMsg.queryResponse.id != 0) {
-            msg = createIviMessage(responseMsg.queryResponse)
+        if (responseMessage.queryResponse && responseMessage.queryResponse.id != 0) {
+            msg = createIviMessage(responseMessage.queryResponse)
         } else {
             flash.message = "Response without message: $responseMsg"
         }

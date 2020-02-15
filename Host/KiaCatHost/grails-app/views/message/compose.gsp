@@ -19,7 +19,7 @@
             <h2>Destination cat: <g:link controller='login'>${session.catId} ${catOnline ? "[ONLINE]" : "[OFFLINE]"}</g:link></h2>
             <h2>Data</h2>
             <p>isRequest: ${IVIMessage.isRequest(message.getID())}</p>
-            <g:if test="${group == IVIMessage.CommandGroupEnum.ASK_STATUS}">
+            <g:if test="${can}">
               <p>CommandGroup: <g:link action="status" id="${message.getID()}">${group}</g:link></p>
             </g:if>
             <g:else>
@@ -36,11 +36,18 @@
                     </tr>
                 </g:each>
             <table>
-            <g:submitButton name="update" value="Post message" />
+            <g:submitButton name="update" value="Post message to Cat" />
             <h2>All values:</h2>
-            ${classes}
+            <p>${classes}</p>
         </div>
         </g:form>
+
+       <h2>Notes:</h2>
+       <g:form action="submitNote">
+         <g:hiddenField name="id" value="${message.getID()}" />
+         <g:textArea name="notes" value="${note}" rows="5" cols="40"/>
+         <g:submitButton name="update" value="Post updated note" />
+       </g:form>
     </section>
 </div>
 

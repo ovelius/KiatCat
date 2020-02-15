@@ -19,7 +19,7 @@ class CatInterceptor {
 
     boolean after() {
         CatServerSocket socket = catService.getServer()
-        if (model) {
+        if (model && session.catId) {
           model.catOnline = socket.hasConnectionTo(session.catId)
         }
         true
