@@ -15,7 +15,6 @@
 </head>
 
 <body>
-
 <nav class="navbar navbar-expand-lg navbar-dark navbar-static-top" role="navigation">
     <a class="navbar-brand" href="/#"><asset:image src="grails.svg" alt="Grails Logo"/></a>
     <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
@@ -25,9 +24,26 @@
     <div class="collapse navbar-collapse" aria-expanded="false" style="height: 0.8px;" id="navbarContent">
         <ul class="nav navbar-nav ml-auto">
             <g:pageProperty name="page.nav"/>
+               <li class="dropdown">
+                    <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Car Status <span class="caret"></span></a>
+                    <ul class="dropdown-menu">
+                        <li class="dropdown-item"><g:link controller="catStatus">Charging status</g:link></li>
+                        <li class="dropdown-item"><g:link controller="login">Change car</g:link></li>
+                        <li class="dropdown-item"><g:link controller="kiaCat">Manage cars</g:link></li>
+                        <li class="dropdown-item"><g:link controller="socket">List connections</g:link></li>
+                    </ul>
+                </li>
+                <li class="dropdown">
+                    <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Messages<span class="caret"></span></a>
+                    <ul class="dropdown-menu">
+                        <li class="dropdown-item"><g:link controller="message">List messages</g:link></li>
+                        <li class="dropdown-item"><g:link controller="message" action="upgrade">Upgrade message</g:link></li>
+                    </ul>
+                </li>
         </ul>
     </div>
 </nav>
+
 
 <g:if test="${flash.message}">
   <div class="message" role="status">${flash.message}</div>

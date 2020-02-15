@@ -15,11 +15,7 @@
         <g:form action="upgrade">
         <h1>Message ${message}</h1>
         <div id="controllers" role="navigation">
-            <h2>Destination cat:</h2>
-            <g:select name="catId"
-                      from="${cats}"
-                       />
-            <h2>URL</h2>
+            <h2>URL to APK</h2>
             <g:textField name="url" value="" />
             <g:submitButton name="update" value="Post message" />
         </div>
