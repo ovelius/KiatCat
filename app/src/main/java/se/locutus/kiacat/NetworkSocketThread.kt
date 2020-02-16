@@ -241,9 +241,13 @@ class NetworkSocketThread(private val backgroundManager: BackgroundManager) : Th
             val listener = messageListeners.remove(listenMsg.listenerId)
             if (listener != null) {
                 manager.unregisterIVIMessageListener(listener)
+            } else {
+                errorReply(msg.transactId, "No listener with ID${listenMsg.listenerId}")
+                return true
             }
         } else {
-            val listener = RemoteIviMessageListener(listenMsg.listenerId, this)
+            val set = HashSet(listenMsg.messageIdsList)
+            val listener = RemoteIviMessageListener(set, listenMsg.listenerId, this)
             manager.registerIVIMessageListener(listenMsg.messageIdsList.toIntArray(), listener)
             messageListeners[listenMsg.listenerId] = listener
         }
@@ -281,9 +285,9 @@ class NetworkSocketThread(private val backgroundManager: BackgroundManager) : Th
         }
     }
 
-    inner class RemoteIviMessageListener(val listenerId : String, val thread : NetworkSocketThread) : OnIVIMessageListener() {
+    inner class RemoteIviMessageListener(
+        private val messageIds : Set<Int>, private val listenerId : String, private val thread : NetworkSocketThread) : OnIVIMessageListener() {
         override fun onIVIRawMessage(cmd: Int, data: ByteArray?, len: Int) {
-            backgroundManager.Log("onIVIRawMessage $cmd ")
             mHandler.post {
                 val iviMessage = Messages.RawIVIMessage.newBuilder()
                     .setListenerId(listenerId)
@@ -297,6 +301,7 @@ class NetworkSocketThread(private val backgroundManager: BackgroundManager) : Th
                     .setListenerMessage(iviMessage)
                     .build()
                 thread.sendReply(msg)
+                backgroundManager.Log("onIVIRawMessage $cmd dispatched")
             }
         }
 
