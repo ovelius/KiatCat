@@ -64,6 +64,7 @@ class MessageController {
     }
 
     def upgrade() {
+        CatServerSocket socket = catService.getServer()
         if (session.catId && params.url) {
             def response = socket.sendRequest(session.catId, upgradRequest(params.url), true)
             flash.message = "Upgrade response: $response"
