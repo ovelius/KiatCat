@@ -342,6 +342,7 @@ class BackgroundManager : Service() {
             override fun onIVIRawMessage(cmd: Int, data: ByteArray?, len: Int) {
                 Log("onIVIRawMessage ${cmd}")
                 val iviMessage = Messages.RawIVIMessage.newBuilder()
+                    .setListenerId(listenerId)
                     .setId(cmd)
                 if (data != null) {
                     iviMessage.setData(ByteString.copyFrom(data))

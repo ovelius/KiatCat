@@ -585,6 +585,24 @@ public final class Messages {
      * <code>bytes data = 2;</code>
      */
     com.google.protobuf.ByteString getData();
+
+    /**
+     * <pre>
+     * ID of listener responsible for this message.
+     * </pre>
+     *
+     * <code>string listener_id = 3;</code>
+     */
+    java.lang.String getListenerId();
+    /**
+     * <pre>
+     * ID of listener responsible for this message.
+     * </pre>
+     *
+     * <code>string listener_id = 3;</code>
+     */
+    com.google.protobuf.ByteString
+        getListenerIdBytes();
   }
   /**
    * <pre>
@@ -605,6 +623,7 @@ public final class Messages {
     private RawIVIMessage() {
       id_ = 0;
       data_ = com.google.protobuf.ByteString.EMPTY;
+      listenerId_ = "";
     }
 
     @java.lang.Override
@@ -639,6 +658,12 @@ public final class Messages {
             case 18: {
 
               data_ = input.readBytes();
+              break;
+            }
+            case 26: {
+              java.lang.String s = input.readStringRequireUtf8();
+
+              listenerId_ = s;
               break;
             }
             default: {
@@ -691,6 +716,48 @@ public final class Messages {
       return data_;
     }
 
+    public static final int LISTENER_ID_FIELD_NUMBER = 3;
+    private volatile java.lang.Object listenerId_;
+    /**
+     * <pre>
+     * ID of listener responsible for this message.
+     * </pre>
+     *
+     * <code>string listener_id = 3;</code>
+     */
+    public java.lang.String getListenerId() {
+      java.lang.Object ref = listenerId_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        listenerId_ = s;
+        return s;
+      }
+    }
+    /**
+     * <pre>
+     * ID of listener responsible for this message.
+     * </pre>
+     *
+     * <code>string listener_id = 3;</code>
+     */
+    public com.google.protobuf.ByteString
+        getListenerIdBytes() {
+      java.lang.Object ref = listenerId_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        listenerId_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
     private byte memoizedIsInitialized = -1;
     @java.lang.Override
     public final boolean isInitialized() {
@@ -711,6 +778,9 @@ public final class Messages {
       if (!data_.isEmpty()) {
         output.writeBytes(2, data_);
       }
+      if (!getListenerIdBytes().isEmpty()) {
+        com.google.protobuf.GeneratedMessageV3.writeString(output, 3, listenerId_);
+      }
       unknownFields.writeTo(output);
     }
 
@@ -727,6 +797,9 @@ public final class Messages {
       if (!data_.isEmpty()) {
         size += com.google.protobuf.CodedOutputStream
           .computeBytesSize(2, data_);
+      }
+      if (!getListenerIdBytes().isEmpty()) {
+        size += com.google.protobuf.GeneratedMessageV3.computeStringSize(3, listenerId_);
       }
       size += unknownFields.getSerializedSize();
       memoizedSize = size;
@@ -748,6 +821,8 @@ public final class Messages {
           == other.getId());
       result = result && getData()
           .equals(other.getData());
+      result = result && getListenerId()
+          .equals(other.getListenerId());
       result = result && unknownFields.equals(other.unknownFields);
       return result;
     }
@@ -763,6 +838,8 @@ public final class Messages {
       hash = (53 * hash) + getId();
       hash = (37 * hash) + DATA_FIELD_NUMBER;
       hash = (53 * hash) + getData().hashCode();
+      hash = (37 * hash) + LISTENER_ID_FIELD_NUMBER;
+      hash = (53 * hash) + getListenerId().hashCode();
       hash = (29 * hash) + unknownFields.hashCode();
       memoizedHashCode = hash;
       return hash;
@@ -904,6 +981,8 @@ public final class Messages {
 
         data_ = com.google.protobuf.ByteString.EMPTY;
 
+        listenerId_ = "";
+
         return this;
       }
 
@@ -932,6 +1011,7 @@ public final class Messages {
         se.locutus.kiacat.proto.Messages.RawIVIMessage result = new se.locutus.kiacat.proto.Messages.RawIVIMessage(this);
         result.id_ = id_;
         result.data_ = data_;
+        result.listenerId_ = listenerId_;
         onBuilt();
         return result;
       }
@@ -985,6 +1065,10 @@ public final class Messages {
         }
         if (other.getData() != com.google.protobuf.ByteString.EMPTY) {
           setData(other.getData());
+        }
+        if (!other.getListenerId().isEmpty()) {
+          listenerId_ = other.listenerId_;
+          onChanged();
         }
         this.mergeUnknownFields(other.unknownFields);
         onChanged();
@@ -1066,6 +1150,95 @@ public final class Messages {
       public Builder clearData() {
         
         data_ = getDefaultInstance().getData();
+        onChanged();
+        return this;
+      }
+
+      private java.lang.Object listenerId_ = "";
+      /**
+       * <pre>
+       * ID of listener responsible for this message.
+       * </pre>
+       *
+       * <code>string listener_id = 3;</code>
+       */
+      public java.lang.String getListenerId() {
+        java.lang.Object ref = listenerId_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          listenerId_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <pre>
+       * ID of listener responsible for this message.
+       * </pre>
+       *
+       * <code>string listener_id = 3;</code>
+       */
+      public com.google.protobuf.ByteString
+          getListenerIdBytes() {
+        java.lang.Object ref = listenerId_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          listenerId_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <pre>
+       * ID of listener responsible for this message.
+       * </pre>
+       *
+       * <code>string listener_id = 3;</code>
+       */
+      public Builder setListenerId(
+          java.lang.String value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  
+        listenerId_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * ID of listener responsible for this message.
+       * </pre>
+       *
+       * <code>string listener_id = 3;</code>
+       */
+      public Builder clearListenerId() {
+        
+        listenerId_ = getDefaultInstance().getListenerId();
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * ID of listener responsible for this message.
+       * </pre>
+       *
+       * <code>string listener_id = 3;</code>
+       */
+      public Builder setListenerIdBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  checkByteStringIsUtf8(value);
+        
+        listenerId_ = value;
         onChanged();
         return this;
       }
@@ -6779,33 +6952,33 @@ public final class Messages {
   static {
     java.lang.String[] descriptorData = {
       "\n\016messages.proto\022\027se.locutus.kiacat.prot" +
-      "o\"\030\n\tApkUpdate\022\013\n\003url\030\001 \001(\t\")\n\rRawIVIMes" +
-      "sage\022\n\n\002id\030\001 \001(\005\022\014\n\004data\030\002 \001(\014\"S\n\020Listen" +
-      "ForMessage\022\023\n\013message_ids\030\001 \003(\005\022\025\n\rstop_" +
-      "listener\030\002 \001(\010\022\023\n\013listener_id\030\003 \001(\t\"\366\002\n\017" +
-      "BaseCatDownload\022\023\n\013transact_id\030\001 \001(\005\022\026\n\016" +
-      "error_response\030\002 \001(\t\022\016\n\004ping\030\003 \001(\010H\000\0228\n\n" +
-      "apk_update\030\004 \001(\0132\".se.locutus.kiacat.pro" +
-      "to.ApkUpdateH\000\022A\n\017raw_ivi_message\030\005 \001(\0132" +
-      "&.se.locutus.kiacat.proto.RawIVIMessageH" +
-      "\000\022H\n\023listen_for_messages\030\006 \001(\0132).se.locu" +
-      "tus.kiacat.proto.ListenForMessageH\000\022\033\n\021q" +
-      "uery_ivi_message\030\007 \001(\005H\000\022\031\n\017ask_charge_d" +
-      "ata\030\010 \001(\010H\000\022\026\n\014ask_file_log\030\t \001(\010H\000B\017\n\rd" +
-      "ownload_data\" \n\tCatHeader\022\023\n\013apk_version" +
-      "\030\001 \001(\005\"M\n\nChargeData\022\027\n\017battery_percent\030" +
-      "\001 \001(\005\022\022\n\ndc_percent\030\002 \001(\005\022\022\n\nac_percent\030" +
-      "\003 \001(\005\"\204\003\n\rBaseCatUpload\0226\n\ncat_header\030\001 " +
-      "\001(\0132\".se.locutus.kiacat.proto.CatHeader\022" +
-      "\023\n\013transact_id\030\002 \001(\005\022\026\n\016error_response\030\003" +
-      " \001(\t\022\020\n\006cat_id\030\004 \001(\tH\000\022\027\n\rping_response\030" +
-      "\005 \001(\010H\000\022@\n\016query_response\030\006 \001(\0132&.se.loc" +
-      "utus.kiacat.proto.RawIVIMessageH\000\022:\n\013cha" +
-      "rge_data\030\007 \001(\0132#.se.locutus.kiacat.proto" +
-      ".ChargeDataH\000\022\022\n\010file_log\030\010 \001(\tH\000\022B\n\020lis" +
-      "tener_message\030\t \001(\0132&.se.locutus.kiacat." +
-      "proto.RawIVIMessageH\000B\r\n\013upload_typeb\006pr" +
-      "oto3"
+      "o\"\030\n\tApkUpdate\022\013\n\003url\030\001 \001(\t\">\n\rRawIVIMes" +
+      "sage\022\n\n\002id\030\001 \001(\005\022\014\n\004data\030\002 \001(\014\022\023\n\013listen" +
+      "er_id\030\003 \001(\t\"S\n\020ListenForMessage\022\023\n\013messa" +
+      "ge_ids\030\001 \003(\005\022\025\n\rstop_listener\030\002 \001(\010\022\023\n\013l" +
+      "istener_id\030\003 \001(\t\"\366\002\n\017BaseCatDownload\022\023\n\013" +
+      "transact_id\030\001 \001(\005\022\026\n\016error_response\030\002 \001(" +
+      "\t\022\016\n\004ping\030\003 \001(\010H\000\0228\n\napk_update\030\004 \001(\0132\"." +
+      "se.locutus.kiacat.proto.ApkUpdateH\000\022A\n\017r" +
+      "aw_ivi_message\030\005 \001(\0132&.se.locutus.kiacat" +
+      ".proto.RawIVIMessageH\000\022H\n\023listen_for_mes" +
+      "sages\030\006 \001(\0132).se.locutus.kiacat.proto.Li" +
+      "stenForMessageH\000\022\033\n\021query_ivi_message\030\007 " +
+      "\001(\005H\000\022\031\n\017ask_charge_data\030\010 \001(\010H\000\022\026\n\014ask_" +
+      "file_log\030\t \001(\010H\000B\017\n\rdownload_data\" \n\tCat" +
+      "Header\022\023\n\013apk_version\030\001 \001(\005\"M\n\nChargeDat" +
+      "a\022\027\n\017battery_percent\030\001 \001(\005\022\022\n\ndc_percent" +
+      "\030\002 \001(\005\022\022\n\nac_percent\030\003 \001(\005\"\204\003\n\rBaseCatUp" +
+      "load\0226\n\ncat_header\030\001 \001(\0132\".se.locutus.ki" +
+      "acat.proto.CatHeader\022\023\n\013transact_id\030\002 \001(" +
+      "\005\022\026\n\016error_response\030\003 \001(\t\022\020\n\006cat_id\030\004 \001(" +
+      "\tH\000\022\027\n\rping_response\030\005 \001(\010H\000\022@\n\016query_re" +
+      "sponse\030\006 \001(\0132&.se.locutus.kiacat.proto.R" +
+      "awIVIMessageH\000\022:\n\013charge_data\030\007 \001(\0132#.se" +
+      ".locutus.kiacat.proto.ChargeDataH\000\022\022\n\010fi" +
+      "le_log\030\010 \001(\tH\000\022B\n\020listener_message\030\t \001(\013" +
+      "2&.se.locutus.kiacat.proto.RawIVIMessage" +
+      "H\000B\r\n\013upload_typeb\006proto3"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
@@ -6830,7 +7003,7 @@ public final class Messages {
     internal_static_se_locutus_kiacat_proto_RawIVIMessage_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_se_locutus_kiacat_proto_RawIVIMessage_descriptor,
-        new java.lang.String[] { "Id", "Data", });
+        new java.lang.String[] { "Id", "Data", "ListenerId", });
     internal_static_se_locutus_kiacat_proto_ListenForMessage_descriptor =
       getDescriptor().getMessageTypes().get(2);
     internal_static_se_locutus_kiacat_proto_ListenForMessage_fieldAccessorTable = new

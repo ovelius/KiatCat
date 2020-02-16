@@ -195,7 +195,8 @@ class BackgroundManagerTest {
             .setTransactId(110251487)
             .setListenerMessage(Messages.RawIVIMessage.newBuilder()
                 .setId(134)
-                .setData(ByteString.copyFrom(bytes)))
+                .setData(ByteString.copyFrom(bytes))
+                .setListenerId("test1"))
             .build()
 
         fakeService.testDispatchIVIMessage(134, bytes)
