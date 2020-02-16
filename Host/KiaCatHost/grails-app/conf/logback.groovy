@@ -34,4 +34,8 @@ if (Environment.isDevelopmentMode() && targetDir != null) {
     }
     logger("StackTrace", ERROR, ['FULL_STACKTRACE'], false)
 }
-root(ERROR, ['STDOUT'])
+if (Environment.isDevelopmentMode()) {
+    root(INFO, ['STDOUT'])
+} else {
+    root(ERROR, ['STDOUT'])
+}

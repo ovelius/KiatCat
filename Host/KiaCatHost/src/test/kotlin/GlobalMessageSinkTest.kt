@@ -16,7 +16,7 @@ class GlobalMessageSinkTest {
     val KAT_ID = "good_cat"
     private lateinit var socket : CatServerSocket;
     private lateinit var clientSocket : Socket;
-    private val sink = GlobalMessageSink.instance
+    private val sink = GlobalMessageSink()
 
     @Before
     fun setup() {

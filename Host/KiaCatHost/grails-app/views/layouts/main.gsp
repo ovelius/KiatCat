@@ -16,10 +16,13 @@
 
 <body>
 <nav class="navbar navbar-expand-lg navbar-dark navbar-static-top" role="navigation">
-    <a class="navbar-brand" href="/#"><asset:image src="grails.svg" alt="Grails Logo"/></a>
+    <a class="navbar-brand" href="/#">
+        ${session.catId} ${catOnline ? "[ONLINE]" : "[OFFLINE]"}</a>
     <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
         <span class="navbar-toggler-icon"></span>
     </button>
+
+
 
     <div class="collapse navbar-collapse" aria-expanded="false" style="height: 0.8px;" id="navbarContent">
         <ul class="nav navbar-nav ml-auto">
@@ -38,6 +41,7 @@
                     <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Messages<span class="caret"></span></a>
                     <ul class="dropdown-menu">
                         <li class="dropdown-item"><g:link controller="message">List messages</g:link></li>
+                        <li class="dropdown-item"><g:link controller="message" action="showReceived">Show received</g:link></li>
                         <li class="dropdown-item"><g:link controller="message" action="upgrade">Upgrade message</g:link></li>
                     </ul>
                 </li>

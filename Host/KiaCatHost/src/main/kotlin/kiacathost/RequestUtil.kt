@@ -4,6 +4,7 @@ import com.lge.ivi.IVIMessage
 import com.lge.ivi.IVIMessageFactory
 import com.lge.ivi.eIVIMessage
 import se.locutus.kiacat.proto.Messages
+import java.util.List
 
 fun transactId() : Int {
     return System.currentTimeMillis().hashCode()
@@ -26,6 +27,25 @@ fun askChargeData() : Messages.BaseCatDownload {
     return Messages.BaseCatDownload.newBuilder()
             .setTransactId(transactId())
             .setAskChargeData(true)
+            .build()
+}
+
+fun listenForMessagesRequest(list : List<Int>) : Messages.BaseCatDownload {
+    val listenerId = java.util.Random().nextLong().toString()
+    return Messages.BaseCatDownload.newBuilder()
+            .setTransactId(transactId())
+            .setListenForMessages(Messages.ListenForMessage.newBuilder()
+                    .setListenerId(listenerId)
+                    .addAllMessageIds(list))
+            .build()
+}
+
+fun unregisterListenerRequest(listenerId : String) : Messages.BaseCatDownload {
+    return Messages.BaseCatDownload.newBuilder()
+            .setTransactId(transactId())
+            .setListenForMessages(Messages.ListenForMessage.newBuilder()
+                    .setListenerId(listenerId)
+                    .setStopListener(true))
             .build()
 }
 

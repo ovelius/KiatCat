@@ -126,6 +126,7 @@ class CatServerSocket(val serverPort : Int = SERVER_PORT) {
         }
 
         override fun run() {
+            socket.keepAlive = true
             while (running) {
                 try {
                     val message = Messages.BaseCatUpload.parseDelimitedFrom(socket.getInputStream())
@@ -150,7 +151,7 @@ class CatServerSocket(val serverPort : Int = SERVER_PORT) {
                                 log.error("Failed to report new connection", e)
                             }
                         }
-                        log.info("Got message $message")
+                        log.info("Got message $message have listener ${listeners.containsKey(catId)}")
                         listeners[catId]?.onMessage(message)
                         transactionCallbacks[message.transactId]?.add(message)
                     }

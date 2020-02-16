@@ -5,6 +5,7 @@ import com.lge.ivi.IVIMessage
 
 import static kiacathost.RequestUtilKt.statusAsk
 import static kiacathost.RequestUtilKt.upgradRequest
+import static kiacathost.RequestUtilKt.createIviMessage
 
 class MessageController {
     def catService
@@ -50,6 +51,48 @@ class MessageController {
         messageNote.save()
         flash.message = "Note saved!"
         redirect(action: 'compose', params: [id:id])
+    }
+
+    def showReceived() {
+        GlobalMessageSink sink = catService.getMessageSink()
+        List<GlobalMessageSink.ReceivedMessage> messages = sink.getMessages(session.catId)
+        def resolvedMessages = []
+        for (msg in messages) {
+            resolvedMessages.add(createIviMessage(msg.message))
+        }
+        [messages:messages, resolved: resolvedMessages]
+    }
+
+    def deregisterListener() {
+        CatServerSocket socket = catService.getServer()
+        def msg = RequestUtilKt.unregisterListenerRequest(params.listenerId)
+        def resmsg = socket.sendRequest(session.catId, msg, true)
+        if (resmsg && resmsg.errorResponse.isEmpty()) {
+            flash.message = "Listener ${params.listenerId} unregistered"
+        } else {
+            flash.error = "Error: ${resmsg}"
+        }
+        redirect(action: 'showReceived')
+    }
+
+    def submitListen() {
+        def messageIds = []
+        for (messageId in params) {
+            try {
+                messageIds.add(messageId.key.toInteger())
+            } catch (NumberFormatException e) {
+
+            }
+        }
+        CatServerSocket socket = catService.getServer()
+        GlobalMessageSink sink = catService.getMessageSink()
+        def msg = RequestUtilKt.listenForMessagesRequest(messageIds)
+        def resmsg = socket.sendRequest(session.catId, msg, true)
+        if (!sink.hasListenerTo(session.catId)) {
+            sink.listenForMessages(session.catId, socket)
+        }
+        flash.message = "Listening for ${messageIds} from ${session.catId}"
+        redirect(action: 'index')
     }
 
     def compose() {

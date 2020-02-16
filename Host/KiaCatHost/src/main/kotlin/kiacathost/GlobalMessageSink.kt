@@ -1,18 +1,14 @@
 package kiacathost
 
+import org.slf4j.LoggerFactory
 import se.locutus.kiacat.proto.Messages
 import java.lang.IllegalStateException
 import java.util.concurrent.ConcurrentHashMap
 
-class GlobalMessageSink private constructor() {
-    private object HOLDER {
-        val INSTANCE = GlobalMessageSink()
+class GlobalMessageSink {
+    companion object{
+        var log = LoggerFactory.getLogger(GlobalMessageSink::class.java)
     }
-
-    companion object {
-        val instance: GlobalMessageSink by lazy { HOLDER.INSTANCE }
-    }
-
     inner class ReceivedMessage(val time : Long, val message : Messages.RawIVIMessage)
 
     val listenerMap = ConcurrentHashMap<String, ArrayList<ReceivedMessage>>()
@@ -21,15 +17,22 @@ class GlobalMessageSink private constructor() {
         val listener = object : CatServerSocket.MessageListener {
             override fun onMessage(message: Messages.BaseCatUpload) {
                 if (message.listenerMessage.id != 0) {
+                    val msg = message.listenerMessage
+                    log.info("Got listener message id: ${msg.id} bytes length: ${msg.listenerIdBytes.size()}")
                     val list = listenerMap[catId]!!
                     synchronized(list) {
                         list.add(ReceivedMessage(System.currentTimeMillis(), message.listenerMessage))
+                        log.info("Have ${list.size} messages now")
                     }
                 }
             }
         }
         socket.registerListener(catId, listener)
         listenerMap[catId] = ArrayList()
+    }
+
+    fun hasListenerTo(catId: String) : Boolean {
+        return listenerMap.containsKey(catId)
     }
 
     fun stopListeningForMessages(catId:String, socket : CatServerSocket) {
