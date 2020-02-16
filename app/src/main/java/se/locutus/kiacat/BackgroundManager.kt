@@ -7,6 +7,7 @@ import android.content.SharedPreferences
 import android.net.ConnectivityManager
 import android.net.wifi.WifiManager
 import android.os.Handler
+import android.os.HandlerThread
 import android.os.IBinder
 import android.os.Looper
 import com.google.protobuf.ByteString
@@ -106,7 +107,10 @@ class BackgroundManager : Service() {
         }
     }
 
-    private inner class SocketThread : Thread("KiaCatNetworkThread") {
+    inner class SocketThread : Thread("KiaCatNetworkThread") {
+
+        private lateinit var mHandler : Handler
+        val callbackHandler = HandlerThread("ListenerHandler", NORM_PRIORITY)
 
         private fun createHeader() : Messages.CatHeader.Builder {
             return Messages.CatHeader.newBuilder()
@@ -125,6 +129,8 @@ class BackgroundManager : Service() {
         private lateinit var serverConnection : Socket
         var running = false
         override fun run() {
+            callbackHandler.start()
+            mHandler = Handler(callbackHandler.looper)
             val address = prefs.getString(SERVER_ADDRESS_KEY, DEFAULT_SERVER_ADDRESS)
             val port = prefs.getInt(SERVER_PORT_KEY, DEFAULT_SERVER_PORT)
             Log("Connecting to $address:$port")
@@ -320,6 +326,7 @@ class BackgroundManager : Service() {
 
         private fun recycleSocket() {
             Log("Recycling socket. Have ${messageListeners.size} listeners.")
+            running = false
             try {
                 serverConnection.close()
             } catch (ignore : Exception) {
@@ -335,24 +342,34 @@ class BackgroundManager : Service() {
             } catch (ignore : Exception) {
 
             }
-            running = false
+            try {
+                callbackHandler.quit()
+            } catch (ignore : Exception) {
+
+            }
         }
 
         inner class RemoteIviMessageListener(val listenerId : String, val thread : SocketThread) : OnIVIMessageListener() {
             override fun onIVIRawMessage(cmd: Int, data: ByteArray?, len: Int) {
-                Log("onIVIRawMessage ${cmd}")
-                val iviMessage = Messages.RawIVIMessage.newBuilder()
-                    .setListenerId(listenerId)
-                    .setId(cmd)
-                if (data != null) {
-                    iviMessage.setData(ByteString.copyFrom(data))
+                Log("onIVIRawMessage ${cmd} ${callbackHandler} ${callbackHandler.isAlive} ${callbackHandler.state}")
+                mHandler.post {
+                    Log("onIVIRawMessage ${cmd} OOGA")
+                    val iviMessage = Messages.RawIVIMessage.newBuilder()
+                        .setListenerId(listenerId)
+                        .setId(cmd)
+                    if (data != null) {
+                        iviMessage.setData(ByteString.copyFrom(data))
+                    }
+                    val msg = Messages.BaseCatUpload.newBuilder()
+                        .setCatHeader(createHeader())
+                        .setTransactId(listenerId.hashCode())
+                        .setListenerMessage(iviMessage)
+                        .build()
+                    thread.sendReply(msg)
                 }
-                val msg = Messages.BaseCatUpload.newBuilder()
-                    .setCatHeader(createHeader())
-                    .setTransactId(listenerId.hashCode())
-                    .setListenerMessage(iviMessage)
-                    .build()
-                thread.sendReply(msg)
+                Thread.sleep(200)
+                Log("onIVIRawMessage ${cmd} ${callbackHandler} ${callbackHandler.isAlive} ${callbackHandler.state} ")
+                // mHandler.
             }
 
         }
@@ -419,6 +436,10 @@ class BackgroundManager : Service() {
         } else {
             LOG.log(level, msg)
         }
+    }
+
+    fun getInternalLooperForTest() : Looper {
+        return socketThread!!.callbackHandler.looper
     }
 
     override fun onBind(intent: Intent): IBinder {

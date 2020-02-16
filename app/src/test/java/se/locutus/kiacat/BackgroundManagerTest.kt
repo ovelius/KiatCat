@@ -17,10 +17,12 @@ import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.Robolectric
+import org.robolectric.Robolectric.flushBackgroundThreadScheduler
 import org.robolectric.Robolectric.flushForegroundThreadScheduler
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.android.controller.ServiceController
+import org.robolectric.shadows.ShadowLooper
 import org.robolectric.shadows.ShadowLooper.runUiThreadTasksIncludingDelayedTasks
 import org.robolectric.shadows.ShadowNetworkInfo
 import se.locutus.kiacat.BackgroundManager.Companion.FAST_TIME_DELAY_KEY
@@ -200,7 +202,11 @@ class BackgroundManagerTest {
             .build()
 
         fakeService.testDispatchIVIMessage(134, bytes)
-        waitFor(300) { socketThread.hasResponse() }
+        val shadow = shadowOf(service.getInternalLooperForTest())
+        waitFor(300) {
+            shadow.scheduler.runOneTask()
+            socketThread.hasResponse()
+        }
         assertThat(socketThread.lastResponse, `is`(expected))
 
         val unregisterMsg = Messages.BaseCatDownload.newBuilder()
@@ -325,7 +331,8 @@ class BackgroundManagerTest {
                 break
             }
             flushForegroundThreadScheduler()
-            Thread.sleep(1)
+            flushBackgroundThreadScheduler()
+            Thread.sleep(5)
             if (System.currentTimeMillis() > giveUpTime) {
                 assertTrue("Failed to wait for $condition in $millis",false)
                 break
