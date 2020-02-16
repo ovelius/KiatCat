@@ -9,19 +9,18 @@ import se.locutus.kiacat.Util.Companion.formatStackTrace
 import java.lang.Exception
 
 
-class MyMenuEvCallReceiver : BroadcastReceiver() {
+class BootReceiver : BroadcastReceiver() {
 
     override fun onReceive(context: Context, intent: Intent) {
         FileLogger.logToFile("${Util.formattedTime()}: Received : ${intent.action} extras: ${intent.extras} LogExtra: ${extraInfo(context)}")
-
         val serviceIntent = Intent(context, BackgroundManager::class.java)
         context.startService(serviceIntent)
     }
 
 
-    fun extraInfo(context : Context) : String {
+    private fun extraInfo(context : Context) : String {
         try {
-            val ps  = PowerStateManager.STATE.UNKNOWN // PowerStateManager.getInstance(context).powerState
+            val ps  = PowerStateManager.getInstance(context).powerState
             return "PowerState: $ps"
         } catch (e : Exception) {
             FileLogger.logToFile("Error receiving $e : ${formatStackTrace(e.stackTrace)} ")
