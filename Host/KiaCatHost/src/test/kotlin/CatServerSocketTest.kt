@@ -73,6 +73,7 @@ class CatServerSocketTest {
         waitFor(200) { clientSocket1.getInputStream().read() != 0 }
 
         // Second connection now the active one :)
+        waitFor(200) { socket.getAllConnections().isNotEmpty() }
         clientConnection = socket.getAllConnections()[KAT_ID]
         assertThat(clientConnection!!.remotePort(), `is`(clientSocket2.localPort))
     }
@@ -98,21 +99,8 @@ class CatServerSocketTest {
         waitFor(200) { request != null }
         assertThat(request, `is`(msg))
 
-        assertTrue(socket.removeListener(KAT_ID, listener))
+        assertTrue(socket.removeListener(KAT_ID))
     }
 
-    private fun waitFor(millis : Long, condition : () -> Boolean) {
-        val giveUpTime = System.currentTimeMillis() + millis
-        while (true) {
-            if (condition()) {
-                break
-            }
-            Thread.sleep(1)
-            if (System.currentTimeMillis() > giveUpTime) {
-                Assert.assertTrue("Failed to wait for $condition in $millis", false)
-                break
-            }
-        }
-    }
 
 }

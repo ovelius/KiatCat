@@ -20,7 +20,7 @@ class CatServerSocket(val serverPort : Int = SERVER_PORT) {
     }
     private lateinit var serverSocket : ServerSocket
     private val connections = ConcurrentHashMap<String, ConnectionThread>()
-    private val listeners = ConcurrentHashMap<String, CopyOnWriteArrayList<MessageListener>>()
+    private val listeners = ConcurrentHashMap<String, MessageListener>()
 
     interface MessageListener {
         fun onMessage(message : Messages.BaseCatUpload);
@@ -28,11 +28,11 @@ class CatServerSocket(val serverPort : Int = SERVER_PORT) {
 
     fun registerListener(catId : String, listener : MessageListener) {
         verifyKey(catId)
-        listeners[catId]!!.add(listener)
+        listeners[catId] = listener
     }
 
-    fun removeListener(catId : String, listener : MessageListener) : Boolean {
-        return listeners[catId]?.remove(listener) != null
+    fun removeListener(catId : String) : Boolean {
+        return listeners.remove(catId) != null
     }
 
     private fun verifyKey(catId : String) : ConnectionThread {
@@ -142,7 +142,6 @@ class CatServerSocket(val serverPort : Int = SERVER_PORT) {
                             // Close any existing connection with the same ID.
                             existing?.close()
                             connections[catId] = this
-                            listeners[catId] = CopyOnWriteArrayList<MessageListener>()
                             try {
                                 // Ugly reflection :)
                                 InvokerHelper.invokeMethod(Class.forName("kiacathost.KiaCatController"),
@@ -152,9 +151,7 @@ class CatServerSocket(val serverPort : Int = SERVER_PORT) {
                             }
                         }
                         log.info("Got message $message")
-                        for (listener in listeners[catId]!!) {
-                            listener.onMessage(message)
-                        }
+                        listeners[catId]?.onMessage(message)
                         transactionCallbacks[message.transactId]?.add(message)
                     }
                 } catch (e : IOException) {
