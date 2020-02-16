@@ -49,30 +49,23 @@ class Util {
 
         private fun downloadFile(url:String):String? {
             val fileName = getExternalStorageDirectory().toString() + "/update.apk"
-            try {
-                val url = URL(url)
-                val connection = url.openConnection()
-                    connection.connect()
-                File(fileName).delete()
-                val input = BufferedInputStream(url.openStream(), 8192)
-                val output = FileOutputStream(fileName)
-                val data = ByteArray(2048)
+            File(fileName).delete()
+            val url = URL(url)
+            val connection = url.openConnection()
+                connection.connect()
+            val input = BufferedInputStream(url.openStream(), 8192)
+            val output = FileOutputStream(fileName)
+            val data = ByteArray(2048)
 
-                do {
-                    val count = input.read(data)
-                    if (count < 0) break
-                    output.write(data, 0, count)
-                } while (true)
+            do {
+                val count = input.read(data)
+                if (count <= 0) break
+                output.write(data, 0, count)
+            } while (true)
 
-                output.flush()
-                output.close()
-                input.close()
-
-            }
-            catch (e:Exception) {
-              Log.e("Error: ", e.message)
-                return null
-            }
+            output.flush()
+            output.close()
+            input.close()
             return fileName
         }
 

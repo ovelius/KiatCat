@@ -231,7 +231,14 @@ class BackgroundManager : Service() {
             if (msg.apkUpdate.url.isNotEmpty()) {
                 Log("Attempting to download APK update")
                 try {
-                    downloadAndInstallPackage(this@BackgroundManager, msg.apkUpdate.url)
+                    Thread {
+                        try {
+                            downloadAndInstallPackage(this@BackgroundManager, msg.apkUpdate.url)
+                        } catch (e : Exception) {
+                            e.printStackTrace()
+                            Logw("Background updater thread failed with ${e}:${e.message}")
+                        }
+                    }.start()
                     goodReply(msg.transactId)
                 } catch (e : Exception) {
                     errorReply(msg.transactId, "Upgrade failed: ${e.message} : ${formatStackTrace(e.stackTrace)}")
