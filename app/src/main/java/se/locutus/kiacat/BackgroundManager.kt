@@ -7,26 +7,12 @@ import android.content.SharedPreferences
 import android.net.ConnectivityManager
 import android.net.wifi.WifiManager
 import android.os.Handler
-import android.os.HandlerThread
 import android.os.IBinder
 import android.os.Looper
-import com.google.protobuf.ByteString
-import com.lge.ivi.IVIMessageFactory
-import com.lge.ivi.IVIMessageManager
-import com.lge.ivi.OnIVIMessageListener
-import com.lge.ivi.greencar.GreenCarManager
-import com.lge.ivi.greencar.utils.ChargeLimitUtils
-import se.locutus.kiacat.FileLogger.Companion.readLog
-import se.locutus.kiacat.Util.Companion.downloadAndInstallPackage
-import se.locutus.kiacat.Util.Companion.formatStackTrace
-import se.locutus.kiacat.proto.Messages
-import java.io.IOException
 import java.lang.Exception
-import java.net.Socket
 import java.util.*
 import java.util.logging.Level
 import java.util.logging.Logger
-import kotlin.collections.HashMap
 
 class BackgroundManager : Service() {
     companion object{
@@ -48,16 +34,14 @@ class BackgroundManager : Service() {
     }
     private val timer = Timer()
     private var timerTask : TimerTask? = null
-    private var socketThread : SocketThread? = null
-    private var apkVersion : Int = 0
-    private var catId = ""
-    private lateinit var prefs : SharedPreferences
+    private var socketThread : NetworkSocketThread? = null
+    var catId = ""
+    lateinit var prefs : SharedPreferences
     private val handler = Handler(Looper.getMainLooper())
 
     override fun onCreate() {
         prefs = getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         catId = getOrCreateKatId()
-        apkVersion = packageManager.getPackageInfo(packageName, 0).versionCode
         Log("Service created :)")
     }
 
@@ -100,278 +84,10 @@ class BackgroundManager : Service() {
             if (hasInternetConnection()) {
                 Log("Server connection unhealthy, restarting")
                 // TODO: Check network status before connect?
-                socketThread = SocketThread().apply {
+                socketThread = NetworkSocketThread(this).apply {
                     start()
                 }
             }
-        }
-    }
-
-    inner class SocketThread : Thread("KiaCatNetworkThread") {
-
-        private lateinit var mHandler : Handler
-        val callbackHandler = HandlerThread("ListenerHandler", NORM_PRIORITY)
-
-        private fun createHeader() : Messages.CatHeader.Builder {
-            return Messages.CatHeader.newBuilder()
-                .setApkVersion(apkVersion)
-        }
-
-        private fun sendHello() {
-            val response =
-                Messages.BaseCatUpload.newBuilder()
-                    .setCatHeader(createHeader())
-                    .setCatId(catId)
-                    .build()
-            response.writeDelimitedTo(serverConnection.getOutputStream())
-        }
-
-        private lateinit var serverConnection : Socket
-        var running = false
-        override fun run() {
-            callbackHandler.start()
-            mHandler = Handler(callbackHandler.looper)
-            val address = prefs.getString(SERVER_ADDRESS_KEY, DEFAULT_SERVER_ADDRESS)
-            val port = prefs.getInt(SERVER_PORT_KEY, DEFAULT_SERVER_PORT)
-            Log("Connecting to $address:$port")
-            try {
-                serverConnection = Socket(address, port)
-                serverConnection.keepAlive = true
-            } catch (e: IOException) {
-                Log("Failed to connect to $address : ${e.message}")
-                return
-            }
-            Log("Connected to $address:$port")
-            sendHello()
-            running = true
-            while (running) {
-                try {
-                    val request = Messages.BaseCatDownload.parseDelimitedFrom(serverConnection.getInputStream())
-                    if (request == null) {
-                        Log("Failed to read request")
-                        running = false
-                    } else {
-                        if (request.ping) {
-                            val response =
-                                Messages.BaseCatUpload.newBuilder()
-                                    .setCatHeader(createHeader())
-                                    .setPingResponse(true)
-                                    .setTransactId(request.transactId)
-                                    .build()
-                            response.writeDelimitedTo(serverConnection.getOutputStream())
-                        } else {
-                            Log("Handling $request")
-                            try {
-                                if (!handleMessage(request)) {
-                                    Logw("Unable to handle message $request")
-                                    errorReply(request.transactId, "Unable to handle message $request")
-                                }
-                            } catch (e: Exception) {
-                                // Be super defensive here.
-                                Logw("Exception handling message $e : ${formatStackTrace(e.stackTrace)}")
-                                errorReply(request.transactId,
-                                    "Failed to handle message $e trace: ${formatStackTrace(e.stackTrace)}")
-                            }
-                        }
-                    }
-                } catch (e: IOException) {
-                    Log("Socket IO ${e.message} error.")
-                    running = false
-                }
-            }
-            recycleSocket()
-            maybeFastReconnect()
-        }
-
-        fun errorReply(transId : Int, msg : String) {
-            val response =
-                Messages.BaseCatUpload.newBuilder()
-                    .setCatHeader(createHeader())
-                    .setTransactId(transId)
-                    .setErrorResponse(msg)
-                    .build()
-            try {
-                response.writeDelimitedTo(serverConnection.getOutputStream())
-            } catch (e : Exception) {
-                // Super defensive!
-                Logw("Failed to send error reply: $e ${formatStackTrace(e.stackTrace)}")
-            }
-        }
-
-        fun goodReply(transId: Int) {
-            val response =
-                Messages.BaseCatUpload.newBuilder()
-                    .setCatHeader(createHeader())
-                    .setTransactId(transId)
-                    .setErrorResponse("")
-                    .build()
-            sendReply(response)
-        }
-
-        fun sendReply(msg : Messages.BaseCatUpload) {
-            try {
-                msg.writeDelimitedTo(serverConnection.getOutputStream())
-            } catch (e : Exception) {
-                // Super defensive!
-                Logw("Failed to send reply: $e ${formatStackTrace(e.stackTrace)}")
-            }
-        }
-
-        fun handleMessage(msg : Messages.BaseCatDownload) : Boolean {
-            if (msg.rawIviMessage.id != 0) {
-                val message = IVIMessageFactory.getInstance(msg.rawIviMessage.id)
-                val data = msg.rawIviMessage.data.toByteArray()
-                if (message == null) {
-                    Logw("Received unknown IVIMessage ${msg.rawIviMessage.id}")
-                    errorReply(msg.transactId, "Unknown IVIMessage  ${msg.rawIviMessage.id}")
-                } else if (!message.parse(data, data.size)) {
-                    Logw("Received malformed IVIMessage ${msg.rawIviMessage}")
-                    errorReply(msg.transactId, "Message ${message.javaClass} failed to parse ${data.size} bytes")
-                } else {
-                    val manager = IVIMessageManager.getInstance(this@BackgroundManager)
-                    manager.send(message)
-                    goodReply(msg.transactId)
-                }
-                return true
-            }
-            if (msg.apkUpdate.url.isNotEmpty()) {
-                Log("Attempting to download APK update")
-                try {
-                    Thread {
-                        try {
-                            downloadAndInstallPackage(this@BackgroundManager, msg.apkUpdate.url)
-                        } catch (e : Exception) {
-                            e.printStackTrace()
-                            Logw("Background updater thread failed with ${e}:${e.message}")
-                        }
-                    }.start()
-                    goodReply(msg.transactId)
-                } catch (e : Exception) {
-                    errorReply(msg.transactId, "Upgrade failed: ${e.message} : ${formatStackTrace(e.stackTrace)}")
-                }
-                return true
-            }
-            if (msg.queryIviMessage != 0) {
-                val manager = IVIMessageManager.getInstance(this@BackgroundManager)
-                val iviMessage = manager.getLastMessage(msg.queryIviMessage)
-                val response =
-                    Messages.BaseCatUpload.newBuilder()
-                        .setCatHeader(createHeader())
-                        .setTransactId(msg.transactId)
-                        .setQueryResponse(Messages.RawIVIMessage.newBuilder()
-                            .setId(iviMessage.messageID()))
-                val data = iviMessage.compose()
-                if (data != null) {
-                    response.queryResponseBuilder.data = ByteString.copyFrom(data)
-                }
-                sendReply(response.build())
-                return true
-
-            }
-            if (msg.askChargeData) {
-                val manager = GreenCarManager.getInstance(this@BackgroundManager)
-                val bmsData = ChargeLimitUtils.getChargeLimitBMSData(this@BackgroundManager)
-                val response =
-                    Messages.BaseCatUpload.newBuilder()
-                        .setCatHeader(createHeader())
-                        .setTransactId(msg.transactId)
-                        .setChargeData(Messages.ChargeData.newBuilder()
-                            .setDcPercent(bmsData.fast)
-                            .setBatteryPercent(manager.batteryChargePersent)
-                            .setAcPercent(bmsData.normal))
-                sendReply(response.build())
-                return true
-            }
-            if (msg.askFileLog) {
-                val log = readLog()
-                val response =
-                    Messages.BaseCatUpload.newBuilder()
-                        .setCatHeader(createHeader())
-                        .setTransactId(msg.transactId)
-                        .setFileLog(log)
-                sendReply(response.build())
-                return true
-            }
-            if (msg.listenForMessages.listenerId.isNotEmpty()) {
-                return handleMessageListenerRequest(msg)
-            }
-            return false
-        }
-
-        val messageListeners = HashMap<String, RemoteIviMessageListener>()
-
-        fun handleMessageListenerRequest(msg : Messages.BaseCatDownload) : Boolean {
-            val listenMsg = msg.listenForMessages
-            val manager = IVIMessageManager.getInstance(
-                this@BackgroundManager)
-
-            if (listenMsg.stopListener) {
-                val listener = messageListeners.remove(listenMsg.listenerId)
-                if (listener != null) {
-                    manager.unregisterIVIMessageListener(listener)
-                }
-            } else {
-                val listener = RemoteIviMessageListener(listenMsg.listenerId, this)
-                manager.registerIVIMessageListener(listenMsg.messageIdsList.toIntArray(), listener)
-                messageListeners[listenMsg.listenerId] = listener
-            }
-            goodReply(msg.transactId)
-            return true
-        }
-
-
-        fun isSocketHealthy() : Boolean {
-            return (running && serverConnection.isConnected && !serverConnection.isClosed)
-        }
-
-        private fun recycleSocket() {
-            Log("Recycling socket. Have ${messageListeners.size} listeners.")
-            running = false
-            try {
-                serverConnection.close()
-            } catch (ignore : Exception) {
-
-            }
-            try {
-                val manager = IVIMessageManager.getInstance(
-                    this@BackgroundManager
-                )
-                for (listener in messageListeners.values) {
-                    manager.unregisterIVIMessageListener(listener)
-                }
-            } catch (ignore : Exception) {
-
-            }
-            try {
-                callbackHandler.quit()
-            } catch (ignore : Exception) {
-
-            }
-        }
-
-        inner class RemoteIviMessageListener(val listenerId : String, val thread : SocketThread) : OnIVIMessageListener() {
-            override fun onIVIRawMessage(cmd: Int, data: ByteArray?, len: Int) {
-                Log("onIVIRawMessage ${cmd} ${callbackHandler} ${callbackHandler.isAlive} ${callbackHandler.state}")
-                mHandler.post {
-                    Log("onIVIRawMessage ${cmd} OOGA")
-                    val iviMessage = Messages.RawIVIMessage.newBuilder()
-                        .setListenerId(listenerId)
-                        .setId(cmd)
-                    if (data != null) {
-                        iviMessage.setData(ByteString.copyFrom(data))
-                    }
-                    val msg = Messages.BaseCatUpload.newBuilder()
-                        .setCatHeader(createHeader())
-                        .setTransactId(listenerId.hashCode())
-                        .setListenerMessage(iviMessage)
-                        .build()
-                    thread.sendReply(msg)
-                }
-                Thread.sleep(200)
-                Log("onIVIRawMessage ${cmd} ${callbackHandler} ${callbackHandler.isAlive} ${callbackHandler.state} ")
-                // mHandler.
-            }
-
         }
     }
 
@@ -388,7 +104,7 @@ class BackgroundManager : Service() {
         return prefs.getLong(TIME_DELAY_KEY, DEFAULT_TIME_DELAY)
     }
 
-    private fun maybeFastReconnect() {
+    fun maybeFastReconnect() {
         if (hasInternetConnection()) {
             handler.post {
                 Log("Doing fast reconnect...")
