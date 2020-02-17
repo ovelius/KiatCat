@@ -53,6 +53,14 @@ class GlobalMessageSink {
         return HashMap(clientListeners[catId])
     }
 
+    fun getAllMessagesListenedTo(catId: String) : Set<Int> {
+        val set = HashSet<Int>()
+        for (listener in getListeners(catId)) {
+            set.addAll(listener.value)
+        }
+        return set
+    }
+
     fun getMessages(catId: String) : LinkedList<ReceivedMessage> {
         if (!listenerMap.containsKey(catId)) {
             return LinkedList()

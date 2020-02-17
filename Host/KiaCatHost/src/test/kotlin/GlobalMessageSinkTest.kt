@@ -77,5 +77,6 @@ class GlobalMessageSinkTest {
         val expectedListeners = hashMapOf("a" to hashSetOf(1, 2), "b" to hashSetOf(3, 4))
         val listeners = sink.getListeners(KAT_ID)
         assertEquals(listeners, expectedListeners)
+        assertEquals(sink.getAllMessagesListenedTo(KAT_ID), hashSetOf(1, 2, 3, 4))
     }
 }
