@@ -119,9 +119,9 @@ class NetworkSocketThread(private val backgroundManager: BackgroundManager) : Th
         }
     }
 
-    private fun goodReply(transId: Int) {
+    private fun goodReply(transId: Int, protoType : Messages.BaseCatUpload = Messages.BaseCatUpload.newBuilder().build()) {
         val response =
-            Messages.BaseCatUpload.newBuilder()
+            Messages.BaseCatUpload.newBuilder(protoType)
                 .setCatHeader(createHeader())
                 .setTransactId(transId)
                 .setErrorResponse("")
@@ -231,6 +231,17 @@ class NetworkSocketThread(private val backgroundManager: BackgroundManager) : Th
 
     private val messageListeners = HashMap<String, RemoteIviMessageListener>()
 
+    private fun activeListenersResponse() : Messages.BaseCatUpload {
+        val builder = Messages.BaseCatUpload.newBuilder()
+        for (entry in messageListeners) {
+            builder.addActiveListeners(Messages.ActiveListener.newBuilder()
+                .setListenerId(entry.key)
+                .addAllMessageIds(entry.value.messageIds))
+
+        }
+        return builder.build()
+    }
+
     private fun handleMessageListenerRequest(msg : Messages.BaseCatDownload) : Boolean {
         val listenMsg = msg.listenForMessages
         val manager = IVIMessageManager.getInstance(
@@ -251,7 +262,7 @@ class NetworkSocketThread(private val backgroundManager: BackgroundManager) : Th
             manager.registerIVIMessageListener(listenMsg.messageIdsList.toIntArray(), listener)
             messageListeners[listenMsg.listenerId] = listener
         }
-        goodReply(msg.transactId)
+        goodReply(msg.transactId, activeListenersResponse())
         return true
     }
 
@@ -286,7 +297,7 @@ class NetworkSocketThread(private val backgroundManager: BackgroundManager) : Th
     }
 
     inner class RemoteIviMessageListener(
-        private val messageIds : Set<Int>, private val listenerId : String, private val thread : NetworkSocketThread) : OnIVIMessageListener() {
+        val messageIds : Set<Int>, private val listenerId : String, private val thread : NetworkSocketThread) : OnIVIMessageListener() {
         override fun onIVIRawMessage(cmd: Int, data: ByteArray?, len: Int) {
             mHandler.post {
                 val iviMessage = Messages.RawIVIMessage.newBuilder()

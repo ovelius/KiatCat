@@ -176,18 +176,28 @@ class BackgroundManagerTest {
     fun testListenForMessage() {
         connectToBackend()
         val transId = 123
+        val listenerId = "test1"
 
         val msg = Messages.BaseCatDownload.newBuilder()
             .setTransactId(transId)
             .setListenForMessages(Messages.ListenForMessage.newBuilder()
-                .setListenerId("test1")
+                .setListenerId(listenerId)
                 .addMessageIds(134).addMessageIds(456))
             .build()
 
         socketThread.sendRequest(msg)
 
+        val expectedSubscribeResponse = Messages.BaseCatUpload.newBuilder()
+            .setCatHeader(Messages.CatHeader.newBuilder().setApkVersion(apkVersion))
+            .addActiveListeners(Messages.ActiveListener.newBuilder()
+                .setListenerId(listenerId)
+                .addMessageIds(134)
+                .addMessageIds(456))
+            .setTransactId(transId)
+            .build()
+
         waitFor(300) { socketThread.hasResponse() }
-        assertThat(socketThread.lastResponse!!.transactId, `is`(transId))
+        assertThat(socketThread.lastResponse, `is`(expectedSubscribeResponse))
 
         socketThread.clearLastResponse()
 
@@ -198,12 +208,12 @@ class BackgroundManagerTest {
             .setListenerMessage(Messages.RawIVIMessage.newBuilder()
                 .setId(134)
                 .setData(ByteString.copyFrom(bytes))
-                .setListenerId("test1"))
+                .setListenerId(listenerId))
             .build()
 
         fakeService.testDispatchIVIMessage(134, bytes)
         val shadow = shadowOf(service.getInternalLooperForTest())
-        waitFor(300) {
+        waitFor(600) {
             shadow.scheduler.runOneTask()
             socketThread.hasResponse()
         }
