@@ -849,6 +849,7 @@ public enum eIVIMessage {
     GW_PHEV_P_00(33863, "GW_PHEV_P_00", GwPhevP00.class, eMessageType.CAN),
     GW_EV_P_03(33861, "GW_EV_P_03", GwEvP03.class, eMessageType.CAN),
     GW_EV_P_04(33862, "GW_EV_P_04", GwEvP04.class, eMessageType.CAN),
+	// This message is listened for.
     GW_EV_PE_00(33864, "GW_EV_PE_00", GwEvPe00.class, eMessageType.CAN),
     GW_EV_P_05(33865, "GW_EV_P_05", GwEvP05.class, eMessageType.CAN),
     GW_EV_P_02(33866, "GW_EV_P_02", GwEvP02.class, eMessageType.CAN),

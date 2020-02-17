@@ -7,6 +7,7 @@ import com.lge.ivi.app.MetaInfo;
 import com.lge.ivi.eIVIMessage;
 
 public final class AskCarIf extends IVIMessage {
+		//registerIVIMessageListener(new {eIVIMessage.ASK_CAR_IF.getID(eIVIMessage.GW_EV_PE_00.getIeIVIMessage.GW_EV_P_02.getID(eIVIMessage.GW_EV_P_03.getID(eIVIMessage.GW_EV_P_04.getID(eIVIMessage.GW_EV_P_05.getID(), eIVIMessage.GW_EV_P_06.getID(), eIVIMessage.DATC_PE_03.getID(), eIVIMessage.ETC_STATUS_CHANGE_EVENT.getID()}, this.f1424j);
     public int alt = -1;
     public int amp = -1;
     public int autoLight = -1;
