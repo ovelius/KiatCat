@@ -30,7 +30,9 @@ class MessageController {
             }
             messages.add(msg)
         }
-        [messages:messages, notes:noteMap, all:messageNotes]
+        GlobalMessageSink sink = catService.getMessageSink()
+        def subscriptions = sink.getAllMessagesListenedTo(session.catId)
+        [messages:messages, notes:noteMap, all:messageNotes, subscriptions:subscriptions]
     }
 
     def show() {
@@ -76,10 +78,15 @@ class MessageController {
     }
 
     def submitListen() {
+        GlobalMessageSink sink = catService.getMessageSink()
+        def subscriptions = sink.getAllMessagesListenedTo(session.catId)
         def messageIds = []
         for (messageId in params) {
             try {
-                messageIds.add(messageId.key.toInteger())
+                def messageIdInt = messageId.key.toInteger()
+                if (!subscriptions.contains(messageIdInt)) {
+                    messageIds.add(messageIdInt)
+                }
             } catch (NumberFormatException e) {
             }
         }

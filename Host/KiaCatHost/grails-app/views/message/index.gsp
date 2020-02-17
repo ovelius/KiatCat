@@ -22,7 +22,10 @@
                       <td><g:link action="compose" id="${msg.getID()}">${msg}</g:link></td>
                       <td>${IVIMessage.isRequest(msg.getID())}</td>
                       <td><g:link params="${['filter':IVIMessage.getCommandGroupEnum(msg.getID()).toString()]}">${IVIMessage.getCommandGroupEnum(msg.getID())}</g:link></td>
-                      <td><input type="checkbox" name="${msg.getID()}" /></td>
+                      <td><input type="checkbox"
+                            ${subscriptions.contains(msg.getID()) ? 'checked="checked"' : ''}
+                            name="${msg.getID()}" />
+                      </td>
                       <td>${notes[msg.getID()]}</td>
                     </tr>
                 </g:each>
