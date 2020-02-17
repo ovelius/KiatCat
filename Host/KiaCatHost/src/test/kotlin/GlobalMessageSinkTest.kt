@@ -14,14 +14,15 @@ import java.net.Socket
 class GlobalMessageSinkTest {
 
     val KAT_ID = "good_cat"
-    private lateinit var socket : CatServerSocket;
-    private lateinit var clientSocket : Socket;
-    private val sink = GlobalMessageSink()
+    private lateinit var socket : CatServerSocket
+    private lateinit var clientSocket : Socket
+    private lateinit var sink : GlobalMessageSink
 
     @Before
     fun setup() {
         socket = CatServerSocket(0)
         socket.init()
+        sink = socket.getMessageSink()
         clientSocket = Socket("localhost", socket.getLocalPort())
         waitFor(200) { clientSocket.isConnected}
         val msg = Messages.BaseCatUpload.newBuilder().setCatId(KAT_ID).build()
@@ -44,8 +45,6 @@ class GlobalMessageSinkTest {
 
     @Test
     fun testBaseSink() {
-        sink.listenForMessages(KAT_ID, socket)
-
         val rawMessage = Messages.RawIVIMessage.newBuilder()
                 .setListenerId("abc")
                 .setListenerIdBytes(ByteString.copyFromUtf8("aaa"))
@@ -56,13 +55,5 @@ class GlobalMessageSinkTest {
         val messages = sink.getMessages(KAT_ID)
         assertThat(messages.size, `is`(1))
         assertThat(messages[0].message, `is`(rawMessage.build()))
-
-        sink.stopListeningForMessages(KAT_ID, socket)
-
-        writeIviResponse(Messages.RawIVIMessage.newBuilder().setId(546))
-        // UGLY!
-        Thread.sleep(300)
-
-        assertThat(sink.getMessages(KAT_ID).size, `is`(0))
     }
 }

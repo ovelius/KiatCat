@@ -21,6 +21,7 @@ class CatServerSocket(val serverPort : Int = SERVER_PORT) {
     private lateinit var serverSocket : ServerSocket
     private val connections = ConcurrentHashMap<String, ConnectionThread>()
     private val listeners = ConcurrentHashMap<String, MessageListener>()
+    private val messageSink = GlobalMessageSink()
 
     interface MessageListener {
         fun onMessage(message : Messages.BaseCatUpload);
@@ -152,6 +153,7 @@ class CatServerSocket(val serverPort : Int = SERVER_PORT) {
                             }
                         }
                         log.info("Got message $message have listener ${listeners.containsKey(catId)}")
+                        messageSink.messageTo(catId, message)
                         listeners[catId]?.onMessage(message)
                         transactionCallbacks[message.transactId]?.add(message)
                     }
@@ -195,5 +197,9 @@ class CatServerSocket(val serverPort : Int = SERVER_PORT) {
                 throw e
             }
         }
+    }
+
+    public fun getMessageSink() : GlobalMessageSink {
+        return messageSink
     }
 }

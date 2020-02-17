@@ -81,16 +81,11 @@ class MessageController {
             try {
                 messageIds.add(messageId.key.toInteger())
             } catch (NumberFormatException e) {
-
             }
         }
         CatServerSocket socket = catService.getServer()
-        GlobalMessageSink sink = catService.getMessageSink()
         def msg = RequestUtilKt.listenForMessagesRequest(messageIds)
         def resmsg = socket.sendRequest(session.catId, msg, true)
-        if (!sink.hasListenerTo(session.catId)) {
-            sink.listenForMessages(session.catId, socket)
-        }
         flash.message = "Listening for ${messageIds} from ${session.catId}"
         redirect(action: 'index')
     }
