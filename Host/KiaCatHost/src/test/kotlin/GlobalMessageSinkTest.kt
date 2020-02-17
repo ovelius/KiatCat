@@ -1,6 +1,7 @@
 package kiacathost
 
 import com.google.protobuf.ByteString
+import junit.framework.Assert.assertEquals
 import org.hamcrest.CoreMatchers
 import org.hamcrest.CoreMatchers.`is`
 import org.hamcrest.MatcherAssert.assertThat
@@ -55,5 +56,26 @@ class GlobalMessageSinkTest {
         val messages = sink.getMessages(KAT_ID)
         assertThat(messages.size, `is`(1))
         assertThat(messages[0].message, `is`(rawMessage.build()))
+    }
+
+    @Test
+    fun testActiveListeners() {
+        val msg = Messages.BaseCatUpload.newBuilder()
+                .setCatId(KAT_ID)
+                .addActiveListeners(Messages.ActiveListener.newBuilder()
+                        .setListenerId("a")
+                        .addMessageIds(1)
+                        .addMessageIds(2))
+                .addActiveListeners(Messages.ActiveListener.newBuilder()
+                        .setListenerId("b")
+                        .addMessageIds(3)
+                        .addMessageIds(4))
+                .build()
+        msg.writeDelimitedTo(clientSocket.getOutputStream())
+        waitFor(300) { sink.getListeners(KAT_ID).isNotEmpty()}
+
+        val expectedListeners = hashMapOf("a" to hashSetOf(1, 2), "b" to hashSetOf(3, 4))
+        val listeners = sink.getListeners(KAT_ID)
+        assertEquals(listeners, expectedListeners)
     }
 }
