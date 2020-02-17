@@ -51,6 +51,11 @@ message ChargeData {
   int32 ac_percent = 3;
 }
 
+message ActiveListener{
+  repeated int32 message_ids = 1;
+  string listener_id = 2; 
+}
+
 // Message from car.
 message BaseCatUpload {
   CatHeader cat_header = 1;
@@ -58,6 +63,7 @@ message BaseCatUpload {
   int32 transact_id = 2;
   // Set to any error occuring during transaction.
   string error_response = 3;
+  repeated ActiveListener active_listeners = 10;
   oneof upload_type {
     string cat_id = 4;
     bool ping_response = 5;
@@ -65,6 +71,7 @@ message BaseCatUpload {
     ChargeData charge_data = 7;
     string file_log = 8;
     RawIVIMessage listener_message = 9;
+    // Next ID: 11.
   }
 }
 
