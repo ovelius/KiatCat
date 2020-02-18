@@ -1,8 +1,7 @@
 package com.lge.ivi.message;
 
-import android.os.Parcel;
-import android.util.Log;
 import com.lge.ivi.IVIMessage;
+import com.lge.ivi.Parcel;
 import com.lge.ivi.eIVIMessage;
 
 public final class TmuCtrlSleepTimerReset extends IVIMessage {
@@ -15,7 +14,7 @@ public final class TmuCtrlSleepTimerReset extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int mo383id() {
+    public int messageID() {
         return eIVIMessage.TMU_CTRL_SLEEP_TIMER_RESET.getID();
     }
 
@@ -25,7 +24,6 @@ public final class TmuCtrlSleepTimerReset extends IVIMessage {
 
     public boolean parse(byte[] b, int len) {
         if (len != 1) {
-            Log.e(TAG, "Invalid data size. Expects 3, but " + len + " is given");
             return false;
         }
         this.timer = (b[0] >>> 0) & 255;

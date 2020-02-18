@@ -1,11 +1,8 @@
 package com.lge.ivi.message;
 
-import android.os.Parcel;
-import android.util.Log;
 import com.lge.ivi.IVIMessage;
-import com.lge.ivi.config.ConfigurationManager;
+import com.lge.ivi.Parcel;
 import com.lge.ivi.eIVIMessage;
-import com.lge.ivi.tms.TelematicsManager;
 
 public final class TmuCtrlService extends IVIMessage {
     private static final String TAG = "TmuCtrlService";
@@ -19,9 +16,9 @@ public final class TmuCtrlService extends IVIMessage {
         public static String valueToString(int value) {
             switch (value) {
                 case 0:
-                    return ConfigurationManager.EXTRA_SETUP_INITIALIZE_END;
+                    return "END";
                 case 1:
-                    return ConfigurationManager.EXTRA_SETUP_INITIALIZE_START;
+                    return "START";
                 default:
                     return "0x" + Integer.toHexString(value);
             }
@@ -43,13 +40,13 @@ public final class TmuCtrlService extends IVIMessage {
         public static String valueToString(int value) {
             switch (value) {
                 case 0:
-                    return TelematicsManager.KEY_ACN;
+                    return "ACN";
                 case 1:
-                    return TelematicsManager.KEY_SOS;
+                    return "SOS";
                 case 2:
                     return "VAN";
                 case 3:
-                    return TelematicsManager.KEY_SVR;
+                    return "SVR";
                 case 4:
                     return "VI";
                 case 5:
@@ -75,7 +72,7 @@ public final class TmuCtrlService extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int mo383id() {
+    public int messageID() {
         return eIVIMessage.TMU_CTRL_SERVICE.getID();
     }
 
@@ -85,7 +82,6 @@ public final class TmuCtrlService extends IVIMessage {
 
     public boolean parse(byte[] b, int len) {
         if (len != 2) {
-            Log.e(TAG, "Invalid data size. Expects 2, but " + b.length + " is given");
             return false;
         }
         this.TmuService = (b[0] >>> 0) & 255;

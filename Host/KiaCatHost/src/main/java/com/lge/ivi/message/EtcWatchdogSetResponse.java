@@ -1,14 +1,14 @@
 package com.lge.ivi.message;
 
-import android.os.Parcel;
 import com.lge.ivi.IVIMessage;
+import com.lge.ivi.Parcel;
 import com.lge.ivi.eIVIMessage;
 
 public final class EtcWatchdogSetResponse extends IVIMessage {
     private static final String TAG = "EtcWatchdogSetResponse";
 
     /* renamed from: id */
-    public int mo383id() {
+    public int messageID() {
         return eIVIMessage.ETC_WATCHDOG_SET_RESPONSE.getID();
     }
 

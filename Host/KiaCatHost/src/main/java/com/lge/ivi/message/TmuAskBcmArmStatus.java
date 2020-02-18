@@ -1,15 +1,14 @@
 package com.lge.ivi.message;
 
-import android.os.Parcel;
-import android.util.Log;
 import com.lge.ivi.IVIMessage;
+import com.lge.ivi.Parcel;
 import com.lge.ivi.eIVIMessage;
 
 public final class TmuAskBcmArmStatus extends IVIMessage {
     private static final String TAG = "TmuAskBcmArmStatus";
 
     /* renamed from: id */
-    public int mo383id() {
+    public int messageID() {
         return eIVIMessage.TMU_ASK_BCM_ARM_STATUS.getID();
     }
 
@@ -21,7 +20,6 @@ public final class TmuAskBcmArmStatus extends IVIMessage {
         if (len == 0) {
             return true;
         }
-        Log.e(TAG, "Invalid data size. Expects 0, but " + len + " is given");
         return false;
     }
 

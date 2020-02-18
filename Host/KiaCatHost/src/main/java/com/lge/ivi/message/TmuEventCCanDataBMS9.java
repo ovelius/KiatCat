@@ -1,8 +1,7 @@
 package com.lge.ivi.message;
 
-import android.os.Parcel;
-import android.util.Log;
 import com.lge.ivi.IVIMessage;
+import com.lge.ivi.Parcel;
 import com.lge.ivi.eIVIMessage;
 import com.lge.ivi.message.CanCluPe02Evt.TbtDisplayType;
 
@@ -26,7 +25,7 @@ public final class TmuEventCCanDataBMS9 extends IVIMessage {
     public byte[] rawData;
 
     /* renamed from: id */
-    public int mo383id() {
+    public int messageID() {
         return eIVIMessage.TMU_EVENT_C_CAN_DATA_BMS9.getID();
     }
 
@@ -36,7 +35,6 @@ public final class TmuEventCCanDataBMS9 extends IVIMessage {
 
     public boolean parse(byte[] b, int len) {
         if (len != 10) {
-            Log.e(TAG, "Invalid data size. Expects 10, but " + b.length + " is given");
             return false;
         }
         this.CanID1 = (b[0] >>> 0) & 255;

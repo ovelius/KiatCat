@@ -1,8 +1,7 @@
 package com.lge.ivi.message;
 
-import android.os.Parcel;
-import android.util.Log;
 import com.lge.ivi.IVIMessage;
+import com.lge.ivi.Parcel;
 import com.lge.ivi.app.MetaInfo;
 import com.lge.ivi.eIVIMessage;
 
@@ -34,7 +33,7 @@ public final class TmuCtrlObcWakeUp extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int mo383id() {
+    public int messageID() {
         return eIVIMessage.TMU_CTRL_OBC_WAKE_UP.getID();
     }
 
@@ -46,7 +45,6 @@ public final class TmuCtrlObcWakeUp extends IVIMessage {
         if (len == 1) {
             return true;
         }
-        Log.e(TAG, "Invalid data size. Expects 3, but " + len + " is given");
         return false;
     }
 

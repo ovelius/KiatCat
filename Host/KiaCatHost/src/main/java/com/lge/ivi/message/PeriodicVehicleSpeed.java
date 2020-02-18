@@ -1,8 +1,7 @@
 package com.lge.ivi.message;
 
-import android.os.Parcel;
-import android.util.Log;
 import com.lge.ivi.IVIMessage;
+import com.lge.ivi.Parcel;
 import com.lge.ivi.eIVIMessage;
 
 public final class PeriodicVehicleSpeed extends IVIMessage {
@@ -18,7 +17,7 @@ public final class PeriodicVehicleSpeed extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int mo383id() {
+    public int messageID() {
         return eIVIMessage.PERIODIC_VEHICLE_SPEED.getID();
     }
 
@@ -28,7 +27,6 @@ public final class PeriodicVehicleSpeed extends IVIMessage {
 
     public boolean parse(byte[] b, int len) {
         if (len != 10) {
-            Log.e(TAG, "Invalid data size. Expects 10, but " + b.length + " is given");
             return false;
         }
         this.speed = new byte[10];

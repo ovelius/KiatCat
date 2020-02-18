@@ -1,8 +1,7 @@
 package com.lge.ivi.message;
 
-import android.os.Parcel;
-import android.util.Log;
 import com.lge.ivi.IVIMessage;
+import com.lge.ivi.Parcel;
 import com.lge.ivi.app.MetaInfo;
 import com.lge.ivi.eIVIMessage;
 
@@ -33,7 +32,7 @@ public final class AskPowerModeResponse extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int mo383id() {
+    public int messageID() {
         return eIVIMessage.ASK_POWER_MODE_RESPONSE.getID();
     }
 
@@ -43,7 +42,6 @@ public final class AskPowerModeResponse extends IVIMessage {
 
     public boolean parse(byte[] b, int len) {
         if (len != 1) {
-            Log.e(TAG, "Invalid data size. Expects 1, but " + b.length + " is given");
             return false;
         }
         this.powerMode = (b[0] >>> 0) & 255;

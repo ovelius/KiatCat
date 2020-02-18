@@ -1,8 +1,7 @@
 package com.lge.ivi.message;
 
-import android.os.Parcel;
-import android.util.Log;
 import com.lge.ivi.IVIMessage;
+import com.lge.ivi.Parcel;
 import com.lge.ivi.eIVIMessage;
 
 public final class TmuEventBCanCarIf extends IVIMessage {
@@ -20,7 +19,7 @@ public final class TmuEventBCanCarIf extends IVIMessage {
     public int trunk = -1;
 
     /* renamed from: id */
-    public int mo383id() {
+    public int messageID() {
         return eIVIMessage.TMU_EVENT_B_CAN_CAR_IF.getID();
     }
 
@@ -30,7 +29,6 @@ public final class TmuEventBCanCarIf extends IVIMessage {
 
     public boolean parse(byte[] b, int len) {
         if (len != 2) {
-            Log.e(TAG, "Invalid data size. Expects 2, but " + b.length + " is given");
             return false;
         }
         this.rearRightDoorOpen = (b[0] >>> 7) & 1;

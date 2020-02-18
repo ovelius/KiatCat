@@ -1,8 +1,7 @@
 package com.lge.ivi.message;
 
-import android.os.Parcel;
-import android.util.Log;
 import com.lge.ivi.IVIMessage;
+import com.lge.ivi.Parcel;
 import com.lge.ivi.eIVIMessage;
 
 public final class EventCpuBootTimer extends IVIMessage {
@@ -10,7 +9,7 @@ public final class EventCpuBootTimer extends IVIMessage {
     public int timer = -1;
 
     /* renamed from: id */
-    public int mo383id() {
+    public int messageID() {
         return eIVIMessage.EVENT_CPU_BOOT_TIMER.getID();
     }
 
@@ -20,8 +19,7 @@ public final class EventCpuBootTimer extends IVIMessage {
 
     public boolean parse(byte[] b, int len) {
         if (len != 1) {
-            Log.e(TAG, "Invalid data size. Expects 1, but " + b.length + " is given");
-            return false;
+           return false;
         }
         this.timer = (b[0] >>> 0) & 255;
         return true;

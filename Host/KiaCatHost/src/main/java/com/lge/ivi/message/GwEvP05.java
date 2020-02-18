@@ -1,8 +1,7 @@
 package com.lge.ivi.message;
 
-import android.os.Parcel;
-import android.util.Log;
 import com.lge.ivi.IVIMessage;
+import com.lge.ivi.Parcel;
 import com.lge.ivi.eIVIMessage;
 
 public final class GwEvP05 extends IVIMessage {
@@ -111,7 +110,7 @@ public final class GwEvP05 extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int mo383id() {
+    public int messageID() {
         return eIVIMessage.GW_EV_P_05.getID();
     }
 
@@ -121,7 +120,6 @@ public final class GwEvP05 extends IVIMessage {
 
     public boolean parse(byte[] b, int len) {
         if (len != 8) {
-            Log.e(TAG, "Invalid data size. Expects 8, but " + b.length + " is given");
             return false;
         }
         this.crLdcPwrMonW = (b[0] >>> 0) & 255;

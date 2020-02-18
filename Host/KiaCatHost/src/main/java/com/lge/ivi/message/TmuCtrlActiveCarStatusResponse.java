@@ -1,9 +1,7 @@
 package com.lge.ivi.message;
 
-import android.os.Parcel;
-import android.util.Log;
 import com.lge.ivi.IVIMessage;
-import com.lge.ivi.config.ConfigurationManager;
+import com.lge.ivi.Parcel;
 import com.lge.ivi.eIVIMessage;
 
 public final class TmuCtrlActiveCarStatusResponse extends IVIMessage {
@@ -17,9 +15,9 @@ public final class TmuCtrlActiveCarStatusResponse extends IVIMessage {
         public static String valueToString(int value) {
             switch (value) {
                 case 0:
-                    return ConfigurationManager.EXTRA_SETUP_INITIALIZE_END;
+                    return "END";
                 case 1:
-                    return ConfigurationManager.EXTRA_SETUP_INITIALIZE_START;
+                    return "START";
                 default:
                     return "0x" + Integer.toHexString(value);
             }
@@ -32,7 +30,7 @@ public final class TmuCtrlActiveCarStatusResponse extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int mo383id() {
+    public int messageID() {
         return eIVIMessage.TMU_CTRL_ACTIVE_CAR_STATUS_RESPONSE.getID();
     }
 
@@ -42,7 +40,6 @@ public final class TmuCtrlActiveCarStatusResponse extends IVIMessage {
 
     public boolean parse(byte[] b, int len) {
         if (len != 1) {
-            Log.e(TAG, "Invalid data size. Expects 1, but " + b.length + " is given");
             return false;
         }
         this.ack = (b[0] >>> 0) & 255;

@@ -1,12 +1,12 @@
 package com.lge.ivi.message;
 
-import android.os.Parcel;
 import com.lge.ivi.IVIMessage;
+import com.lge.ivi.Parcel;
 import com.lge.ivi.eIVIMessage;
 
 public final class AskPowerModeRequest extends IVIMessage {
     /* renamed from: id */
-    public int mo383id() {
+    public int messageID() {
         return eIVIMessage.ASK_POWER_MODE_REQUEST.getID();
     }
 
