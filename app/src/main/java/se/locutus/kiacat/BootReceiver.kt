@@ -12,20 +12,10 @@ import java.lang.Exception
 class BootReceiver : BroadcastReceiver() {
 
     override fun onReceive(context: Context, intent: Intent) {
-        FileLogger.logToFile("${Util.formattedTime()}: Received : ${intent.action} extras: ${intent.extras} LogExtra: ${extraInfo(context)}")
+        FileLogger.logToFile("${Util.formattedTime()}: Received : ${intent.action} extras: ${intent.extras} ")
         val serviceIntent = Intent(context, BackgroundManager::class.java)
         context.startService(serviceIntent)
     }
 
-
-    private fun extraInfo(context : Context) : String {
-        try {
-            val ps  = PowerStateManager.getInstance(context).powerState
-            return "PowerState: $ps"
-        } catch (e : Exception) {
-            FileLogger.logToFile("Error receiving $e : ${formatStackTrace(e.stackTrace)} ")
-            return ""
-        }
-    }
 
 }
