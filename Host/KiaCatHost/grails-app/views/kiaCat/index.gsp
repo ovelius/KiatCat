@@ -18,7 +18,28 @@
             <g:if test="${flash.message}">
                 <div class="message" role="status">${flash.message}</div>
             </g:if>
-            <f:table collection="${kiaCatList}" />
+
+            <table>
+                <thead>
+                     <tr>
+                        <th class="sortable" ><a href="/kiaCat/index?sort=catId&amp;max=10&amp;order=asc">Cat Id</a></th>
+                        <th class="sortable" ><a href="/kiaCat/index?sort=owner&amp;max=10&amp;order=asc">Owner</a></th>
+                        <th class="sortable" ><a href="/kiaCat/index?sort=registered&amp;max=10&amp;order=asc">Registered</a></th>
+                        <th class="sortable" ><a href="/kiaCat/index?sort=lastSeen&amp;max=10&amp;order=asc">Last Seen</a></th>
+                    </tr>
+                </thead>
+
+             <g:each var="cat" in="${kiaCatList}">
+                <tbody>
+                <tr class="even">
+                            <td><g:link action="show" id="${cat.id}">${cat.catId}</g:link></td>
+                            <td>${cat.owner}</td>
+                            <td><g:formatDate date="${new Date(cat.registered)}" type="datetime" style="MEDIUM"/></td>
+                            <td><g:formatDate date="${new Date(cat.lastSeen)}" type="datetime" style="MEDIUM"/></td>
+                </tr>
+                </tbody>
+             </g:each>
+         </table>
 
             <div class="pagination">
                 <g:paginate total="${kiaCatCount ?: 0}" />

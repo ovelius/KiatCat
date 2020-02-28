@@ -20,8 +20,8 @@
                 <g:each var="connection" in="${connections}">
                     <tr>
                       <td><g:link controller="kiaCat">${connection.key}</g:link></td>
-                      <td>${connection.value.connectedAt}</td>
-                      <td>${connection.value.lastMessage}</td>
+                      <td><g:formatDate date="${new Date(connection.value.connectedAt)}" type="datetime" style="MEDIUM"/></td>
+                      <td><g:formatDate date="${new Date(connection.value.lastMessage)}" type="datetime" style="MEDIUM"/></td>
                       <td><g:link params="${[ping:connection.key]}">Ping</g:link></td>
                     </tr>
                 </g:each>
