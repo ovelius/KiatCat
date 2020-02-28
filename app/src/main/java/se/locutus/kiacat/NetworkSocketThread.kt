@@ -142,16 +142,17 @@ class NetworkSocketThread(private val backgroundManager: BackgroundManager) : Th
 
     private fun handleMessage(msg : Messages.BaseCatDownload) : Boolean {
         if (msg.rawIviMessage.id != 0) {
+            val manager = IVIMessageManager.getInstance(backgroundManager)
             val message = IVIMessageFactory.getInstance(msg.rawIviMessage.id)
             val data = msg.rawIviMessage.data.toByteArray()
             if (message == null) {
-                backgroundManager.Logw("Received unknown IVIMessage ${msg.rawIviMessage.id}")
-                errorReply(msg.transactId, "Unknown IVIMessage  ${msg.rawIviMessage.id}")
+                manager.send(msg.rawIviMessage.id, data)
+                backgroundManager.Log("Handling raw message ${msg.rawIviMessage.id}")
+                goodReply(msg.transactId)
             } else if (!message.parse(data, data.size)) {
                 backgroundManager.Logw("Received malformed IVIMessage ${msg.rawIviMessage}")
                 errorReply(msg.transactId, "Message ${message.javaClass} failed to parse ${data.size} bytes")
             } else {
-                val manager = IVIMessageManager.getInstance(backgroundManager)
                 manager.send(message)
                 goodReply(msg.transactId)
             }

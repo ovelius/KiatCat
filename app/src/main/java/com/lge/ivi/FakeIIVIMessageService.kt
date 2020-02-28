@@ -62,6 +62,7 @@ class FakeIIVIMessageService : IIVIMessageService {
     }
 
     private val objectsReceived = ArrayList<IVIMessage>()
+    private val rawMessagesReceived = ArrayList<Int>()
 
     override fun sendObject(iVIMessage: IVIMessage?) {
         requireNotNull(iVIMessage) { "Null message not allowed!" }
@@ -76,17 +77,28 @@ class FakeIIVIMessageService : IIVIMessageService {
         }
     }
 
+    fun getRawMessages() : List<Int> {
+        synchronized(rawMessagesReceived) {
+            return ArrayList<Int>(rawMessagesReceived)
+        }
+    }
+
     override fun sendObjects(list: MutableList<Any?>?) {
 
     }
 
     override fun sendRaw(i: Int, bArr: ByteArray?) {
         val msg = IVIMessageFactory.getInstance(i)
-        if (bArr != null) {
-            check(msg.parse(bArr, bArr.size)) { "Unable to parse raw message!" }
-        }
-        synchronized(objectsReceived) {
-            objectsReceived.add(msg)
+        if (msg == null) {
+            rawMessagesReceived.add(i)
+            check(bArr == null || bArr.isEmpty()) { "Expect empty data array?" }
+        } else {
+            if (bArr != null) {
+                check(msg.parse(bArr, bArr.size)) { "Unable to parse raw message!" }
+            }
+            synchronized(objectsReceived) {
+                objectsReceived.add(msg)
+            }
         }
     }
 

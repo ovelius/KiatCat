@@ -13,8 +13,12 @@ class MessageController {
     def index() {
         def messageNotes = MessageNotes.findAll()
         def noteMap = [:]
+        def boringMap = [:]
         for (note in messageNotes) {
             noteMap[note.messageId.toInteger()] = note.notes
+            if (note.notInteresting && params['show'] != "all") {
+                boringMap[note.messageId.toInteger()] = true
+            }
         }
         def messages = []
         def filterGroup = null
@@ -27,6 +31,9 @@ class MessageController {
                 if (filterGroup != cmdGroup) {
                     continue
                 }
+            }
+            if (boringMap[msg.getID()]) {
+                continue
             }
             messages.add(msg)
         }
@@ -50,6 +57,7 @@ class MessageController {
             messageNote = new MessageNotes(messageId: id)
         }
         messageNote.notes = params['notes']
+        messageNote.notInteresting = params['notInteresting'] == "on"
         messageNote.save()
         flash.message = "Note saved!"
         redirect(action: 'compose', params: [id:id])
@@ -105,7 +113,7 @@ class MessageController {
         def classAndValues = eIVIMessage.reflectInnerClassesWithValues(msg)
         def cmdGroup = IVIMessage.getCommandGroupEnum(msg.getID())
         def can = IVIMessage.isCanId(msg.getID())
-        [message: msg, fields:fields, classes:classAndValues, group:cmdGroup, can:can, note:messageNote?.notes]
+        [message: msg, fields:fields, classes:classAndValues, group:cmdGroup, can:can, note:messageNote?.notes, notInteresting:messageNote?.notInteresting]
     }
 
     def upgrade() {

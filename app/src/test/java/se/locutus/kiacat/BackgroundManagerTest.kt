@@ -334,6 +334,29 @@ class BackgroundManagerTest {
         assertEquals(response, socketThread.lastResponse)
     }
 
+    @Test
+    fun testSendRawUnknownMessage() {
+        connectToBackend()
+
+        val msg = Messages.BaseCatDownload.newBuilder()
+            .setTransactId(123)
+            .setRawIviMessage(Messages.RawIVIMessage.newBuilder()
+                .setId(99999))
+            .build()
+        socketThread.sendRequest(msg)
+
+        waitFor(200) { fakeService.getRawMessages().isNotEmpty() }
+
+        assertThat(fakeService.getRawMessages()[0], `is`(99999))
+
+        waitFor(200) { socketThread.hasResponse() }
+
+        val response = Messages.BaseCatUpload.newBuilder()
+            .setCatHeader(Messages.CatHeader.newBuilder().setApkVersion(apkVersion))
+            .setTransactId(123).build()
+        assertEquals(response, socketThread.lastResponse)
+    }
+
     private fun waitFor(millis : Long, condition : () -> Boolean) {
         val giveUpTime = System.currentTimeMillis() + millis
         while (true) {

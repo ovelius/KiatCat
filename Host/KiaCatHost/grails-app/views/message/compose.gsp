@@ -45,6 +45,7 @@
        <h2>Notes:</h2>
        <g:form action="submitNote">
          <g:hiddenField name="id" value="${message.getID()}" />
+         <p><g:checkBox name="notInteresting" value="${notInteresting}" /> boooring message</p>
          <g:textArea name="notes" value="${note}" rows="5" cols="40"/>
          <g:submitButton name="update" value="Post updated note" />
        </g:form>
