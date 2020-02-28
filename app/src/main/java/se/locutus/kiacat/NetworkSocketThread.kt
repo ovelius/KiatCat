@@ -149,7 +149,7 @@ class NetworkSocketThread(private val backgroundManager: BackgroundManager) : Th
                 manager.send(msg.rawIviMessage.id, data)
                 backgroundManager.Log("Handling raw message ${msg.rawIviMessage.id}")
                 goodReply(msg.transactId)
-            } else if (!message.parse(data, data.size)) {
+            } else if (!message.parse(data, data.size) && message.compose() != null) {
                 backgroundManager.Logw("Received malformed IVIMessage ${msg.rawIviMessage}")
                 errorReply(msg.transactId, "Message ${message.javaClass} failed to parse ${data.size} bytes")
             } else {

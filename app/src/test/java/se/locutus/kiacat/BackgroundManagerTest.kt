@@ -9,7 +9,9 @@ import com.google.protobuf.ByteString
 import com.lge.ivi.FakeIIVIMessageService
 import com.lge.ivi.IVIMessageManager
 import com.lge.ivi.message.AskAudioInfo
+import com.lge.ivi.message.AskPowerModeRequest
 import com.lge.ivi.message.AudioChVolumeCtrl
+import com.lge.ivi.message.EtcWatchdogSetResponse
 import org.hamcrest.Matchers.`is`
 import org.junit.After
 import org.junit.Assert.*
@@ -72,6 +74,7 @@ class BackgroundManagerTest {
         apkVersion = service.packageManager.getPackageInfo(service.packageName, 0).versionCode
         iVIMessageManager = IVIMessageManager.getInstance(service)
         fakeService = iVIMessageManager.getOrBindService() as FakeIIVIMessageService
+        fakeService.clearMessages()
         socketThread.start()
     }
 
@@ -325,6 +328,32 @@ class BackgroundManagerTest {
         val receivedMsg = fakeService.getReievedObjects()[0] as AudioChVolumeCtrl
         assertThat(receivedMsg.step, `is`(m.step))
         assertThat(receivedMsg.channel, `is`(m.channel))
+
+        waitFor(200) { socketThread.hasResponse() }
+
+        val response = Messages.BaseCatUpload.newBuilder()
+            .setCatHeader(Messages.CatHeader.newBuilder().setApkVersion(apkVersion))
+            .setTransactId(123).build()
+        assertEquals(response, socketThread.lastResponse)
+    }
+
+    @Test
+    fun testSendRawSimpleMessage() {
+        connectToBackend()
+
+        val m = AskPowerModeRequest()
+
+        val msg = Messages.BaseCatDownload.newBuilder()
+            .setTransactId(123)
+            .setRawIviMessage(Messages.RawIVIMessage.newBuilder()
+                .setId(m.messageID()))
+            .build()
+        socketThread.sendRequest(msg)
+
+        waitFor(200) { fakeService.getReievedObjects().isNotEmpty() }
+
+        val receivedMsg = fakeService.getReievedObjects()[0] as AskPowerModeRequest
+
 
         waitFor(200) { socketThread.hasResponse() }
 

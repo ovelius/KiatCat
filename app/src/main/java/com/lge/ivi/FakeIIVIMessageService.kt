@@ -154,4 +154,9 @@ class FakeIIVIMessageService : IIVIMessageService {
             }
         }
     }
+
+    fun clearMessages() {
+        this.objectsReceived.clear()
+        this.rawMessagesReceived.clear()
+    }
 }
