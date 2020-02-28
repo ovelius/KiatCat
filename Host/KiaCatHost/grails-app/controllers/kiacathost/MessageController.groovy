@@ -162,14 +162,18 @@ class MessageController {
         }
         def messageInstance = eIVIMessage.createMessageWithData(msg, values)
         if (!messageInstance) {
-            flash.message = "Can't create message with ID $messageId "
+            flash.error = "Can't create message with ID $messageId "
             redirect(action: 'compose', params: [id:messageId])
         } else {
             def time = System.currentTimeMillis()
             try {
                 def reply = socket.sendIVIMessage(catId, messageInstance)
                 def taken = System.currentTimeMillis() - time
-                flash.message = "Message ${messageInstance} sent to $catId with result $reply in $taken millis :)"
+                if (!reply.errorResponse.isEmpty()) {
+                    flash.error = "Message ${messageInstance} sent to $catId with failure $reply in $taken millis :("
+                } else {
+                    flash.message = "Message ${messageInstance} sent to $catId with result $reply in $taken millis :)"
+                }
             } catch (Exception e) {
                 flash.error = "Error sending message ${e.message}"
                 return
