@@ -8,6 +8,7 @@ import com.lge.ivi.IVIMessageFactory
 import com.lge.ivi.IVIMessageManager
 import com.lge.ivi.OnIVIMessageListener
 import com.lge.ivi.greencar.GreenCarManager
+import com.lge.ivi.greencar.Tele.TeleUtils
 import com.lge.ivi.greencar.utils.ChargeLimitUtils
 import com.lge.ivi.message.HuGwE00
 import se.locutus.kiacat.proto.Messages
@@ -242,8 +243,7 @@ class NetworkSocketThread(private val backgroundManager: BackgroundManager) : Th
             iviMsg.setHuTgSocScChgSet(msg.setChargeData.acPercent * 2)
             iviMsg.setHuTgSocQcChgSet(msg.setChargeData.dcPercent * 2)
             manager.sendHuGwE00(iviMsg)
-            // TODO
-            // TeleUtils.sendEVC_20(this);
+            TeleUtils.sendEVC_20(backgroundManager, msg.setChargeData.dcPercent, msg.setChargeData.acPercent );
             goodReply(msg.transactId)
             return true
         }

@@ -13,8 +13,8 @@ import com.lge.ivi.greencar.GreenCarManager
 import com.lge.ivi.message.AskAudioInfo
 import com.lge.ivi.message.AskPowerModeRequest
 import com.lge.ivi.message.AudioChVolumeCtrl
-import com.lge.ivi.message.EtcWatchdogSetResponse
 import org.hamcrest.Matchers.`is`
+import org.hamcrest.Matchers.hasSize
 import org.junit.After
 import org.junit.Assert.*
 import org.junit.Before
@@ -24,10 +24,11 @@ import org.robolectric.Robolectric
 import org.robolectric.Robolectric.flushBackgroundThreadScheduler
 import org.robolectric.Robolectric.flushForegroundThreadScheduler
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.Shadows
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.android.controller.ServiceController
 import org.robolectric.shadows.ShadowLooper
-import org.robolectric.shadows.ShadowLooper.runUiThreadTasksIncludingDelayedTasks
 import org.robolectric.shadows.ShadowNetworkInfo
 import se.locutus.kiacat.BackgroundManager.Companion.BATTERY_CHECK_KEY
 import se.locutus.kiacat.BackgroundManager.Companion.FAST_TIME_DELAY_KEY
@@ -382,7 +383,7 @@ class BackgroundManagerTest {
             .build()
         socketThread.sendRequest(msg)
 
-        waitFor(200) { fakeIGreenCar.huGwE00 != null}
+        waitFor(300) { fakeIGreenCar.huGwE00 != null}
 
         val iviMsg = fakeIGreenCar.huGwE00
         assertThat(iviMsg.HuTgSocQcChgSet, `is`(160))
@@ -516,7 +517,6 @@ class BackgroundManagerTest {
                     while (true) {
                         try {
                             lastResponse = Messages.BaseCatUpload.parseDelimitedFrom(connection?.getInputStream())
-                            System.err.println("Got messages $lastResponse")
                             messageReadCounter++
                         } catch (e : IOException) {
                             break
