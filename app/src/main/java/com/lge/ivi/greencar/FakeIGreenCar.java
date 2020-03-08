@@ -336,14 +336,18 @@ public class FakeIGreenCar implements IGreenCar {
         return 0;
     }
 
+    int dcChargeLimit = 81;
+
     @Override
     public int getCrBmsTgSocQcChg() throws RemoteException {
-        return 81;
+        return dcChargeLimit;
     }
+
+    int acChargeLimit = 66;
 
     @Override
     public int getCrBmsTgSocScChg() throws RemoteException {
-        return 66;
+        return acChargeLimit;
     }
 
     @Override
@@ -1391,6 +1395,8 @@ public class FakeIGreenCar implements IGreenCar {
     @Override
     public void sendHuGwE00(IVIMessage iVIMessage) throws RemoteException {
         huGwE00 = (HuGwE00)iVIMessage;
+        acChargeLimit = huGwE00.HuTgSocScChgSet / 2;
+        dcChargeLimit = huGwE00.HuTgSocQcChgSet / 2;
     }
 
     @Override
