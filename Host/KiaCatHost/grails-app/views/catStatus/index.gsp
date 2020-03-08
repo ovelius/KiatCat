@@ -12,11 +12,18 @@
 
 <div id="content" role="main">
   <h1>Status</h1>
-  <table>
-    <tr><td>Current charge</td><td>${data.batteryPercent}%</td></tr>
-    <tr><td>AC charge limit</td><td>${data.acPercent}%</td></tr>
-    <tr><td>DC charge limit</td><td>${data.dcPercent}%</td></tr>
-  <table>
+  <g:form action="updateChargeLimit">
+      <table>
+        <tr><td>Current charge</td><td>${data.batteryPercent}%</td></tr>
+        <tr><td>AC charge limit</td>
+          <td><g:textField name="acLimit" value="${data.acPercent}" />%</td>
+        </tr>
+        <tr><td>DC charge limit</td>
+          <td><g:textField name="dcLimit" value="${data.dcPercent}" />%</td>
+        </tr>
+      <table>
+      <g:submitButton name="update" value="Update limits" />
+  </g:form>
 </div>
 
 </body>

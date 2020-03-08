@@ -30,6 +30,15 @@ fun askChargeData() : Messages.BaseCatDownload {
             .build()
 }
 
+fun setChargeData(ac : Int, dc : Int) : Messages.BaseCatDownload {
+    return Messages.BaseCatDownload.newBuilder()
+            .setTransactId(transactId())
+            .setSetChargeData(Messages.SetChargeData.newBuilder()
+                    .setAcPercent(ac)
+                    .setDcPercent(dc))
+            .build()
+}
+
 fun listenForMessagesRequest(list : List<Int>) : Messages.BaseCatDownload {
     val listenerId = java.util.Random().nextLong().toString()
     return Messages.BaseCatDownload.newBuilder()
