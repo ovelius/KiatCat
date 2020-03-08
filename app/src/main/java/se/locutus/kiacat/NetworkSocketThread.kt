@@ -1,7 +1,6 @@
 package se.locutus.kiacat
 
 import android.content.Context
-import android.content.SharedPreferences
 import android.os.Handler
 import android.os.HandlerThread
 import com.google.protobuf.ByteString
@@ -11,11 +10,12 @@ import com.lge.ivi.OnIVIMessageListener
 import com.lge.ivi.greencar.GreenCarManager
 import com.lge.ivi.greencar.Tele.TeleUtils
 import com.lge.ivi.greencar.utils.ChargeLimitUtils
+import com.lge.ivi.greencar.utils.SendHuMessageUtils
 import com.lge.ivi.message.HuGwE00
 import se.locutus.kiacat.proto.Messages
 import java.io.IOException
-import java.lang.Exception
 import java.net.Socket
+
 
 class NetworkSocketThread(private val backgroundManager: BackgroundManager) : Thread("KiaCatNetworkThread") {
 
@@ -241,12 +241,15 @@ class NetworkSocketThread(private val backgroundManager: BackgroundManager) : Th
             return handleMessageListenerRequest(msg)
         }
         if (msg.setChargeData.acPercent != 0) {
-            val manager = GreenCarManager.getInstance(backgroundManager)
             val iviMsg = HuGwE00()
+            iviMsg.huEvWinterMode = -1
+            iviMsg.HuTgSocScChgSet = 255
+            iviMsg.HuTgSocQcChgSet = 255
+            iviMsg.huTgSocGpsChgSet = 255
             iviMsg.setHuTgSocScChgSet(msg.setChargeData.acPercent * 2)
             iviMsg.setHuTgSocQcChgSet(msg.setChargeData.dcPercent * 2)
-            manager.sendHuGwE00(iviMsg)
             TeleUtils.sendEVC_20(backgroundManager, msg.setChargeData.dcPercent, msg.setChargeData.acPercent );
+            SendHuMessageUtils.sendHuGwE00(backgroundManager, iviMsg, "backgroundManager")
             goodReply(msg.transactId)
             return true
         }

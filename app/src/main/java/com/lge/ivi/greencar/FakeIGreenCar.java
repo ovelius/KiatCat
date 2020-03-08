@@ -1396,14 +1396,14 @@ public class FakeIGreenCar implements IGreenCar {
 
     @Override
     public void sendHuGwE00(IVIMessage iVIMessage) throws RemoteException {
-        huGwE00 = (HuGwE00)iVIMessage;
-        acChargeLimit = huGwE00.HuTgSocScChgSet / 2;
-        dcChargeLimit = huGwE00.HuTgSocQcChgSet / 2;
+
     }
 
     @Override
     public void sendHuGwE00MessageSetting(IVIMessage iVIMessage) throws RemoteException {
-
+        huGwE00 = (HuGwE00)iVIMessage;
+        acChargeLimit = huGwE00.HuTgSocScChgSet / 2;
+        dcChargeLimit = huGwE00.HuTgSocQcChgSet / 2;
     }
 
     @Override
