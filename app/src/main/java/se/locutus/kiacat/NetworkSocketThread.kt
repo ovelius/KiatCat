@@ -1,5 +1,6 @@
 package se.locutus.kiacat
 
+import android.content.Context
 import android.content.SharedPreferences
 import android.os.Handler
 import android.os.HandlerThread
@@ -17,6 +18,19 @@ import java.lang.Exception
 import java.net.Socket
 
 class NetworkSocketThread(private val backgroundManager: BackgroundManager) : Thread("KiaCatNetworkThread") {
+
+    companion object{
+        fun createChargeData(context : Context) : Messages.ChargeData {
+            val manager = GreenCarManager.getInstance(context)
+            val bmsData =
+                ChargeLimitUtils.getChargeLimitBMSData(context)
+            return Messages.ChargeData.newBuilder()
+                .setDcPercent(bmsData.fast)
+                .setBatteryPercent(manager.batteryChargePersent)
+                .setAcPercent(bmsData.normal)
+                .build()
+        }
+    }
 
     private lateinit var mHandler : Handler
     val callbackHandler = HandlerThread("ListenerHandler", NORM_PRIORITY)
@@ -142,17 +156,6 @@ class NetworkSocketThread(private val backgroundManager: BackgroundManager) : Th
         }
     }
 
-    fun createChargeData() : Messages.ChargeData {
-        val manager = GreenCarManager.getInstance(backgroundManager)
-        val bmsData =
-            ChargeLimitUtils.getChargeLimitBMSData(backgroundManager)
-        return Messages.ChargeData.newBuilder()
-            .setDcPercent(bmsData.fast)
-            .setBatteryPercent(manager.batteryChargePersent)
-            .setAcPercent(bmsData.normal)
-            .build()
-    }
-
     fun sendUpBatteryData(transactId : Int, data : Messages.ChargeData) {
         val response =
             Messages.BaseCatUpload.newBuilder()
@@ -221,7 +224,7 @@ class NetworkSocketThread(private val backgroundManager: BackgroundManager) : Th
 
         }
         if (msg.askChargeData) {
-            sendUpBatteryData(msg.transactId, createChargeData())
+            sendUpBatteryData(msg.transactId, createChargeData(backgroundManager))
             return true
         }
         if (msg.askFileLog) {

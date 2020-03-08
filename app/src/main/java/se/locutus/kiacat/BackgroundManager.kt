@@ -12,6 +12,8 @@ import android.os.Looper
 import se.locutus.kiacat.proto.Messages
 import java.lang.Exception
 import android.util.Base64
+import com.lge.ivi.greencar.GreenCarManager
+import se.locutus.kiacat.NetworkSocketThread.Companion.createChargeData
 import java.util.*
 import java.util.logging.Level
 import java.util.logging.Logger
@@ -30,6 +32,7 @@ class BackgroundManager : Service() {
         const val KAT_ID_KEY = "kat_id_key"
 
         const val LAST_BAT_DATA_SENT_KEY = "last_bat_data_sent_key"
+        const val LAST_BAT_DATA_STORED_KEY = "last_bat_data_stored_key"
 
         const val DEFAULT_SERVER_ADDRESS = "anka.locutus.se"
         const val DEFAULT_TIME_DELAY = 10000L
@@ -88,10 +91,10 @@ class BackgroundManager : Service() {
         return Messages.ChargeData.getDefaultInstance()
     }
 
-    private fun storeBatteryReport(data : Messages.ChargeData) {
+    private fun storeBatteryReport(data : Messages.ChargeData, key : String) {
         val encoded = Base64.encodeToString(data.toByteArray(), 0)
         prefs.edit().apply{
-            putString(LAST_BAT_DATA_SENT_KEY, encoded)
+            putString(key, encoded)
             apply()
         }
     }
@@ -101,13 +104,19 @@ class BackgroundManager : Service() {
             val thread = socketThread
             if (thread?.running == true && thread.isSocketHealthy()) {
                 val last = getLastBatteryReport()
-                val current = thread.createChargeData()
+                val current = createChargeData(this)
                 if (current.batteryPercent != 127) {
                     // Don't send if this was the same report we've sent before.
                     if (last != current) {
                         thread.sendUpBatteryData(current.hashCode(), current)
-                        storeBatteryReport(current)
+                        storeBatteryReport(current, LAST_BAT_DATA_SENT_KEY)
                     }
+                }
+            } else  if (prefs.getBoolean(BATTERY_OFFLINE_CHECK_KEY, false)) {
+                val manager = GreenCarManager.getInstance(this)
+                if (manager.canCluPe00CfVcuRdy == 1) {
+                    val current = createChargeData(this)
+                    storeBatteryReport(current, LAST_BAT_DATA_STORED_KEY)
                 }
             }
         }

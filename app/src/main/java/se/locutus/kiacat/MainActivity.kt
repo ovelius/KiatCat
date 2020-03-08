@@ -51,7 +51,7 @@ class MainActivity : Activity() {
         }
         findViewById<Button>(R.id.vcu_test).setOnClickListener{
             val manager = GreenCarManager.getInstance(this)
-            mainTextView.text = "VCU rdy:${manager.canCluPe00CfVcuRdy} \n EV: ${manager.canCluPe00CfVcuEvRdy}"
+            mainTextView.text = "VCU rdy:${manager.canCluPe00CfVcuRdy} \n EV: ${manager.canCluPe00CfVcuEvRdy} \n PC: ${manager.batteryChargePersent} "
         }
         findViewById<Button>(R.id.power_off).setOnClickListener{
             val mm = IVIMessageManager.getInstance(this)
