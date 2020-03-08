@@ -10,6 +10,7 @@ import android.widget.Button
 import android.widget.CheckBox
 import android.widget.TextView
 import kotlinx.android.synthetic.main.activity_service_settings.*
+import se.locutus.kiacat.BackgroundManager.Companion.BATTERY_CHECK_KEY
 import se.locutus.kiacat.BackgroundManager.Companion.DEFAULT_SERVER_ADDRESS
 import se.locutus.kiacat.BackgroundManager.Companion.DEFAULT_SERVER_PORT
 import se.locutus.kiacat.BackgroundManager.Companion.FILE_LOGGER_KEY
@@ -20,6 +21,7 @@ import se.locutus.kiacat.BackgroundManager.Companion.WIFI_KEY
 class ServiceSettings : Activity() {
     private lateinit var wifiCheck : CheckBox
     private lateinit var fileLogCheck : CheckBox
+    private lateinit var batteryLevelCheck : CheckBox
     private lateinit var serverAddressTex : TextView
     private lateinit var serverPortTex : TextView
     private lateinit var prefs : SharedPreferences
@@ -30,6 +32,7 @@ class ServiceSettings : Activity() {
 
         wifiCheck = findViewById(R.id.try_wifi_check)
         fileLogCheck = findViewById(R.id.log_to_file_check)
+        batteryLevelCheck = findViewById(R.id.report_battery_check)
         serverAddressTex = findViewById(R.id.server_address_text)
         serverPortTex = findViewById(R.id.server_port_text)
 
@@ -52,6 +55,7 @@ class ServiceSettings : Activity() {
         prefs.edit().apply{
             putBoolean(WIFI_KEY, wifiCheck.isChecked)
             putBoolean(FILE_LOGGER_KEY, fileLogCheck.isChecked)
+            putBoolean(BATTERY_CHECK_KEY, batteryLevelCheck.isChecked)
             putString(SERVER_ADDRESS_KEY, serverAddressTex.text.toString())
             putInt(SERVER_PORT_KEY, serverPortTex.text.toString().toInt())
             apply()
@@ -66,6 +70,7 @@ class ServiceSettings : Activity() {
     override fun onResume() {
         wifiCheck.isChecked = prefs.getBoolean(WIFI_KEY, false)
         fileLogCheck.isChecked = prefs.getBoolean(FILE_LOGGER_KEY, false)
+        batteryLevelCheck.isChecked = prefs.getBoolean(BATTERY_CHECK_KEY, false)
         serverAddressTex.text = prefs.getString(SERVER_ADDRESS_KEY, DEFAULT_SERVER_ADDRESS)
         serverPortTex.text = prefs.getInt(SERVER_PORT_KEY, DEFAULT_SERVER_PORT).toString()
         super.onResume()

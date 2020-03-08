@@ -21,6 +21,7 @@ class BackgroundManager : Service() {
         const val SERVER_ADDRESS_KEY = "server_address"
         const val SERVER_PORT_KEY = "server_port"
         const val FILE_LOGGER_KEY = "use_file_logger"
+        const val BATTERY_CHECK_KEY = "battery_check_key"
         const val TIME_DELAY_KEY = "time_delay"
         const val FAST_TIME_DELAY_KEY = "fast_time_delay"
         const val KAT_ID_KEY = "kat_id_key"
