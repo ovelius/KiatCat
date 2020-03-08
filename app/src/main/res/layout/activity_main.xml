@@ -71,10 +71,10 @@
         app:layout_constraintVertical_bias="0.486" />
 
     <Button
-        android:id="@+id/vol_test"
+        android:id="@+id/vcu_test"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Vol test"
+        android:text="VCU"
         app:layout_constraintBottom_toTopOf="@+id/listener_test"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/log_button" />
@@ -95,7 +95,7 @@
         android:layout_height="wrap_content"
         android:layout_marginStart="32dp"
         android:text="Service"
-        app:layout_constraintBottom_toTopOf="@+id/vol_test"
+        app:layout_constraintBottom_toTopOf="@+id/vcu_test"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/log_button"
         app:layout_constraintVertical_bias="0.739" />

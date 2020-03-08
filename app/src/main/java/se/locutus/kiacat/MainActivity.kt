@@ -6,19 +6,15 @@ import android.content.Intent
 import android.content.SharedPreferences
 import android.os.Bundle
 import android.widget.Button
-import android.widget.CheckBox
 import android.widget.TextView
-import com.lge.ivi.carinfo.CarInfoManager
 import com.lge.ivi.greencar.GreenCarManager
 import com.lge.ivi.greencar.utils.ChargeLimitUtils.getChargeLimitBMSData
-import com.lge.ivi.greencar.utils.Utils
 import java.lang.Exception
 import android.text.method.ScrollingMovementMethod
 import com.lge.ivi.*
 import com.lge.ivi.message.AudioChVolumeCtrl
 import com.lge.ivi.message.AudioVolumeUpdateEvent
 import com.lge.ivi.message.EtcPowerControl
-import se.locutus.kiacat.BackgroundManager.Companion.WIFI_KEY
 
 
 class MainActivity : Activity() {
@@ -53,14 +49,9 @@ class MainActivity : Activity() {
         findViewById<Button>(R.id.kill_log).setOnClickListener{
             FileLogger.removeLog()
         }
-        findViewById<Button>(R.id.vol_test).setOnClickListener{
-            val mm = IVIMessageManager.getInstance(this)
-            if (mm.isIVIMessageReady) {
-                val m = AudioChVolumeCtrl()
-                m.step = 3
-                m.channel = AudioChVolumeCtrl.Channel.AV_VOL_DOWN
-                mm.send(m)
-            }
+        findViewById<Button>(R.id.vcu_test).setOnClickListener{
+            val manager = GreenCarManager.getInstance(this)
+            mainTextView.text = "VCU rdy:${manager.canCluPe00CfVcuRdy} \n EV: ${manager.canCluPe00CfVcuEvRdy}"
         }
         findViewById<Button>(R.id.power_off).setOnClickListener{
             val mm = IVIMessageManager.getInstance(this)
@@ -80,7 +71,8 @@ class MainActivity : Activity() {
 
         refreshButton.setOnClickListener {
             try {
-                mainTextView.text = formatText()
+                val manager = GreenCarManager.getInstance(this)
+                mainTextView.text = "BootingType: ${manager.bootingType}"
             } catch (e : Exception) {
                 mainTextView.text = "${e.message} ${e.stackTrace}"
                 e.printStackTrace()
