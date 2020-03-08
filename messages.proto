@@ -25,6 +25,12 @@ message ListenForMessage {
   string listener_id = 3;
 }
 
+// Set charge limits.
+message SetChargeData {
+  int32 dc_percent = 1;
+  int32 ac_percent = 2;
+}
+
 // Message to car.
 message BaseCatDownload {
   int32 transact_id = 1;
@@ -38,6 +44,7 @@ message BaseCatDownload {
     int32 query_ivi_message = 7;
     bool ask_charge_data = 8;
     bool ask_file_log = 9;
+    SetChargeData set_charge_data = 10;
   }
 }
 
