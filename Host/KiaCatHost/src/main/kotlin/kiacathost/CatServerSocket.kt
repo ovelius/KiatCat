@@ -152,6 +152,17 @@ class CatServerSocket(val serverPort : Int = SERVER_PORT) {
                                 log.error("Failed to report new connection", e)
                             }
                         }
+                        // Store battery percentage.
+                        if (message.chargeData.batteryPercent != 0 && message.chargeData.batteryPercent != 127)  {
+                            try {
+                                // Ugly reflection, again :)
+                                val arg = arrayOf(catId, message)
+                                InvokerHelper.invokeMethod(Class.forName("kiacathost.CatStatusController"),
+                                        "reportChargeData", arg)
+                            } catch (e : Exception) {
+                                log.error("Failed to report chargeData", e)
+                            }
+                        }
                         log.info("Got message $message have listener ${listeners.containsKey(catId)}")
                         messageSink.messageTo(catId, message)
                         listeners[catId]?.onMessage(message)

@@ -29,7 +29,6 @@ class KiaCatController {
     static reportOpenConnection(Messages.BaseCatUpload message) {
         Promise p = task {
             KiaCat.withTransaction {
-                // Fails because we don't have a hibernate session attached to thread.
                 String catId = message.catId
                 def cat = KiaCat.findByCatId(catId)
                 if (cat == null) {
