@@ -38,6 +38,10 @@ public enum eIVIMessage {
     CAN_CLU_PE_00(34012, "CAN_CLU_PE_00", CanCluPe00.class, eMessageType.CAN),
     TMU_CTRL_C_CAN_DATA_TMU1(2214, "TMU_CTRL_C_CAN_DATA_TMU1", TmuCtrlCCanDataTMU1.class, eMessageType.CAN),
     TMU_CTRL_OBC_WAKE_UP(1824, "TMU_CTRL_OBC_WAKE_UP", TmuCtrlObcWakeUp.class, eMessageType.MICOM),
+    TMU_CTRL_TELE_APP_BOOT_COMPLETE(1814, "TMU_CTRL_TELE_APP_BOOT_COMPLETE", TmuCtrlTeleAppBootComplete.class, eMessageType.MICOM),
+    TMU_ASK_REMOTE_EV_PHEV_CAN_DATA(34608, "TMU_ASK_REMOTE_EV_PHEV_CAN_DATA", TmuAskRemoteEvPhevCanData.class, eMessageType.MICOM),
+    TMU_ASK_B_CAN_STATUS_RESPONSE(34601, "TMU_ASK_B_CAN_STATUS_RESPONSE", TmuAskBCanStatusResponse.class, eMessageType.MICOM),
+    ASK_EV_CAN_DATA(561, "ASK_EV_CAN_DATA", AskEvCanData.class, eMessageType.CAN),
 
     AUDIO_MAIN_CH_CHANGE(IpcSubGroup.ASK_RADIO_AUDIO_MAIN, "AUDIO_MAIN_CH_CHANGE", AudioMainChChange.class, eMessageType.MICOM),
     AUDIO_SUB_CH_CONTROL(273, "AUDIO_SUB_CH_CONTROL", AudioSubChControl.class, eMessageType.MICOM),

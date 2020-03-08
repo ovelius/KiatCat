@@ -1,0 +1,52 @@
+package com.lge.ivi.message;
+
+import com.lge.ivi.IVIMessage;
+import com.lge.ivi.Parcel;
+import com.lge.ivi.eIVIMessage;
+
+public final class AskEvCanData extends IVIMessage {
+    private static final String TAG = "AskEvCanData";
+
+    /* renamed from: id */
+    public int messageID() {
+        return eIVIMessage.ASK_EV_CAN_DATA.getID();
+    }
+
+    public boolean isCan() {
+        return true;
+    }
+
+    public boolean parse(byte[] b, int len) {
+        if (len == 0) {
+            return true;
+        }
+        return false;
+    }
+
+    public byte[] compose() {
+        return null;
+    }
+
+    public String toString() {
+        StringBuffer sbuf = new StringBuffer();
+        sbuf.append("<AskEvCanData(0x");
+        sbuf.append(Integer.toHexString(eIVIMessage.ASK_EV_CAN_DATA.getID()));
+        sbuf.append("): ");
+        return sbuf.toString();
+    }
+
+    public void writeToParcel(Parcel out, int flags) {
+        super.writeToParcel(out, flags);
+    }
+
+    /* access modifiers changed from: protected */
+    public void readParcel(Parcel in) {
+    }
+
+    public IVIMessage update(IVIMessage iviMessage) {
+        return this;
+    }
+
+    public void loadDefaults() {
+    }
+}
