@@ -5,6 +5,7 @@ import android.os.IInterface;
 import android.os.Parcel;
 import android.os.RemoteException;
 import com.lge.ivi.IVIMessage;
+import com.lge.ivi.message.HuGwE00;
 
 import java.io.FileDescriptor;
 
@@ -1385,9 +1386,11 @@ public class FakeIGreenCar implements IGreenCar {
 
     }
 
+    public HuGwE00 huGwE00 = null;
+
     @Override
     public void sendHuGwE00(IVIMessage iVIMessage) throws RemoteException {
-
+        huGwE00 = (HuGwE00)iVIMessage;
     }
 
     @Override

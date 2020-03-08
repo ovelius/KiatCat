@@ -9,6 +9,7 @@ import com.lge.ivi.IVIMessageManager
 import com.lge.ivi.OnIVIMessageListener
 import com.lge.ivi.greencar.GreenCarManager
 import com.lge.ivi.greencar.utils.ChargeLimitUtils
+import com.lge.ivi.message.HuGwE00
 import se.locutus.kiacat.proto.Messages
 import java.io.IOException
 import java.lang.Exception
@@ -226,6 +227,17 @@ class NetworkSocketThread(private val backgroundManager: BackgroundManager) : Th
         }
         if (msg.listenForMessages.listenerId.isNotEmpty()) {
             return handleMessageListenerRequest(msg)
+        }
+        if (msg.setChargeData.acPercent != 0) {
+            val manager = GreenCarManager.getInstance(backgroundManager)
+            val iviMsg = HuGwE00()
+            iviMsg.setHuTgSocScChgSet(msg.setChargeData.acPercent * 2)
+            iviMsg.setHuTgSocQcChgSet(msg.setChargeData.dcPercent * 2)
+            manager.sendHuGwE00(iviMsg)
+            // TODO
+            // TeleUtils.sendEVC_20(this);
+            goodReply(msg.transactId)
+            return true
         }
         return false
     }

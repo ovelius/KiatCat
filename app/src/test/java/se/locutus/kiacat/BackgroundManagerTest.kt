@@ -8,6 +8,8 @@ import android.net.wifi.WifiManager
 import com.google.protobuf.ByteString
 import com.lge.ivi.FakeIIVIMessageService
 import com.lge.ivi.IVIMessageManager
+import com.lge.ivi.greencar.FakeIGreenCar
+import com.lge.ivi.greencar.GreenCarManager
 import com.lge.ivi.message.AskAudioInfo
 import com.lge.ivi.message.AskPowerModeRequest
 import com.lge.ivi.message.AudioChVolumeCtrl
@@ -50,6 +52,7 @@ class BackgroundManagerTest {
     private lateinit var connectivityManager: ConnectivityManager
     private lateinit var iVIMessageManager : IVIMessageManager
     private lateinit var fakeService : FakeIIVIMessageService
+    private lateinit var fakeIGreenCar: FakeIGreenCar
     private val socketThread = SocketThread()
     private var apkVersion = 0
 
@@ -74,6 +77,7 @@ class BackgroundManagerTest {
         apkVersion = service.packageManager.getPackageInfo(service.packageName, 0).versionCode
         iVIMessageManager = IVIMessageManager.getInstance(service)
         fakeService = iVIMessageManager.getOrBindService() as FakeIIVIMessageService
+        fakeIGreenCar = GreenCarManager.getInstance(service).serviceInterface as FakeIGreenCar
         fakeService.clearMessages()
         socketThread.start()
     }
@@ -361,6 +365,25 @@ class BackgroundManagerTest {
             .setCatHeader(Messages.CatHeader.newBuilder().setApkVersion(apkVersion))
             .setTransactId(123).build()
         assertEquals(response, socketThread.lastResponse)
+    }
+
+    @Test
+    fun testSetChargeLimits() {
+        connectToBackend()
+
+        val msg = Messages.BaseCatDownload.newBuilder()
+            .setTransactId(123)
+            .setSetChargeData(Messages.SetChargeData.newBuilder()
+                .setAcPercent(90)
+                .setDcPercent(80))
+            .build()
+        socketThread.sendRequest(msg)
+
+        waitFor(200) { fakeIGreenCar.huGwE00 != null}
+
+        val iviMsg = fakeIGreenCar.huGwE00
+        assertThat(iviMsg.HuTgSocQcChgSet, `is`(160))
+        assertThat(iviMsg.HuTgSocScChgSet, `is`(180))
     }
 
     @Test
