@@ -9,7 +9,9 @@ import android.net.wifi.WifiManager
 import android.os.Handler
 import android.os.IBinder
 import android.os.Looper
+import se.locutus.kiacat.proto.Messages
 import java.lang.Exception
+import android.util.Base64
 import java.util.*
 import java.util.logging.Level
 import java.util.logging.Logger
@@ -25,6 +27,8 @@ class BackgroundManager : Service() {
         const val TIME_DELAY_KEY = "time_delay"
         const val FAST_TIME_DELAY_KEY = "fast_time_delay"
         const val KAT_ID_KEY = "kat_id_key"
+
+        const val LAST_BAT_DATA_SENT_KEY = "last_bat_data_sent_key"
 
         const val DEFAULT_SERVER_ADDRESS = "anka.locutus.se"
         const val DEFAULT_TIME_DELAY = 10000L
@@ -75,6 +79,39 @@ class BackgroundManager : Service() {
         }
     }
 
+    private fun getLastBatteryReport() : Messages.ChargeData {
+        if (prefs.contains(LAST_BAT_DATA_SENT_KEY)) {
+            val decoded = Base64.decode(prefs.getString(LAST_BAT_DATA_SENT_KEY, ""), 0)
+            return Messages.ChargeData.parseFrom(decoded)
+        }
+        return Messages.ChargeData.getDefaultInstance()
+    }
+
+    private fun storeBatteryReport(data : Messages.ChargeData) {
+        val encoded = Base64.encodeToString(data.toByteArray(), 0)
+        prefs.edit().apply{
+            putString(LAST_BAT_DATA_SENT_KEY, encoded)
+            apply()
+        }
+    }
+
+    private fun checkShouldReportBattery() {
+        if (prefs.getBoolean(BATTERY_CHECK_KEY, false)) {
+            val thread = socketThread
+            if (thread?.running == true && thread.isSocketHealthy()) {
+                val last = getLastBatteryReport()
+                val current = thread.createChargeData()
+                if (current.batteryPercent != 127) {
+                    // Don't send if this was the same report we've sent before.
+                    if (last != current) {
+                        thread.sendUpBatteryData(current.hashCode(), current)
+                        storeBatteryReport(current)
+                    }
+                }
+            }
+        }
+    }
+
     private fun hasInternetConnection() : Boolean {
         val cm = getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
         return cm.activeNetworkInfo?.isConnected == true
@@ -121,6 +158,7 @@ class BackgroundManager : Service() {
                 override fun run() {
                     checkWifi()
                     checkServerConnection()
+                    checkShouldReportBattery()
                 }
             }
             val delay = prefs.getLong(TIME_DELAY_KEY, DEFAULT_TIME_DELAY)

@@ -141,6 +141,26 @@ class NetworkSocketThread(private val backgroundManager: BackgroundManager) : Th
         }
     }
 
+    fun createChargeData() : Messages.ChargeData {
+        val manager = GreenCarManager.getInstance(backgroundManager)
+        val bmsData =
+            ChargeLimitUtils.getChargeLimitBMSData(backgroundManager)
+        return Messages.ChargeData.newBuilder()
+            .setDcPercent(bmsData.fast)
+            .setBatteryPercent(manager.batteryChargePersent)
+            .setAcPercent(bmsData.normal)
+            .build()
+    }
+
+    fun sendUpBatteryData(transactId : Int, data : Messages.ChargeData) {
+        val response =
+            Messages.BaseCatUpload.newBuilder()
+                .setCatHeader(createHeader())
+                .setTransactId(transactId)
+                .setChargeData(data)
+        sendReply(response.build())
+    }
+
     private fun handleMessage(msg : Messages.BaseCatDownload) : Boolean {
         if (msg.rawIviMessage.id != 0) {
             val manager = IVIMessageManager.getInstance(backgroundManager)
@@ -200,19 +220,7 @@ class NetworkSocketThread(private val backgroundManager: BackgroundManager) : Th
 
         }
         if (msg.askChargeData) {
-            val manager = GreenCarManager.getInstance(backgroundManager)
-            val bmsData =
-                ChargeLimitUtils.getChargeLimitBMSData(backgroundManager)
-            val response =
-                Messages.BaseCatUpload.newBuilder()
-                    .setCatHeader(createHeader())
-                    .setTransactId(msg.transactId)
-                    .setChargeData(
-                        Messages.ChargeData.newBuilder()
-                        .setDcPercent(bmsData.fast)
-                        .setBatteryPercent(manager.batteryChargePersent)
-                        .setAcPercent(bmsData.normal))
-            sendReply(response.build())
+            sendUpBatteryData(msg.transactId, createChargeData())
             return true
         }
         if (msg.askFileLog) {

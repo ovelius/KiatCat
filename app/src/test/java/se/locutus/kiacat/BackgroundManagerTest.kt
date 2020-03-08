@@ -29,7 +29,9 @@ import org.robolectric.android.controller.ServiceController
 import org.robolectric.shadows.ShadowLooper
 import org.robolectric.shadows.ShadowLooper.runUiThreadTasksIncludingDelayedTasks
 import org.robolectric.shadows.ShadowNetworkInfo
+import se.locutus.kiacat.BackgroundManager.Companion.BATTERY_CHECK_KEY
 import se.locutus.kiacat.BackgroundManager.Companion.FAST_TIME_DELAY_KEY
+import se.locutus.kiacat.BackgroundManager.Companion.LAST_BAT_DATA_SENT_KEY
 import se.locutus.kiacat.BackgroundManager.Companion.SERVER_ADDRESS_KEY
 import se.locutus.kiacat.BackgroundManager.Companion.SERVER_PORT_KEY
 import se.locutus.kiacat.BackgroundManager.Companion.TIME_DELAY_KEY
@@ -72,6 +74,7 @@ class BackgroundManagerTest {
             putString(SERVER_ADDRESS_KEY, "localhost")
             putLong(TIME_DELAY_KEY, 100)
             putLong(FAST_TIME_DELAY_KEY, 100)
+            putBoolean(BATTERY_CHECK_KEY, false)
             apply()
         }
         apkVersion = service.packageManager.getPackageInfo(service.packageName, 0).versionCode
@@ -387,6 +390,54 @@ class BackgroundManagerTest {
     }
 
     @Test
+    fun testSendBatteryData() {
+        prefs.edit().apply{
+            putBoolean(BATTERY_CHECK_KEY, true)
+            remove(LAST_BAT_DATA_SENT_KEY)
+            commit()
+        }
+        connectToBackend()
+        socketThread.clearLastResponse()
+
+        waitFor(800) { socketThread.hasResponse() }
+
+        val report = Messages.BaseCatUpload.newBuilder()
+            .setCatHeader(Messages.CatHeader.newBuilder().setApkVersion(apkVersion))
+            .setChargeData(Messages.ChargeData.newBuilder().setBatteryPercent(33)
+                .setDcPercent(81).setAcPercent(66))
+            .build()
+
+        val response = socketThread.lastResponse!!.toBuilder().clearTransactId().build()
+        socketThread.clearLastResponse()
+        assertThat(response, `is`(report))
+
+        // Change reported percentage - now se send again.
+        fakeIGreenCar.chargePercent = 40
+
+        val report2 = Messages.BaseCatUpload.newBuilder()
+            .setCatHeader(Messages.CatHeader.newBuilder().setApkVersion(apkVersion))
+            .setChargeData(Messages.ChargeData.newBuilder().setBatteryPercent(40)
+                .setDcPercent(81).setAcPercent(66))
+            .build()
+
+        waitFor(800) { socketThread.hasResponse() }
+        val response2 = socketThread.lastResponse!!.toBuilder().clearTransactId().build()
+        socketThread.clearLastResponse()
+        assertThat(response2, `is`(report2))
+
+        // Remove cached data = now we send again.
+        prefs.edit().apply{
+            remove(LAST_BAT_DATA_SENT_KEY)
+            commit()
+        }
+
+        waitFor(800) { socketThread.hasResponse() }
+        val response3 = socketThread.lastResponse!!.toBuilder().clearTransactId().build()
+        socketThread.clearLastResponse()
+        assertThat(response3, `is`(report2))
+    }
+
+    @Test
     fun testSendRawUnknownMessage() {
         connectToBackend()
 
@@ -465,6 +516,7 @@ class BackgroundManagerTest {
                     while (true) {
                         try {
                             lastResponse = Messages.BaseCatUpload.parseDelimitedFrom(connection?.getInputStream())
+                            System.err.println("Got messages $lastResponse")
                             messageReadCounter++
                         } catch (e : IOException) {
                             break

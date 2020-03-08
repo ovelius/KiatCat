@@ -25,9 +25,11 @@ public class FakeIGreenCar implements IGreenCar {
         return 0;
     }
 
+    public int chargePercent = 33;
+
     @Override
     public int getBatteryChargePersent() throws RemoteException {
-        return 33;
+        return chargePercent;
     }
 
     @Override
@@ -343,7 +345,7 @@ public class FakeIGreenCar implements IGreenCar {
         return dcChargeLimit;
     }
 
-    int acChargeLimit = 66;
+    public int acChargeLimit = 66;
 
     @Override
     public int getCrBmsTgSocScChg() throws RemoteException {
