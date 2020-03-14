@@ -143,9 +143,11 @@ public class FakeIGreenCar implements IGreenCar {
         return 0;
     }
 
+    public int vcuRdy = 0;
+
     @Override
     public int getCanCluPe00CfVcuRdy() throws RemoteException {
-        return 0;
+        return vcuRdy;
     }
 
     @Override
@@ -338,7 +340,7 @@ public class FakeIGreenCar implements IGreenCar {
         return 0;
     }
 
-    int dcChargeLimit = 81;
+    public int dcChargeLimit = 81;
 
     @Override
     public int getCrBmsTgSocQcChg() throws RemoteException {

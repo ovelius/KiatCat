@@ -83,9 +83,9 @@ class BackgroundManager : Service() {
         }
     }
 
-    private fun getLastBatteryReport() : Messages.ChargeData {
-        if (prefs.contains(LAST_BAT_DATA_SENT_KEY)) {
-            val decoded = Base64.decode(prefs.getString(LAST_BAT_DATA_SENT_KEY, ""), 0)
+    private fun getLastBatteryReport(key : String) : Messages.ChargeData {
+        if (prefs.contains(key)) {
+            val decoded = Base64.decode(prefs.getString(key, ""), 0)
             return Messages.ChargeData.parseFrom(decoded)
         }
         return Messages.ChargeData.getDefaultInstance()
@@ -100,20 +100,18 @@ class BackgroundManager : Service() {
     }
 
     private fun checkShouldReportBattery() {
+        val manager = GreenCarManager.getInstance(this)
         if (prefs.getBoolean(BATTERY_CHECK_KEY, false)) {
             val thread = socketThread
             if (thread?.running == true && thread.isSocketHealthy()) {
-                val last = getLastBatteryReport()
-                val current = createChargeData(this)
-                if (current.batteryPercent != 127) {
-                    // Don't send if this was the same report we've sent before.
-                    if (last != current) {
-                        thread.sendUpBatteryData(current.hashCode(), current)
-                        storeBatteryReport(current, LAST_BAT_DATA_SENT_KEY)
-                    }
+                val lastSent = getLastBatteryReport(LAST_BAT_DATA_SENT_KEY)
+                val current = if (manager.canCluPe00CfVcuRdy == 1) createChargeData(this) else getLastBatteryReport(LAST_BAT_DATA_STORED_KEY)
+                // Don't send if this was the same report we've sent before.
+                if (lastSent != current) {
+                    thread.sendUpBatteryData(current.hashCode(), current)
+                    storeBatteryReport(current, LAST_BAT_DATA_SENT_KEY)
                 }
             } else  if (prefs.getBoolean(BATTERY_OFFLINE_CHECK_KEY, false)) {
-                val manager = GreenCarManager.getInstance(this)
                 if (manager.canCluPe00CfVcuRdy == 1) {
                     val current = createChargeData(this)
                     storeBatteryReport(current, LAST_BAT_DATA_STORED_KEY)

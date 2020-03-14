@@ -5,6 +5,7 @@ import android.content.SharedPreferences
 import android.net.ConnectivityManager
 import android.net.NetworkInfo
 import android.net.wifi.WifiManager
+import android.util.Base64
 import com.google.protobuf.ByteString
 import com.lge.ivi.FakeIIVIMessageService
 import com.lge.ivi.IVIMessageManager
@@ -31,8 +32,10 @@ import org.robolectric.android.controller.ServiceController
 import org.robolectric.shadows.ShadowLooper
 import org.robolectric.shadows.ShadowNetworkInfo
 import se.locutus.kiacat.BackgroundManager.Companion.BATTERY_CHECK_KEY
+import se.locutus.kiacat.BackgroundManager.Companion.BATTERY_OFFLINE_CHECK_KEY
 import se.locutus.kiacat.BackgroundManager.Companion.FAST_TIME_DELAY_KEY
 import se.locutus.kiacat.BackgroundManager.Companion.LAST_BAT_DATA_SENT_KEY
+import se.locutus.kiacat.BackgroundManager.Companion.LAST_BAT_DATA_STORED_KEY
 import se.locutus.kiacat.BackgroundManager.Companion.SERVER_ADDRESS_KEY
 import se.locutus.kiacat.BackgroundManager.Companion.SERVER_PORT_KEY
 import se.locutus.kiacat.BackgroundManager.Companion.TIME_DELAY_KEY
@@ -251,8 +254,7 @@ class BackgroundManagerTest {
 
     @Test
     fun testNoInternet() {
-        val info = ShadowNetworkInfo.newInstance(null, 1, 1, true, NetworkInfo.State.CONNECTING)
-        shadowOf(connectivityManager).setActiveNetworkInfo(info)
+        disableInternet()
         serviceController.startCommand(0,0)
         Thread.sleep(300)
         assertThat(socketThread.hasConnection(), `is`(false))
@@ -390,8 +392,50 @@ class BackgroundManagerTest {
         assertThat(iviMsg.HuTgSocScChgSet, `is`(180))
     }
 
+
+    @Test
+    fun testStoreBatteryData() {
+        fakeIGreenCar.chargePercent = 33
+        fakeIGreenCar.acChargeLimit = 66
+        fakeIGreenCar.dcChargeLimit = 81
+        fakeIGreenCar.vcuRdy = 1;
+        disableInternet()
+        prefs.edit().apply {
+            putBoolean(BATTERY_CHECK_KEY, true)
+            putBoolean(BATTERY_OFFLINE_CHECK_KEY, true)
+            remove(LAST_BAT_DATA_SENT_KEY)
+            remove(LAST_BAT_DATA_STORED_KEY)
+            commit()
+        }
+        serviceController.startCommand(0,0)
+
+        waitFor(800) { prefs.contains(LAST_BAT_DATA_STORED_KEY) }
+
+        val expected = Messages.ChargeData.newBuilder()
+            .setBatteryPercent(33)
+            .setDcPercent(81)
+            .setAcPercent(66)
+            .build()
+        val decoded = Base64.decode(prefs.getString(LAST_BAT_DATA_STORED_KEY, ""), 0)
+        val stored = Messages.ChargeData.parseFrom(decoded)
+
+        assertThat(stored, `is`(expected))
+
+        fakeIGreenCar.vcuRdy = 0;
+        enableInternet()
+
+        connectToBackend()
+        socketThread.clearLastResponse()
+        waitFor(800) { socketThread.hasResponse() }
+
+        val response = socketThread.lastResponse!!.chargeData
+
+        assertThat(response, `is`(expected))
+    }
+
     @Test
     fun testSendBatteryData() {
+        fakeIGreenCar.vcuRdy = 1;
         prefs.edit().apply{
             putBoolean(BATTERY_CHECK_KEY, true)
             remove(LAST_BAT_DATA_SENT_KEY)
@@ -421,7 +465,7 @@ class BackgroundManagerTest {
                 .setDcPercent(81).setAcPercent(66))
             .build()
 
-        waitFor(800) { socketThread.hasResponse() }
+        waitFor(1500) { socketThread.hasResponse() }
         val response2 = socketThread.lastResponse!!.toBuilder().clearTransactId().build()
         socketThread.clearLastResponse()
         assertThat(response2, `is`(report2))
@@ -477,6 +521,16 @@ class BackgroundManagerTest {
         }
     }
 
+    private fun disableInternet() {
+        val info = ShadowNetworkInfo.newInstance(null, 1, 1, true, NetworkInfo.State.CONNECTING)
+        shadowOf(connectivityManager).setActiveNetworkInfo(info)
+    }
+
+    private fun enableInternet() {
+        val info = ShadowNetworkInfo.newInstance(null, 1, 1, true, NetworkInfo.State.CONNECTED)
+        shadowOf(connectivityManager).setActiveNetworkInfo(info)
+    }
+
     inner class SocketThread : Thread("TestSocketThread") {
         var messageReadCounter = 0
         var connection : Socket? = null
@@ -517,6 +571,7 @@ class BackgroundManagerTest {
                     while (true) {
                         try {
                             lastResponse = Messages.BaseCatUpload.parseDelimitedFrom(connection?.getInputStream())
+                            System.err.println("Read resp ${lastResponse}")
                             messageReadCounter++
                         } catch (e : IOException) {
                             break

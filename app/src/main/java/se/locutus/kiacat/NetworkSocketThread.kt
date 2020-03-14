@@ -295,7 +295,7 @@ class NetworkSocketThread(private val backgroundManager: BackgroundManager) : Th
 
 
     fun isSocketHealthy() : Boolean {
-        return (running && serverConnection.isConnected && !serverConnection.isClosed)
+        return (serverConnection.isConnected && !serverConnection.isClosed)
     }
 
     private fun recycleSocket() {
