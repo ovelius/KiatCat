@@ -46,10 +46,10 @@ class NetworkSocketThread(private val backgroundManager: BackgroundManager) : Th
                 .setCatHeader(createHeader())
                 .setCatId(backgroundManager.catId)
                 .build()
-        response.writeDelimitedTo(serverConnection.getOutputStream())
+        response.writeDelimitedTo(serverConnection!!.getOutputStream())
     }
 
-    private lateinit var serverConnection : Socket
+    private var serverConnection : Socket? = null
     var running = false
     override fun run() {
         callbackHandler.start()
@@ -65,7 +65,7 @@ class NetworkSocketThread(private val backgroundManager: BackgroundManager) : Th
         backgroundManager.Log("Connecting to $address:$port")
         try {
             serverConnection = Socket(address, port)
-            serverConnection.keepAlive = true
+            serverConnection?.keepAlive = true
         } catch (e: IOException) {
             backgroundManager.Log("Failed to connect to $address : ${e.message}")
             return
@@ -76,7 +76,7 @@ class NetworkSocketThread(private val backgroundManager: BackgroundManager) : Th
         while (running) {
             try {
                 val request = Messages.BaseCatDownload.parseDelimitedFrom(
-                    serverConnection.getInputStream()
+                    serverConnection!!.getInputStream()
                 )
                 if (request == null) {
                     backgroundManager.Log("Failed to read request")
@@ -89,7 +89,7 @@ class NetworkSocketThread(private val backgroundManager: BackgroundManager) : Th
                                 .setPingResponse(true)
                                 .setTransactId(request.transactId)
                                 .build()
-                        response.writeDelimitedTo(serverConnection.getOutputStream())
+                        response.writeDelimitedTo(serverConnection!!.getOutputStream())
                     } else {
                         backgroundManager.Log("Handling $request")
                         try {
@@ -126,7 +126,7 @@ class NetworkSocketThread(private val backgroundManager: BackgroundManager) : Th
                 .setErrorResponse(msg)
                 .build()
         try {
-            response.writeDelimitedTo(serverConnection.getOutputStream())
+            response.writeDelimitedTo(serverConnection!!.getOutputStream())
         } catch (e : Exception) {
             // Super defensive!
             backgroundManager.Logw("Failed to send error reply: $e ${Util.formatStackTrace(
@@ -147,7 +147,7 @@ class NetworkSocketThread(private val backgroundManager: BackgroundManager) : Th
 
     fun sendReply(msg : Messages.BaseCatUpload) {
         try {
-            msg.writeDelimitedTo(serverConnection.getOutputStream())
+            msg.writeDelimitedTo(serverConnection!!.getOutputStream())
         } catch (e : Exception) {
             // Super defensive!
             backgroundManager.Logw("Failed to send reply: $e ${Util.formatStackTrace(
@@ -295,14 +295,15 @@ class NetworkSocketThread(private val backgroundManager: BackgroundManager) : Th
 
 
     fun isSocketHealthy() : Boolean {
-        return (serverConnection.isConnected && !serverConnection.isClosed)
+        return (serverConnection?.isConnected == true)
+                && (serverConnection?.isClosed == false)
     }
 
     private fun recycleSocket() {
         backgroundManager.Log("Recycling socket. Have ${messageListeners.size} listeners.")
         running = false
         try {
-            serverConnection.close()
+            serverConnection!!.close()
         } catch (ignore : Exception) {
 
         }
