@@ -25,6 +25,6 @@ class LoginController {
         }
         session.catId = params.catId
         flash.message = "Default cat set to $session.catId"
-        redirect(controller:'message', action: 'index')
+        redirect(controller:'catStatus', action: 'index')
     }
 }
