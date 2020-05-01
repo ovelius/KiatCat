@@ -13,6 +13,9 @@ import se.locutus.kiacat.proto.Messages
 import java.lang.Exception
 import android.util.Base64
 import com.lge.ivi.greencar.GreenCarManager
+import com.lge.ivi.greencar.Tele.TeleUtils
+import com.lge.ivi.greencar.utils.SendHuMessageUtils
+import com.lge.ivi.message.HuGwE00
 import se.locutus.kiacat.NetworkSocketThread.Companion.createChargeData
 import java.util.*
 import java.util.logging.Level
@@ -64,6 +67,21 @@ class BackgroundManager : Service() {
 
     override fun onDestroy() {
         cancelSafe()
+    }
+
+    /**
+     * Canonical method for setting charge data.
+     */
+    public fun setChargeData(setChargeData : Messages.SetChargeData) {
+        val iviMsg = HuGwE00()
+        iviMsg.huEvWinterMode = -1
+        iviMsg.HuTgSocScChgSet = 255
+        iviMsg.HuTgSocQcChgSet = 255
+        iviMsg.huTgSocGpsChgSet = 255
+        iviMsg.setHuTgSocScChgSet(setChargeData.acPercent * 2)
+        iviMsg.setHuTgSocQcChgSet(setChargeData.dcPercent * 2)
+        TeleUtils.sendEVC_20(this, setChargeData.dcPercent, setChargeData.acPercent );
+        SendHuMessageUtils.sendHuGwE00(this, iviMsg, "backgroundManager")
     }
 
     private fun checkWifi(){

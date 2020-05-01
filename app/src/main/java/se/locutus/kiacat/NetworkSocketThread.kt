@@ -241,15 +241,7 @@ class NetworkSocketThread(private val backgroundManager: BackgroundManager) : Th
             return handleMessageListenerRequest(msg)
         }
         if (msg.setChargeData.acPercent != 0) {
-            val iviMsg = HuGwE00()
-            iviMsg.huEvWinterMode = -1
-            iviMsg.HuTgSocScChgSet = 255
-            iviMsg.HuTgSocQcChgSet = 255
-            iviMsg.huTgSocGpsChgSet = 255
-            iviMsg.setHuTgSocScChgSet(msg.setChargeData.acPercent * 2)
-            iviMsg.setHuTgSocQcChgSet(msg.setChargeData.dcPercent * 2)
-            TeleUtils.sendEVC_20(backgroundManager, msg.setChargeData.dcPercent, msg.setChargeData.acPercent );
-            SendHuMessageUtils.sendHuGwE00(backgroundManager, iviMsg, "backgroundManager")
+            backgroundManager.setChargeData(msg.setChargeData)
             goodReply(msg.transactId)
             return true
         }
