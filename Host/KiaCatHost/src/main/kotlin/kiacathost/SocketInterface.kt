@@ -1,0 +1,16 @@
+package kiacathost
+
+import com.lge.ivi.IVIMessage
+import se.locutus.kiacat.proto.Messages
+
+interface SocketInterface {
+    fun sendRequest(catId : String, request : Messages.BaseCatDownload, waiForReply: Boolean = false) : Messages.BaseCatUpload?;
+    fun sendIVIMessage(catId: String, message : IVIMessage) : Messages.BaseCatUpload?;
+    fun getMessageSink() : GlobalMessageSink;
+    fun getAllConnections() : Map<String, CatServerSocket.ConnectionThread>
+    fun sendPing(catId: String) : Messages.BaseCatUpload?
+
+    fun init()
+    fun destroy()
+    fun getLocalPort() : Int
+}

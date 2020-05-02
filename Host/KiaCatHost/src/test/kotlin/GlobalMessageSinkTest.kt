@@ -15,7 +15,7 @@ import java.net.Socket
 class GlobalMessageSinkTest {
 
     val KAT_ID = "good_cat"
-    private lateinit var socket : CatServerSocket
+    private lateinit var socket : SocketInterface
     private lateinit var clientSocket : Socket
     private lateinit var sink : GlobalMessageSink
 

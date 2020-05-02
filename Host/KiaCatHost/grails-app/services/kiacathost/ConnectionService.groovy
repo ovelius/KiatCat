@@ -9,14 +9,13 @@ import org.springframework.scheduling.annotation.Scheduled
 @CompileStatic
 class ConnectionService {
     static lazyInit = false
-
     CatService catService
 
     // Ping every 3 minutes.
     @Scheduled(fixedDelay = 180000L, initialDelay = 180000L)
     void threeMinutePing() {
         log.info "Running"
-        CatServerSocket socket = catService.getServer()
+        SocketInterface socket = catService.getServer()
         try {
             socket.allConnections.each {
                 try {

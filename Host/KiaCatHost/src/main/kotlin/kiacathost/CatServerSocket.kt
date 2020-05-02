@@ -12,7 +12,7 @@ import java.net.Socket
 import java.util.concurrent.*
 import kotlin.collections.HashMap
 
-class CatServerSocket(val serverPort : Int = SERVER_PORT) {
+class CatServerSocket(val serverPort : Int = SERVER_PORT) : SocketInterface {
     private lateinit var socketThread : SocketThread
     companion object{
         const val SERVER_PORT = 8899
@@ -40,7 +40,7 @@ class CatServerSocket(val serverPort : Int = SERVER_PORT) {
         return connections[catId] ?: throw IllegalStateException("No connection to $catId")
     }
 
-    fun sendIVIMessage(catId: String, message : IVIMessage) : Messages.BaseCatUpload? {
+    override fun sendIVIMessage(catId: String, message : IVIMessage) : Messages.BaseCatUpload? {
         val data = message.compose()
         val msg = Messages.BaseCatDownload.newBuilder()
                 .setTransactId(System.currentTimeMillis().toInt())
@@ -52,13 +52,13 @@ class CatServerSocket(val serverPort : Int = SERVER_PORT) {
         return sendRequest(catId, msg.build(), true)
     }
 
-    fun sendPing(catId : String) : Messages.BaseCatUpload? {
+    override fun sendPing(catId : String) : Messages.BaseCatUpload? {
         return sendRequest(catId, Messages.BaseCatDownload.newBuilder()
                 .setPing(true)
                 .setTransactId(System.currentTimeMillis().toInt()).build(), true)
     }
 
-    fun sendRequest(catId : String, request : Messages.BaseCatDownload, waiForReply: Boolean = false) : Messages.BaseCatUpload? {
+    override fun sendRequest(catId : String, request : Messages.BaseCatDownload, waiForReply: Boolean) : Messages.BaseCatUpload? {
         check(request.transactId != 0) { "TransactionID required!" }
         val thread = verifyKey(catId)
         if (waiForReply) {
@@ -72,7 +72,7 @@ class CatServerSocket(val serverPort : Int = SERVER_PORT) {
         return null
     }
 
-    fun getAllConnections() : Map<String, ConnectionThread> {
+    override fun getAllConnections() : Map<String, ConnectionThread> {
         return HashMap(connections)
     }
 
@@ -80,7 +80,7 @@ class CatServerSocket(val serverPort : Int = SERVER_PORT) {
         return connections.containsKey(catId)
     }
 
-    fun init() {
+    override fun init() {
         serverSocket = ServerSocket(serverPort)
         if (!serverSocket.isBound) {
             serverSocket.bind(null)
@@ -90,11 +90,11 @@ class CatServerSocket(val serverPort : Int = SERVER_PORT) {
         socketThread.start()
     }
 
-    fun getLocalPort() : Int {
+    override fun getLocalPort() : Int {
         return serverSocket.localPort
     }
 
-    fun destroy() {
+    override fun destroy() {
         log.info("Killing main socket")
         serverSocket.close()
         socketThread.running = false
@@ -210,7 +210,7 @@ class CatServerSocket(val serverPort : Int = SERVER_PORT) {
         }
     }
 
-    public fun getMessageSink() : GlobalMessageSink {
+    public override fun getMessageSink() : GlobalMessageSink {
         return messageSink
     }
 }

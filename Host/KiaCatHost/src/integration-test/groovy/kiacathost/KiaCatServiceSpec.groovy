@@ -14,13 +14,12 @@ class KiaCatServiceSpec extends Specification {
 
     private Long setupData() {
         // TODO: Populate valid domain instances and return a valid ID
-        //new KiaCat(...).save(flush: true, failOnError: true)
-        //new KiaCat(...).save(flush: true, failOnError: true)
-        //KiaCat kiaCat = new KiaCat(...).save(flush: true, failOnError: true)
-        //new KiaCat(...).save(flush: true, failOnError: true)
-        //new KiaCat(...).save(flush: true, failOnError: true)
-        assert false, "TODO: Provide a setupData() implementation for this generated test suite"
-        //kiaCat.id
+        new KiaCat(catId: "a", registered: 123, lastSeen: 456).save(flush: true, failOnError: true)
+        new KiaCat(catId: "b", registered: 123, lastSeen: 456).save(flush: true, failOnError: true)
+        KiaCat kiaCat = new KiaCat(catId: "c", registered: 123, lastSeen: 456).save(flush: true, failOnError: true)
+        new KiaCat(catId: "d", registered: 123, lastSeen: 456).save(flush: true, failOnError: true)
+        new KiaCat(catId: "e", registered: 123, lastSeen: 456).save(flush: true, failOnError: true)
+        kiaCat.id
     }
 
     void "test get"() {
@@ -38,7 +37,6 @@ class KiaCatServiceSpec extends Specification {
 
         then:
         kiaCatList.size() == 2
-        assert false, "TODO: Verify the correct instances are returned"
     }
 
     void "test count"() {
@@ -64,8 +62,10 @@ class KiaCatServiceSpec extends Specification {
 
     void "test save"() {
         when:
-        assert false, "TODO: Provide a valid instance to save"
         KiaCat kiaCat = new KiaCat()
+        kiaCat.catId = "a"
+        kiaCat.registered = 123
+        kiaCat.lastSeen = 456
         kiaCatService.save(kiaCat)
 
         then:

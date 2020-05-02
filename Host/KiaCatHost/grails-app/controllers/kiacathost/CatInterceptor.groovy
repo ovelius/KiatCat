@@ -10,9 +10,9 @@ class CatInterceptor {
                 .excludes(controller:"kiaCat")
     }
     boolean before() {
-        if (!session.catId || session.catId.isEmpty()) {
+        if (!(session.catId?.length > 0)) {
             redirect(controller:'login')
-            false
+            return false
         }
         true
     }
