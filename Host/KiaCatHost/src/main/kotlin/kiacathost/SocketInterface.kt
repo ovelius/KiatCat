@@ -9,6 +9,7 @@ interface SocketInterface {
     fun getMessageSink() : GlobalMessageSink;
     fun getAllConnections() : Map<String, CatServerSocket.ConnectionThread>
     fun sendPing(catId: String) : Messages.BaseCatUpload?
+    fun hasConnectionTo(catId : String) : Boolean
 
     fun init()
     fun destroy()

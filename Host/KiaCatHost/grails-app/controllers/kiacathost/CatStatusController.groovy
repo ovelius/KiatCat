@@ -8,9 +8,9 @@ import static grails.async.Promises.task
 import static kiacathost.RequestUtilKt.askChargeData
 
 class CatStatusController {
-    def catService
+    CatService catService
     def index() {
-        CatServerSocket socket = catService.getServer()
+        SocketInterface socket = catService.getServer()
         def resp = Messages.BaseCatUpload.getDefaultInstance()
         // Lookup live data.
         if (socket.hasConnectionTo(session.catId)) {
@@ -31,15 +31,20 @@ class CatStatusController {
     }
 
     def updateChargeLimit() {
-        CatServerSocket socket = catService.getServer()
+        SocketInterface socket = catService.getServer()
         Integer ac = params.acLimit.toInteger().intdiv(10) * 10
         Integer dc = params.dcLimit.toInteger().intdiv(10) * 10
         def msg = RequestUtilKt.setChargeData(ac, dc)
-        def resp = socket.sendRequest(session.catId, msg, true)
-        if (resp.errorResponse.isEmpty()) {
-            flash.message = "Charge limits set"
+        if (socket.hasConnectionTo(session.catId)) {
+            def resp = socket.sendRequest(session.catId, msg, true)
+            if (resp && resp.errorResponse.isEmpty()) {
+                flash.message = "Charge limits set"
+            } else {
+                flash.error = "Error setting charge limits: ${resp}"
+            }
         } else {
-            flash.error = "Error setting charge limits: ${resp}"
+            catService.storeAsPendingMessage(session.catId, msg)
+            flash.message = "Offline, update will be sent when online"
         }
         redirect(action: 'index')
     }

@@ -1,13 +1,21 @@
 package kiacathost
 
+import com.google.protobuf.GeneratedMessageV3
+import com.google.protobuf.Message
+import com.google.protobuf.MessageOrBuilder
 import com.lge.ivi.IVIMessage
 import com.lge.ivi.IVIMessageFactory
 import com.lge.ivi.eIVIMessage
 import se.locutus.kiacat.proto.Messages
 import java.util.List
+import kotlin.reflect.KClass
 
 fun transactId() : Int {
     return System.currentTimeMillis().hashCode()
+}
+
+fun transactIdFromMessage(messageOrBuilder: MessageOrBuilder) : Int {
+    return messageOrBuilder.javaClass.name.hashCode()
 }
 
 fun upgradRequest(url : String) : Messages.BaseCatDownload {
@@ -31,11 +39,12 @@ fun askChargeData() : Messages.BaseCatDownload {
 }
 
 fun setChargeData(ac : Int, dc : Int) : Messages.BaseCatDownload {
+    val data = Messages.SetChargeData.newBuilder()
+            .setAcPercent(ac)
+            .setDcPercent(dc)
     return Messages.BaseCatDownload.newBuilder()
-            .setTransactId(transactId())
-            .setSetChargeData(Messages.SetChargeData.newBuilder()
-                    .setAcPercent(ac)
-                    .setDcPercent(dc))
+            .setSetChargeData(data)
+            .setTransactId(transactIdFromMessage(data))
             .build()
 }
 

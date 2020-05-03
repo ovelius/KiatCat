@@ -76,7 +76,7 @@ class CatServerSocket(val serverPort : Int = SERVER_PORT) : SocketInterface {
         return HashMap(connections)
     }
 
-    fun hasConnectionTo(catId : String) : Boolean {
+    override fun hasConnectionTo(catId : String) : Boolean {
         return connections.containsKey(catId)
     }
 
