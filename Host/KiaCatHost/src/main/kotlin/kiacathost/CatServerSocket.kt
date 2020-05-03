@@ -149,7 +149,13 @@ class CatServerSocket(val serverPort : Int = SERVER_PORT) : SocketInterface {
                                 InvokerHelper.invokeMethod(Class.forName("kiacathost.KiaCatController"),
                                         "reportOpenConnection", message)
                             } catch (e : Exception) {
-                                log.error("Failed to report new connection", e)
+                                log.error("Failed to report new connection!", e)
+                            }
+                            try {
+                                InvokerHelper.invokeMethod(Class.forName("kiacathost.CatService"),
+                                        "deliverPendingMessagesStatic", catId)
+                            } catch (e : Exception) {
+                                log.error("Failed to deliver pending messages!", e)
                             }
                         }
                         // Store battery percentage.

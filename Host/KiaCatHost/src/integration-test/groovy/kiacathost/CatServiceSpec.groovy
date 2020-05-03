@@ -4,6 +4,7 @@ import grails.testing.mixin.integration.Integration
 import grails.gorm.transactions.Rollback
 import org.hibernate.NonUniqueObjectException
 import org.springframework.dao.DuplicateKeyException
+import se.locutus.kiacat.proto.Messages
 import spock.lang.Specification
 import org.hibernate.SessionFactory
 
@@ -12,7 +13,7 @@ import org.hibernate.SessionFactory
 class CatServiceSpec extends Specification {
     CatService catService
     def socketStub
-    def mockSocket
+    SocketInterface mockSocket
 
     def setup() {
         socketStub = catService.catServerSocket
@@ -44,8 +45,22 @@ class CatServiceSpec extends Specification {
 
     void "test send pending messages"() {
         setup:
-        PendingMessage msg = new PendingMessage(catId: "a", transactionId: 12, )
+        Messages.BaseCatDownload catMsg = Messages.BaseCatDownload.newBuilder().setAskChargeData(true).build()
+        PendingMessage msg = new PendingMessage(catId: "a", transactionId: 12, messageData:  catMsg.toByteArray()).save(flush: true)
+
+        when: 'deliver pending message fails'
+        catService.deliverPendingMessages("a")
+        then:
+        1 * mockSocket.sendRequest("a", catMsg,true) >> Messages.BaseCatUpload.newBuilder().setErrorResponse("failed!").build()
         expect:
-        true == true
+        // Was not deleted.
+        PendingMessage.list().size() == 1
+
+        when: 'deliver pending message succeeds'
+        catService.deliverPendingMessages("a")
+        then:
+        1 * mockSocket.sendRequest("a", catMsg,true) >> Messages.BaseCatUpload.getDefaultInstance()
+        expect:
+        PendingMessage.list().isEmpty()
     }
 }
