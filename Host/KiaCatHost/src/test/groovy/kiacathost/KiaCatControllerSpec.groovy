@@ -9,10 +9,10 @@ class KiaCatControllerSpec extends Specification implements ControllerUnitTest<K
 
     def populateValidParams(params) {
         assert params != null
-
-        // TODO: Populate valid properties like...
-        //params["name"] = 'someValidName'
-        assert false, "TODO: Provide a populateValidParams() implementation for this generated test suite"
+        params['registered'] = 123
+        params['lastSeen'] = 123
+        params['catId'] = "abc"
+        params['owner'] = "bla"
     }
 
     void "Test the index action returns the correct model"() {
@@ -49,7 +49,6 @@ class KiaCatControllerSpec extends Specification implements ControllerUnitTest<K
         flash.message != null
     }
 
-    @Ignore
     void "Test the save action correctly persists"() {
         given:
         controller.kiaCatService = Mock(KiaCatService) {
@@ -154,7 +153,6 @@ class KiaCatControllerSpec extends Specification implements ControllerUnitTest<K
         flash.message != null
     }
 
-    @Ignore
     void "Test the update action correctly persists"() {
         given:
         controller.kiaCatService = Mock(KiaCatService) {
