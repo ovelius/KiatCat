@@ -13,7 +13,6 @@ class KiaCatServiceSpec extends Specification {
     SessionFactory sessionFactory
 
     private Long setupData() {
-        // TODO: Populate valid domain instances and return a valid ID
         new KiaCat(catId: "a", registered: 123, lastSeen: 456).save(flush: true, failOnError: true)
         new KiaCat(catId: "b", registered: 123, lastSeen: 456).save(flush: true, failOnError: true)
         KiaCat kiaCat = new KiaCat(catId: "c", registered: 123, lastSeen: 456).save(flush: true, failOnError: true)
