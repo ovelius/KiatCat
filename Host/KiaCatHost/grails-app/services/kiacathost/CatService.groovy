@@ -33,6 +33,17 @@ class CatService {
         catServiceStatic.deliverPendingMessages(catId)
     }
 
+    def storeAsPendingMessage(String catId, Messages.BaseCatDownload message) {
+        assert  message.transactId != 0, "missing transactId"
+        PendingMessage template = new PendingMessage(catId: catId, transactionId: message.transactId)
+        PendingMessage existingMessage = PendingMessage.get(template)
+        if (!existingMessage) {
+            existingMessage = template
+        }
+        existingMessage.messageData = message.toByteArray()
+        existingMessage.save(flush: true)
+    }
+
     def deliverPendingMessages(String catId) {
         PendingMessage.withTransaction {
             List messages = PendingMessage.findAllByCatId(catId)

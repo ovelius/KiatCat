@@ -63,4 +63,48 @@ class CatServiceSpec extends Specification {
         expect:
         PendingMessage.list().isEmpty()
     }
+
+    void "test storing pending message"() {
+        setup:
+        Messages.BaseCatDownload catMsg = Messages.BaseCatDownload.newBuilder()
+            .setTransactId(777)
+            .setAskChargeData(true)
+            .build()
+        catService.storeAsPendingMessage("abc", catMsg)
+
+        expect:
+        PendingMessage.list().size() == 1
+        PendingMessage storedMessage = PendingMessage.list()[0]
+        storedMessage.catId == "abc"
+        storedMessage.transactionId == 777
+        storedMessage.messageData == catMsg.toByteArray()
+    }
+
+    void "test storing messages"() {
+        setup:
+        Messages.BaseCatDownload catMsg = Messages.BaseCatDownload.newBuilder()
+                .setTransactId(777)
+                .setAskChargeData(true)
+                .build()
+        Messages.BaseCatDownload catMsg2 = Messages.BaseCatDownload.newBuilder()
+                .setTransactId(777)
+                .setSetChargeData(Messages.SetChargeData.newBuilder().setAcPercent(2))
+                .setAskChargeData(true)
+                .build()
+        catService.storeAsPendingMessage("abc", catMsg)
+        catService.storeAsPendingMessage("abc", catMsg2)
+        catService.storeAsPendingMessage("bbb", catMsg)
+
+        expect:
+        PendingMessage.list().size() == 2
+        PendingMessage storedMessage1 = PendingMessage.findAllByCatId("abc")[0]
+        PendingMessage storedMessage2 = PendingMessage.findAllByCatId("bbb")[0]
+        storedMessage1.catId == "abc"
+        storedMessage1.transactionId == 777
+        storedMessage1.messageData == catMsg2.toByteArray()
+        storedMessage2.catId == "bbb"
+        storedMessage2.transactionId == 777
+        storedMessage2.messageData == catMsg.toByteArray()
+    }
+
 }
