@@ -12,6 +12,7 @@ import com.lge.ivi.greencar.utils.ChargeLimitUtils.getChargeLimitBMSData
 import java.lang.Exception
 import android.text.method.ScrollingMovementMethod
 import com.lge.ivi.*
+import com.lge.ivi.carinfo.CarInfoManager
 import com.lge.ivi.message.AudioChVolumeCtrl
 import com.lge.ivi.message.AudioVolumeUpdateEvent
 import com.lge.ivi.message.EtcPowerControl
@@ -71,8 +72,7 @@ class MainActivity : Activity() {
 
         refreshButton.setOnClickListener {
             try {
-                val manager = GreenCarManager.getInstance(this)
-                mainTextView.text = "BootingType: ${manager.bootingType}"
+                mainTextView.text =  formatText()
             } catch (e : Exception) {
                 mainTextView.text = "${e.message} ${e.stackTrace}"
                 e.printStackTrace()
@@ -99,13 +99,12 @@ class MainActivity : Activity() {
 
     private fun formatText() : String {
         val manager = GreenCarManager.getInstance(this)
-       // val carIF = CarInfoManager.getInstance().carIF
-      //  val canIF = CarInfoManager.getInstance().canif
-        val ps = PowerStateManager.STATE.UNKNOWN // PowerStateManager.getInstance(this).powerState
+        val carIF = CarInfoManager.getInstance().carIF
+        val ps = PowerStateManager.getInstance(this).powerState
         val bmsData = getChargeLimitBMSData(this)
-        return "Battery: ${manager.batteryChargePersent} \n BootType:${manager.bootingType} \n " +
+        return "Battery: ${manager.batteryChargePersent} \n  \n " +
                 "ChargeLevelNormal: ${bmsData.normal} ChargeLevelFast:${bmsData.fast} \n" +
-                "ChargeStatus: ${manager.chargeStatus} CarIF: nn \n" +
+                "ChargeStatus: ${manager.chargeStatus} CarIF: $carIF \n" +
                 "EvReady: ${manager.canCluPe00CfVcuEvRdy} \n" +
                 "CANIF: nn PowerState: $ps"
     }
