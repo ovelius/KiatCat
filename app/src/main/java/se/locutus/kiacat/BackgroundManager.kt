@@ -21,6 +21,7 @@ import java.util.*
 import java.util.logging.Level
 import java.util.logging.Logger
 
+//    ModeManager.getInstance(this).setKeepAlive(true); ?
 class BackgroundManager : Service() {
     companion object{
         const val PREFS = "default"
@@ -123,6 +124,7 @@ class BackgroundManager : Service() {
             val thread = socketThread
             if (thread?.running == true && thread.isSocketHealthy()) {
                 val lastSent = getLastBatteryReport(LAST_BAT_DATA_SENT_KEY)
+                // getCanCluPe00CfVcuRdy
                 val current = if (manager.canCluPe00CfVcuRdy == 1) createChargeData(this) else getLastBatteryReport(LAST_BAT_DATA_STORED_KEY)
                 // Don't send if this was the same report we've sent before.
                 if (lastSent != current) {
