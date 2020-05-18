@@ -12,6 +12,7 @@ import android.os.Looper
 import se.locutus.kiacat.proto.Messages
 import java.lang.Exception
 import android.util.Base64
+import com.lge.ivi.IVIMessageManager
 import com.lge.ivi.greencar.GreenCarManager
 import com.lge.ivi.greencar.Tele.TeleUtils
 import com.lge.ivi.greencar.utils.SendHuMessageUtils
@@ -42,6 +43,8 @@ class BackgroundManager : Service() {
         const val LAST_BAT_DATA_SENT_KEY = "last_bat_data_sent_key"
         const val LAST_BAT_DATA_STORED_KEY = "last_bat_data_stored_key"
 
+        const val LISTEN_FOR_EVENTS = "listen_for_events"
+
         const val DEFAULT_SERVER_ADDRESS = "anka.locutus.se"
         const val DEFAULT_TIME_DELAY = 10000L
         const val DEFAULT_FAST_TIME_DELAY = 1000L
@@ -55,10 +58,12 @@ class BackgroundManager : Service() {
     var catId = ""
     lateinit var prefs : SharedPreferences
     private val handler = Handler(Looper.getMainLooper())
+    private lateinit var eventListener : KatEventListener
 
     override fun onCreate() {
         prefs = getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         catId = getOrCreateKatId()
+        eventListener = KatEventListener(this)
         Log("Service created :)")
     }
 
@@ -144,6 +149,14 @@ class BackgroundManager : Service() {
         }
     }
 
+    private fun maybeRegisterListener() {
+        val manager = IVIMessageManager.getInstance(this)
+        if (!manager.isIVIMessageReady) {
+            return
+        }
+        // TODO complete this.
+    }
+
     private fun hasInternetConnection() : Boolean {
         val cm = getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
         return cm.activeNetworkInfo?.isConnected == true
@@ -191,6 +204,7 @@ class BackgroundManager : Service() {
                     checkWifi()
                     checkServerConnection()
                     checkShouldReportBattery()
+                    maybeRegisterListener()
                 }
             }
             val delay = prefs.getLong(TIME_DELAY_KEY, DEFAULT_TIME_DELAY)
