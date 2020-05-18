@@ -4,6 +4,7 @@ import android.os.Binder;
 import android.os.IBinder;
 import android.os.IInterface;
 import android.os.Parcel;
+import android.os.RemoteException;
 import android.view.KeyEvent;
 
 public interface IKeyEventListener extends IInterface {
@@ -25,7 +26,7 @@ public interface IKeyEventListener extends IInterface {
             return this;
         }
 
-        public boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
+        public boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) throws RemoteException {
             switch (i) {
                 case 1:
                     parcel.enforceInterface("com.lge.ivi.IKeyEventListener");
@@ -40,5 +41,5 @@ public interface IKeyEventListener extends IInterface {
         }
     }
 
-    void onKeyEvent(KeyEvent keyEvent);
+    void onKeyEvent(KeyEvent keyEvent) throws RemoteException;
 }

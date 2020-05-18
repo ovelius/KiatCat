@@ -2,6 +2,7 @@ package com.lge.ivi.app;
 
 import android.os.IBinder;
 import android.os.Parcel;
+import android.os.RemoteException;
 
 /* renamed from: com.lge.ivi.app.b */
 class C0027b implements ISystemPopup {
@@ -17,7 +18,7 @@ class C0027b implements ISystemPopup {
         return this.f177a;
     }
 
-    public void dismiss() {
+    public void dismiss() throws RemoteException {
         Parcel obtain = Parcel.obtain();
         try {
             obtain.writeInterfaceToken("com.lge.ivi.app.ISystemPopup");

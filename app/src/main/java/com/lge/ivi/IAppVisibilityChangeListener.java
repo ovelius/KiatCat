@@ -4,6 +4,7 @@ import android.os.Binder;
 import android.os.IBinder;
 import android.os.IInterface;
 import android.os.Parcel;
+import android.os.RemoteException;
 
 public interface IAppVisibilityChangeListener extends IInterface {
 
@@ -24,7 +25,7 @@ public interface IAppVisibilityChangeListener extends IInterface {
             return this;
         }
 
-        public boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
+        public boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) throws RemoteException {
             switch (i) {
                 case 1:
                     parcel.enforceInterface("com.lge.ivi.IAppVisibilityChangeListener");
@@ -39,5 +40,5 @@ public interface IAppVisibilityChangeListener extends IInterface {
         }
     }
 
-    void onAppVisibilityChanged(String str, int i);
+    void onAppVisibilityChanged(String str, int i) throws RemoteException;
 }

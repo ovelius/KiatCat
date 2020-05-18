@@ -40,5 +40,5 @@ public interface ISystemPopup extends IInterface {
         }
     }
 
-    void dismiss();
+    void dismiss() throws RemoteException;
 }

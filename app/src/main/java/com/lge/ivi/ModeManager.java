@@ -92,10 +92,10 @@ public class ModeManager extends ManagerBase {
     public static final String IPOD_DEVNAME_PROPERTY = "sys.conn.devname";
 
     /* renamed from: a */
-    private static final boolean f103a = ConfigInfo.isEUR();
+    private static final boolean f103a = true; //ConfigInfo.isEUR();
 
     /* renamed from: b */
-    private static final boolean f104b = ConfigInfo.isAUS();
+    private static final boolean f104b = false; // ConfigInfo.isAUS();
 
     /* renamed from: c */
     private static Object f105c = new Object();
