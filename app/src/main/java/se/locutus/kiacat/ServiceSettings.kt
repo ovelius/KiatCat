@@ -15,8 +15,10 @@ import se.locutus.kiacat.BackgroundManager.Companion.BATTERY_OFFLINE_CHECK_KEY
 import se.locutus.kiacat.BackgroundManager.Companion.DEFAULT_SERVER_ADDRESS
 import se.locutus.kiacat.BackgroundManager.Companion.DEFAULT_SERVER_PORT
 import se.locutus.kiacat.BackgroundManager.Companion.FILE_LOGGER_KEY
+import se.locutus.kiacat.BackgroundManager.Companion.LISTEN_BATTERY_CHARGE
 import se.locutus.kiacat.BackgroundManager.Companion.SERVER_ADDRESS_KEY
 import se.locutus.kiacat.BackgroundManager.Companion.SERVER_PORT_KEY
+import se.locutus.kiacat.BackgroundManager.Companion.SET_KEEP_ALIVE
 import se.locutus.kiacat.BackgroundManager.Companion.WIFI_KEY
 
 class ServiceSettings : Activity() {
@@ -24,6 +26,8 @@ class ServiceSettings : Activity() {
     private lateinit var fileLogCheck : CheckBox
     private lateinit var batteryLevelCheck : CheckBox
     private lateinit var batteryOfflineCheck : CheckBox
+    private lateinit var listenBatteryCheck : CheckBox
+    private lateinit var keepAliveWhileCharging : CheckBox
     private lateinit var serverAddressTex : TextView
     private lateinit var serverPortTex : TextView
     private lateinit var prefs : SharedPreferences
@@ -38,6 +42,8 @@ class ServiceSettings : Activity() {
         batteryOfflineCheck = findViewById(R.id.report_battery_offline_check)
         serverAddressTex = findViewById(R.id.server_address_text)
         serverPortTex = findViewById(R.id.server_port_text)
+        listenBatteryCheck = findViewById(R.id.listen_for_charging)
+        keepAliveWhileCharging = findViewById(R.id.set_keep_alive)
 
         prefs = getSharedPreferences(BackgroundManager.PREFS, Context.MODE_PRIVATE)
 
@@ -60,6 +66,8 @@ class ServiceSettings : Activity() {
             putBoolean(FILE_LOGGER_KEY, fileLogCheck.isChecked)
             putBoolean(BATTERY_CHECK_KEY, batteryLevelCheck.isChecked)
             putBoolean(BATTERY_OFFLINE_CHECK_KEY, batteryOfflineCheck.isChecked)
+            putBoolean(LISTEN_BATTERY_CHARGE, listenBatteryCheck.isChecked)
+            putBoolean(SET_KEEP_ALIVE, keepAliveWhileCharging.isChecked)
             putString(SERVER_ADDRESS_KEY, serverAddressTex.text.toString())
             putInt(SERVER_PORT_KEY, serverPortTex.text.toString().toInt())
             apply()
@@ -76,6 +84,8 @@ class ServiceSettings : Activity() {
         fileLogCheck.isChecked = prefs.getBoolean(FILE_LOGGER_KEY, false)
         batteryLevelCheck.isChecked = prefs.getBoolean(BATTERY_CHECK_KEY, false)
         batteryOfflineCheck.isChecked = prefs.getBoolean(BATTERY_OFFLINE_CHECK_KEY, false)
+        listenBatteryCheck.isChecked = prefs.getBoolean(LISTEN_BATTERY_CHARGE, false)
+        keepAliveWhileCharging.isChecked = prefs.getBoolean(SET_KEEP_ALIVE, false)
         serverAddressTex.text = prefs.getString(SERVER_ADDRESS_KEY, DEFAULT_SERVER_ADDRESS)
         serverPortTex.text = prefs.getInt(SERVER_PORT_KEY, DEFAULT_SERVER_PORT).toString()
         super.onResume()

@@ -66,8 +66,8 @@ class MainActivity : Activity() {
         }
 
         findViewById<Button>(R.id.service_start).setOnClickListener{
-            val intent = Intent(this, BackgroundManager::class.java)
-            startService(intent)
+            val intent = Intent(this, ServiceSettings::class.java)
+            startActivity(intent)
         }
 
         refreshButton.setOnClickListener {

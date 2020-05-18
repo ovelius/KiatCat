@@ -31,6 +31,10 @@ class BackgroundManager : Service() {
         const val FILE_LOGGER_KEY = "use_file_logger"
         const val BATTERY_CHECK_KEY = "battery_check_key"
         const val BATTERY_OFFLINE_CHECK_KEY = "battery_check_key"
+
+        const val LISTEN_BATTERY_CHARGE = "listen_battery_charge"
+        const val SET_KEEP_ALIVE = "set_keep_alive"
+
         const val TIME_DELAY_KEY = "time_delay"
         const val FAST_TIME_DELAY_KEY = "fast_time_delay"
         const val KAT_ID_KEY = "kat_id_key"
