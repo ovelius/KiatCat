@@ -41,6 +41,7 @@
                     <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Messages<span class="caret"></span></a>
                     <ul class="dropdown-menu">
                         <li class="dropdown-item"><g:link controller="message">List messages</g:link></li>
+                        <li class="dropdown-item"><g:link controller="message" action="send">Send by ID</g:link></li>
                         <li class="dropdown-item"><g:link controller="message" action="showReceived">Show received</g:link></li>
                         <li class="dropdown-item"><g:link controller="message" action="upgrade">Upgrade message</g:link></li>
                     </ul>

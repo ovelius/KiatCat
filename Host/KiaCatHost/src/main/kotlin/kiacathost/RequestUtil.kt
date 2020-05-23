@@ -48,6 +48,13 @@ fun setChargeData(ac : Int, dc : Int) : Messages.BaseCatDownload {
             .build()
 }
 
+fun simpleSendMessage(messageId : Int) : Messages.BaseCatDownload {
+    return Messages.BaseCatDownload.newBuilder()
+            .setRawIviMessage(Messages.RawIVIMessage.newBuilder().setId(messageId))
+            .setTransactId(transactId())
+            .build()
+}
+
 fun listenForMessagesRequest(list : List<Int>) : Messages.BaseCatDownload {
     val listenerId = java.util.Random().nextLong().toString()
     return Messages.BaseCatDownload.newBuilder()

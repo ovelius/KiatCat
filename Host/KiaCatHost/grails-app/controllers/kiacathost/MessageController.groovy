@@ -2,6 +2,7 @@ package kiacathost
 
 import com.lge.ivi.eIVIMessage
 import com.lge.ivi.IVIMessage
+import se.locutus.kiacat.proto.Messages
 
 import static kiacathost.RequestUtilKt.statusAsk
 import static kiacathost.RequestUtilKt.upgradRequest
@@ -121,6 +122,24 @@ class MessageController {
         if (session.catId && params.url) {
             def response = socket.sendRequest(session.catId, upgradRequest(params.url), true)
             flash.message = "Upgrade response: $response"
+        }
+        [:]
+    }
+
+    def send() {
+        if (params["messageId"]) {
+            Integer id = params["messageId"].toInteger()
+            CatServerSocket socket = catService.getServer()
+            def msg = RequestUtilKt.simpleSendMessage(id)
+            Messages.BaseCatUpload responseMessage
+            try {
+                responseMessage = socket.sendRequest(session.catId, msg, true)
+                if (!responseMessage?.errorResponse?.isEmpty()) {
+                    flash.error = "Failed to deliver message: ${responseMessage?.errorResponse}"
+                }
+            } catch (Exception e) {
+                flash.error = "Failed to deliver message: ${e.message}"
+            }
         }
         [:]
     }
