@@ -341,7 +341,7 @@ public interface ITelematicsAppStatusManager extends IInterface {
 
         public static ITelematicsAppStatusManager asInterface(IBinder obj) {
             if (obj == null) {
-                return null;
+                return new FakeITelematicsAppStatusManager();
             }
             IInterface iin = obj.queryLocalInterface(DESCRIPTOR);
             if (iin == null || !(iin instanceof ITelematicsAppStatusManager)) {

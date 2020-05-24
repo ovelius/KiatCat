@@ -4,6 +4,7 @@ import android.os.Binder;
 import android.os.IBinder;
 import android.os.IInterface;
 import android.os.Parcel;
+import android.os.Parcelable;
 import android.os.RemoteException;
 import com.lge.ivi.IVIMessage;
 
@@ -1573,7 +1574,7 @@ public interface ITmsManager extends IInterface {
 
         public static ITmsManager asInterface(IBinder obj) {
             if (obj == null) {
-                return null;
+                return new FakeITmsManager();
             }
             IInterface iin = obj.queryLocalInterface(DESCRIPTOR);
             if (iin == null || !(iin instanceof ITmsManager)) {
@@ -1710,7 +1711,7 @@ public interface ITmsManager extends IInterface {
                     reply.writeNoException();
                     if (_result20 != null) {
                         reply.writeInt(1);
-                        _result20.writeToParcel(reply, 1);
+                        _result20.writeToParcel(reply, Parcelable.PARCELABLE_WRITE_RETURN_VALUE);
                         return true;
                     }
                     reply.writeInt(0);
@@ -1721,7 +1722,7 @@ public interface ITmsManager extends IInterface {
                     reply.writeNoException();
                     if (_result21 != null) {
                         reply.writeInt(1);
-                        _result21.writeToParcel(reply, 1);
+                        _result21.writeToParcel(reply, Parcelable.PARCELABLE_WRITE_RETURN_VALUE);
                         return true;
                     }
                     reply.writeInt(0);
@@ -1732,7 +1733,7 @@ public interface ITmsManager extends IInterface {
                     reply.writeNoException();
                     if (_result22 != null) {
                         reply.writeInt(1);
-                        _result22.writeToParcel(reply, 1);
+                        _result22.writeToParcel(reply, Parcelable.PARCELABLE_WRITE_RETURN_VALUE);
                         return true;
                     }
                     reply.writeInt(0);
@@ -1743,7 +1744,7 @@ public interface ITmsManager extends IInterface {
                     reply.writeNoException();
                     if (_result23 != null) {
                         reply.writeInt(1);
-                        _result23.writeToParcel(reply, 1);
+                        _result23.writeToParcel(reply, Parcelable.PARCELABLE_WRITE_RETURN_VALUE);
                         return true;
                     }
                     reply.writeInt(0);
@@ -1754,7 +1755,7 @@ public interface ITmsManager extends IInterface {
                     reply.writeNoException();
                     if (_result24 != null) {
                         reply.writeInt(1);
-                        _result24.writeToParcel(reply, 1);
+                        _result24.writeToParcel(reply, Parcelable.PARCELABLE_WRITE_RETURN_VALUE);
                         return true;
                     }
                     reply.writeInt(0);
@@ -1765,7 +1766,7 @@ public interface ITmsManager extends IInterface {
                     reply.writeNoException();
                     if (_result25 != null) {
                         reply.writeInt(1);
-                        _result25.writeToParcel(reply, 1);
+                        _result25.writeToParcel(reply, Parcelable.PARCELABLE_WRITE_RETURN_VALUE);
                         return true;
                     }
                     reply.writeInt(0);
@@ -1776,7 +1777,7 @@ public interface ITmsManager extends IInterface {
                     reply.writeNoException();
                     if (_result26 != null) {
                         reply.writeInt(1);
-                        _result26.writeToParcel(reply, 1);
+                        _result26.writeToParcel(reply, Parcelable.PARCELABLE_WRITE_RETURN_VALUE);
                         return true;
                     }
                     reply.writeInt(0);
@@ -1787,7 +1788,7 @@ public interface ITmsManager extends IInterface {
                     reply.writeNoException();
                     if (_result27 != null) {
                         reply.writeInt(1);
-                        _result27.writeToParcel(reply, 1);
+                        _result27.writeToParcel(reply, Parcelable.PARCELABLE_WRITE_RETURN_VALUE);
                         return true;
                     }
                     reply.writeInt(0);
@@ -1798,7 +1799,7 @@ public interface ITmsManager extends IInterface {
                     reply.writeNoException();
                     if (_result28 != null) {
                         reply.writeInt(1);
-                        _result28.writeToParcel(reply, 1);
+                        _result28.writeToParcel(reply, Parcelable.PARCELABLE_WRITE_RETURN_VALUE);
                         return true;
                     }
                     reply.writeInt(0);
@@ -1809,7 +1810,7 @@ public interface ITmsManager extends IInterface {
                     reply.writeNoException();
                     if (_result29 != null) {
                         reply.writeInt(1);
-                        _result29.writeToParcel(reply, 1);
+                        _result29.writeToParcel(reply, Parcelable.PARCELABLE_WRITE_RETURN_VALUE);
                         return true;
                     }
                     reply.writeInt(0);
@@ -1820,7 +1821,7 @@ public interface ITmsManager extends IInterface {
                     reply.writeNoException();
                     if (_result30 != null) {
                         reply.writeInt(1);
-                        _result30.writeToParcel(reply, 1);
+                        _result30.writeToParcel(reply, Parcelable.PARCELABLE_WRITE_RETURN_VALUE);
                         return true;
                     }
                     reply.writeInt(0);
@@ -1831,7 +1832,7 @@ public interface ITmsManager extends IInterface {
                     reply.writeNoException();
                     if (_result31 != null) {
                         reply.writeInt(1);
-                        _result31.writeToParcel(reply, 1);
+                        _result31.writeToParcel(reply, Parcelable.PARCELABLE_WRITE_RETURN_VALUE);
                         return true;
                     }
                     reply.writeInt(0);
@@ -1842,7 +1843,7 @@ public interface ITmsManager extends IInterface {
                     reply.writeNoException();
                     if (_result32 != null) {
                         reply.writeInt(1);
-                        _result32.writeToParcel(reply, 1);
+                        _result32.writeToParcel(reply, Parcelable.PARCELABLE_WRITE_RETURN_VALUE);
                         return true;
                     }
                     reply.writeInt(0);
@@ -1853,7 +1854,7 @@ public interface ITmsManager extends IInterface {
                     reply.writeNoException();
                     if (_result33 != null) {
                         reply.writeInt(1);
-                        _result33.writeToParcel(reply, 1);
+                        _result33.writeToParcel(reply, Parcelable.PARCELABLE_WRITE_RETURN_VALUE);
                         return true;
                     }
                     reply.writeInt(0);
@@ -1864,7 +1865,7 @@ public interface ITmsManager extends IInterface {
                     reply.writeNoException();
                     if (_result34 != null) {
                         reply.writeInt(1);
-                        _result34.writeToParcel(reply, 1);
+                        _result34.writeToParcel(reply, Parcelable.PARCELABLE_WRITE_RETURN_VALUE);
                         return true;
                     }
                     reply.writeInt(0);
@@ -1875,7 +1876,7 @@ public interface ITmsManager extends IInterface {
                     reply.writeNoException();
                     if (_result35 != null) {
                         reply.writeInt(1);
-                        _result35.writeToParcel(reply, 1);
+                        _result35.writeToParcel(reply, Parcelable.PARCELABLE_WRITE_RETURN_VALUE);
                         return true;
                     }
                     reply.writeInt(0);
@@ -1886,7 +1887,7 @@ public interface ITmsManager extends IInterface {
                     reply.writeNoException();
                     if (_result36 != null) {
                         reply.writeInt(1);
-                        _result36.writeToParcel(reply, 1);
+                        _result36.writeToParcel(reply, Parcelable.PARCELABLE_WRITE_RETURN_VALUE);
                         return true;
                     }
                     reply.writeInt(0);
@@ -1897,7 +1898,7 @@ public interface ITmsManager extends IInterface {
                     reply.writeNoException();
                     if (_result37 != null) {
                         reply.writeInt(1);
-                        _result37.writeToParcel(reply, 1);
+                        _result37.writeToParcel(reply, Parcelable.PARCELABLE_WRITE_RETURN_VALUE);
                         return true;
                     }
                     reply.writeInt(0);
@@ -1908,7 +1909,7 @@ public interface ITmsManager extends IInterface {
                     reply.writeNoException();
                     if (_result38 != null) {
                         reply.writeInt(1);
-                        _result38.writeToParcel(reply, 1);
+                        _result38.writeToParcel(reply, Parcelable.PARCELABLE_WRITE_RETURN_VALUE);
                         return true;
                     }
                     reply.writeInt(0);
@@ -1919,7 +1920,7 @@ public interface ITmsManager extends IInterface {
                     reply.writeNoException();
                     if (_result39 != null) {
                         reply.writeInt(1);
-                        _result39.writeToParcel(reply, 1);
+                        _result39.writeToParcel(reply, Parcelable.PARCELABLE_WRITE_RETURN_VALUE);
                         return true;
                     }
                     reply.writeInt(0);
@@ -1930,7 +1931,7 @@ public interface ITmsManager extends IInterface {
                     reply.writeNoException();
                     if (_result40 != null) {
                         reply.writeInt(1);
-                        _result40.writeToParcel(reply, 1);
+                        _result40.writeToParcel(reply, Parcelable.PARCELABLE_WRITE_RETURN_VALUE);
                         return true;
                     }
                     reply.writeInt(0);
@@ -1941,7 +1942,7 @@ public interface ITmsManager extends IInterface {
                     reply.writeNoException();
                     if (_result41 != null) {
                         reply.writeInt(1);
-                        _result41.writeToParcel(reply, 1);
+                        _result41.writeToParcel(reply, Parcelable.PARCELABLE_WRITE_RETURN_VALUE);
                         return true;
                     }
                     reply.writeInt(0);
@@ -1952,7 +1953,7 @@ public interface ITmsManager extends IInterface {
                     reply.writeNoException();
                     if (_result42 != null) {
                         reply.writeInt(1);
-                        _result42.writeToParcel(reply, 1);
+                        _result42.writeToParcel(reply, Parcelable.PARCELABLE_WRITE_RETURN_VALUE);
                         return true;
                     }
                     reply.writeInt(0);
@@ -1963,7 +1964,7 @@ public interface ITmsManager extends IInterface {
                     reply.writeNoException();
                     if (_result43 != null) {
                         reply.writeInt(1);
-                        _result43.writeToParcel(reply, 1);
+                        _result43.writeToParcel(reply, Parcelable.PARCELABLE_WRITE_RETURN_VALUE);
                         return true;
                     }
                     reply.writeInt(0);
@@ -1974,7 +1975,7 @@ public interface ITmsManager extends IInterface {
                     reply.writeNoException();
                     if (_result44 != null) {
                         reply.writeInt(1);
-                        _result44.writeToParcel(reply, 1);
+                        _result44.writeToParcel(reply, Parcelable.PARCELABLE_WRITE_RETURN_VALUE);
                         return true;
                     }
                     reply.writeInt(0);
@@ -1985,7 +1986,7 @@ public interface ITmsManager extends IInterface {
                     reply.writeNoException();
                     if (_result45 != null) {
                         reply.writeInt(1);
-                        _result45.writeToParcel(reply, 1);
+                        _result45.writeToParcel(reply, Parcelable.PARCELABLE_WRITE_RETURN_VALUE);
                         return true;
                     }
                     reply.writeInt(0);
@@ -1996,7 +1997,7 @@ public interface ITmsManager extends IInterface {
                     reply.writeNoException();
                     if (_result46 != null) {
                         reply.writeInt(1);
-                        _result46.writeToParcel(reply, 1);
+                        _result46.writeToParcel(reply, Parcelable.PARCELABLE_WRITE_RETURN_VALUE);
                         return true;
                     }
                     reply.writeInt(0);
@@ -2007,7 +2008,7 @@ public interface ITmsManager extends IInterface {
                     reply.writeNoException();
                     if (_result47 != null) {
                         reply.writeInt(1);
-                        _result47.writeToParcel(reply, 1);
+                        _result47.writeToParcel(reply, Parcelable.PARCELABLE_WRITE_RETURN_VALUE);
                         return true;
                     }
                     reply.writeInt(0);
@@ -2018,7 +2019,7 @@ public interface ITmsManager extends IInterface {
                     reply.writeNoException();
                     if (_result48 != null) {
                         reply.writeInt(1);
-                        _result48.writeToParcel(reply, 1);
+                        _result48.writeToParcel(reply, Parcelable.PARCELABLE_WRITE_RETURN_VALUE);
                         return true;
                     }
                     reply.writeInt(0);
@@ -2029,7 +2030,7 @@ public interface ITmsManager extends IInterface {
                     reply.writeNoException();
                     if (_result49 != null) {
                         reply.writeInt(1);
-                        _result49.writeToParcel(reply, 1);
+                        _result49.writeToParcel(reply, Parcelable.PARCELABLE_WRITE_RETURN_VALUE);
                         return true;
                     }
                     reply.writeInt(0);
@@ -2040,7 +2041,7 @@ public interface ITmsManager extends IInterface {
                     reply.writeNoException();
                     if (_result50 != null) {
                         reply.writeInt(1);
-                        _result50.writeToParcel(reply, 1);
+                        _result50.writeToParcel(reply, Parcelable.PARCELABLE_WRITE_RETURN_VALUE);
                         return true;
                     }
                     reply.writeInt(0);
@@ -2051,7 +2052,7 @@ public interface ITmsManager extends IInterface {
                     reply.writeNoException();
                     if (_result51 != null) {
                         reply.writeInt(1);
-                        _result51.writeToParcel(reply, 1);
+                        _result51.writeToParcel(reply, Parcelable.PARCELABLE_WRITE_RETURN_VALUE);
                         return true;
                     }
                     reply.writeInt(0);
@@ -2062,7 +2063,7 @@ public interface ITmsManager extends IInterface {
                     reply.writeNoException();
                     if (_result52 != null) {
                         reply.writeInt(1);
-                        _result52.writeToParcel(reply, 1);
+                        _result52.writeToParcel(reply, Parcelable.PARCELABLE_WRITE_RETURN_VALUE);
                         return true;
                     }
                     reply.writeInt(0);
@@ -2073,7 +2074,7 @@ public interface ITmsManager extends IInterface {
                     reply.writeNoException();
                     if (_result53 != null) {
                         reply.writeInt(1);
-                        _result53.writeToParcel(reply, 1);
+                        _result53.writeToParcel(reply, Parcelable.PARCELABLE_WRITE_RETURN_VALUE);
                         return true;
                     }
                     reply.writeInt(0);
@@ -2084,7 +2085,7 @@ public interface ITmsManager extends IInterface {
                     reply.writeNoException();
                     if (_result54 != null) {
                         reply.writeInt(1);
-                        _result54.writeToParcel(reply, 1);
+                        _result54.writeToParcel(reply, Parcelable.PARCELABLE_WRITE_RETURN_VALUE);
                         return true;
                     }
                     reply.writeInt(0);
@@ -2095,7 +2096,7 @@ public interface ITmsManager extends IInterface {
                     reply.writeNoException();
                     if (_result55 != null) {
                         reply.writeInt(1);
-                        _result55.writeToParcel(reply, 1);
+                        _result55.writeToParcel(reply, Parcelable.PARCELABLE_WRITE_RETURN_VALUE);
                         return true;
                     }
                     reply.writeInt(0);
@@ -2106,7 +2107,7 @@ public interface ITmsManager extends IInterface {
                     reply.writeNoException();
                     if (_result56 != null) {
                         reply.writeInt(1);
-                        _result56.writeToParcel(reply, 1);
+                        _result56.writeToParcel(reply, Parcelable.PARCELABLE_WRITE_RETURN_VALUE);
                         return true;
                     }
                     reply.writeInt(0);
@@ -2117,7 +2118,7 @@ public interface ITmsManager extends IInterface {
                     reply.writeNoException();
                     if (_result57 != null) {
                         reply.writeInt(1);
-                        _result57.writeToParcel(reply, 1);
+                        _result57.writeToParcel(reply, Parcelable.PARCELABLE_WRITE_RETURN_VALUE);
                         return true;
                     }
                     reply.writeInt(0);
@@ -2128,7 +2129,7 @@ public interface ITmsManager extends IInterface {
                     reply.writeNoException();
                     if (_result58 != null) {
                         reply.writeInt(1);
-                        _result58.writeToParcel(reply, 1);
+                        _result58.writeToParcel(reply, Parcelable.PARCELABLE_WRITE_RETURN_VALUE);
                         return true;
                     }
                     reply.writeInt(0);
@@ -2139,7 +2140,7 @@ public interface ITmsManager extends IInterface {
                     reply.writeNoException();
                     if (_result59 != null) {
                         reply.writeInt(1);
-                        _result59.writeToParcel(reply, 1);
+                        _result59.writeToParcel(reply, Parcelable.PARCELABLE_WRITE_RETURN_VALUE);
                         return true;
                     }
                     reply.writeInt(0);
@@ -2150,7 +2151,7 @@ public interface ITmsManager extends IInterface {
                     reply.writeNoException();
                     if (_result60 != null) {
                         reply.writeInt(1);
-                        _result60.writeToParcel(reply, 1);
+                        _result60.writeToParcel(reply, Parcelable.PARCELABLE_WRITE_RETURN_VALUE);
                         return true;
                     }
                     reply.writeInt(0);
@@ -2161,7 +2162,7 @@ public interface ITmsManager extends IInterface {
                     reply.writeNoException();
                     if (_result61 != null) {
                         reply.writeInt(1);
-                        _result61.writeToParcel(reply, 1);
+                        _result61.writeToParcel(reply, Parcelable.PARCELABLE_WRITE_RETURN_VALUE);
                         return true;
                     }
                     reply.writeInt(0);
@@ -2172,7 +2173,7 @@ public interface ITmsManager extends IInterface {
                     reply.writeNoException();
                     if (_result62 != null) {
                         reply.writeInt(1);
-                        _result62.writeToParcel(reply, 1);
+                        _result62.writeToParcel(reply, Parcelable.PARCELABLE_WRITE_RETURN_VALUE);
                         return true;
                     }
                     reply.writeInt(0);
@@ -2183,7 +2184,7 @@ public interface ITmsManager extends IInterface {
                     reply.writeNoException();
                     if (_result63 != null) {
                         reply.writeInt(1);
-                        _result63.writeToParcel(reply, 1);
+                        _result63.writeToParcel(reply, Parcelable.PARCELABLE_WRITE_RETURN_VALUE);
                         return true;
                     }
                     reply.writeInt(0);
@@ -2346,6 +2347,7 @@ public interface ITmsManager extends IInterface {
 
     IVIMessage getCanCluPe03() throws RemoteException;
 
+    //TMU_EVENT_B_CAN_CAR_IF ?
     IVIMessage getCarIf() throws RemoteException;
 
     String getCarType() throws RemoteException;

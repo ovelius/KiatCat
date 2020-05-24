@@ -9,13 +9,14 @@ import android.widget.Button
 import android.widget.TextView
 import com.lge.ivi.greencar.GreenCarManager
 import com.lge.ivi.greencar.utils.ChargeLimitUtils.getChargeLimitBMSData
-import java.lang.Exception
 import android.text.method.ScrollingMovementMethod
 import com.lge.ivi.*
 import com.lge.ivi.carinfo.CarInfoManager
-import com.lge.ivi.message.AudioChVolumeCtrl
-import com.lge.ivi.message.AudioVolumeUpdateEvent
 import com.lge.ivi.message.EtcPowerControl
+import com.lge.ivi.tms.IviTmsManager
+import com.lge.ivi.tms.TelematicsManager
+import java.io.PrintWriter
+import java.io.StringWriter
 
 
 class MainActivity : Activity() {
@@ -23,14 +24,13 @@ class MainActivity : Activity() {
     private lateinit var refreshButton : Button
     private lateinit var prefs : SharedPreferences
 
-    val msgListener = object : OnIVIMessageListener() {
-            override fun onIVIMessage(m: IVIMessage?) {
-                if (m is AudioVolumeUpdateEvent) {
-                    FileLogger.logToFile("Volume event src ${m.source} step ${m.step}")
-                }
-            }
+    private fun formatTrace(t:Throwable) : String {
+        val sw = StringWriter()
+        t.printStackTrace(PrintWriter(sw))
+        return "$t $sw"
     }
-    var listenerAdded = false
+
+    private var keepAlive = true;
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -42,9 +42,13 @@ class MainActivity : Activity() {
         findViewById<Button>(R.id.log_button).setOnClickListener {
             mainTextView.text = FileLogger.readLog()
         }
-        findViewById<Button>(R.id.test_log_button).setOnClickListener {
-            if (!FileLogger.logToFile("${Util.formattedTime()}: test line :)")) {
-                mainTextView.text = "failed to log to file :/"
+        findViewById<Button>(R.id.test_tele_button).setOnClickListener {
+            try {
+                val service = TelematicsManager.getInstance()
+                mainTextView.text = "Type: ${service.carType} EvStatus: ${service.evStatus} LocReport: ${service.locReport} Acc: ${service.acc} Vehi: ${service.vehicleStatus}"
+            } catch (e : Throwable) {
+                mainTextView.text = formatTrace(e)
+                e.printStackTrace()
             }
         }
         findViewById<Button>(R.id.kill_log).setOnClickListener{
@@ -54,14 +58,15 @@ class MainActivity : Activity() {
             val manager = GreenCarManager.getInstance(this)
             mainTextView.text = "VCU rdy:${manager.canCluPe00CfVcuRdy} \n EV: ${manager.canCluPe00CfVcuEvRdy} \n PC: ${manager.batteryChargePersent} "
         }
-        findViewById<Button>(R.id.power_off).setOnClickListener{
-            val mm = IVIMessageManager.getInstance(this)
-            if (mm.isIVIMessageReady) {
-                val m = EtcPowerControl()
-                m.setOn(EtcPowerControl.C0167On.NORMAL_POWER_OFF)
-                mm.send(m)
-            } else {
-                mainTextView.text = "not rdy"
+        findViewById<Button>(R.id.listen_test).setOnClickListener{
+            try {
+                val manager = ModeManager.getInstance(this)
+                manager.setKeepAlive(keepAlive)
+                mainTextView.text = "Keep alive set to $keepAlive"
+                keepAlive = !keepAlive
+            } catch (e : Throwable) {
+                mainTextView.text = formatTrace(e)
+                e.printStackTrace()
             }
         }
 
@@ -73,26 +78,22 @@ class MainActivity : Activity() {
         refreshButton.setOnClickListener {
             try {
                 mainTextView.text =  formatText()
-            } catch (e : Exception) {
-                mainTextView.text = "${e.message} ${e.stackTrace}"
-                e.printStackTrace()
+            } catch (e : Throwable) {
+                mainTextView.text = formatTrace(e)
             }
         }
 
         val mm = IVIMessageManager.getInstance(this)
-        findViewById<Button>(R.id.listener_test).setOnClickListener {
-            if (mm.isIVIMessageReady) {
-                listenerAdded = if (listenerAdded) {
-                    mm.unregisterIVIMessageListener(msgListener)
-                    false
-                } else {
-                    mm.registerIVIMessageListener(
-                        intArrayOf(eIVIMessage.AUDIO_VOLUME_UPDATE_EVENT.id), msgListener
-                    )
-                    true
-                }
-            } else {
-                mainTextView.text = "IVIMessageManager not read!"
+        findViewById<Button>(R.id.tele2_test).setOnClickListener {
+            try {
+                val service = TelematicsManager.getInstance()
+                val m1 = service.askCarIf
+                val m2 = service.bootStatus
+                val m3 = service.canCluPe00
+                val m4 = service.etcStatusChangeEvent
+                mainTextView.text = "m1 $m1 \n m2 $m2 \n m3 $m3 \n m4 $m4"
+            } catch (e : Throwable) {
+                mainTextView.text = formatTrace(e)
             }
         }
     }
@@ -110,10 +111,6 @@ class MainActivity : Activity() {
     }
 
     override fun onPause() {
-        if (listenerAdded) {
-            val mm = IVIMessageManager.getInstance(this)
-            mm.unregisterIVIMessageListener(msgListener)
-        }
         super.onPause()
     }
 }

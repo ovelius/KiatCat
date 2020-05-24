@@ -1,9 +1,12 @@
 package com.lge.ivi.tms;
 
+import android.annotation.SuppressLint;
+import android.os.IBinder;
 import android.os.RemoteException;
-import android.os.ServiceManager;
-import android.util.Slog;
+import android.util.Log;
 import com.lge.ivi.tms.ITelematicsAppStatusManager.Stub;
+
+import java.lang.reflect.Method;
 
 public class TelematicsAppStatusManager {
     public static final int ACN = 0;
@@ -16,7 +19,7 @@ public class TelematicsAppStatusManager {
     public static final int REAR_CARMERA = 8;
     private static final String SERVICE_NAME = "com.lge.ivi.server.TelematicsAppStatusManager";
     public static final int SOS = 1;
-    private static final String TAG = "TelematicsAppStatusManager";
+    private static final String TAG = "TelematicsAppStatusMngr";
     public static final int UNKNOWN = -1;
 
     /* renamed from: VI */
@@ -39,10 +42,25 @@ public class TelematicsAppStatusManager {
         return telematicsAppStatusManager;
     }
 
+    @SuppressLint("PrivateApi")
+    private IBinder reflectBinder() {
+        Method method = null;
+        try {
+            method = Class.forName("android.os.ServiceManager").getMethod("getService", String.class);
+            IBinder binder = (IBinder) method.invoke(null, SERVICE_NAME);
+            if(binder != null) {
+                return binder;
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return null;
+    }
+
     private synchronized ITelematicsAppStatusManager getServiceInterface() {
         ITelematicsAppStatusManager iTelematicsAppStatusManager;
         if (this.mService == null) {
-            this.mService = Stub.asInterface(ServiceManager.getService(SERVICE_NAME));
+            this.mService = Stub.asInterface(reflectBinder());
             if (this.mService == null) {
                 iTelematicsAppStatusManager = null;
             }
@@ -60,7 +78,7 @@ public class TelematicsAppStatusManager {
         try {
             return service.getTMSCallState();
         } catch (RemoteException e) {
-            Slog.e(TAG, "getTMSCallState func occurs RemoteException", e);
+            Log.e(TAG, "getTMSCallState func occurs RemoteException", e);
             return state;
         }
     }
@@ -74,7 +92,7 @@ public class TelematicsAppStatusManager {
         try {
             return service.getCurrentAppType();
         } catch (RemoteException e) {
-            Slog.e(TAG, "getCurrentAppType func occurs RemoteException", e);
+            Log.e(TAG, "getCurrentAppType func occurs RemoteException", e);
             return currentAppType;
         }
     }
@@ -88,7 +106,7 @@ public class TelematicsAppStatusManager {
         try {
             return service.getCurrentRemoteStatus();
         } catch (RemoteException e) {
-            Slog.e(TAG, "getCurrentRemoteStatus func occurs RemoteException", e);
+            Log.e(TAG, "getCurrentRemoteStatus func occurs RemoteException", e);
             return currentRemoteStatus;
         }
     }
@@ -102,7 +120,7 @@ public class TelematicsAppStatusManager {
         try {
             return service.getACNFlag();
         } catch (RemoteException e) {
-            Slog.e(TAG, "getACNFlag func occurs RemoteException", e);
+            Log.e(TAG, "getACNFlag func occurs RemoteException", e);
             return mACNFlag;
         }
     }
@@ -116,7 +134,7 @@ public class TelematicsAppStatusManager {
         try {
             return service.getSOSFlag();
         } catch (RemoteException e) {
-            Slog.e(TAG, "getSOSFlag func occurs RemoteException", e);
+            Log.e(TAG, "getSOSFlag func occurs RemoteException", e);
             return mSOSFlag;
         }
     }
@@ -130,7 +148,7 @@ public class TelematicsAppStatusManager {
         try {
             return service.isVI();
         } catch (RemoteException e) {
-            Slog.e(TAG, "isVI func occurs RemoteException", e);
+            Log.e(TAG, "isVI func occurs RemoteException", e);
             return mIsVI;
         }
     }
@@ -141,7 +159,7 @@ public class TelematicsAppStatusManager {
             try {
                 service.getVIStatus();
             } catch (RemoteException e) {
-                Slog.e(TAG, "getVIStatus func occurs RemoteException", e);
+                Log.e(TAG, "getVIStatus func occurs RemoteException", e);
             }
         }
     }
@@ -152,7 +170,7 @@ public class TelematicsAppStatusManager {
             try {
                 service.setVIStatus();
             } catch (RemoteException e) {
-                Slog.e(TAG, "setVIStatus func occurs RemoteException", e);
+                Log.e(TAG, "setVIStatus func occurs RemoteException", e);
             }
         }
     }
@@ -166,7 +184,7 @@ public class TelematicsAppStatusManager {
         try {
             return service.isLeagalMode();
         } catch (RemoteException e) {
-            Slog.e(TAG, "isLeagalMode func occurs RemoteException", e);
+            Log.e(TAG, "isLeagalMode func occurs RemoteException", e);
             return isLeagal;
         }
     }
@@ -180,7 +198,7 @@ public class TelematicsAppStatusManager {
         try {
             return service.isRearCameraMode();
         } catch (RemoteException e) {
-            Slog.e(TAG, "isRearCameraMode func occurs RemoteException", e);
+            Log.e(TAG, "isRearCameraMode func occurs RemoteException", e);
             return isRearCamera;
         }
     }
@@ -194,7 +212,7 @@ public class TelematicsAppStatusManager {
         try {
             return service.isRouteSearchStatus();
         } catch (RemoteException e) {
-            Slog.e(TAG, "isRouteSearchStatus func occurs RemoteException", e);
+            Log.e(TAG, "isRouteSearchStatus func occurs RemoteException", e);
             return isRouteSearch;
         }
     }
@@ -208,7 +226,7 @@ public class TelematicsAppStatusManager {
         try {
             return service.getFrontCamType();
         } catch (RemoteException e) {
-            Slog.e(TAG, "getFrontCamType func occurs RemoteException", e);
+            Log.e(TAG, "getFrontCamType func occurs RemoteException", e);
             return frontCamType;
         }
     }
@@ -222,7 +240,7 @@ public class TelematicsAppStatusManager {
         try {
             return service.getRearCamType();
         } catch (RemoteException e) {
-            Slog.e(TAG, "getRearCamType func occurs RemoteException", e);
+            Log.e(TAG, "getRearCamType func occurs RemoteException", e);
             return rearCamType;
         }
     }
@@ -233,7 +251,7 @@ public class TelematicsAppStatusManager {
             try {
                 service.setCurrentRemoteStatus(currentRemoteStatus);
             } catch (RemoteException e) {
-                Slog.e(TAG, "setCurrentRemoteStatus func occurs RemoteException", e);
+                Log.e(TAG, "setCurrentRemoteStatus func occurs RemoteException", e);
             }
         }
     }
@@ -244,7 +262,7 @@ public class TelematicsAppStatusManager {
             try {
                 service.updateAppStatus(appType, callState);
             } catch (RemoteException e) {
-                Slog.e(TAG, "updateAppStatus func occurs RemoteException", e);
+                Log.e(TAG, "updateAppStatus func occurs RemoteException", e);
             }
         }
     }
@@ -255,9 +273,9 @@ public class TelematicsAppStatusManager {
             try {
                 service.registerOnTopChangeListener(listener);
             } catch (RemoteException e) {
-                Slog.e(TAG, "registerOnTopChangeListener func occurs RemoteException", e);
+                Log.e(TAG, "registerOnTopChangeListener func occurs RemoteException", e);
             } catch (Exception e2) {
-                Slog.e(TAG, "registerOnTopChangeListener func occurs Exception", e2);
+                Log.e(TAG, "registerOnTopChangeListener func occurs Exception", e2);
             }
         }
     }
@@ -268,9 +286,9 @@ public class TelematicsAppStatusManager {
             try {
                 service.unregisterOnTopChangeListener(listener);
             } catch (RemoteException e) {
-                Slog.e(TAG, "unregisterOnTopChangeListener func occurs RemoteException", e);
+                Log.e(TAG, "unregisterOnTopChangeListener func occurs RemoteException", e);
             } catch (Exception e2) {
-                Slog.e(TAG, "unregisterOnTopChangeListener func occurs Exception", e2);
+                Log.e(TAG, "unregisterOnTopChangeListener func occurs Exception", e2);
             }
         }
     }
@@ -281,7 +299,7 @@ public class TelematicsAppStatusManager {
             try {
                 service.setACNFlag(state);
             } catch (RemoteException e) {
-                Slog.e(TAG, "setACNFlag func occurs RemoteException", e);
+                Log.e(TAG, "setACNFlag func occurs RemoteException", e);
             }
         }
     }
@@ -292,7 +310,7 @@ public class TelematicsAppStatusManager {
             try {
                 service.setSOSFlag(state);
             } catch (RemoteException e) {
-                Slog.e(TAG, "setSOSFlag func occurs RemoteException", e);
+                Log.e(TAG, "setSOSFlag func occurs RemoteException", e);
             }
         }
     }

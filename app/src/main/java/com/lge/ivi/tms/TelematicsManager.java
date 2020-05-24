@@ -1,11 +1,14 @@
 package com.lge.ivi.tms;
 
+import android.annotation.SuppressLint;
+import android.os.IBinder;
 import android.os.RemoteException;
-import android.os.ServiceManager;
-import android.util.Slog;
+import android.util.Log;
 import com.lge.ivi.IVIMessage;
 import com.lge.ivi.tms.ITmsManager.Stub;
 import com.lge.ivi.upgrade.IviUpgrade;
+
+import java.lang.reflect.Method;
 
 public class TelematicsManager {
     public static final String CATEGORY_MOF = "MOF";
@@ -87,10 +90,25 @@ public class TelematicsManager {
         return telematicsManager;
     }
 
+    @SuppressLint("PrivateApi")
+    private IBinder reflectBinder() {
+        Method method = null;
+        try {
+            method = Class.forName("android.os.ServiceManager").getMethod("getService", String.class);
+            IBinder binder = (IBinder) method.invoke(null, "com.lge.ivi.server.tms");
+            if(binder != null) {
+                return binder;
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return null;
+    }
+
     private synchronized ITmsManager getServiceInterface() {
         ITmsManager iTmsManager;
         if (this.mService == null) {
-            this.mService = Stub.asInterface(ServiceManager.getService("com.lge.ivi.server.tms"));
+            this.mService = Stub.asInterface(reflectBinder());
             if (this.mService == null) {
                 iTmsManager = null;
             }
@@ -108,7 +126,7 @@ public class TelematicsManager {
         try {
             return service.getACC();
         } catch (RemoteException e) {
-            Slog.e(TAG, "getACC func occurs RemoteException", e);
+            Log.e(TAG, "getACC func occurs RemoteException", e);
             return acc;
         }
     }
@@ -122,7 +140,7 @@ public class TelematicsManager {
         try {
             return service.getIGN();
         } catch (RemoteException e) {
-            Slog.e(TAG, "getIGN func occurs RemoteException", e);
+            Log.e(TAG, "getIGN func occurs RemoteException", e);
             return ign;
         }
     }
@@ -136,7 +154,7 @@ public class TelematicsManager {
         try {
             return service.getIGNAfter85s();
         } catch (RemoteException e) {
-            Slog.e(TAG, "getIGNAfter85s func occurs RemoteException", e);
+            Log.e(TAG, "getIGNAfter85s func occurs RemoteException", e);
             return ignAfter85s;
         }
     }
@@ -150,7 +168,7 @@ public class TelematicsManager {
         try {
             return service.getStationary();
         } catch (RemoteException e) {
-            Slog.e(TAG, "getStationary func occurs RemoteException", e);
+            Log.e(TAG, "getStationary func occurs RemoteException", e);
             return stationary;
         }
     }
@@ -164,7 +182,7 @@ public class TelematicsManager {
         try {
             return service.getMoving();
         } catch (RemoteException e) {
-            Slog.e(TAG, "getMoving func occurs RemoteException", e);
+            Log.e(TAG, "getMoving func occurs RemoteException", e);
             return moving;
         }
     }
@@ -178,7 +196,7 @@ public class TelematicsManager {
         try {
             return service.getCfCluOdometer();
         } catch (RemoteException e) {
-            Slog.e(TAG, "getCfCluOdometer func occurs RemoteException", e);
+            Log.e(TAG, "getCfCluOdometer func occurs RemoteException", e);
             return CfCluOdometer;
         }
     }
@@ -192,7 +210,7 @@ public class TelematicsManager {
         try {
             return service.getCfCluVanz();
         } catch (RemoteException e) {
-            Slog.e(TAG, "getCfCluVanz func occurs RemoteException", e);
+            Log.e(TAG, "getCfCluVanz func occurs RemoteException", e);
             return cfCluVanz;
         }
     }
@@ -206,7 +224,7 @@ public class TelematicsManager {
         try {
             return service.getCfCluSpeedUnit();
         } catch (RemoteException e) {
-            Slog.e(TAG, "getCfCluSpeedUnit func occurs RemoteException", e);
+            Log.e(TAG, "getCfCluSpeedUnit func occurs RemoteException", e);
             return cfCluSpeedUnit;
         }
     }
@@ -220,7 +238,7 @@ public class TelematicsManager {
         try {
             return service.getCfCluDisplaySpeed();
         } catch (RemoteException e) {
-            Slog.e(TAG, "getCfCluDisplaySpeed func occurs RemoteException", e);
+            Log.e(TAG, "getCfCluDisplaySpeed func occurs RemoteException", e);
             return cfCluDisplaySpeed;
         }
     }
@@ -234,7 +252,7 @@ public class TelematicsManager {
         try {
             return service.getCfHcuRdy();
         } catch (RemoteException e) {
-            Slog.e(TAG, "getCfHcuRdy func occurs RemoteException", e);
+            Log.e(TAG, "getCfHcuRdy func occurs RemoteException", e);
             return cfHcuRdy;
         }
     }
@@ -248,7 +266,7 @@ public class TelematicsManager {
         try {
             return service.getCfHcuHevRdy2Vcrm();
         } catch (RemoteException e) {
-            Slog.e(TAG, "getCfHcuHevRdy2Vcrm func occurs RemoteException", e);
+            Log.e(TAG, "getCfHcuHevRdy2Vcrm func occurs RemoteException", e);
             return cfHcuHevRdy2Vcrm;
         }
     }
@@ -262,7 +280,7 @@ public class TelematicsManager {
         try {
             return service.getGpsLat();
         } catch (RemoteException e) {
-            Slog.e(TAG, "getGpsLat func occurs RemoteException", e);
+            Log.e(TAG, "getGpsLat func occurs RemoteException", e);
             return gpsLat;
         }
     }
@@ -276,7 +294,7 @@ public class TelematicsManager {
         try {
             return service.getGpsLon();
         } catch (RemoteException e) {
-            Slog.e(TAG, "getGpsLon func occurs RemoteException", e);
+            Log.e(TAG, "getGpsLon func occurs RemoteException", e);
             return gpsLon;
         }
     }
@@ -290,7 +308,7 @@ public class TelematicsManager {
         try {
             return service.getGpsType();
         } catch (RemoteException e) {
-            Slog.e(TAG, "getGpsType func occurs RemoteException", e);
+            Log.e(TAG, "getGpsType func occurs RemoteException", e);
             return gpsType;
         }
     }
@@ -304,7 +322,7 @@ public class TelematicsManager {
         try {
             return service.getGpsHead();
         } catch (RemoteException e) {
-            Slog.e(TAG, "getGpsHead func occurs RemoteException", e);
+            Log.e(TAG, "getGpsHead func occurs RemoteException", e);
             return gpsHead;
         }
     }
@@ -318,35 +336,35 @@ public class TelematicsManager {
         try {
             return service.getServiceCategoryValue(parameter, category);
         } catch (RemoteException e) {
-            Slog.e(TAG, "getServiceCategoryValue func occurs Exception", e);
+            Log.e(TAG, "getServiceCategoryValue func occurs Exception", e);
             return serviceCategoryValue;
         }
     }
 
     public String getMofCategoryValue(String parameter, String category) {
         ITmsManager service = getServiceInterface();
-        String mofCategoryValue = IviUpgrade.UPGRADE_STARTED_TIME_NONE;
+        String mofCategoryValue = ""; //IviUpgrade.UPGRADE_STARTED_TIME_NONE;
         if (service == null) {
             return mofCategoryValue;
         }
         try {
             return service.getMofCategoryValue(parameter, category);
         } catch (RemoteException e) {
-            Slog.e(TAG, "getMofCategoryValue func occurs Exception", e);
+            Log.e(TAG, "getMofCategoryValue func occurs Exception", e);
             return mofCategoryValue;
         }
     }
 
     public String getProvisionCategoryValue(String parameter, String category) {
         ITmsManager service = getServiceInterface();
-        String provisionCategoryValue = IviUpgrade.UPGRADE_STARTED_TIME_NONE;
+        String provisionCategoryValue = ""; //IviUpgrade.UPGRADE_STARTED_TIME_NONE"";
         if (service == null) {
             return provisionCategoryValue;
         }
         try {
             return service.getProvisionCategoryValue(parameter, category);
         } catch (RemoteException e) {
-            Slog.e(TAG, "getProvisionCategoryValue func occurs Exception", e);
+            Log.e(TAG, "getProvisionCategoryValue func occurs Exception", e);
             return provisionCategoryValue;
         }
     }
@@ -360,7 +378,7 @@ public class TelematicsManager {
         try {
             return service.getServiceActivation();
         } catch (RemoteException e) {
-            Slog.e(TAG, "getServiceActivation func occurs Exception", e);
+            Log.e(TAG, "getServiceActivation func occurs Exception", e);
             return serviceActivation;
         }
     }
@@ -374,7 +392,7 @@ public class TelematicsManager {
         try {
             return service.getCarIf();
         } catch (RemoteException e) {
-            Slog.e(TAG, "getCarIf func occurs Exception", e);
+            Log.e(TAG, "getCarIf func occurs Exception", e);
             return carIf;
         }
     }
@@ -388,7 +406,7 @@ public class TelematicsManager {
         try {
             return service.getBootStatus();
         } catch (RemoteException e) {
-            Slog.e(TAG, "getBootStatus func occurs Exception", e);
+            Log.e(TAG, "getBootStatus func occurs Exception", e);
             return bootStatus;
         }
     }
@@ -402,7 +420,7 @@ public class TelematicsManager {
         try {
             return service.getGwDatcP5();
         } catch (RemoteException e) {
-            Slog.e(TAG, "getGwDatcP5 func occurs Exception", e);
+            Log.e(TAG, "getGwDatcP5 func occurs Exception", e);
             return gwDatcP5;
         }
     }
@@ -416,7 +434,7 @@ public class TelematicsManager {
         try {
             return service.getDatcP2();
         } catch (RemoteException e) {
-            Slog.e(TAG, "getDatcP2 func occurs Exception", e);
+            Log.e(TAG, "getDatcP2 func occurs Exception", e);
             return datcP2;
         }
     }
@@ -430,7 +448,7 @@ public class TelematicsManager {
         try {
             return service.getDatcPe06();
         } catch (RemoteException e) {
-            Slog.e(TAG, "getDatcPe06 func occurs Exception", e);
+            Log.e(TAG, "getDatcPe06 func occurs Exception", e);
             return datcPe06;
         }
     }
@@ -444,7 +462,7 @@ public class TelematicsManager {
         try {
             return service.getCanCluPe00();
         } catch (RemoteException e) {
-            Slog.e(TAG, "getCanCluPe00 func occurs Exception", e);
+            Log.e(TAG, "getCanCluPe00 func occurs Exception", e);
             return canCluPe00;
         }
     }
@@ -458,7 +476,7 @@ public class TelematicsManager {
         try {
             return service.getCanCluPe01();
         } catch (RemoteException e) {
-            Slog.e(TAG, "getCanCluPe01 func occurs Exception", e);
+            Log.e(TAG, "getCanCluPe01 func occurs Exception", e);
             return canCluPe01;
         }
     }
@@ -472,7 +490,7 @@ public class TelematicsManager {
         try {
             return service.getCanCluPe02();
         } catch (RemoteException e) {
-            Slog.e(TAG, "getCanCluPe02 func occurs Exception", e);
+            Log.e(TAG, "getCanCluPe02 func occurs Exception", e);
             return canCluPe02;
         }
     }
@@ -486,7 +504,7 @@ public class TelematicsManager {
         try {
             return service.getCanCluPe03();
         } catch (RemoteException e) {
-            Slog.e(TAG, "getCanCluPe03 func occurs Exception", e);
+            Log.e(TAG, "getCanCluPe03 func occurs Exception", e);
             return canCluPe03;
         }
     }
@@ -500,7 +518,7 @@ public class TelematicsManager {
         try {
             return service.getCanCluP00();
         } catch (RemoteException e) {
-            Slog.e(TAG, "getCanCluP00 func occurs Exception", e);
+            Log.e(TAG, "getCanCluP00 func occurs Exception", e);
             return canCluP00;
         }
     }
@@ -514,7 +532,7 @@ public class TelematicsManager {
         try {
             return service.getGwEvP03();
         } catch (RemoteException e) {
-            Slog.e(TAG, "getGwEvP03 func occurs Exception", e);
+            Log.e(TAG, "getGwEvP03 func occurs Exception", e);
             return GwEvP03;
         }
     }
@@ -528,7 +546,7 @@ public class TelematicsManager {
         try {
             return service.getGwEvP04();
         } catch (RemoteException e) {
-            Slog.e(TAG, "getGwEvP04 func occurs Exception", e);
+            Log.e(TAG, "getGwEvP04 func occurs Exception", e);
             return GwEvP04;
         }
     }
@@ -542,7 +560,7 @@ public class TelematicsManager {
         try {
             return service.getGwEvP05();
         } catch (RemoteException e) {
-            Slog.e(TAG, "getGwEvP05 func occurs Exception", e);
+            Log.e(TAG, "getGwEvP05 func occurs Exception", e);
             return GwEvP05;
         }
     }
@@ -556,7 +574,7 @@ public class TelematicsManager {
         try {
             return service.getGwEvP06();
         } catch (RemoteException e) {
-            Slog.e(TAG, "getGwEvP06 func occurs Exception", e);
+            Log.e(TAG, "getGwEvP06 func occurs Exception", e);
             return GwEvP06;
         }
     }
@@ -570,7 +588,7 @@ public class TelematicsManager {
         try {
             return service.getGwEvP07();
         } catch (RemoteException e) {
-            Slog.e(TAG, "getGwEvP07 func occurs Exception", e);
+            Log.e(TAG, "getGwEvP07 func occurs Exception", e);
             return GwEvP07;
         }
     }
@@ -584,7 +602,7 @@ public class TelematicsManager {
         try {
             return service.getGwEvP08();
         } catch (RemoteException e) {
-            Slog.e(TAG, "getGwEvP08 func occurs Exception", e);
+            Log.e(TAG, "getGwEvP08 func occurs Exception", e);
             return GwEvP08;
         }
     }
@@ -598,7 +616,7 @@ public class TelematicsManager {
         try {
             return service.getGwEvP10();
         } catch (RemoteException e) {
-            Slog.e(TAG, "getGwEvP10 func occurs Exception", e);
+            Log.e(TAG, "getGwEvP10 func occurs Exception", e);
             return GwEvP10;
         }
     }
@@ -612,7 +630,7 @@ public class TelematicsManager {
         try {
             return service.getGwPhevP01();
         } catch (RemoteException e) {
-            Slog.e(TAG, "getGwPhevP01 func occurs Exception", e);
+            Log.e(TAG, "getGwPhevP01 func occurs Exception", e);
             return GwPhevP01;
         }
     }
@@ -626,7 +644,7 @@ public class TelematicsManager {
         try {
             return service.getTmuEventHSCanDataEVCP5();
         } catch (RemoteException e) {
-            Slog.e(TAG, "getTmuEventHSCanDataEVCP5 func occurs Exception", e);
+            Log.e(TAG, "getTmuEventHSCanDataEVCP5 func occurs Exception", e);
             return tmuEventHSCanDataEVCP5;
         }
     }
@@ -640,7 +658,7 @@ public class TelematicsManager {
         try {
             return service.getTmuEventCCanDataTpms11();
         } catch (RemoteException e) {
-            Slog.e(TAG, "getTmuEventCCanDataTpms11 func occurs Exception", e);
+            Log.e(TAG, "getTmuEventCCanDataTpms11 func occurs Exception", e);
             return tmuEventCCanDataTpms11;
         }
     }
@@ -654,7 +672,7 @@ public class TelematicsManager {
         try {
             return service.getTmuEventPCanDataCgwTpms11();
         } catch (RemoteException e) {
-            Slog.e(TAG, "getTmuEventPCanDataCgwTpms11 func occurs Exception", e);
+            Log.e(TAG, "getTmuEventPCanDataCgwTpms11 func occurs Exception", e);
             return tmuEventPCanDataCgwTpms11;
         }
     }
@@ -668,7 +686,7 @@ public class TelematicsManager {
         try {
             return service.getTmuEventCCanDataHEV_CP5();
         } catch (RemoteException e) {
-            Slog.e(TAG, "getTmuEventCCanDataHEV_CP5 func occurs Exception", e);
+            Log.e(TAG, "getTmuEventCCanDataHEV_CP5 func occurs Exception", e);
             return tmuEventCCanDataHEV_CP5;
         }
     }
@@ -682,7 +700,7 @@ public class TelematicsManager {
         try {
             return service.getTmuEventPCanDataCGWCP5();
         } catch (RemoteException e) {
-            Slog.e(TAG, "getTmuEventPCanDataCGWCP5 func occurs Exception", e);
+            Log.e(TAG, "getTmuEventPCanDataCGWCP5 func occurs Exception", e);
             return tmuEventPCanDataCGWCP5;
         }
     }
@@ -696,7 +714,7 @@ public class TelematicsManager {
         try {
             return service.getTmuEventPCanDataCLU13();
         } catch (RemoteException e) {
-            Slog.e(TAG, "getTmuEventPCanDataCLU13 func occurs Exception", e);
+            Log.e(TAG, "getTmuEventPCanDataCLU13 func occurs Exception", e);
             return tmuEventPCanDataCLU13;
         }
     }
@@ -710,7 +728,7 @@ public class TelematicsManager {
         try {
             return service.getTmuEventRemoteServiceTeleHeat_Def();
         } catch (RemoteException e) {
-            Slog.e(TAG, "getTmuEventRemoteServiceTeleHeat_Def func occurs Exception", e);
+            Log.e(TAG, "getTmuEventRemoteServiceTeleHeat_Def func occurs Exception", e);
             return tmuEventRemoteServiceTeleHeat_Def;
         }
     }
@@ -724,7 +742,7 @@ public class TelematicsManager {
         try {
             return service.getTmuEventRemoteServiceTeleHeat_Str();
         } catch (RemoteException e) {
-            Slog.e(TAG, "getTmuEventRemoteServiceTeleHeat_Str func occurs Exception", e);
+            Log.e(TAG, "getTmuEventRemoteServiceTeleHeat_Str func occurs Exception", e);
             return tmuEventRemoteServiceTeleHeat_Str;
         }
     }
@@ -738,7 +756,7 @@ public class TelematicsManager {
         try {
             return service.getTmuEventCCanDataDATC1();
         } catch (RemoteException e) {
-            Slog.e(TAG, "getTmuEventCCanDataDATC1 func occurs Exception", e);
+            Log.e(TAG, "getTmuEventCCanDataDATC1 func occurs Exception", e);
             return tmuEventCCanDataDATC1;
         }
     }
@@ -752,7 +770,7 @@ public class TelematicsManager {
         try {
             return service.getTmuEventCCanDataDATC3();
         } catch (RemoteException e) {
-            Slog.e(TAG, "getTmuEventCCanDataDATC3 func occurs Exception", e);
+            Log.e(TAG, "getTmuEventCCanDataDATC3 func occurs Exception", e);
             return tmuEventCCanDataDATC3;
         }
     }
@@ -766,7 +784,7 @@ public class TelematicsManager {
         try {
             return service.getTmuEventPCanDataDATC12();
         } catch (RemoteException e) {
-            Slog.e(TAG, "getTmuEventPCanDataDATC12 func occurs Exception", e);
+            Log.e(TAG, "getTmuEventPCanDataDATC12 func occurs Exception", e);
             return tmuEventPCanDataDATC12;
         }
     }
@@ -780,7 +798,7 @@ public class TelematicsManager {
         try {
             return service.getTmuEventPCanDataDATC13();
         } catch (RemoteException e) {
-            Slog.e(TAG, "getTmuEventPCanDataDATC13 func occurs Exception", e);
+            Log.e(TAG, "getTmuEventPCanDataDATC13 func occurs Exception", e);
             return tmuEventPCanDataDATC13;
         }
     }
@@ -794,7 +812,7 @@ public class TelematicsManager {
         try {
             return service.getTmuEventHSCanDataDATC1();
         } catch (RemoteException e) {
-            Slog.e(TAG, "getTmuEventHSCanDataDATC1 func occurs Exception", e);
+            Log.e(TAG, "getTmuEventHSCanDataDATC1 func occurs Exception", e);
             return tmuEventHSCanDataDATC1;
         }
     }
@@ -808,7 +826,7 @@ public class TelematicsManager {
         try {
             return service.getTmuEventHSCanDataVCU1();
         } catch (RemoteException e) {
-            Slog.e(TAG, "getTmuEventHSCanDataVCU1 func occurs Exception", e);
+            Log.e(TAG, "getTmuEventHSCanDataVCU1 func occurs Exception", e);
             return tmuEventHSCanDataVCU1;
         }
     }
@@ -822,7 +840,7 @@ public class TelematicsManager {
         try {
             return service.getTmuEventHSCanDataDatcHuPe01();
         } catch (RemoteException e) {
-            Slog.e(TAG, "getTmuEventHSCanDataDatcHuPe01 func occurs Exception", e);
+            Log.e(TAG, "getTmuEventHSCanDataDatcHuPe01 func occurs Exception", e);
             return tmuEventHSCanDataDatcHuPe01;
         }
     }
@@ -836,7 +854,7 @@ public class TelematicsManager {
         try {
             return service.getTmuEventHSCanDataDatcHuPe02();
         } catch (RemoteException e) {
-            Slog.e(TAG, "getTmuEventHSCanDataDatcHuPe02 func occurs Exception", e);
+            Log.e(TAG, "getTmuEventHSCanDataDatcHuPe02 func occurs Exception", e);
             return tmuEventHSCanDataDatcHuPe02;
         }
     }
@@ -850,7 +868,7 @@ public class TelematicsManager {
         try {
             return service.getTmuEventCCanDataBMS5();
         } catch (RemoteException e) {
-            Slog.e(TAG, "getTmuEventCCanDataBMS5 func occurs Exception", e);
+            Log.e(TAG, "getTmuEventCCanDataBMS5 func occurs Exception", e);
             return tmuEventCCanDataBMS5;
         }
     }
@@ -864,7 +882,7 @@ public class TelematicsManager {
         try {
             return service.getTmuEventCCanDataBMS9();
         } catch (RemoteException e) {
-            Slog.e(TAG, "getTmuEventCCanDataBMS9 func occurs Exception", e);
+            Log.e(TAG, "getTmuEventCCanDataBMS9 func occurs Exception", e);
             return tmuEventCCanDataBMS9;
         }
     }
@@ -878,7 +896,7 @@ public class TelematicsManager {
         try {
             return service.getTmuEventHSCanDataBMS22();
         } catch (RemoteException e) {
-            Slog.e(TAG, "getTmuEventHSCanDataBMS22 func occurs Exception", e);
+            Log.e(TAG, "getTmuEventHSCanDataBMS22 func occurs Exception", e);
             return tmuEventHSCanDataBMS22;
         }
     }
@@ -892,7 +910,7 @@ public class TelematicsManager {
         try {
             return service.getTmuEventHSCanDataBMS23();
         } catch (RemoteException e) {
-            Slog.e(TAG, "getTmuEventHSCanDataBMS23 func occurs Exception", e);
+            Log.e(TAG, "getTmuEventHSCanDataBMS23 func occurs Exception", e);
             return tmuEventHSCanDataBMS23;
         }
     }
@@ -906,7 +924,7 @@ public class TelematicsManager {
         try {
             return service.getTmuEventHSCanDataBMS24();
         } catch (RemoteException e) {
-            Slog.e(TAG, "getTmuEventHSCanDataBMS24 func occurs Exception", e);
+            Log.e(TAG, "getTmuEventHSCanDataBMS24 func occurs Exception", e);
             return tmuEventHSCanDataBMS24;
         }
     }
@@ -920,7 +938,7 @@ public class TelematicsManager {
         try {
             return service.getTmuEventBCanDataBCMmsg17();
         } catch (RemoteException e) {
-            Slog.e(TAG, "getTmuEventBCanDataBCMmsg17 func occurs Exception", e);
+            Log.e(TAG, "getTmuEventBCanDataBCMmsg17 func occurs Exception", e);
             return tmuEventBCanDataBCMmsg17;
         }
     }
@@ -934,7 +952,7 @@ public class TelematicsManager {
         try {
             return service.getTmuEventCCanDataHCU1();
         } catch (RemoteException e) {
-            Slog.e(TAG, "getTmuEventCCanDataHCU1 func occurs Exception", e);
+            Log.e(TAG, "getTmuEventCCanDataHCU1 func occurs Exception", e);
             return tmuEventCCanDataHCU1;
         }
     }
@@ -948,7 +966,7 @@ public class TelematicsManager {
         try {
             return service.getTmuEventCCanDataHCU13();
         } catch (RemoteException e) {
-            Slog.e(TAG, "getTmuEventCCanDataHCU13 func occurs Exception", e);
+            Log.e(TAG, "getTmuEventCCanDataHCU13 func occurs Exception", e);
             return tmuEventCCanDataHCU13;
         }
     }
@@ -962,7 +980,7 @@ public class TelematicsManager {
         try {
             return service.getAskCarIf();
         } catch (RemoteException e) {
-            Slog.e(TAG, "getAskCarIf func occurs Exception", e);
+            Log.e(TAG, "getAskCarIf func occurs Exception", e);
             return askCarIf;
         }
     }
@@ -976,7 +994,7 @@ public class TelematicsManager {
         try {
             return service.getEtcStatusChangeEvent();
         } catch (RemoteException e) {
-            Slog.e(TAG, "getEtcStatusChangeEvent func occurs Exception", e);
+            Log.e(TAG, "getEtcStatusChangeEvent func occurs Exception", e);
             return etcStatusChangeEvent;
         }
     }
@@ -990,7 +1008,7 @@ public class TelematicsManager {
         try {
             return service.getPowerState();
         } catch (RemoteException e) {
-            Slog.e(TAG, "getPowerState func occurs RemoteException", e);
+            Log.e(TAG, "getPowerState func occurs RemoteException", e);
             return powerState;
         }
     }
@@ -1004,7 +1022,7 @@ public class TelematicsManager {
         try {
             return service.getDisplayState();
         } catch (RemoteException e) {
-            Slog.e(TAG, "getDisplayState func occurs RemoteException", e);
+            Log.e(TAG, "getDisplayState func occurs RemoteException", e);
             return displayState;
         }
     }
@@ -1018,7 +1036,7 @@ public class TelematicsManager {
         try {
             return service.getURobotConnect();
         } catch (RemoteException e) {
-            Slog.e(TAG, "getRobotConnect func occurs RemoteException", e);
+            Log.e(TAG, "getRobotConnect func occurs RemoteException", e);
             return uRobotConnect;
         }
     }
@@ -1032,7 +1050,7 @@ public class TelematicsManager {
         try {
             return service.getSetupDataCall();
         } catch (RemoteException e) {
-            Slog.e(TAG, "getSetupDataCall func occurs RemoteException", e);
+            Log.e(TAG, "getSetupDataCall func occurs RemoteException", e);
             return isSetupDataCall;
         }
     }
@@ -1046,7 +1064,7 @@ public class TelematicsManager {
         try {
             return service.getModemConnected();
         } catch (RemoteException e) {
-            Slog.e(TAG, "getModemConnected func occurs Exception", e);
+            Log.e(TAG, "getModemConnected func occurs Exception", e);
             return isModemConnected;
         }
     }
@@ -1060,7 +1078,7 @@ public class TelematicsManager {
         try {
             return service.getKeyInfo();
         } catch (RemoteException e) {
-            Slog.e(TAG, "getKeyInfo func occurs Exception", e);
+            Log.e(TAG, "getKeyInfo func occurs Exception", e);
             return keyInfo;
         }
     }
@@ -1074,7 +1092,7 @@ public class TelematicsManager {
         try {
             return service.getCarType();
         } catch (RemoteException e) {
-            Slog.e(TAG, "getCarType func occurs Exception", e);
+            Log.e(TAG, "getCarType func occurs Exception", e);
             return carType;
         }
     }
@@ -1085,7 +1103,7 @@ public class TelematicsManager {
             try {
                 service.syncMessageRemoteService();
             } catch (RemoteException e) {
-                Slog.e(TAG, "syncMessageRemoteService func occurs Exception", e);
+                Log.e(TAG, "syncMessageRemoteService func occurs Exception", e);
             }
         }
     }
@@ -1096,7 +1114,7 @@ public class TelematicsManager {
             try {
                 service.syncMessageCGWCP5();
             } catch (RemoteException e) {
-                Slog.e(TAG, "syncMessageCGWCP5 func occurs Exception", e);
+                Log.e(TAG, "syncMessageCGWCP5 func occurs Exception", e);
             }
         }
     }
@@ -1107,7 +1125,7 @@ public class TelematicsManager {
             try {
                 service.syncMessageTPMS11();
             } catch (RemoteException e) {
-                Slog.e(TAG, "syncMessageTPMS11 func occurs Exception", e);
+                Log.e(TAG, "syncMessageTPMS11 func occurs Exception", e);
             }
         }
     }
@@ -1118,7 +1136,7 @@ public class TelematicsManager {
             try {
                 service.syncMessageDATC();
             } catch (RemoteException e) {
-                Slog.e(TAG, "syncMessageDATC func occurs Exception", e);
+                Log.e(TAG, "syncMessageDATC func occurs Exception", e);
             }
         }
     }
@@ -1129,7 +1147,7 @@ public class TelematicsManager {
             try {
                 service.syncVehicleStatus();
             } catch (RemoteException e) {
-                Slog.e(TAG, "syncVehicleStatus func occurs Exception", e);
+                Log.e(TAG, "syncVehicleStatus func occurs Exception", e);
             }
         }
     }
@@ -1142,7 +1160,7 @@ public class TelematicsManager {
             try {
                 vehicleStatus = service.getVehicleStatus();
             } catch (RemoteException e) {
-                Slog.e(TAG, "getVehicleStatus func occurs Exception", e);
+                Log.e(TAG, "getVehicleStatus func occurs Exception", e);
             }
         }
         return vehicleStatus;
@@ -1154,7 +1172,7 @@ public class TelematicsManager {
             try {
                 service.syncEVStatus();
             } catch (RemoteException e) {
-                Slog.e(TAG, "syncEVStatus func occurs Exception", e);
+                Log.e(TAG, "syncEVStatus func occurs Exception", e);
             }
         }
     }
@@ -1167,7 +1185,7 @@ public class TelematicsManager {
             try {
                 evStatus = service.getEVStatus();
             } catch (RemoteException e) {
-                Slog.e(TAG, "getEVStatus func occurs Exception", e);
+                Log.e(TAG, "getEVStatus func occurs Exception", e);
             }
         }
         return evStatus;
@@ -1181,7 +1199,7 @@ public class TelematicsManager {
             try {
                 locReport = service.getLocReport();
             } catch (RemoteException e) {
-                Slog.e(TAG, "getLocReport func occurs Exception", e);
+                Log.e(TAG, "getLocReport func occurs Exception", e);
             }
         }
         return locReport;
@@ -1193,7 +1211,7 @@ public class TelematicsManager {
             try {
                 service.sendCANMessage(message);
             } catch (RemoteException e) {
-                Slog.e(TAG, "sendCANMessage func occurs RemoteException", e);
+                Log.e(TAG, "sendCANMessage func occurs RemoteException", e);
             }
         }
     }
@@ -1204,7 +1222,7 @@ public class TelematicsManager {
             try {
                 service.setVICancelPOPUP();
             } catch (RemoteException e) {
-                Slog.e(TAG, "setVICancelPOPUP func occurs RemoteException", e);
+                Log.e(TAG, "setVICancelPOPUP func occurs RemoteException", e);
             }
         }
     }
@@ -1215,9 +1233,9 @@ public class TelematicsManager {
             try {
                 service.registerTelematicsServiceListener(ids, listener);
             } catch (RemoteException e) {
-                Slog.e(TAG, "registerTelematicsServiceListener func occurs RemoteException", e);
+                Log.e(TAG, "registerTelematicsServiceListener func occurs RemoteException", e);
             } catch (Exception e2) {
-                Slog.e(TAG, "registerTelematicsServiceListener func occurs Exception", e2);
+                Log.e(TAG, "registerTelematicsServiceListener func occurs Exception", e2);
             }
         }
     }
@@ -1228,9 +1246,9 @@ public class TelematicsManager {
             try {
                 service.unRegisterTelematicsServiceListener(listener);
             } catch (RemoteException e) {
-                Slog.e(TAG, "registerTelematicsServiceListener func occurs RemoteException", e);
+                Log.e(TAG, "registerTelematicsServiceListener func occurs RemoteException", e);
             } catch (Exception e2) {
-                Slog.e(TAG, "unRegisterTelematicsServiceListener func occurs Exception", e2);
+                Log.e(TAG, "unRegisterTelematicsServiceListener func occurs Exception", e2);
             }
         }
     }

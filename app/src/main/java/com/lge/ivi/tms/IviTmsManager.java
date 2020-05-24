@@ -1,13 +1,16 @@
 package com.lge.ivi.tms;
 
+import android.annotation.SuppressLint;
 import android.os.Handler;
+import android.os.IBinder;
 import android.os.IBinder.DeathRecipient;
 import android.os.Looper;
 import android.os.Message;
 import android.os.RemoteException;
-import android.os.ServiceManager;
 import android.util.Log;
 import com.lge.ivi.tms.ITmsManager.Stub;
+
+import java.lang.reflect.Method;
 
 public class IviTmsManager {
     private static final int MSG_RESTART = 768;
@@ -75,11 +78,26 @@ public class IviTmsManager {
         return iviTmsManager;
     }
 
+    @SuppressLint("PrivateApi")
+    private IBinder reflectBinder() {
+        Method method = null;
+        try {
+            method = Class.forName("android.os.ServiceManager").getMethod("getService", String.class);
+            IBinder binder = (IBinder) method.invoke(null, TMS_SERVICE);
+            if(binder != null) {
+                return binder;
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return null;
+    }
+
     /* access modifiers changed from: private */
     public synchronized ITmsManager getServiceInterface() {
         ITmsManager iTmsManager;
         if (this.mService == null) {
-            this.mService = Stub.asInterface(ServiceManager.getService(TMS_SERVICE));
+            this.mService = Stub.asInterface(reflectBinder());
             if (this.mService == null) {
                 iTmsManager = null;
             } else {

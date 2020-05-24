@@ -40,34 +40,34 @@
         app:layout_constraintTop_toTopOf="parent" />
 
     <Button
-        android:id="@+id/test_log_button"
+        android:id="@+id/test_tele_button"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
-        android:text="Test log"
+        android:text="Test Tele"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.777"
         app:layout_constraintStart_toEndOf="@+id/refresh_button"
         app:layout_constraintTop_toTopOf="parent" />
 
     <Button
-        android:id="@+id/listener_test"
+        android:id="@+id/tele2_test"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Listener test"
+        android:text="Tele test2"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toStartOf="@+id/force_check" />
 
     <Button
-        android:id="@+id/power_off"
+        android:id="@+id/listen_test"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="PowerOff test"
+        android:text="Keep A"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="1.0"
         app:layout_constraintStart_toEndOf="@+id/main_text"
-        app:layout_constraintTop_toBottomOf="@+id/test_log_button"
+        app:layout_constraintTop_toBottomOf="@+id/test_tele_button"
         app:layout_constraintVertical_bias="0.486" />
 
     <Button
@@ -75,7 +75,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="VCU"
-        app:layout_constraintBottom_toTopOf="@+id/listener_test"
+        app:layout_constraintBottom_toTopOf="@+id/tele2_test"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/log_button" />
 

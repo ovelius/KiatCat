@@ -155,6 +155,7 @@ class BackgroundManager : Service() {
     }
 
     private fun maybeRegisterListener() {
+        /*
         val manager = IVIMessageManager.getInstance(this)
         if (!manager.isIVIMessageReady) {
             return
@@ -164,7 +165,7 @@ class BackgroundManager : Service() {
             val messageIDs = intArrayOf(eIVIMessage.ASK_CAR_IF.id)
             //  this.mMicom.registerIVIMessageListener(new int[]{eIVIMessage.ASK_CAR_IF.getID(), eIVIMessage.ETC_STATUS_CHANGE_EVENT.getID(), eIVIMessage.ETC_ACC_SIGNAL_EVENT.getID(), eIVIMessage.PERIODIC_AVN_STATUS.getID(), eIVIMessage.TCU_TYPE_EVENT.getID(), eIVIMessage.ASK_TCU_TYPE_RESPONSE.getID(), eIVIMessage.ASK_DRIVING_RESTRICTION_INFO_RESPONSE.getID(), eIVIMessage.TRANS_MISSION_INFO_EVENT.getID(), eIVIMessage.TMU_EVENT_RHEOSTAT_STATE.getID(), eIVIMessage.CAN_GW_CHASSIS_PE_1.getID()}, this.f99aV);
             manager.registerIVIMessageListener(messageIDs, this.eventListener)
-        }
+        }*/
     }
 
     private fun hasInternetConnection() : Boolean {
