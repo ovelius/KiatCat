@@ -13,9 +13,11 @@ import se.locutus.kiacat.proto.Messages
 import java.lang.Exception
 import android.util.Base64
 import com.lge.ivi.IVIMessageManager
+import com.lge.ivi.eIVIMessage
 import com.lge.ivi.greencar.GreenCarManager
 import com.lge.ivi.greencar.Tele.TeleUtils
 import com.lge.ivi.greencar.utils.SendHuMessageUtils
+import com.lge.ivi.message.AskCarIf
 import com.lge.ivi.message.HuGwE00
 import se.locutus.kiacat.NetworkSocketThread.Companion.createChargeData
 import java.util.*
@@ -58,12 +60,11 @@ class BackgroundManager : Service() {
     var catId = ""
     lateinit var prefs : SharedPreferences
     private val handler = Handler(Looper.getMainLooper())
-    private lateinit var eventListener : KatEventListener
+    private var eventListener : KatEventListener? = null
 
     override fun onCreate() {
         prefs = getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         catId = getOrCreateKatId()
-        eventListener = KatEventListener(this)
         Log("Service created :)")
     }
 
@@ -76,6 +77,10 @@ class BackgroundManager : Service() {
     }
 
     override fun onDestroy() {
+        val manager = IVIMessageManager.getInstance(this)
+        if (this.eventListener != null) {
+            manager.unregisterIVIMessageListener(this.eventListener)
+        }
         cancelSafe()
     }
 
@@ -154,7 +159,12 @@ class BackgroundManager : Service() {
         if (!manager.isIVIMessageReady) {
             return
         }
-        // TODO complete this.
+        if (this.eventListener == null) {
+            eventListener = KatEventListener(this)
+            val messageIDs = intArrayOf(eIVIMessage.ASK_CAR_IF.id)
+            //  this.mMicom.registerIVIMessageListener(new int[]{eIVIMessage.ASK_CAR_IF.getID(), eIVIMessage.ETC_STATUS_CHANGE_EVENT.getID(), eIVIMessage.ETC_ACC_SIGNAL_EVENT.getID(), eIVIMessage.PERIODIC_AVN_STATUS.getID(), eIVIMessage.TCU_TYPE_EVENT.getID(), eIVIMessage.ASK_TCU_TYPE_RESPONSE.getID(), eIVIMessage.ASK_DRIVING_RESTRICTION_INFO_RESPONSE.getID(), eIVIMessage.TRANS_MISSION_INFO_EVENT.getID(), eIVIMessage.TMU_EVENT_RHEOSTAT_STATE.getID(), eIVIMessage.CAN_GW_CHASSIS_PE_1.getID()}, this.f99aV);
+            manager.registerIVIMessageListener(messageIDs, this.eventListener)
+        }
     }
 
     private fun hasInternetConnection() : Boolean {
