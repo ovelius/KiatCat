@@ -39,7 +39,6 @@ import se.locutus.kiacat.BackgroundManager.Companion.LAST_BAT_DATA_STORED_KEY
 import se.locutus.kiacat.BackgroundManager.Companion.SERVER_ADDRESS_KEY
 import se.locutus.kiacat.BackgroundManager.Companion.SERVER_PORT_KEY
 import se.locutus.kiacat.BackgroundManager.Companion.TIME_DELAY_KEY
-import se.locutus.kiacat.BackgroundManager.Companion.WIFI_KEY
 import se.locutus.kiacat.FileLogger.Companion.logToFile
 import se.locutus.kiacat.FileLogger.Companion.removeLog
 import se.locutus.kiacat.proto.Messages
@@ -150,14 +149,6 @@ class BackgroundManagerTest {
             .setPingResponse(true)
             .setTransactId(123).build()
         assertEquals(response, socketThread.lastResponse)
-    }
-
-    @Test
-    fun testEnabledWifi() {
-        prefs.edit().putBoolean(WIFI_KEY, true).commit()
-        wifiManager.isWifiEnabled = false
-        connectToBackend()
-        waitFor(100) { wifiManager.isWifiEnabled }
     }
 
     @Test

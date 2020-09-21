@@ -53,17 +53,6 @@
         app:layout_constraintTop_toBottomOf="@+id/server_address_text" />
 
     <CheckBox
-        android:id="@+id/try_wifi_check"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="76dp"
-        android:text="Try to keep wifi on"
-        app:layout_constraintEnd_toStartOf="@+id/set_keep_alive"
-        app:layout_constraintHorizontal_bias="0.1"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/server_port_text" />
-
-    <CheckBox
         android:id="@+id/set_keep_alive"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -78,23 +67,23 @@
         android:id="@+id/log_to_file_check"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="52dp"
         android:text="Log to file"
         app:layout_constraintEnd_toEndOf="@id/listen_for_charging"
         app:layout_constraintHorizontal_bias="0.214"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/try_wifi_check" />
+        tools:layout_editor_absoluteY="317dp" />
 
     <CheckBox
         android:id="@+id/listen_for_charging"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="52dp"
+        android:layout_marginTop="90dp"
         android:text="Listen for charge data"
+        app:layout_constraintBottom_toTopOf="@+id/log_to_file_check"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.75"
         app:layout_constraintStart_toEndOf="@+id/log_to_file_check"
-        app:layout_constraintTop_toBottomOf="@+id/try_wifi_check" />
+        app:layout_constraintTop_toTopOf="@+id/set_keep_alive" />
 
     <CheckBox
         android:id="@+id/report_battery_check"

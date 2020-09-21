@@ -28,7 +28,6 @@ import java.util.logging.Logger
 class BackgroundManager : Service() {
     companion object{
         const val PREFS = "default"
-        const val WIFI_KEY = "wifi_key"
         const val SERVER_ADDRESS_KEY = "server_address"
         const val SERVER_PORT_KEY = "server_port"
         const val FILE_LOGGER_KEY = "use_file_logger"
@@ -106,7 +105,7 @@ class BackgroundManager : Service() {
             if (wifiManager == null) {
                 Log("No wifi manager :/")
             } else {
-                if (!wifiManager.isWifiEnabled && prefs.getBoolean(WIFI_KEY, false)) {
+                if (!wifiManager.isWifiEnabled) {
                     wifiManager.isWifiEnabled = true
                     Log("Enabled wifi :)")
                 }

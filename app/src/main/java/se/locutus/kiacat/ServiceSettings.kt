@@ -20,10 +20,8 @@ import se.locutus.kiacat.BackgroundManager.Companion.LISTEN_FOR_EVENTS
 import se.locutus.kiacat.BackgroundManager.Companion.SERVER_ADDRESS_KEY
 import se.locutus.kiacat.BackgroundManager.Companion.SERVER_PORT_KEY
 import se.locutus.kiacat.BackgroundManager.Companion.SET_KEEP_ALIVE
-import se.locutus.kiacat.BackgroundManager.Companion.WIFI_KEY
 
 class ServiceSettings : Activity() {
-    private lateinit var wifiCheck : CheckBox
     private lateinit var fileLogCheck : CheckBox
     private lateinit var batteryLevelCheck : CheckBox
     private lateinit var batteryOfflineCheck : CheckBox
@@ -38,7 +36,6 @@ class ServiceSettings : Activity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_service_settings)
 
-        wifiCheck = findViewById(R.id.try_wifi_check)
         fileLogCheck = findViewById(R.id.log_to_file_check)
         batteryLevelCheck = findViewById(R.id.report_battery_check)
         batteryOfflineCheck = findViewById(R.id.report_battery_offline_check)
@@ -65,7 +62,6 @@ class ServiceSettings : Activity() {
 
     private fun saveSettings() {
         prefs.edit().apply{
-            putBoolean(WIFI_KEY, wifiCheck.isChecked)
             putBoolean(FILE_LOGGER_KEY, fileLogCheck.isChecked)
             putBoolean(BATTERY_CHECK_KEY, batteryLevelCheck.isChecked)
             putBoolean(BATTERY_OFFLINE_CHECK_KEY, batteryOfflineCheck.isChecked)
@@ -84,7 +80,6 @@ class ServiceSettings : Activity() {
     }
 
     override fun onResume() {
-        wifiCheck.isChecked = prefs.getBoolean(WIFI_KEY, false)
         fileLogCheck.isChecked = prefs.getBoolean(FILE_LOGGER_KEY, false)
         batteryLevelCheck.isChecked = prefs.getBoolean(BATTERY_CHECK_KEY, false)
         batteryOfflineCheck.isChecked = prefs.getBoolean(BATTERY_OFFLINE_CHECK_KEY, false)
