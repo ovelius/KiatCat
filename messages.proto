@@ -32,7 +32,12 @@ message SetChargeData {
 }
 
 message SetSettings {
+  // Reading.
   map<string, string> settings = 1;
+  // Writing.
+  map<string, int32> int_settings = 2;
+  map<string, string> string_settings = 3;
+  map<string, bool> bool_settings = 4;
 }
 
 // Message to car.

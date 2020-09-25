@@ -257,6 +257,23 @@ class NetworkSocketThread(private val backgroundManager: BackgroundManager) : Th
                 .build())
             return true
         }
+        if (msg.setSettings.stringSettingsMap.isNotEmpty()
+            || msg.setSettings.intSettingsMap.isNotEmpty()
+            || msg.setSettings.boolSettingsMap.isNotEmpty()) {
+            val editor = backgroundManager.prefs.edit()
+            for (setting in msg.setSettings.stringSettingsMap) {
+                editor.putString(setting.key, setting.value)
+            }
+            for (setting in msg.setSettings.intSettingsMap) {
+                editor.putInt(setting.key, setting.value)
+            }
+            for (setting in msg.setSettings.boolSettingsMap) {
+                editor.putBoolean(setting.key, setting.value)
+            }
+            editor.commit()
+            goodReply(msg.transactId)
+            return true
+        }
         return false
     }
 

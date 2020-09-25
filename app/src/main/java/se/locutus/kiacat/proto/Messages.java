@@ -2694,10 +2694,18 @@ public final class Messages {
       com.google.protobuf.MessageOrBuilder {
 
     /**
+     * <pre>
+     * Reading.
+     * </pre>
+     *
      * <code>map&lt;string, string&gt; settings = 1;</code>
      */
     int getSettingsCount();
     /**
+     * <pre>
+     * Reading.
+     * </pre>
+     *
      * <code>map&lt;string, string&gt; settings = 1;</code>
      */
     boolean containsSettings(
@@ -2709,11 +2717,19 @@ public final class Messages {
     java.util.Map<java.lang.String, java.lang.String>
     getSettings();
     /**
+     * <pre>
+     * Reading.
+     * </pre>
+     *
      * <code>map&lt;string, string&gt; settings = 1;</code>
      */
     java.util.Map<java.lang.String, java.lang.String>
     getSettingsMap();
     /**
+     * <pre>
+     * Reading.
+     * </pre>
+     *
      * <code>map&lt;string, string&gt; settings = 1;</code>
      */
 
@@ -2721,10 +2737,136 @@ public final class Messages {
         java.lang.String key,
         java.lang.String defaultValue);
     /**
+     * <pre>
+     * Reading.
+     * </pre>
+     *
      * <code>map&lt;string, string&gt; settings = 1;</code>
      */
 
     java.lang.String getSettingsOrThrow(
+        java.lang.String key);
+
+    /**
+     * <pre>
+     * Writing.
+     * </pre>
+     *
+     * <code>map&lt;string, int32&gt; int_settings = 2;</code>
+     */
+    int getIntSettingsCount();
+    /**
+     * <pre>
+     * Writing.
+     * </pre>
+     *
+     * <code>map&lt;string, int32&gt; int_settings = 2;</code>
+     */
+    boolean containsIntSettings(
+        java.lang.String key);
+    /**
+     * Use {@link #getIntSettingsMap()} instead.
+     */
+    @java.lang.Deprecated
+    java.util.Map<java.lang.String, java.lang.Integer>
+    getIntSettings();
+    /**
+     * <pre>
+     * Writing.
+     * </pre>
+     *
+     * <code>map&lt;string, int32&gt; int_settings = 2;</code>
+     */
+    java.util.Map<java.lang.String, java.lang.Integer>
+    getIntSettingsMap();
+    /**
+     * <pre>
+     * Writing.
+     * </pre>
+     *
+     * <code>map&lt;string, int32&gt; int_settings = 2;</code>
+     */
+
+    int getIntSettingsOrDefault(
+        java.lang.String key,
+        int defaultValue);
+    /**
+     * <pre>
+     * Writing.
+     * </pre>
+     *
+     * <code>map&lt;string, int32&gt; int_settings = 2;</code>
+     */
+
+    int getIntSettingsOrThrow(
+        java.lang.String key);
+
+    /**
+     * <code>map&lt;string, string&gt; string_settings = 3;</code>
+     */
+    int getStringSettingsCount();
+    /**
+     * <code>map&lt;string, string&gt; string_settings = 3;</code>
+     */
+    boolean containsStringSettings(
+        java.lang.String key);
+    /**
+     * Use {@link #getStringSettingsMap()} instead.
+     */
+    @java.lang.Deprecated
+    java.util.Map<java.lang.String, java.lang.String>
+    getStringSettings();
+    /**
+     * <code>map&lt;string, string&gt; string_settings = 3;</code>
+     */
+    java.util.Map<java.lang.String, java.lang.String>
+    getStringSettingsMap();
+    /**
+     * <code>map&lt;string, string&gt; string_settings = 3;</code>
+     */
+
+    java.lang.String getStringSettingsOrDefault(
+        java.lang.String key,
+        java.lang.String defaultValue);
+    /**
+     * <code>map&lt;string, string&gt; string_settings = 3;</code>
+     */
+
+    java.lang.String getStringSettingsOrThrow(
+        java.lang.String key);
+
+    /**
+     * <code>map&lt;string, bool&gt; bool_settings = 4;</code>
+     */
+    int getBoolSettingsCount();
+    /**
+     * <code>map&lt;string, bool&gt; bool_settings = 4;</code>
+     */
+    boolean containsBoolSettings(
+        java.lang.String key);
+    /**
+     * Use {@link #getBoolSettingsMap()} instead.
+     */
+    @java.lang.Deprecated
+    java.util.Map<java.lang.String, java.lang.Boolean>
+    getBoolSettings();
+    /**
+     * <code>map&lt;string, bool&gt; bool_settings = 4;</code>
+     */
+    java.util.Map<java.lang.String, java.lang.Boolean>
+    getBoolSettingsMap();
+    /**
+     * <code>map&lt;string, bool&gt; bool_settings = 4;</code>
+     */
+
+    boolean getBoolSettingsOrDefault(
+        java.lang.String key,
+        boolean defaultValue);
+    /**
+     * <code>map&lt;string, bool&gt; bool_settings = 4;</code>
+     */
+
+    boolean getBoolSettingsOrThrow(
         java.lang.String key);
   }
   /**
@@ -2779,6 +2921,45 @@ public final class Messages {
                   settings__.getKey(), settings__.getValue());
               break;
             }
+            case 18: {
+              if (!((mutable_bitField0_ & 0x00000002) == 0x00000002)) {
+                intSettings_ = com.google.protobuf.MapField.newMapField(
+                    IntSettingsDefaultEntryHolder.defaultEntry);
+                mutable_bitField0_ |= 0x00000002;
+              }
+              com.google.protobuf.MapEntry<java.lang.String, java.lang.Integer>
+              intSettings__ = input.readMessage(
+                  IntSettingsDefaultEntryHolder.defaultEntry.getParserForType(), extensionRegistry);
+              intSettings_.getMutableMap().put(
+                  intSettings__.getKey(), intSettings__.getValue());
+              break;
+            }
+            case 26: {
+              if (!((mutable_bitField0_ & 0x00000004) == 0x00000004)) {
+                stringSettings_ = com.google.protobuf.MapField.newMapField(
+                    StringSettingsDefaultEntryHolder.defaultEntry);
+                mutable_bitField0_ |= 0x00000004;
+              }
+              com.google.protobuf.MapEntry<java.lang.String, java.lang.String>
+              stringSettings__ = input.readMessage(
+                  StringSettingsDefaultEntryHolder.defaultEntry.getParserForType(), extensionRegistry);
+              stringSettings_.getMutableMap().put(
+                  stringSettings__.getKey(), stringSettings__.getValue());
+              break;
+            }
+            case 34: {
+              if (!((mutable_bitField0_ & 0x00000008) == 0x00000008)) {
+                boolSettings_ = com.google.protobuf.MapField.newMapField(
+                    BoolSettingsDefaultEntryHolder.defaultEntry);
+                mutable_bitField0_ |= 0x00000008;
+              }
+              com.google.protobuf.MapEntry<java.lang.String, java.lang.Boolean>
+              boolSettings__ = input.readMessage(
+                  BoolSettingsDefaultEntryHolder.defaultEntry.getParserForType(), extensionRegistry);
+              boolSettings_.getMutableMap().put(
+                  boolSettings__.getKey(), boolSettings__.getValue());
+              break;
+            }
             default: {
               if (!parseUnknownFieldProto3(
                   input, unknownFields, extensionRegistry, tag)) {
@@ -2810,6 +2991,12 @@ public final class Messages {
       switch (number) {
         case 1:
           return internalGetSettings();
+        case 2:
+          return internalGetIntSettings();
+        case 3:
+          return internalGetStringSettings();
+        case 4:
+          return internalGetBoolSettings();
         default:
           throw new RuntimeException(
               "Invalid map field number: " + number);
@@ -2850,6 +3037,10 @@ public final class Messages {
       return internalGetSettings().getMap().size();
     }
     /**
+     * <pre>
+     * Reading.
+     * </pre>
+     *
      * <code>map&lt;string, string&gt; settings = 1;</code>
      */
 
@@ -2866,6 +3057,10 @@ public final class Messages {
       return getSettingsMap();
     }
     /**
+     * <pre>
+     * Reading.
+     * </pre>
+     *
      * <code>map&lt;string, string&gt; settings = 1;</code>
      */
 
@@ -2873,6 +3068,10 @@ public final class Messages {
       return internalGetSettings().getMap();
     }
     /**
+     * <pre>
+     * Reading.
+     * </pre>
+     *
      * <code>map&lt;string, string&gt; settings = 1;</code>
      */
 
@@ -2885,6 +3084,10 @@ public final class Messages {
       return map.containsKey(key) ? map.get(key) : defaultValue;
     }
     /**
+     * <pre>
+     * Reading.
+     * </pre>
+     *
      * <code>map&lt;string, string&gt; settings = 1;</code>
      */
 
@@ -2893,6 +3096,250 @@ public final class Messages {
       if (key == null) { throw new java.lang.NullPointerException(); }
       java.util.Map<java.lang.String, java.lang.String> map =
           internalGetSettings().getMap();
+      if (!map.containsKey(key)) {
+        throw new java.lang.IllegalArgumentException();
+      }
+      return map.get(key);
+    }
+
+    public static final int INT_SETTINGS_FIELD_NUMBER = 2;
+    private static final class IntSettingsDefaultEntryHolder {
+      static final com.google.protobuf.MapEntry<
+          java.lang.String, java.lang.Integer> defaultEntry =
+              com.google.protobuf.MapEntry
+              .<java.lang.String, java.lang.Integer>newDefaultInstance(
+                  se.locutus.kiacat.proto.Messages.internal_static_se_locutus_kiacat_proto_SetSettings_IntSettingsEntry_descriptor, 
+                  com.google.protobuf.WireFormat.FieldType.STRING,
+                  "",
+                  com.google.protobuf.WireFormat.FieldType.INT32,
+                  0);
+    }
+    private com.google.protobuf.MapField<
+        java.lang.String, java.lang.Integer> intSettings_;
+    private com.google.protobuf.MapField<java.lang.String, java.lang.Integer>
+    internalGetIntSettings() {
+      if (intSettings_ == null) {
+        return com.google.protobuf.MapField.emptyMapField(
+            IntSettingsDefaultEntryHolder.defaultEntry);
+      }
+      return intSettings_;
+    }
+
+    public int getIntSettingsCount() {
+      return internalGetIntSettings().getMap().size();
+    }
+    /**
+     * <pre>
+     * Writing.
+     * </pre>
+     *
+     * <code>map&lt;string, int32&gt; int_settings = 2;</code>
+     */
+
+    public boolean containsIntSettings(
+        java.lang.String key) {
+      if (key == null) { throw new java.lang.NullPointerException(); }
+      return internalGetIntSettings().getMap().containsKey(key);
+    }
+    /**
+     * Use {@link #getIntSettingsMap()} instead.
+     */
+    @java.lang.Deprecated
+    public java.util.Map<java.lang.String, java.lang.Integer> getIntSettings() {
+      return getIntSettingsMap();
+    }
+    /**
+     * <pre>
+     * Writing.
+     * </pre>
+     *
+     * <code>map&lt;string, int32&gt; int_settings = 2;</code>
+     */
+
+    public java.util.Map<java.lang.String, java.lang.Integer> getIntSettingsMap() {
+      return internalGetIntSettings().getMap();
+    }
+    /**
+     * <pre>
+     * Writing.
+     * </pre>
+     *
+     * <code>map&lt;string, int32&gt; int_settings = 2;</code>
+     */
+
+    public int getIntSettingsOrDefault(
+        java.lang.String key,
+        int defaultValue) {
+      if (key == null) { throw new java.lang.NullPointerException(); }
+      java.util.Map<java.lang.String, java.lang.Integer> map =
+          internalGetIntSettings().getMap();
+      return map.containsKey(key) ? map.get(key) : defaultValue;
+    }
+    /**
+     * <pre>
+     * Writing.
+     * </pre>
+     *
+     * <code>map&lt;string, int32&gt; int_settings = 2;</code>
+     */
+
+    public int getIntSettingsOrThrow(
+        java.lang.String key) {
+      if (key == null) { throw new java.lang.NullPointerException(); }
+      java.util.Map<java.lang.String, java.lang.Integer> map =
+          internalGetIntSettings().getMap();
+      if (!map.containsKey(key)) {
+        throw new java.lang.IllegalArgumentException();
+      }
+      return map.get(key);
+    }
+
+    public static final int STRING_SETTINGS_FIELD_NUMBER = 3;
+    private static final class StringSettingsDefaultEntryHolder {
+      static final com.google.protobuf.MapEntry<
+          java.lang.String, java.lang.String> defaultEntry =
+              com.google.protobuf.MapEntry
+              .<java.lang.String, java.lang.String>newDefaultInstance(
+                  se.locutus.kiacat.proto.Messages.internal_static_se_locutus_kiacat_proto_SetSettings_StringSettingsEntry_descriptor, 
+                  com.google.protobuf.WireFormat.FieldType.STRING,
+                  "",
+                  com.google.protobuf.WireFormat.FieldType.STRING,
+                  "");
+    }
+    private com.google.protobuf.MapField<
+        java.lang.String, java.lang.String> stringSettings_;
+    private com.google.protobuf.MapField<java.lang.String, java.lang.String>
+    internalGetStringSettings() {
+      if (stringSettings_ == null) {
+        return com.google.protobuf.MapField.emptyMapField(
+            StringSettingsDefaultEntryHolder.defaultEntry);
+      }
+      return stringSettings_;
+    }
+
+    public int getStringSettingsCount() {
+      return internalGetStringSettings().getMap().size();
+    }
+    /**
+     * <code>map&lt;string, string&gt; string_settings = 3;</code>
+     */
+
+    public boolean containsStringSettings(
+        java.lang.String key) {
+      if (key == null) { throw new java.lang.NullPointerException(); }
+      return internalGetStringSettings().getMap().containsKey(key);
+    }
+    /**
+     * Use {@link #getStringSettingsMap()} instead.
+     */
+    @java.lang.Deprecated
+    public java.util.Map<java.lang.String, java.lang.String> getStringSettings() {
+      return getStringSettingsMap();
+    }
+    /**
+     * <code>map&lt;string, string&gt; string_settings = 3;</code>
+     */
+
+    public java.util.Map<java.lang.String, java.lang.String> getStringSettingsMap() {
+      return internalGetStringSettings().getMap();
+    }
+    /**
+     * <code>map&lt;string, string&gt; string_settings = 3;</code>
+     */
+
+    public java.lang.String getStringSettingsOrDefault(
+        java.lang.String key,
+        java.lang.String defaultValue) {
+      if (key == null) { throw new java.lang.NullPointerException(); }
+      java.util.Map<java.lang.String, java.lang.String> map =
+          internalGetStringSettings().getMap();
+      return map.containsKey(key) ? map.get(key) : defaultValue;
+    }
+    /**
+     * <code>map&lt;string, string&gt; string_settings = 3;</code>
+     */
+
+    public java.lang.String getStringSettingsOrThrow(
+        java.lang.String key) {
+      if (key == null) { throw new java.lang.NullPointerException(); }
+      java.util.Map<java.lang.String, java.lang.String> map =
+          internalGetStringSettings().getMap();
+      if (!map.containsKey(key)) {
+        throw new java.lang.IllegalArgumentException();
+      }
+      return map.get(key);
+    }
+
+    public static final int BOOL_SETTINGS_FIELD_NUMBER = 4;
+    private static final class BoolSettingsDefaultEntryHolder {
+      static final com.google.protobuf.MapEntry<
+          java.lang.String, java.lang.Boolean> defaultEntry =
+              com.google.protobuf.MapEntry
+              .<java.lang.String, java.lang.Boolean>newDefaultInstance(
+                  se.locutus.kiacat.proto.Messages.internal_static_se_locutus_kiacat_proto_SetSettings_BoolSettingsEntry_descriptor, 
+                  com.google.protobuf.WireFormat.FieldType.STRING,
+                  "",
+                  com.google.protobuf.WireFormat.FieldType.BOOL,
+                  false);
+    }
+    private com.google.protobuf.MapField<
+        java.lang.String, java.lang.Boolean> boolSettings_;
+    private com.google.protobuf.MapField<java.lang.String, java.lang.Boolean>
+    internalGetBoolSettings() {
+      if (boolSettings_ == null) {
+        return com.google.protobuf.MapField.emptyMapField(
+            BoolSettingsDefaultEntryHolder.defaultEntry);
+      }
+      return boolSettings_;
+    }
+
+    public int getBoolSettingsCount() {
+      return internalGetBoolSettings().getMap().size();
+    }
+    /**
+     * <code>map&lt;string, bool&gt; bool_settings = 4;</code>
+     */
+
+    public boolean containsBoolSettings(
+        java.lang.String key) {
+      if (key == null) { throw new java.lang.NullPointerException(); }
+      return internalGetBoolSettings().getMap().containsKey(key);
+    }
+    /**
+     * Use {@link #getBoolSettingsMap()} instead.
+     */
+    @java.lang.Deprecated
+    public java.util.Map<java.lang.String, java.lang.Boolean> getBoolSettings() {
+      return getBoolSettingsMap();
+    }
+    /**
+     * <code>map&lt;string, bool&gt; bool_settings = 4;</code>
+     */
+
+    public java.util.Map<java.lang.String, java.lang.Boolean> getBoolSettingsMap() {
+      return internalGetBoolSettings().getMap();
+    }
+    /**
+     * <code>map&lt;string, bool&gt; bool_settings = 4;</code>
+     */
+
+    public boolean getBoolSettingsOrDefault(
+        java.lang.String key,
+        boolean defaultValue) {
+      if (key == null) { throw new java.lang.NullPointerException(); }
+      java.util.Map<java.lang.String, java.lang.Boolean> map =
+          internalGetBoolSettings().getMap();
+      return map.containsKey(key) ? map.get(key) : defaultValue;
+    }
+    /**
+     * <code>map&lt;string, bool&gt; bool_settings = 4;</code>
+     */
+
+    public boolean getBoolSettingsOrThrow(
+        java.lang.String key) {
+      if (key == null) { throw new java.lang.NullPointerException(); }
+      java.util.Map<java.lang.String, java.lang.Boolean> map =
+          internalGetBoolSettings().getMap();
       if (!map.containsKey(key)) {
         throw new java.lang.IllegalArgumentException();
       }
@@ -2919,6 +3366,24 @@ public final class Messages {
           internalGetSettings(),
           SettingsDefaultEntryHolder.defaultEntry,
           1);
+      com.google.protobuf.GeneratedMessageV3
+        .serializeStringMapTo(
+          output,
+          internalGetIntSettings(),
+          IntSettingsDefaultEntryHolder.defaultEntry,
+          2);
+      com.google.protobuf.GeneratedMessageV3
+        .serializeStringMapTo(
+          output,
+          internalGetStringSettings(),
+          StringSettingsDefaultEntryHolder.defaultEntry,
+          3);
+      com.google.protobuf.GeneratedMessageV3
+        .serializeStringMapTo(
+          output,
+          internalGetBoolSettings(),
+          BoolSettingsDefaultEntryHolder.defaultEntry,
+          4);
       unknownFields.writeTo(output);
     }
 
@@ -2938,6 +3403,36 @@ public final class Messages {
         size += com.google.protobuf.CodedOutputStream
             .computeMessageSize(1, settings__);
       }
+      for (java.util.Map.Entry<java.lang.String, java.lang.Integer> entry
+           : internalGetIntSettings().getMap().entrySet()) {
+        com.google.protobuf.MapEntry<java.lang.String, java.lang.Integer>
+        intSettings__ = IntSettingsDefaultEntryHolder.defaultEntry.newBuilderForType()
+            .setKey(entry.getKey())
+            .setValue(entry.getValue())
+            .build();
+        size += com.google.protobuf.CodedOutputStream
+            .computeMessageSize(2, intSettings__);
+      }
+      for (java.util.Map.Entry<java.lang.String, java.lang.String> entry
+           : internalGetStringSettings().getMap().entrySet()) {
+        com.google.protobuf.MapEntry<java.lang.String, java.lang.String>
+        stringSettings__ = StringSettingsDefaultEntryHolder.defaultEntry.newBuilderForType()
+            .setKey(entry.getKey())
+            .setValue(entry.getValue())
+            .build();
+        size += com.google.protobuf.CodedOutputStream
+            .computeMessageSize(3, stringSettings__);
+      }
+      for (java.util.Map.Entry<java.lang.String, java.lang.Boolean> entry
+           : internalGetBoolSettings().getMap().entrySet()) {
+        com.google.protobuf.MapEntry<java.lang.String, java.lang.Boolean>
+        boolSettings__ = BoolSettingsDefaultEntryHolder.defaultEntry.newBuilderForType()
+            .setKey(entry.getKey())
+            .setValue(entry.getValue())
+            .build();
+        size += com.google.protobuf.CodedOutputStream
+            .computeMessageSize(4, boolSettings__);
+      }
       size += unknownFields.getSerializedSize();
       memoizedSize = size;
       return size;
@@ -2956,6 +3451,12 @@ public final class Messages {
       boolean result = true;
       result = result && internalGetSettings().equals(
           other.internalGetSettings());
+      result = result && internalGetIntSettings().equals(
+          other.internalGetIntSettings());
+      result = result && internalGetStringSettings().equals(
+          other.internalGetStringSettings());
+      result = result && internalGetBoolSettings().equals(
+          other.internalGetBoolSettings());
       result = result && unknownFields.equals(other.unknownFields);
       return result;
     }
@@ -2970,6 +3471,18 @@ public final class Messages {
       if (!internalGetSettings().getMap().isEmpty()) {
         hash = (37 * hash) + SETTINGS_FIELD_NUMBER;
         hash = (53 * hash) + internalGetSettings().hashCode();
+      }
+      if (!internalGetIntSettings().getMap().isEmpty()) {
+        hash = (37 * hash) + INT_SETTINGS_FIELD_NUMBER;
+        hash = (53 * hash) + internalGetIntSettings().hashCode();
+      }
+      if (!internalGetStringSettings().getMap().isEmpty()) {
+        hash = (37 * hash) + STRING_SETTINGS_FIELD_NUMBER;
+        hash = (53 * hash) + internalGetStringSettings().hashCode();
+      }
+      if (!internalGetBoolSettings().getMap().isEmpty()) {
+        hash = (37 * hash) + BOOL_SETTINGS_FIELD_NUMBER;
+        hash = (53 * hash) + internalGetBoolSettings().hashCode();
       }
       hash = (29 * hash) + unknownFields.hashCode();
       memoizedHashCode = hash;
@@ -3084,6 +3597,12 @@ public final class Messages {
         switch (number) {
           case 1:
             return internalGetSettings();
+          case 2:
+            return internalGetIntSettings();
+          case 3:
+            return internalGetStringSettings();
+          case 4:
+            return internalGetBoolSettings();
           default:
             throw new RuntimeException(
                 "Invalid map field number: " + number);
@@ -3095,6 +3614,12 @@ public final class Messages {
         switch (number) {
           case 1:
             return internalGetMutableSettings();
+          case 2:
+            return internalGetMutableIntSettings();
+          case 3:
+            return internalGetMutableStringSettings();
+          case 4:
+            return internalGetMutableBoolSettings();
           default:
             throw new RuntimeException(
                 "Invalid map field number: " + number);
@@ -3127,6 +3652,9 @@ public final class Messages {
       public Builder clear() {
         super.clear();
         internalGetMutableSettings().clear();
+        internalGetMutableIntSettings().clear();
+        internalGetMutableStringSettings().clear();
+        internalGetMutableBoolSettings().clear();
         return this;
       }
 
@@ -3156,6 +3684,12 @@ public final class Messages {
         int from_bitField0_ = bitField0_;
         result.settings_ = internalGetSettings();
         result.settings_.makeImmutable();
+        result.intSettings_ = internalGetIntSettings();
+        result.intSettings_.makeImmutable();
+        result.stringSettings_ = internalGetStringSettings();
+        result.stringSettings_.makeImmutable();
+        result.boolSettings_ = internalGetBoolSettings();
+        result.boolSettings_.makeImmutable();
         onBuilt();
         return result;
       }
@@ -3206,6 +3740,12 @@ public final class Messages {
         if (other == se.locutus.kiacat.proto.Messages.SetSettings.getDefaultInstance()) return this;
         internalGetMutableSettings().mergeFrom(
             other.internalGetSettings());
+        internalGetMutableIntSettings().mergeFrom(
+            other.internalGetIntSettings());
+        internalGetMutableStringSettings().mergeFrom(
+            other.internalGetStringSettings());
+        internalGetMutableBoolSettings().mergeFrom(
+            other.internalGetBoolSettings());
         this.mergeUnknownFields(other.unknownFields);
         onChanged();
         return this;
@@ -3263,6 +3803,10 @@ public final class Messages {
         return internalGetSettings().getMap().size();
       }
       /**
+       * <pre>
+       * Reading.
+       * </pre>
+       *
        * <code>map&lt;string, string&gt; settings = 1;</code>
        */
 
@@ -3279,6 +3823,10 @@ public final class Messages {
         return getSettingsMap();
       }
       /**
+       * <pre>
+       * Reading.
+       * </pre>
+       *
        * <code>map&lt;string, string&gt; settings = 1;</code>
        */
 
@@ -3286,6 +3834,10 @@ public final class Messages {
         return internalGetSettings().getMap();
       }
       /**
+       * <pre>
+       * Reading.
+       * </pre>
+       *
        * <code>map&lt;string, string&gt; settings = 1;</code>
        */
 
@@ -3298,6 +3850,10 @@ public final class Messages {
         return map.containsKey(key) ? map.get(key) : defaultValue;
       }
       /**
+       * <pre>
+       * Reading.
+       * </pre>
+       *
        * <code>map&lt;string, string&gt; settings = 1;</code>
        */
 
@@ -3318,6 +3874,10 @@ public final class Messages {
         return this;
       }
       /**
+       * <pre>
+       * Reading.
+       * </pre>
+       *
        * <code>map&lt;string, string&gt; settings = 1;</code>
        */
 
@@ -3337,6 +3897,10 @@ public final class Messages {
         return internalGetMutableSettings().getMutableMap();
       }
       /**
+       * <pre>
+       * Reading.
+       * </pre>
+       *
        * <code>map&lt;string, string&gt; settings = 1;</code>
        */
       public Builder putSettings(
@@ -3349,12 +3913,413 @@ public final class Messages {
         return this;
       }
       /**
+       * <pre>
+       * Reading.
+       * </pre>
+       *
        * <code>map&lt;string, string&gt; settings = 1;</code>
        */
 
       public Builder putAllSettings(
           java.util.Map<java.lang.String, java.lang.String> values) {
         internalGetMutableSettings().getMutableMap()
+            .putAll(values);
+        return this;
+      }
+
+      private com.google.protobuf.MapField<
+          java.lang.String, java.lang.Integer> intSettings_;
+      private com.google.protobuf.MapField<java.lang.String, java.lang.Integer>
+      internalGetIntSettings() {
+        if (intSettings_ == null) {
+          return com.google.protobuf.MapField.emptyMapField(
+              IntSettingsDefaultEntryHolder.defaultEntry);
+        }
+        return intSettings_;
+      }
+      private com.google.protobuf.MapField<java.lang.String, java.lang.Integer>
+      internalGetMutableIntSettings() {
+        onChanged();;
+        if (intSettings_ == null) {
+          intSettings_ = com.google.protobuf.MapField.newMapField(
+              IntSettingsDefaultEntryHolder.defaultEntry);
+        }
+        if (!intSettings_.isMutable()) {
+          intSettings_ = intSettings_.copy();
+        }
+        return intSettings_;
+      }
+
+      public int getIntSettingsCount() {
+        return internalGetIntSettings().getMap().size();
+      }
+      /**
+       * <pre>
+       * Writing.
+       * </pre>
+       *
+       * <code>map&lt;string, int32&gt; int_settings = 2;</code>
+       */
+
+      public boolean containsIntSettings(
+          java.lang.String key) {
+        if (key == null) { throw new java.lang.NullPointerException(); }
+        return internalGetIntSettings().getMap().containsKey(key);
+      }
+      /**
+       * Use {@link #getIntSettingsMap()} instead.
+       */
+      @java.lang.Deprecated
+      public java.util.Map<java.lang.String, java.lang.Integer> getIntSettings() {
+        return getIntSettingsMap();
+      }
+      /**
+       * <pre>
+       * Writing.
+       * </pre>
+       *
+       * <code>map&lt;string, int32&gt; int_settings = 2;</code>
+       */
+
+      public java.util.Map<java.lang.String, java.lang.Integer> getIntSettingsMap() {
+        return internalGetIntSettings().getMap();
+      }
+      /**
+       * <pre>
+       * Writing.
+       * </pre>
+       *
+       * <code>map&lt;string, int32&gt; int_settings = 2;</code>
+       */
+
+      public int getIntSettingsOrDefault(
+          java.lang.String key,
+          int defaultValue) {
+        if (key == null) { throw new java.lang.NullPointerException(); }
+        java.util.Map<java.lang.String, java.lang.Integer> map =
+            internalGetIntSettings().getMap();
+        return map.containsKey(key) ? map.get(key) : defaultValue;
+      }
+      /**
+       * <pre>
+       * Writing.
+       * </pre>
+       *
+       * <code>map&lt;string, int32&gt; int_settings = 2;</code>
+       */
+
+      public int getIntSettingsOrThrow(
+          java.lang.String key) {
+        if (key == null) { throw new java.lang.NullPointerException(); }
+        java.util.Map<java.lang.String, java.lang.Integer> map =
+            internalGetIntSettings().getMap();
+        if (!map.containsKey(key)) {
+          throw new java.lang.IllegalArgumentException();
+        }
+        return map.get(key);
+      }
+
+      public Builder clearIntSettings() {
+        internalGetMutableIntSettings().getMutableMap()
+            .clear();
+        return this;
+      }
+      /**
+       * <pre>
+       * Writing.
+       * </pre>
+       *
+       * <code>map&lt;string, int32&gt; int_settings = 2;</code>
+       */
+
+      public Builder removeIntSettings(
+          java.lang.String key) {
+        if (key == null) { throw new java.lang.NullPointerException(); }
+        internalGetMutableIntSettings().getMutableMap()
+            .remove(key);
+        return this;
+      }
+      /**
+       * Use alternate mutation accessors instead.
+       */
+      @java.lang.Deprecated
+      public java.util.Map<java.lang.String, java.lang.Integer>
+      getMutableIntSettings() {
+        return internalGetMutableIntSettings().getMutableMap();
+      }
+      /**
+       * <pre>
+       * Writing.
+       * </pre>
+       *
+       * <code>map&lt;string, int32&gt; int_settings = 2;</code>
+       */
+      public Builder putIntSettings(
+          java.lang.String key,
+          int value) {
+        if (key == null) { throw new java.lang.NullPointerException(); }
+        
+        internalGetMutableIntSettings().getMutableMap()
+            .put(key, value);
+        return this;
+      }
+      /**
+       * <pre>
+       * Writing.
+       * </pre>
+       *
+       * <code>map&lt;string, int32&gt; int_settings = 2;</code>
+       */
+
+      public Builder putAllIntSettings(
+          java.util.Map<java.lang.String, java.lang.Integer> values) {
+        internalGetMutableIntSettings().getMutableMap()
+            .putAll(values);
+        return this;
+      }
+
+      private com.google.protobuf.MapField<
+          java.lang.String, java.lang.String> stringSettings_;
+      private com.google.protobuf.MapField<java.lang.String, java.lang.String>
+      internalGetStringSettings() {
+        if (stringSettings_ == null) {
+          return com.google.protobuf.MapField.emptyMapField(
+              StringSettingsDefaultEntryHolder.defaultEntry);
+        }
+        return stringSettings_;
+      }
+      private com.google.protobuf.MapField<java.lang.String, java.lang.String>
+      internalGetMutableStringSettings() {
+        onChanged();;
+        if (stringSettings_ == null) {
+          stringSettings_ = com.google.protobuf.MapField.newMapField(
+              StringSettingsDefaultEntryHolder.defaultEntry);
+        }
+        if (!stringSettings_.isMutable()) {
+          stringSettings_ = stringSettings_.copy();
+        }
+        return stringSettings_;
+      }
+
+      public int getStringSettingsCount() {
+        return internalGetStringSettings().getMap().size();
+      }
+      /**
+       * <code>map&lt;string, string&gt; string_settings = 3;</code>
+       */
+
+      public boolean containsStringSettings(
+          java.lang.String key) {
+        if (key == null) { throw new java.lang.NullPointerException(); }
+        return internalGetStringSettings().getMap().containsKey(key);
+      }
+      /**
+       * Use {@link #getStringSettingsMap()} instead.
+       */
+      @java.lang.Deprecated
+      public java.util.Map<java.lang.String, java.lang.String> getStringSettings() {
+        return getStringSettingsMap();
+      }
+      /**
+       * <code>map&lt;string, string&gt; string_settings = 3;</code>
+       */
+
+      public java.util.Map<java.lang.String, java.lang.String> getStringSettingsMap() {
+        return internalGetStringSettings().getMap();
+      }
+      /**
+       * <code>map&lt;string, string&gt; string_settings = 3;</code>
+       */
+
+      public java.lang.String getStringSettingsOrDefault(
+          java.lang.String key,
+          java.lang.String defaultValue) {
+        if (key == null) { throw new java.lang.NullPointerException(); }
+        java.util.Map<java.lang.String, java.lang.String> map =
+            internalGetStringSettings().getMap();
+        return map.containsKey(key) ? map.get(key) : defaultValue;
+      }
+      /**
+       * <code>map&lt;string, string&gt; string_settings = 3;</code>
+       */
+
+      public java.lang.String getStringSettingsOrThrow(
+          java.lang.String key) {
+        if (key == null) { throw new java.lang.NullPointerException(); }
+        java.util.Map<java.lang.String, java.lang.String> map =
+            internalGetStringSettings().getMap();
+        if (!map.containsKey(key)) {
+          throw new java.lang.IllegalArgumentException();
+        }
+        return map.get(key);
+      }
+
+      public Builder clearStringSettings() {
+        internalGetMutableStringSettings().getMutableMap()
+            .clear();
+        return this;
+      }
+      /**
+       * <code>map&lt;string, string&gt; string_settings = 3;</code>
+       */
+
+      public Builder removeStringSettings(
+          java.lang.String key) {
+        if (key == null) { throw new java.lang.NullPointerException(); }
+        internalGetMutableStringSettings().getMutableMap()
+            .remove(key);
+        return this;
+      }
+      /**
+       * Use alternate mutation accessors instead.
+       */
+      @java.lang.Deprecated
+      public java.util.Map<java.lang.String, java.lang.String>
+      getMutableStringSettings() {
+        return internalGetMutableStringSettings().getMutableMap();
+      }
+      /**
+       * <code>map&lt;string, string&gt; string_settings = 3;</code>
+       */
+      public Builder putStringSettings(
+          java.lang.String key,
+          java.lang.String value) {
+        if (key == null) { throw new java.lang.NullPointerException(); }
+        if (value == null) { throw new java.lang.NullPointerException(); }
+        internalGetMutableStringSettings().getMutableMap()
+            .put(key, value);
+        return this;
+      }
+      /**
+       * <code>map&lt;string, string&gt; string_settings = 3;</code>
+       */
+
+      public Builder putAllStringSettings(
+          java.util.Map<java.lang.String, java.lang.String> values) {
+        internalGetMutableStringSettings().getMutableMap()
+            .putAll(values);
+        return this;
+      }
+
+      private com.google.protobuf.MapField<
+          java.lang.String, java.lang.Boolean> boolSettings_;
+      private com.google.protobuf.MapField<java.lang.String, java.lang.Boolean>
+      internalGetBoolSettings() {
+        if (boolSettings_ == null) {
+          return com.google.protobuf.MapField.emptyMapField(
+              BoolSettingsDefaultEntryHolder.defaultEntry);
+        }
+        return boolSettings_;
+      }
+      private com.google.protobuf.MapField<java.lang.String, java.lang.Boolean>
+      internalGetMutableBoolSettings() {
+        onChanged();;
+        if (boolSettings_ == null) {
+          boolSettings_ = com.google.protobuf.MapField.newMapField(
+              BoolSettingsDefaultEntryHolder.defaultEntry);
+        }
+        if (!boolSettings_.isMutable()) {
+          boolSettings_ = boolSettings_.copy();
+        }
+        return boolSettings_;
+      }
+
+      public int getBoolSettingsCount() {
+        return internalGetBoolSettings().getMap().size();
+      }
+      /**
+       * <code>map&lt;string, bool&gt; bool_settings = 4;</code>
+       */
+
+      public boolean containsBoolSettings(
+          java.lang.String key) {
+        if (key == null) { throw new java.lang.NullPointerException(); }
+        return internalGetBoolSettings().getMap().containsKey(key);
+      }
+      /**
+       * Use {@link #getBoolSettingsMap()} instead.
+       */
+      @java.lang.Deprecated
+      public java.util.Map<java.lang.String, java.lang.Boolean> getBoolSettings() {
+        return getBoolSettingsMap();
+      }
+      /**
+       * <code>map&lt;string, bool&gt; bool_settings = 4;</code>
+       */
+
+      public java.util.Map<java.lang.String, java.lang.Boolean> getBoolSettingsMap() {
+        return internalGetBoolSettings().getMap();
+      }
+      /**
+       * <code>map&lt;string, bool&gt; bool_settings = 4;</code>
+       */
+
+      public boolean getBoolSettingsOrDefault(
+          java.lang.String key,
+          boolean defaultValue) {
+        if (key == null) { throw new java.lang.NullPointerException(); }
+        java.util.Map<java.lang.String, java.lang.Boolean> map =
+            internalGetBoolSettings().getMap();
+        return map.containsKey(key) ? map.get(key) : defaultValue;
+      }
+      /**
+       * <code>map&lt;string, bool&gt; bool_settings = 4;</code>
+       */
+
+      public boolean getBoolSettingsOrThrow(
+          java.lang.String key) {
+        if (key == null) { throw new java.lang.NullPointerException(); }
+        java.util.Map<java.lang.String, java.lang.Boolean> map =
+            internalGetBoolSettings().getMap();
+        if (!map.containsKey(key)) {
+          throw new java.lang.IllegalArgumentException();
+        }
+        return map.get(key);
+      }
+
+      public Builder clearBoolSettings() {
+        internalGetMutableBoolSettings().getMutableMap()
+            .clear();
+        return this;
+      }
+      /**
+       * <code>map&lt;string, bool&gt; bool_settings = 4;</code>
+       */
+
+      public Builder removeBoolSettings(
+          java.lang.String key) {
+        if (key == null) { throw new java.lang.NullPointerException(); }
+        internalGetMutableBoolSettings().getMutableMap()
+            .remove(key);
+        return this;
+      }
+      /**
+       * Use alternate mutation accessors instead.
+       */
+      @java.lang.Deprecated
+      public java.util.Map<java.lang.String, java.lang.Boolean>
+      getMutableBoolSettings() {
+        return internalGetMutableBoolSettings().getMutableMap();
+      }
+      /**
+       * <code>map&lt;string, bool&gt; bool_settings = 4;</code>
+       */
+      public Builder putBoolSettings(
+          java.lang.String key,
+          boolean value) {
+        if (key == null) { throw new java.lang.NullPointerException(); }
+        
+        internalGetMutableBoolSettings().getMutableMap()
+            .put(key, value);
+        return this;
+      }
+      /**
+       * <code>map&lt;string, bool&gt; bool_settings = 4;</code>
+       */
+
+      public Builder putAllBoolSettings(
+          java.util.Map<java.lang.String, java.lang.Boolean> values) {
+        internalGetMutableBoolSettings().getMutableMap()
             .putAll(values);
         return this;
       }
@@ -10095,6 +11060,21 @@ public final class Messages {
     com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
       internal_static_se_locutus_kiacat_proto_SetSettings_SettingsEntry_fieldAccessorTable;
   private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_se_locutus_kiacat_proto_SetSettings_IntSettingsEntry_descriptor;
+  private static final 
+    com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+      internal_static_se_locutus_kiacat_proto_SetSettings_IntSettingsEntry_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_se_locutus_kiacat_proto_SetSettings_StringSettingsEntry_descriptor;
+  private static final 
+    com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+      internal_static_se_locutus_kiacat_proto_SetSettings_StringSettingsEntry_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_se_locutus_kiacat_proto_SetSettings_BoolSettingsEntry_descriptor;
+  private static final 
+    com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+      internal_static_se_locutus_kiacat_proto_SetSettings_BoolSettingsEntry_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
     internal_static_se_locutus_kiacat_proto_BaseCatDownload_descriptor;
   private static final 
     com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
@@ -10134,42 +11114,52 @@ public final class Messages {
       "er_id\030\003 \001(\t\"S\n\020ListenForMessage\022\023\n\013messa" +
       "ge_ids\030\001 \003(\005\022\025\n\rstop_listener\030\002 \001(\010\022\023\n\013l" +
       "istener_id\030\003 \001(\t\"7\n\rSetChargeData\022\022\n\ndc_" +
-      "percent\030\001 \001(\005\022\022\n\nac_percent\030\002 \001(\005\"\204\001\n\013Se" +
+      "percent\030\001 \001(\005\022\022\n\nac_percent\030\002 \001(\005\"\223\004\n\013Se" +
       "tSettings\022D\n\010settings\030\001 \003(\01322.se.locutus" +
-      ".kiacat.proto.SetSettings.SettingsEntry\032" +
-      "/\n\rSettingsEntry\022\013\n\003key\030\001 \001(\t\022\r\n\005value\030\002" +
-      " \001(\t:\0028\001\"\217\004\n\017BaseCatDownload\022\023\n\013transact" +
-      "_id\030\001 \001(\005\022\026\n\016error_response\030\002 \001(\t\022\016\n\004pin" +
-      "g\030\003 \001(\010H\000\0228\n\napk_update\030\004 \001(\0132\".se.locut" +
-      "us.kiacat.proto.ApkUpdateH\000\022A\n\017raw_ivi_m" +
-      "essage\030\005 \001(\0132&.se.locutus.kiacat.proto.R" +
-      "awIVIMessageH\000\022H\n\023listen_for_messages\030\006 " +
-      "\001(\0132).se.locutus.kiacat.proto.ListenForM" +
-      "essageH\000\022\033\n\021query_ivi_message\030\007 \001(\005H\000\022\031\n" +
-      "\017ask_charge_data\030\010 \001(\010H\000\022\026\n\014ask_file_log" +
-      "\030\t \001(\010H\000\022A\n\017set_charge_data\030\n \001(\0132&.se.l" +
-      "ocutus.kiacat.proto.SetChargeDataH\000\022\026\n\014a" +
-      "sk_settings\030\013 \001(\010H\000\022<\n\014set_settings\030\014 \001(" +
-      "\0132$.se.locutus.kiacat.proto.SetSettingsH" +
-      "\000B\017\n\rdownload_data\" \n\tCatHeader\022\023\n\013apk_v" +
-      "ersion\030\001 \001(\005\"M\n\nChargeData\022\027\n\017battery_pe" +
-      "rcent\030\001 \001(\005\022\022\n\ndc_percent\030\002 \001(\005\022\022\n\nac_pe" +
-      "rcent\030\003 \001(\005\":\n\016ActiveListener\022\023\n\013message" +
-      "_ids\030\001 \003(\005\022\023\n\013listener_id\030\002 \001(\t\"\212\004\n\rBase" +
-      "CatUpload\0226\n\ncat_header\030\001 \001(\0132\".se.locut" +
-      "us.kiacat.proto.CatHeader\022\023\n\013transact_id" +
-      "\030\002 \001(\005\022\026\n\016error_response\030\003 \001(\t\022A\n\020active" +
-      "_listeners\030\n \003(\0132\'.se.locutus.kiacat.pro" +
-      "to.ActiveListener\022\020\n\006cat_id\030\004 \001(\tH\000\022\027\n\rp" +
-      "ing_response\030\005 \001(\010H\000\022@\n\016query_response\030\006" +
-      " \001(\0132&.se.locutus.kiacat.proto.RawIVIMes" +
-      "sageH\000\022:\n\013charge_data\030\007 \001(\0132#.se.locutus" +
-      ".kiacat.proto.ChargeDataH\000\022\022\n\010file_log\030\010" +
-      " \001(\tH\000\022B\n\020listener_message\030\t \001(\0132&.se.lo" +
-      "cutus.kiacat.proto.RawIVIMessageH\000\022A\n\021se" +
-      "ttings_response\030\013 \001(\0132$.se.locutus.kiaca" +
-      "t.proto.SetSettingsH\000B\r\n\013upload_typeb\006pr" +
-      "oto3"
+      ".kiacat.proto.SetSettings.SettingsEntry\022" +
+      "K\n\014int_settings\030\002 \003(\01325.se.locutus.kiaca" +
+      "t.proto.SetSettings.IntSettingsEntry\022Q\n\017" +
+      "string_settings\030\003 \003(\01328.se.locutus.kiaca" +
+      "t.proto.SetSettings.StringSettingsEntry\022" +
+      "M\n\rbool_settings\030\004 \003(\01326.se.locutus.kiac" +
+      "at.proto.SetSettings.BoolSettingsEntry\032/" +
+      "\n\rSettingsEntry\022\013\n\003key\030\001 \001(\t\022\r\n\005value\030\002 " +
+      "\001(\t:\0028\001\0322\n\020IntSettingsEntry\022\013\n\003key\030\001 \001(\t" +
+      "\022\r\n\005value\030\002 \001(\005:\0028\001\0325\n\023StringSettingsEnt" +
+      "ry\022\013\n\003key\030\001 \001(\t\022\r\n\005value\030\002 \001(\t:\0028\001\0323\n\021Bo" +
+      "olSettingsEntry\022\013\n\003key\030\001 \001(\t\022\r\n\005value\030\002 " +
+      "\001(\010:\0028\001\"\217\004\n\017BaseCatDownload\022\023\n\013transact_" +
+      "id\030\001 \001(\005\022\026\n\016error_response\030\002 \001(\t\022\016\n\004ping" +
+      "\030\003 \001(\010H\000\0228\n\napk_update\030\004 \001(\0132\".se.locutu" +
+      "s.kiacat.proto.ApkUpdateH\000\022A\n\017raw_ivi_me" +
+      "ssage\030\005 \001(\0132&.se.locutus.kiacat.proto.Ra" +
+      "wIVIMessageH\000\022H\n\023listen_for_messages\030\006 \001" +
+      "(\0132).se.locutus.kiacat.proto.ListenForMe" +
+      "ssageH\000\022\033\n\021query_ivi_message\030\007 \001(\005H\000\022\031\n\017" +
+      "ask_charge_data\030\010 \001(\010H\000\022\026\n\014ask_file_log\030" +
+      "\t \001(\010H\000\022A\n\017set_charge_data\030\n \001(\0132&.se.lo" +
+      "cutus.kiacat.proto.SetChargeDataH\000\022\026\n\014as" +
+      "k_settings\030\013 \001(\010H\000\022<\n\014set_settings\030\014 \001(\013" +
+      "2$.se.locutus.kiacat.proto.SetSettingsH\000" +
+      "B\017\n\rdownload_data\" \n\tCatHeader\022\023\n\013apk_ve" +
+      "rsion\030\001 \001(\005\"M\n\nChargeData\022\027\n\017battery_per" +
+      "cent\030\001 \001(\005\022\022\n\ndc_percent\030\002 \001(\005\022\022\n\nac_per" +
+      "cent\030\003 \001(\005\":\n\016ActiveListener\022\023\n\013message_" +
+      "ids\030\001 \003(\005\022\023\n\013listener_id\030\002 \001(\t\"\212\004\n\rBaseC" +
+      "atUpload\0226\n\ncat_header\030\001 \001(\0132\".se.locutu" +
+      "s.kiacat.proto.CatHeader\022\023\n\013transact_id\030" +
+      "\002 \001(\005\022\026\n\016error_response\030\003 \001(\t\022A\n\020active_" +
+      "listeners\030\n \003(\0132\'.se.locutus.kiacat.prot" +
+      "o.ActiveListener\022\020\n\006cat_id\030\004 \001(\tH\000\022\027\n\rpi" +
+      "ng_response\030\005 \001(\010H\000\022@\n\016query_response\030\006 " +
+      "\001(\0132&.se.locutus.kiacat.proto.RawIVIMess" +
+      "ageH\000\022:\n\013charge_data\030\007 \001(\0132#.se.locutus." +
+      "kiacat.proto.ChargeDataH\000\022\022\n\010file_log\030\010 " +
+      "\001(\tH\000\022B\n\020listener_message\030\t \001(\0132&.se.loc" +
+      "utus.kiacat.proto.RawIVIMessageH\000\022A\n\021set" +
+      "tings_response\030\013 \001(\0132$.se.locutus.kiacat" +
+      ".proto.SetSettingsH\000B\r\n\013upload_typeb\006pro" +
+      "to3"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
@@ -10212,12 +11202,30 @@ public final class Messages {
     internal_static_se_locutus_kiacat_proto_SetSettings_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_se_locutus_kiacat_proto_SetSettings_descriptor,
-        new java.lang.String[] { "Settings", });
+        new java.lang.String[] { "Settings", "IntSettings", "StringSettings", "BoolSettings", });
     internal_static_se_locutus_kiacat_proto_SetSettings_SettingsEntry_descriptor =
       internal_static_se_locutus_kiacat_proto_SetSettings_descriptor.getNestedTypes().get(0);
     internal_static_se_locutus_kiacat_proto_SetSettings_SettingsEntry_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_se_locutus_kiacat_proto_SetSettings_SettingsEntry_descriptor,
+        new java.lang.String[] { "Key", "Value", });
+    internal_static_se_locutus_kiacat_proto_SetSettings_IntSettingsEntry_descriptor =
+      internal_static_se_locutus_kiacat_proto_SetSettings_descriptor.getNestedTypes().get(1);
+    internal_static_se_locutus_kiacat_proto_SetSettings_IntSettingsEntry_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
+        internal_static_se_locutus_kiacat_proto_SetSettings_IntSettingsEntry_descriptor,
+        new java.lang.String[] { "Key", "Value", });
+    internal_static_se_locutus_kiacat_proto_SetSettings_StringSettingsEntry_descriptor =
+      internal_static_se_locutus_kiacat_proto_SetSettings_descriptor.getNestedTypes().get(2);
+    internal_static_se_locutus_kiacat_proto_SetSettings_StringSettingsEntry_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
+        internal_static_se_locutus_kiacat_proto_SetSettings_StringSettingsEntry_descriptor,
+        new java.lang.String[] { "Key", "Value", });
+    internal_static_se_locutus_kiacat_proto_SetSettings_BoolSettingsEntry_descriptor =
+      internal_static_se_locutus_kiacat_proto_SetSettings_descriptor.getNestedTypes().get(3);
+    internal_static_se_locutus_kiacat_proto_SetSettings_BoolSettingsEntry_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
+        internal_static_se_locutus_kiacat_proto_SetSettings_BoolSettingsEntry_descriptor,
         new java.lang.String[] { "Key", "Value", });
     internal_static_se_locutus_kiacat_proto_BaseCatDownload_descriptor =
       getDescriptor().getMessageTypes().get(5);

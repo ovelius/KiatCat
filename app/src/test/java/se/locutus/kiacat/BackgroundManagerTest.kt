@@ -210,6 +210,28 @@ class BackgroundManagerTest {
     }
 
     @Test
+    fun testSetSettings() {
+        connectToBackend()
+        val transId = 123
+
+        val msg = Messages.BaseCatDownload.newBuilder()
+            .setTransactId(transId)
+            .setSetSettings(Messages.SetSettings.newBuilder()
+                .putIntSettings("time_delay", 101)
+                .putBoolSettings("battery_check_key", true)
+                .putStringSettings("server_address", "localhost2"))
+            .build()
+
+        socketThread.sendRequest(msg)
+
+        waitFor(200) { socketThread.hasResponse() }
+
+        assertThat(prefs.getInt("time_delay", 0), `is`(101))
+        assertThat(prefs.getBoolean("battery_check_key", false), `is`(true))
+        assertThat(prefs.getString("server_address", ""), `is`("localhost2"))
+    }
+
+    @Test
     fun testListenForMessage() {
         connectToBackend()
         val transId = 123
