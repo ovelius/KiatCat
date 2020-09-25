@@ -46,6 +46,7 @@ import java.io.IOException
 import java.net.ServerSocket
 import java.net.Socket
 import java.net.SocketException
+import java.util.HashMap
 
 @RunWith(RobolectricTestRunner::class)
 class BackgroundManagerTest {
@@ -175,6 +176,37 @@ class BackgroundManagerTest {
         assertThat(socketThread.lastResponse, `is`(expectedResponse))
 
         removeLog()
+    }
+
+    @Test
+    fun testGetSettings() {
+        connectToBackend()
+        val transId = 123
+
+        val msg = Messages.BaseCatDownload.newBuilder()
+            .setTransactId(transId)
+            .setAskSettings(true)
+            .build()
+
+        socketThread.sendRequest(msg)
+
+        waitFor(200) { socketThread.hasResponse() }
+        assertThat(socketThread.lastResponse!!.transactId, `is`(123))
+
+        val settings = HashMap<String, String>()
+        for (setting in socketThread.lastResponse!!.settingsResponse.settingsMap) {
+            settings[setting.key] = setting.value
+        }
+        settings.apply {
+            remove("kat_id_key")
+            remove("server_port")
+        }
+
+        val expectedSettings = hashMapOf("battery_check_key" to  "false",
+                                         "time_delay" to "100",
+                                         "fast_time_delay" to "100",
+                                         "server_address" to "localhost")
+        assertThat(settings, `is`(expectedSettings))
     }
 
     @Test

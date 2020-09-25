@@ -245,6 +245,18 @@ class NetworkSocketThread(private val backgroundManager: BackgroundManager) : Th
             goodReply(msg.transactId)
             return true
         }
+        if (msg.askSettings) {
+            val settings = Messages.SetSettings.newBuilder()
+            for (setting in backgroundManager.prefs.all) {
+                settings.putSettings(setting.key, setting.value.toString())
+            }
+            sendReply(Messages.BaseCatUpload.newBuilder()
+                .setSettingsResponse(settings)
+                .setCatHeader(createHeader())
+                .setTransactId(msg.transactId)
+                .build())
+            return true
+        }
         return false
     }
 
