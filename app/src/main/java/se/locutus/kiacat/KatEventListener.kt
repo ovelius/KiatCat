@@ -2,10 +2,35 @@ package se.locutus.kiacat
 
 import com.lge.ivi.IVIMessage
 import com.lge.ivi.OnIVIMessageListener
+import com.lge.ivi.eIVIMessage
+import com.lge.ivi.message.MicomKeyEvent
+import se.locutus.kiacat.BackgroundManager.Companion.MUTE_KEY_POPUP
+import java.lang.Exception
+import android.support.v4.content.ContextCompat.startActivity
+import android.content.Intent
+
+
 
 class KatEventListener(private val manager : BackgroundManager) : OnIVIMessageListener() {
     override fun onIVIMessage(m: IVIMessage?) {
-
+        try {
+            if (m != null) {
+                manager.Log("Got message $m")
+                if (manager.prefs.getBoolean(MUTE_KEY_POPUP, false)) {
+                    if (m.messageID() == eIVIMessage.MICOM_KEY_EVENT.id) {
+                        val msg = m as MicomKeyEvent
+                        manager.Log("Got MicomKeyEvent $msg")
+                        if (msg.key == MicomKeyEvent.Key.KEY_MUTE) {
+                            val main = Intent(manager, MainActivity::class.java)
+                            main.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                            manager.startActivity(main)
+                        }
+                    }
+                }
+            }
+        } catch (e : Exception) {
+            manager.Log("Failed to handle message $m error: $e")
+        }
     }
 
 

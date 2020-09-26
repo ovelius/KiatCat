@@ -46,6 +46,8 @@ class BackgroundManager : Service() {
 
         const val LISTEN_FOR_EVENTS = "listen_for_events"
 
+        const val MUTE_KEY_POPUP = "mute_key_popup"
+
         const val DEFAULT_SERVER_ADDRESS = "anka.locutus.se"
         const val DEFAULT_TIME_DELAY = 10000L
         const val DEFAULT_FAST_TIME_DELAY = 1000L
@@ -154,6 +156,16 @@ class BackgroundManager : Service() {
     }
 
     private fun maybeRegisterListener() {
+        if (prefs.getBoolean(MUTE_KEY_POPUP, false)) {
+            val manager = IVIMessageManager.getInstance(this)
+            if (!manager.isIVIMessageReady) {
+                return
+            }
+            if (this.eventListener == null) {
+                val messageIDs = intArrayOf(eIVIMessage.MICOM_KEY_EVENT.id)
+                manager.registerIVIMessageListener(messageIDs, this.eventListener)
+            }
+        }
         /*
         val manager = IVIMessageManager.getInstance(this)
         if (!manager.isIVIMessageReady) {

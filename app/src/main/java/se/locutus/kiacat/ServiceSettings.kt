@@ -17,6 +17,7 @@ import se.locutus.kiacat.BackgroundManager.Companion.DEFAULT_SERVER_PORT
 import se.locutus.kiacat.BackgroundManager.Companion.FILE_LOGGER_KEY
 import se.locutus.kiacat.BackgroundManager.Companion.LISTEN_BATTERY_CHARGE
 import se.locutus.kiacat.BackgroundManager.Companion.LISTEN_FOR_EVENTS
+import se.locutus.kiacat.BackgroundManager.Companion.MUTE_KEY_POPUP
 import se.locutus.kiacat.BackgroundManager.Companion.SERVER_ADDRESS_KEY
 import se.locutus.kiacat.BackgroundManager.Companion.SERVER_PORT_KEY
 import se.locutus.kiacat.BackgroundManager.Companion.SET_KEEP_ALIVE
@@ -28,6 +29,7 @@ class ServiceSettings : Activity() {
     private lateinit var listenBatteryCheck : CheckBox
     private lateinit var listenForEvents : CheckBox
     private lateinit var keepAliveWhileCharging : CheckBox
+    private lateinit var muteButtonShortcut : CheckBox
     private lateinit var serverAddressTex : TextView
     private lateinit var serverPortTex : TextView
     private lateinit var prefs : SharedPreferences
@@ -44,6 +46,7 @@ class ServiceSettings : Activity() {
         listenBatteryCheck = findViewById(R.id.listen_for_charging)
         keepAliveWhileCharging = findViewById(R.id.set_keep_alive)
         listenForEvents = findViewById(R.id.listen_events)
+        muteButtonShortcut = findViewById(R.id.set_mute_shortcut)
 
         prefs = getSharedPreferences(BackgroundManager.PREFS, Context.MODE_PRIVATE)
 
@@ -68,6 +71,7 @@ class ServiceSettings : Activity() {
             putBoolean(LISTEN_BATTERY_CHARGE, listenBatteryCheck.isChecked)
             putBoolean(LISTEN_FOR_EVENTS, listenForEvents.isChecked)
             putBoolean(SET_KEEP_ALIVE, keepAliveWhileCharging.isChecked)
+            putBoolean(MUTE_KEY_POPUP, muteButtonShortcut.isChecked)
             putString(SERVER_ADDRESS_KEY, serverAddressTex.text.toString())
             putInt(SERVER_PORT_KEY, serverPortTex.text.toString().toInt())
             apply()
@@ -87,6 +91,7 @@ class ServiceSettings : Activity() {
         keepAliveWhileCharging.isChecked = prefs.getBoolean(SET_KEEP_ALIVE, false)
         listenForEvents.isChecked = prefs.getBoolean(LISTEN_FOR_EVENTS, false)
         serverAddressTex.text = prefs.getString(SERVER_ADDRESS_KEY, DEFAULT_SERVER_ADDRESS)
+        muteButtonShortcut.isChecked = prefs.getBoolean(MUTE_KEY_POPUP, false)
         serverPortTex.text = prefs.getInt(SERVER_PORT_KEY, DEFAULT_SERVER_PORT).toString()
         super.onResume()
     }
