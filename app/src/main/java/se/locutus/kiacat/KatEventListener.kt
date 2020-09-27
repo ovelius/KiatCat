@@ -7,22 +7,27 @@ import com.lge.ivi.message.MicomKeyEvent
 import se.locutus.kiacat.BackgroundManager.Companion.MUTE_KEY_POPUP
 import java.lang.Exception
 import android.content.Intent
-
+import com.lge.ivi.message.PeriodicAvnStatus
 
 
 class KatEventListener(private val manager : BackgroundManager) : OnIVIMessageListener() {
+
+    var lastAvnStatus : PeriodicAvnStatus? = null
+
     override fun onIVIMessage(m: IVIMessage?) {
         try {
+            manager.Log("Got message $m of class ${m?.javaClass}")
             if (m != null) {
-                manager.Log("Got message $m of class ${m.javaClass}")
                 if (m is MicomKeyEvent && manager.prefs.getBoolean(MUTE_KEY_POPUP, false)) {
-                    val msg = m as MicomKeyEvent
-                    manager.Log("Got MicomKeyEvent $msg")
-                    if (msg.key == MicomKeyEvent.Key.KEY_2 && msg.info == MicomKeyEvent.Info.PRESS_LONG) {
+                    manager.Log("Got MicomKeyEvent $m")
+                    if (m.key == MicomKeyEvent.Key.KEY_2 && m.info == MicomKeyEvent.Info.PRESS_LONG) {
                         val main = Intent(manager, MainActivity::class.java)
                         main.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                         manager.startActivity(main)
                     }
+                }
+                if (m is PeriodicAvnStatus) {
+                    lastAvnStatus = m
                 }
             }
         } catch (e : Exception) {

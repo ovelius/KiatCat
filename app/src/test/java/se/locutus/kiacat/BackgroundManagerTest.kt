@@ -9,11 +9,13 @@ import android.util.Base64
 import com.google.protobuf.ByteString
 import com.lge.ivi.FakeIIVIMessageService
 import com.lge.ivi.IVIMessageManager
+import com.lge.ivi.eIVIMessage
 import com.lge.ivi.greencar.FakeIGreenCar
 import com.lge.ivi.greencar.GreenCarManager
 import com.lge.ivi.message.AskAudioInfo
 import com.lge.ivi.message.AskPowerModeRequest
 import com.lge.ivi.message.AudioChVolumeCtrl
+import com.lge.ivi.message.PeriodicAvnStatus
 import org.hamcrest.Matchers.`is`
 import org.junit.After
 import org.junit.Assert.*
@@ -32,6 +34,8 @@ import se.locutus.kiacat.BackgroundManager.Companion.BATTERY_OFFLINE_CHECK_KEY
 import se.locutus.kiacat.BackgroundManager.Companion.FAST_TIME_DELAY_KEY
 import se.locutus.kiacat.BackgroundManager.Companion.LAST_BAT_DATA_SENT_KEY
 import se.locutus.kiacat.BackgroundManager.Companion.LAST_BAT_DATA_STORED_KEY
+import se.locutus.kiacat.BackgroundManager.Companion.LISTEN_FOR_EVENTS
+import se.locutus.kiacat.BackgroundManager.Companion.MUTE_KEY_POPUP
 import se.locutus.kiacat.BackgroundManager.Companion.SERVER_ADDRESS_KEY
 import se.locutus.kiacat.BackgroundManager.Companion.SERVER_PORT_KEY
 import se.locutus.kiacat.BackgroundManager.Companion.TIME_DELAY_KEY
@@ -89,7 +93,7 @@ class BackgroundManagerTest {
         serviceController.startCommand(0,0)
         waitFor(300) { socketThread.hasConnection() }
         // Wait for initial response.
-        waitFor(200) { socketThread.hasResponse() }
+        waitFor(300) { socketThread.hasResponse() }
     }
 
     @After
@@ -544,6 +548,29 @@ class BackgroundManagerTest {
             .setCatHeader(Messages.CatHeader.newBuilder().setApkVersion(apkVersion))
             .setTransactId(123).build()
         assertEquals(response, socketThread.lastResponse)
+    }
+
+    @Test
+    fun testBaseListener() {
+        prefs.edit().apply{
+            putBoolean(LISTEN_FOR_EVENTS, true)
+            putBoolean(MUTE_KEY_POPUP, true)
+            commit()
+        }
+        connectToBackend()
+        Thread.sleep(300)
+
+        assertNotNull(service.eventListener)
+        assertThat(fakeService.listenerMap.size, `is`(1))
+
+        val avnStatus = PeriodicAvnStatus()
+        avnStatus.loadDefaults()
+        avnStatus.battVoltagAd = 22
+        avnStatus.speed = 33
+        fakeService.testDispatchIVIMessage(eIVIMessage.PERIODIC_AVN_STATUS.id, avnStatus.compose())
+
+        assertNotNull(service.eventListener!!.lastAvnStatus)
+        assertThat(service.eventListener!!.lastAvnStatus!!.battVoltagAd, `is`(avnStatus.battVoltagAd))
     }
 
     private fun waitFor(millis : Long, condition : () -> Boolean) {

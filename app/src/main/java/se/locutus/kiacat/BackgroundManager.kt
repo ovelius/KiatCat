@@ -61,7 +61,7 @@ class BackgroundManager : Service() {
     var catId = ""
     lateinit var prefs : SharedPreferences
     private val handler = Handler(Looper.getMainLooper())
-    private var eventListener : KatEventListener? = null
+    var eventListener : KatEventListener? = null
 
     override fun onCreate() {
         prefs = getSharedPreferences(PREFS, Context.MODE_PRIVATE)
@@ -161,9 +161,11 @@ class BackgroundManager : Service() {
             if (!manager.isIVIMessageReady) {
                 return
             }
+            val extraListeners = prefs.getBoolean(LISTEN_FOR_EVENTS, false)
             if (this.eventListener == null) {
                 this.eventListener = KatEventListener(this)
-                val messageIDs = intArrayOf(eIVIMessage.MICOM_KEY_EVENT.id)
+                val messageIDs = if (extraListeners) intArrayOf(eIVIMessage.MICOM_KEY_EVENT.id, eIVIMessage.ETC_STATUS_CHANGE_EVENT.id, eIVIMessage.PERIODIC_AVN_STATUS.id, eIVIMessage.ASK_CAR_IF.id)
+                    else intArrayOf(eIVIMessage.MICOM_KEY_EVENT.id)
                 manager.registerIVIMessageListener(messageIDs, this.eventListener)
             }
         }

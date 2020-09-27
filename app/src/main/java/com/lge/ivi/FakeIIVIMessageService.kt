@@ -4,10 +4,7 @@ import android.os.IBinder
 import android.os.IInterface
 import android.os.Parcel
 import android.os.RemoteException
-import android.util.Log
 import java.io.FileDescriptor
-import java.lang.IllegalArgumentException
-import java.lang.IllegalStateException
 import java.util.concurrent.ConcurrentHashMap
 
 class FakeIIVIMessageService : IIVIMessageService {
@@ -39,6 +36,7 @@ class FakeIIVIMessageService : IIVIMessageService {
         str: String?
     ) {
         check(iArr != null && iIVIMessageDispatcher != null && str != null) {"Invalid arguments!"}
+        System.err.println("Registered listener for ${iArr[0]} and others of type $str")
         listenerMap[str] = iIVIMessageDispatcher!!
         subscriptionMap[str] = ArrayList()
         for (i in iArr) {
@@ -48,14 +46,17 @@ class FakeIIVIMessageService : IIVIMessageService {
 
     @Throws(RemoteException::class)
     fun testDispatchIVIMessage(input: Int, bArr: ByteArray?) {
+        var found = false
         for (entry in subscriptionMap.entries) {
             for (i in entry.value) {
                 if (input == i) {
                     val disp = listenerMap[entry.key]!!
                     disp.dispatchIVIMessage(input, bArr)
+                    found = true
                 }
             }
         }
+        if (!found) System.err.println("WARNING NO LISTENER FOR $input")
     }
 
     override fun registerIVIMessageReadyListener(iIVIMessageReadyListener: IIVIMessageReadyListener?) {
@@ -107,6 +108,7 @@ class FakeIIVIMessageService : IIVIMessageService {
         str: String?
     ) {
         check(str != null) {"Invalid arguments!"}
+        System.err.println("Unregister listener for $str")
         listenerMap.remove(str)
         subscriptionMap.remove(str)
     }
