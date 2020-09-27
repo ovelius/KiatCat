@@ -86,7 +86,7 @@ public final class EtcLcdSetChange extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.ETC_LCD_SET_CHANGE.getID();
     }
 

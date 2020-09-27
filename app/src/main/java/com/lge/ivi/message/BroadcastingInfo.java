@@ -60,7 +60,7 @@ public final class BroadcastingInfo extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.BROADCASTING_INFO.getID();
     }
 

@@ -8,7 +8,7 @@ public final class EtcWatchdogSetResponse extends IVIMessage {
     private static final String TAG = "EtcWatchdogSetResponse";
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.ETC_WATCHDOG_SET_RESPONSE.getID();
     }
 

@@ -529,7 +529,7 @@ public final class HuEvP02 extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.HU_EV_P_02.getID();
     }
 

@@ -550,7 +550,7 @@ public final class HuNaviStdSegE extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.HU_NAVI_STD_SEG_E.getID();
     }
 

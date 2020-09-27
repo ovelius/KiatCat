@@ -20,7 +20,7 @@ public final class DatcPe02 extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.DATC_PE_02.getID();
     }
 

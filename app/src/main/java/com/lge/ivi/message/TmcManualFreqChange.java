@@ -14,7 +14,7 @@ public final class TmcManualFreqChange extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.TMC_MANUAL_FREQ_CHANGE.getID();
     }
 

@@ -29,7 +29,7 @@ public final class EngWatchdogSet extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.ENG_WATCHDOG_SET.getID();
     }
 

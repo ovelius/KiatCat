@@ -39,7 +39,7 @@ public final class EtcTuningModeSet extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.ETC_TUNING_MODE_SET.getID();
     }
 

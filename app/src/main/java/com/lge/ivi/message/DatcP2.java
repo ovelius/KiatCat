@@ -55,7 +55,7 @@ public final class DatcP2 extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.DATC_P_2.getID();
     }
 

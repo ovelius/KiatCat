@@ -224,7 +224,7 @@ public final class AskBootingType extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.ASK_BOOTING_TYPE.getID();
     }
 

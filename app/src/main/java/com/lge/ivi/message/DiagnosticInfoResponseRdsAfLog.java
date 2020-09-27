@@ -31,7 +31,7 @@ public final class DiagnosticInfoResponseRdsAfLog extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.DIAGNOSTIC_INFO_RESPONSE_RDS_AF_LOG.getID();
     }
 

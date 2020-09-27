@@ -55,7 +55,7 @@ public final class GwDatcP5 extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.GW_DATC_P_5.getID();
     }
 

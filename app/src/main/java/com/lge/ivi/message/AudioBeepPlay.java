@@ -32,7 +32,7 @@ public final class AudioBeepPlay extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.AUDIO_BEEP_PLAY.getID();
     }
 

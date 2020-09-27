@@ -9,7 +9,7 @@ public final class TmuAskRemoteEvPhevCanData extends IVIMessage {
     private static final String TAG = "TmuEvPhevCanData";
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.TMU_ASK_REMOTE_EV_PHEV_CAN_DATA.getID();
     }
 

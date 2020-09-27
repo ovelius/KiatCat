@@ -309,7 +309,7 @@ public final class CanCluPe03Evt extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.CAN_CLU_PE_03_EVT.getID();
     }
 

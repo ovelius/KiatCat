@@ -413,7 +413,7 @@ public final class HuNaviP00 extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.HU_NAVI_P_00.getID();
     }
 

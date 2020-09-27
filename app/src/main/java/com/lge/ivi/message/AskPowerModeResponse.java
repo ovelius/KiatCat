@@ -32,7 +32,7 @@ public final class AskPowerModeResponse extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.ASK_POWER_MODE_RESPONSE.getID();
     }
 

@@ -66,7 +66,7 @@ public final class AskDtcReadResponse extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.ASK_DTC_READ_RESPONSE.getID();
     }
 

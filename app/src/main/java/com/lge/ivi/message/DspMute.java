@@ -41,7 +41,7 @@ public final class DspMute extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.DSP_MUTE.getID();
     }
 

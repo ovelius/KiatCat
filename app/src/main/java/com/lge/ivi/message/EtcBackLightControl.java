@@ -37,7 +37,7 @@ public final class EtcBackLightControl extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.ETC_BACK_LIGHT_CONTROL.getID();
     }
 

@@ -30,7 +30,7 @@ public final class TmuEventBCanStatus extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.TMU_EVENT_B_CAN_STATUS.getID();
     }
 

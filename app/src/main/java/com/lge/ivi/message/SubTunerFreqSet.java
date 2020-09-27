@@ -32,7 +32,7 @@ public final class SubTunerFreqSet extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.SUB_TUNER_FREQ_SET.getID();
     }
 

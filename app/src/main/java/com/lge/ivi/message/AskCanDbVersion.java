@@ -15,7 +15,7 @@ public final class AskCanDbVersion extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.ASK_CAN_DB_VERSION.getID();
     }
 

@@ -45,7 +45,7 @@ public final class EtcHwReset extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.ETC_HW_RESET.getID();
     }
 

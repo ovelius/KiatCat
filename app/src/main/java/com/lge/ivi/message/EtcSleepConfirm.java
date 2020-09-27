@@ -11,7 +11,7 @@ public final class EtcSleepConfirm extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.ETC_SLEEP_CONFIRM.getID();
     }
 

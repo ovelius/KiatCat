@@ -27,7 +27,7 @@ public final class TmuAskBcmArmStatusResponse extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.TMU_ASK_BCM_ARM_STATUS_RESPONSE.getID();
     }
 

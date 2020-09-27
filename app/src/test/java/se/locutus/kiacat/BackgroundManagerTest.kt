@@ -15,7 +15,6 @@ import com.lge.ivi.message.AskAudioInfo
 import com.lge.ivi.message.AskPowerModeRequest
 import com.lge.ivi.message.AudioChVolumeCtrl
 import org.hamcrest.Matchers.`is`
-import org.hamcrest.Matchers.hasSize
 import org.junit.After
 import org.junit.Assert.*
 import org.junit.Before
@@ -25,11 +24,8 @@ import org.robolectric.Robolectric
 import org.robolectric.Robolectric.flushBackgroundThreadScheduler
 import org.robolectric.Robolectric.flushForegroundThreadScheduler
 import org.robolectric.RobolectricTestRunner
-import org.robolectric.RuntimeEnvironment
-import org.robolectric.Shadows
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.android.controller.ServiceController
-import org.robolectric.shadows.ShadowLooper
 import org.robolectric.shadows.ShadowNetworkInfo
 import se.locutus.kiacat.BackgroundManager.Companion.BATTERY_CHECK_KEY
 import se.locutus.kiacat.BackgroundManager.Companion.BATTERY_OFFLINE_CHECK_KEY
@@ -346,7 +342,7 @@ class BackgroundManagerTest {
             .setCatHeader(Messages.CatHeader.newBuilder().setApkVersion(apkVersion))
             .setTransactId(transId)
             .setQueryResponse(Messages.RawIVIMessage.newBuilder()
-                .setId(message.messageID())
+                .setId(message.getMessageID())
                 .setData(ByteString.copyFrom(message.compose())))
             .build()
 
@@ -373,7 +369,7 @@ class BackgroundManagerTest {
         val msg = Messages.BaseCatDownload.newBuilder()
             .setTransactId(123)
             .setRawIviMessage(Messages.RawIVIMessage.newBuilder()
-                .setId(m.messageID())
+                .setId(m.getMessageID())
                 .setData(ByteString.copyFrom(data)))
             .build()
         socketThread.sendRequest(msg)
@@ -401,7 +397,7 @@ class BackgroundManagerTest {
         val msg = Messages.BaseCatDownload.newBuilder()
             .setTransactId(123)
             .setRawIviMessage(Messages.RawIVIMessage.newBuilder()
-                .setId(m.messageID()))
+                .setId(m.getMessageID()))
             .build()
         socketThread.sendRequest(msg)
 

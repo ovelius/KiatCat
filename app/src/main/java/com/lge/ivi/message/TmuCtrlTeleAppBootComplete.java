@@ -34,7 +34,7 @@ public final class TmuCtrlTeleAppBootComplete extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.TMU_CTRL_TELE_APP_BOOT_COMPLETE.getID();
     }
 

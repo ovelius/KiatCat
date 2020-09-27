@@ -50,7 +50,7 @@ public final class EventExtCpuDtcReq extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.EVENT_EXT_CPU_DTC_REQ.getID();
     }
 

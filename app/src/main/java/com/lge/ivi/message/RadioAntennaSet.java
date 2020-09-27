@@ -32,7 +32,7 @@ public final class RadioAntennaSet extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.RADIO_ANTENNA_SET.getID();
     }
 

@@ -55,7 +55,7 @@ public final class AskVolume extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.ASK_VOLUME.getID();
     }
 

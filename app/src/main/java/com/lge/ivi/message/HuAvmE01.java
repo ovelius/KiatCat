@@ -230,7 +230,7 @@ public final class HuAvmE01 extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.HU_AVM_E_01.getID();
     }
 

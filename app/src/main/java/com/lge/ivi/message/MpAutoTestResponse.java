@@ -13,7 +13,7 @@ public final class MpAutoTestResponse extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.MP_AUTO_TEST_RESPONSE.getID();
     }
 

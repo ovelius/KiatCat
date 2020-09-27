@@ -13,7 +13,7 @@ public final class EtcCdReset extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.ETC_CD_RESET.getID();
     }
 

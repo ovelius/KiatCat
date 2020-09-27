@@ -29,7 +29,7 @@ public final class DspTestModeSelect extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.DSP_TEST_MODE_SELECT.getID();
     }
 

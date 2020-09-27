@@ -29,7 +29,7 @@ public final class DabToFmCoChannelDetect extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.DAB_TO_FM_CO_CHANNEL_DETECT.getID();
     }
 

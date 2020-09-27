@@ -49,7 +49,7 @@ public final class RadioBsmPresetUpdate extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.RADIO_BSM_PRESET_UPDATE.getID();
     }
 

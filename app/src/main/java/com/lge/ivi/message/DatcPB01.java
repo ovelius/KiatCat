@@ -157,7 +157,7 @@ public final class DatcPB01 extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.DATC_P_B_01.getID();
     }
 

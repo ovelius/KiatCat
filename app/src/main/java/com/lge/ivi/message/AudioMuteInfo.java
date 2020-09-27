@@ -11,7 +11,7 @@ public final class AudioMuteInfo extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.AUDIO_MUTE_INFO.getID();
     }
 

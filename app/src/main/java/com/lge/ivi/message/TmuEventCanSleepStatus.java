@@ -30,7 +30,7 @@ public final class TmuEventCanSleepStatus extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.TMU_EVENT_CAN_SLEEP_STATUS.getID();
     }
 

@@ -31,7 +31,7 @@ public final class EtcCdIndicator extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.ETC_CD_INDICATOR.getID();
     }
 

@@ -13,7 +13,7 @@ public final class SoundSourceCtrl extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.SOUND_SOURCE_CTRL.getID();
     }
 

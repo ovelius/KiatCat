@@ -31,7 +31,7 @@ public final class AskMpTestInfo extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.ASK_MP_TEST_INFO.getID();
     }
 

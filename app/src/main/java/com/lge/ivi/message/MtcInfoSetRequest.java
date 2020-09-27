@@ -31,7 +31,7 @@ public final class MtcInfoSetRequest extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.MTC_INFO_SET_REQUEST.getID();
     }
 

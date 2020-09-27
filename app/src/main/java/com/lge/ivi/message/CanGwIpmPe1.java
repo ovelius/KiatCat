@@ -643,7 +643,7 @@ public final class CanGwIpmPe1 extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.CAN_GW_IPM_PE_1.getID();
     }
 

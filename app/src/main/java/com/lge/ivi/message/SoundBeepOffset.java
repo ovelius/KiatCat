@@ -13,7 +13,7 @@ public final class SoundBeepOffset extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.SOUND_BEEP_OFFSET.getID();
     }
 

@@ -8,7 +8,7 @@ public final class TmuAskBcmArmStatus extends IVIMessage {
     private static final String TAG = "TmuAskBcmArmStatus";
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.TMU_ASK_BCM_ARM_STATUS.getID();
     }
 

@@ -86,7 +86,7 @@ public final class AudioSubChControl extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.AUDIO_SUB_CH_CONTROL.getID();
     }
 

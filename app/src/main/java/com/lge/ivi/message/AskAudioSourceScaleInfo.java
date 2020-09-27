@@ -123,7 +123,7 @@ public final class AskAudioSourceScaleInfo extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.ASK_AUDIO_SOURCE_SCALE_INFO.getID();
     }
 

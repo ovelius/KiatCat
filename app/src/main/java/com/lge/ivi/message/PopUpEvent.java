@@ -42,7 +42,7 @@ public final class PopUpEvent extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.POP_UP_EVENT.getID();
     }
 

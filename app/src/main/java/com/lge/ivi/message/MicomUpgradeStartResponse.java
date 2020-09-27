@@ -29,7 +29,7 @@ public final class MicomUpgradeStartResponse extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.MICOM_UPGRADE_START_RESPONSE.getID();
     }
 

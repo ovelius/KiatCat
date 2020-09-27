@@ -22,7 +22,7 @@ public final class AskMkbdMonVersion extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.ASK_MKBD_MON_VERSION.getID();
     }
 

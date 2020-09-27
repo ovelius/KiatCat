@@ -35,7 +35,7 @@ public final class EtcFanControl extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.ETC_FAN_CONTROL.getID();
     }
 

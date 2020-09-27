@@ -32,7 +32,7 @@ public final class AskDtcClearResponse extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.ASK_DTC_CLEAR_RESPONSE.getID();
     }
 

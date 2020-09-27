@@ -34,7 +34,7 @@ public final class MassProductionTestOnResponse extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.MASS_PRODUCTION_TEST_ON_RESPONSE.getID();
     }
 

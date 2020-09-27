@@ -51,7 +51,7 @@ public final class TmcCountryCodeDecodeStatus extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.TMC_COUNTRY_CODE_DECODE_STATUS.getID();
     }
 

@@ -59,7 +59,7 @@ public final class RadioStationSearch extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.RADIO_STATION_SEARCH.getID();
     }
 

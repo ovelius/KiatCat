@@ -25,7 +25,7 @@ public final class TmuEventCCanDataBMS9 extends IVIMessage {
     public byte[] rawData;
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.TMU_EVENT_C_CAN_DATA_BMS9.getID();
     }
 

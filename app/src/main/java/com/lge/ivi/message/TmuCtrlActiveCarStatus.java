@@ -31,7 +31,7 @@ public final class TmuCtrlActiveCarStatus extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.TMU_CTRL_ACTIVE_CAR_STATUS.getID();
     }
 

@@ -29,7 +29,7 @@ public final class AudioAmpMute extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.AUDIO_AMP_MUTE.getID();
     }
 

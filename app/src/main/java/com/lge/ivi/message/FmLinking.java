@@ -18,7 +18,7 @@ public final class FmLinking extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.FM_LINKING.getID();
     }
 

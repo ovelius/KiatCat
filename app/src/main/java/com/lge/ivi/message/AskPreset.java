@@ -45,7 +45,7 @@ public final class AskPreset extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.ASK_PRESET.getID();
     }
 

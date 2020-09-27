@@ -76,7 +76,7 @@ public final class DiagnosticInfoRequest extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.DIAGNOSTIC_INFO_REQUEST.getID();
     }
 

@@ -13,7 +13,7 @@ public final class AskRebootCounter extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.ASK_REBOOT_COUNTER.getID();
     }
 

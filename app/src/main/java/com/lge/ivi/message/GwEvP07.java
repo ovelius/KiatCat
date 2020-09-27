@@ -529,7 +529,7 @@ public final class GwEvP07 extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.GW_EV_P_07.getID();
     }
 

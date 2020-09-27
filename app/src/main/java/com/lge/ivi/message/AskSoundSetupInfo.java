@@ -37,7 +37,7 @@ public final class AskSoundSetupInfo extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.ASK_SOUND_SETUP_INFO.getID();
     }
 

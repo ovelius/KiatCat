@@ -110,7 +110,7 @@ public final class GwEvP05 extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.GW_EV_P_05.getID();
     }
 

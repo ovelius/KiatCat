@@ -22,7 +22,7 @@ public final class DiagnosticInfoResponseAfTraceLog extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.DIAGNOSTIC_INFO_RESPONSE_AF_TRACE_LOG.getID();
     }
 

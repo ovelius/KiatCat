@@ -8,10 +8,7 @@ import com.lge.ivi.IVIMessageFactory
 import com.lge.ivi.IVIMessageManager
 import com.lge.ivi.OnIVIMessageListener
 import com.lge.ivi.greencar.GreenCarManager
-import com.lge.ivi.greencar.Tele.TeleUtils
 import com.lge.ivi.greencar.utils.ChargeLimitUtils
-import com.lge.ivi.greencar.utils.SendHuMessageUtils
-import com.lge.ivi.message.HuGwE00
 import se.locutus.kiacat.proto.Messages
 import java.io.IOException
 import java.net.Socket
@@ -214,7 +211,7 @@ class NetworkSocketThread(private val backgroundManager: BackgroundManager) : Th
                     .setTransactId(msg.transactId)
                     .setQueryResponse(
                         Messages.RawIVIMessage.newBuilder()
-                        .setId(iviMessage.messageID()))
+                        .setId(iviMessage.getMessageID()))
             val data = iviMessage.compose()
             if (data != null) {
                 response.queryResponseBuilder.data = ByteString.copyFrom(data)

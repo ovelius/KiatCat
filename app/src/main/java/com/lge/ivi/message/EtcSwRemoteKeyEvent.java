@@ -74,7 +74,7 @@ public final class EtcSwRemoteKeyEvent extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.ETC_SW_REMOTE_KEY_EVENT.getID();
     }
 

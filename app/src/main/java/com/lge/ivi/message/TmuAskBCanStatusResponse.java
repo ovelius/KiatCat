@@ -31,7 +31,7 @@ public final class TmuAskBCanStatusResponse extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.TMU_ASK_B_CAN_STATUS_RESPONSE.getID();
     }
 

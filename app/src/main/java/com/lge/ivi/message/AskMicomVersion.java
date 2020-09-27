@@ -20,7 +20,7 @@ public final class AskMicomVersion extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.ASK_MICOM_VERSION.getID();
     }
 

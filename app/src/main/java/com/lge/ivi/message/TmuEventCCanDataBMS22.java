@@ -13,7 +13,7 @@ public final class TmuEventCCanDataBMS22 extends IVIMessage {
     public byte[] rawData;
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.TMU_EVENT_C_CAN_DATA_BMS22.getID();
     }
 

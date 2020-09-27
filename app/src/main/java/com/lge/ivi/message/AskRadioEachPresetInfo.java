@@ -48,7 +48,7 @@ public final class AskRadioEachPresetInfo extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.ASK_RADIO_EACH_PRESET_INFO.getID();
     }
 

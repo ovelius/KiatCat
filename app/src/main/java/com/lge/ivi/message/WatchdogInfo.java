@@ -11,7 +11,7 @@ public final class WatchdogInfo extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.WATCHDOG_INFO.getID();
     }
 

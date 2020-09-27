@@ -17,7 +17,7 @@ public final class PeriodicVehicleSpeed extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.PERIODIC_VEHICLE_SPEED.getID();
     }
 

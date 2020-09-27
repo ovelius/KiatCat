@@ -29,7 +29,7 @@ public final class AudioRemoteKeyMute extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.AUDIO_REMOTE_KEY_MUTE.getID();
     }
 

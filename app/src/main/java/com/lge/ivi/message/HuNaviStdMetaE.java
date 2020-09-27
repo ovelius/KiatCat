@@ -227,7 +227,7 @@ public final class HuNaviStdMetaE extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.HU_NAVI_STD_META_E.getID();
     }
 

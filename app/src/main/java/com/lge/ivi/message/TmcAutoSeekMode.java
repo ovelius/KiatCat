@@ -29,7 +29,7 @@ public final class TmcAutoSeekMode extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.TMC_AUTO_SEEK_MODE.getID();
     }
 

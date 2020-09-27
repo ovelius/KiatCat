@@ -171,7 +171,7 @@ public final class BuyerOptionSet extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.BUYER_OPTION_SET.getID();
     }
 

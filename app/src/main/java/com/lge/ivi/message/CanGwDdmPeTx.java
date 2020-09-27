@@ -157,7 +157,7 @@ public final class CanGwDdmPeTx extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.CAN_GW_DDM_PE_TX.getID();
     }
 

@@ -35,7 +35,7 @@ public final class RadioPresetDelete extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.RADIO_PRESET_DELETE.getID();
     }
 

@@ -105,7 +105,7 @@ public final class AudioSetupCtrl extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.AUDIO_SETUP_CTRL.getID();
     }
 

@@ -58,7 +58,7 @@ public final class CanCluP01 extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.CAN_CLU_P_01.getID();
     }
 

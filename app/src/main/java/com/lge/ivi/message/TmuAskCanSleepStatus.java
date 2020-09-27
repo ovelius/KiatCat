@@ -9,7 +9,7 @@ public final class TmuAskCanSleepStatus extends IVIMessage {
     private static final String TAG = "TmuAskCanSleepStatus";
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.TMU_ASK_CAN_SLEEP_STATUS.getID();
     }
 

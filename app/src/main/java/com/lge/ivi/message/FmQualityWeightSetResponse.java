@@ -17,7 +17,7 @@ public final class FmQualityWeightSetResponse extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.FM_QUALITY_WEIGHT_SET_RESPONSE.getID();
     }
 

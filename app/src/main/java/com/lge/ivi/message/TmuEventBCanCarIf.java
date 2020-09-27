@@ -19,7 +19,7 @@ public final class TmuEventBCanCarIf extends IVIMessage {
     public int trunk = -1;
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.TMU_EVENT_B_CAN_CAR_IF.getID();
     }
 

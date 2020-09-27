@@ -14,7 +14,7 @@ public final class TmcPaySet extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.TMC_PAY_SET.getID();
     }
 

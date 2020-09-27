@@ -7,7 +7,7 @@ import com.lge.ivi.eIVIMessage;
 
 public final class AskPowerModeRequest extends IVIMessage {
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.ASK_POWER_MODE_REQUEST.getID();
     }
 

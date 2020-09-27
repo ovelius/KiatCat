@@ -385,7 +385,7 @@ public final class HuGwP01 extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.HU_GW_P_01.getID();
     }
 

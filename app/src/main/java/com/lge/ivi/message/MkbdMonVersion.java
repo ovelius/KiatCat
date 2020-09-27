@@ -11,7 +11,7 @@ public final class MkbdMonVersion extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.MKBD_MON_VERSION.getID();
     }
 

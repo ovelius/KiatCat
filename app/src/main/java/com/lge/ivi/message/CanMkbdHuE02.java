@@ -121,7 +121,7 @@ public final class CanMkbdHuE02 extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.CAN_MKBD_HU_E_02.getID();
     }
 

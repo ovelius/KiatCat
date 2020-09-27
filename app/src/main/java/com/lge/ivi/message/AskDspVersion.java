@@ -17,7 +17,7 @@ public final class AskDspVersion extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.ASK_DSP_VERSION.getID();
     }
 

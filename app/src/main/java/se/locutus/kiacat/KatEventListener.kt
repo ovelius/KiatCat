@@ -6,7 +6,6 @@ import com.lge.ivi.eIVIMessage
 import com.lge.ivi.message.MicomKeyEvent
 import se.locutus.kiacat.BackgroundManager.Companion.MUTE_KEY_POPUP
 import java.lang.Exception
-import android.support.v4.content.ContextCompat.startActivity
 import android.content.Intent
 
 
@@ -17,7 +16,8 @@ class KatEventListener(private val manager : BackgroundManager) : OnIVIMessageLi
             if (m != null) {
                 manager.Log("Got message $m")
                 if (manager.prefs.getBoolean(MUTE_KEY_POPUP, false)) {
-                    if (m.messageID() == eIVIMessage.MICOM_KEY_EVENT.id) {
+                    // No such methodError messageId
+                    if (m.getMessageID() == eIVIMessage.MICOM_KEY_EVENT.id) {
                         val msg = m as MicomKeyEvent
                         manager.Log("Got MicomKeyEvent $msg")
                         if (msg.key == MicomKeyEvent.Key.KEY_2 && msg.info == MicomKeyEvent.Info.PRESS_LONG) {

@@ -16,7 +16,7 @@ public final class TmcInfoUpdateEvent extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.TMC_INFO_UPDATE_EVENT.getID();
     }
 

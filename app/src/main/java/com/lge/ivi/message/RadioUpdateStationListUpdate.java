@@ -57,7 +57,7 @@ public final class RadioUpdateStationListUpdate extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.RADIO_UPDATE_STATION_LIST_UPDATE.getID();
     }
 

@@ -445,7 +445,7 @@ public final class AvmPe00 extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.AVM_PE_00.getID();
     }
 

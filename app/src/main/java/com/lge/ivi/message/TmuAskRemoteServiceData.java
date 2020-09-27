@@ -9,7 +9,7 @@ public final class TmuAskRemoteServiceData extends IVIMessage {
     private static final String TAG = "TmuAskRemoteServiceData";
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.TMU_ASK_REMOTE_SERVICE_DATA.getID();
     }
 

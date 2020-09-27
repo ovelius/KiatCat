@@ -239,7 +239,7 @@ public final class HuNaviStdPosP extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.HU_NAVI_STD_POS_P.getID();
     }
 

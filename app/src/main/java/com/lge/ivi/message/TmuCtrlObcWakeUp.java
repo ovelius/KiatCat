@@ -33,7 +33,7 @@ public final class TmuCtrlObcWakeUp extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.TMU_CTRL_OBC_WAKE_UP.getID();
     }
 

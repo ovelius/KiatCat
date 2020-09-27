@@ -31,7 +31,7 @@ public final class EtcAccSignalEvent extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.ETC_ACC_SIGNAL_EVENT.getID();
     }
 

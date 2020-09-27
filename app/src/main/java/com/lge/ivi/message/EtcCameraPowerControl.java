@@ -31,7 +31,7 @@ public final class EtcCameraPowerControl extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.ETC_CAMERA_POWER_CONTROL.getID();
     }
 

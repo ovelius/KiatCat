@@ -15,7 +15,7 @@ public final class GwHevPe01 extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.GW_HEV_PE_01.getID();
     }
 

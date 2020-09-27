@@ -14,7 +14,7 @@ public final class TmuCtrlSleepTimerReset extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.TMU_CTRL_SLEEP_TIMER_RESET.getID();
     }
 

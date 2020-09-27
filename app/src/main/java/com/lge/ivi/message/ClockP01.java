@@ -37,7 +37,7 @@ public final class ClockP01 extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.CLOCK_p_01.getID();
     }
 

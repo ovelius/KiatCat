@@ -39,7 +39,7 @@ public final class EtcModuleBootComplete extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.ETC_MODULE_BOOT_COMPLETE.getID();
     }
 

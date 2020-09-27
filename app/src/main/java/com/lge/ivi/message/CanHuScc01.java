@@ -933,7 +933,7 @@ public final class CanHuScc01 extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.CAN_HU_SCC_01.getID();
     }
 

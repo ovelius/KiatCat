@@ -57,7 +57,7 @@ public final class DiagnosticInfoResponseTunerStatus extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.DIAGNOSTIC_INFO_RESPONSE_TUNER_STATUS.getID();
     }
 

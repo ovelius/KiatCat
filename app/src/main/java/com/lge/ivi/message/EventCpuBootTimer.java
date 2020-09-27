@@ -9,7 +9,7 @@ public final class EventCpuBootTimer extends IVIMessage {
     public int timer = -1;
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.EVENT_CPU_BOOT_TIMER.getID();
     }
 

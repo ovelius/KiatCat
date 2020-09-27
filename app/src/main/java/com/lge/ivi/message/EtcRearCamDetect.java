@@ -29,7 +29,7 @@ public final class EtcRearCamDetect extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.ETC_REAR_CAM_DETECT.getID();
     }
 

@@ -66,7 +66,7 @@ public final class CanHuCluTpRx extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.CAN_HU_CLU_TP_RX.getID();
     }
 

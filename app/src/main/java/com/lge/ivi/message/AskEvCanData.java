@@ -9,7 +9,7 @@ public final class AskEvCanData extends IVIMessage {
     private static final String TAG = "AskEvCanData";
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.ASK_EV_CAN_DATA.getID();
     }
 

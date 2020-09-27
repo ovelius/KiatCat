@@ -28,7 +28,7 @@ public final class TmuCtrlCCanDataTMU1 extends IVIMessage {
     public int CfTmuVehlmmo = -1;
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.TMU_CTRL_C_CAN_DATA_TMU1.getID();
     }
 

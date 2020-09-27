@@ -103,7 +103,7 @@ public final class CanCluHuESys extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.CAN_CLU_HU_E_SYS.getID();
     }
 

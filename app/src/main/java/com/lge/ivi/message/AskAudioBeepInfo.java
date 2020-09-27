@@ -13,7 +13,7 @@ public final class AskAudioBeepInfo extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.ASK_AUDIO_BEEP_INFO.getID();
     }
 

@@ -31,7 +31,7 @@ public final class MsgSelfEraseResponse extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.MSG_SELF_ERASE_RESPONSE.getID();
     }
 

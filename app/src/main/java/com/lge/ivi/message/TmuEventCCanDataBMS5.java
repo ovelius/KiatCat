@@ -15,7 +15,7 @@ public final class TmuEventCCanDataBMS5 extends IVIMessage {
     public int CrBmsSubInlet = -1;
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.TMU_EVENT_C_CAN_DATA_BMS5.getID();
     }
 

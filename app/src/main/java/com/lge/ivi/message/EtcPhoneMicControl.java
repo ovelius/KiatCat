@@ -34,7 +34,7 @@ public final class EtcPhoneMicControl extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.ETC_PHONE_MIC_CONTROL.getID();
     }
 

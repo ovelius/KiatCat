@@ -11,7 +11,7 @@ public final class AskBootInfo2 extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.ASK_BOOT_INFO_2.getID();
     }
 

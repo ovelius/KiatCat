@@ -25,7 +25,7 @@ public final class ClockESys extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.CLOCK_E_SYS.getID();
     }
 

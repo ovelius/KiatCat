@@ -17,7 +17,7 @@ public final class EtcEepromWrite extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.ETC_EEPROM_WRITE.getID();
     }
 

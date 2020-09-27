@@ -76,7 +76,7 @@ public final class AudioChVolumeCtrl extends IVIMessage {
     }
 
     /* renamed from: id */
-    public int messageID() {
+    public int getMessageID() {
         return eIVIMessage.AUDIO_CH_VOLUME_CTRL.getID();
     }
 
