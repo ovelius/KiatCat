@@ -162,6 +162,7 @@ class BackgroundManager : Service() {
                 return
             }
             if (this.eventListener == null) {
+                this.eventListener = KatEventListener(this)
                 val messageIDs = intArrayOf(eIVIMessage.MICOM_KEY_EVENT.id)
                 manager.registerIVIMessageListener(messageIDs, this.eventListener)
             }
