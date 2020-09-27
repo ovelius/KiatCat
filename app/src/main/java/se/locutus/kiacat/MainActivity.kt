@@ -1,10 +1,14 @@
 package se.locutus.kiacat
 
+import android.Manifest
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import android.content.SharedPreferences
+import android.content.pm.PackageManager
+import android.location.LocationManager
 import android.os.Bundle
+import android.support.v4.app.ActivityCompat
 import android.widget.Button
 import android.widget.TextView
 import com.lge.ivi.greencar.GreenCarManager
@@ -86,12 +90,12 @@ class MainActivity : Activity() {
         val mm = IVIMessageManager.getInstance(this)
         findViewById<Button>(R.id.tele2_test).setOnClickListener {
             try {
-                val service = TelematicsManager.getInstance()
-                val m1 = service.askCarIf
-                val m2 = service.bootStatus
-                val m3 = service.canCluPe00
-                val m4 = service.etcStatusChangeEvent
-                mainTextView.text = "m1 $m1 \n m2 $m2 \n m3 $m3 \n m4 $m4"
+                val serv = getSystemService(Context.LOCATION_SERVICE) as LocationManager
+                if (ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED &&
+                    ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
+                    val location = serv.getLastKnownLocation(LocationManager.GPS_PROVIDER)
+                    mainTextView.text = "Location ${location.accuracy} L:${location.latitude} L:${location.longitude} alt ${location.altitude}"
+                }
             } catch (e : Throwable) {
                 mainTextView.text = formatTrace(e)
             }
