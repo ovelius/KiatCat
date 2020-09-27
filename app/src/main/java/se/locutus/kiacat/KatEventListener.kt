@@ -14,17 +14,14 @@ class KatEventListener(private val manager : BackgroundManager) : OnIVIMessageLi
     override fun onIVIMessage(m: IVIMessage?) {
         try {
             if (m != null) {
-                manager.Log("Got message $m")
-                if (manager.prefs.getBoolean(MUTE_KEY_POPUP, false)) {
-                    // No such methodError messageId
-                    if (m.getMessageID() == eIVIMessage.MICOM_KEY_EVENT.id) {
-                        val msg = m as MicomKeyEvent
-                        manager.Log("Got MicomKeyEvent $msg")
-                        if (msg.key == MicomKeyEvent.Key.KEY_2 && msg.info == MicomKeyEvent.Info.PRESS_LONG) {
-                            val main = Intent(manager, MainActivity::class.java)
-                            main.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                            manager.startActivity(main)
-                        }
+                manager.Log("Got message $m of class ${m.javaClass}")
+                if (m is MicomKeyEvent && manager.prefs.getBoolean(MUTE_KEY_POPUP, false)) {
+                    val msg = m as MicomKeyEvent
+                    manager.Log("Got MicomKeyEvent $msg")
+                    if (msg.key == MicomKeyEvent.Key.KEY_2 && msg.info == MicomKeyEvent.Info.PRESS_LONG) {
+                        val main = Intent(manager, MainActivity::class.java)
+                        main.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                        manager.startActivity(main)
                     }
                 }
             }
