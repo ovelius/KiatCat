@@ -31,6 +31,7 @@
                     <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Car Status <span class="caret"></span></a>
                     <ul class="dropdown-menu">
                         <li class="dropdown-item"><g:link controller="catStatus">Charging status</g:link></li>
+                        <li class="dropdown-item"><g:link controller="kiaCat" action="settings">App settings</g:link></li>
                         <li class="dropdown-item"><g:link controller="socket" action="getlog">Get log</g:link></li>
                         <li class="dropdown-item"><g:link controller="login">Change car</g:link></li>
                         <li class="dropdown-item"><g:link controller="kiaCat">Manage cars</g:link></li>

@@ -65,6 +65,13 @@ fun listenForMessagesRequest(list : List<Int>) : Messages.BaseCatDownload {
             .build()
 }
 
+fun settingsRequest() : Messages.BaseCatDownload {
+    return Messages.BaseCatDownload.newBuilder()
+            .setTransactId(transactId())
+            .setAskSettings(true)
+            .build()
+}
+
 fun unregisterListenerRequest(listenerId : String) : Messages.BaseCatDownload {
     return Messages.BaseCatDownload.newBuilder()
             .setTransactId(transactId())

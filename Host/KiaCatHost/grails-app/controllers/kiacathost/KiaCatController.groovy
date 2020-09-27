@@ -10,6 +10,7 @@ import static org.springframework.http.HttpStatus.*
 class KiaCatController {
 
     KiaCatService kiaCatService
+    def catService
 
     static allowedMethods = [save: "POST", update: "PUT", delete: "DELETE"]
 
@@ -24,6 +25,14 @@ class KiaCatController {
 
     def create() {
         respond new KiaCat(params)
+    }
+
+    def settings() {
+        CatServerSocket socket = catService.getServer()
+        def msg = RequestUtilKt.settingsRequest()
+        Messages.BaseCatUpload resmsg = socket.sendRequest(session.catId, msg, true)
+
+        [settings:resmsg.settingsResponse.getSettingsMap()]
     }
 
     static reportOpenConnection(Messages.BaseCatUpload message) {
