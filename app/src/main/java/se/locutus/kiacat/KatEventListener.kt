@@ -20,7 +20,7 @@ class KatEventListener(private val manager : BackgroundManager) : OnIVIMessageLi
                     if (m.messageID() == eIVIMessage.MICOM_KEY_EVENT.id) {
                         val msg = m as MicomKeyEvent
                         manager.Log("Got MicomKeyEvent $msg")
-                        if (msg.key == MicomKeyEvent.Key.KEY_MUTE) {
+                        if (msg.key == MicomKeyEvent.Key.KEY_2 && msg.info == MicomKeyEvent.Info.PRESS_LONG) {
                             val main = Intent(manager, MainActivity::class.java)
                             main.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                             manager.startActivity(main)
