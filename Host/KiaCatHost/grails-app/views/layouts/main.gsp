@@ -33,6 +33,7 @@
                         <li class="dropdown-item"><g:link controller="catStatus">Charging status</g:link></li>
                         <li class="dropdown-item"><g:link controller="kiaCat" action="settings">App settings</g:link></li>
                         <li class="dropdown-item"><g:link controller="socket" action="getlog">Get log</g:link></li>
+                        <li class="dropdown-item"><g:link controller="socket" action="listfiles">File browser</g:link></li>
                         <li class="dropdown-item"><g:link controller="login">Change car</g:link></li>
                         <li class="dropdown-item"><g:link controller="kiaCat">Manage cars</g:link></li>
                         <li class="dropdown-item"><g:link controller="socket">List connections</g:link></li>

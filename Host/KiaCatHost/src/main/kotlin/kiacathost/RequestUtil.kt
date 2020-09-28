@@ -96,6 +96,22 @@ fun getLogRequest() : Messages.BaseCatDownload {
             .build()
 }
 
+fun listDirRequest(dir : String) : Messages.BaseCatDownload {
+    return Messages.BaseCatDownload.newBuilder()
+            .setFileOperationRequest(Messages.FileOperationRequest.newBuilder()
+                    .setListDir(dir))
+            .setTransactId(transactId())
+            .build()
+}
+
+fun downloadFileRequest(filename : String) : Messages.BaseCatDownload {
+    return Messages.BaseCatDownload.newBuilder()
+            .setFileOperationRequest(Messages.FileOperationRequest.newBuilder()
+                    .setDownloadFile(filename))
+            .setTransactId(transactId())
+            .build()
+}
+
 fun createIviMessage(raw : Messages.RawIVIMessage) : IVIMessage {
     val bytes = raw.data.toByteArray()
     return IVIMessageFactory.parse(raw.id, bytes, bytes.size)

@@ -1,7 +1,9 @@
 package kiacathost
 
 import static kiacathost.RequestUtilKt.getLogRequest
+import static kiacathost.RequestUtilKt.listDirRequest
 import static kiacathost.RequestUtilKt.upgradRequest
+import static kiacathost.RequestUtilKt.downloadFileRequest
 
 class SocketController {
     def catService
@@ -27,5 +29,29 @@ class SocketController {
             flash.error = "Empty log response: ${response}"
         }
         [log:log]
+    }
+
+    def getfile() {
+        CatServerSocket socket = catService.getServer()
+        def resp = socket.sendRequest(session.catId, downloadFileRequest(params.filename), true)
+        if (resp && !resp.errorResponse.isEmpty()) {
+            flash.error = "Error: ${resp}"
+            return
+        }
+
+        response.setContentType("application/octet-stream")
+        response.setHeader("Content-disposition", "filename=${params.filename}")
+        response.outputStream << resp.fileOperationResponse.fileData.toByteArray()
+        return
+    }
+
+    def listfiles() {
+        def dir = params.dir ?: "."
+        CatServerSocket socket = catService.getServer()
+        def response = socket.sendRequest(session.catId, listDirRequest(dir), true)
+        if (response && !response.errorResponse.isEmpty()) {
+            flash.error = "Error: ${response}"
+        }
+        [contents:response.fileOperationResponse.getDirectoryItemList(), directory:dir]
     }
 }
