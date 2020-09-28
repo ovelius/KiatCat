@@ -1,6 +1,7 @@
 package se.locutus.kiacat
 
 import android.os.Environment
+import se.locutus.kiacat.proto.Messages
 import java.io.File
 import java.lang.Exception
 
@@ -26,6 +27,23 @@ class FileLogger {
                 Environment.getExternalStorageDirectory(),
                 LOGFILE
             ).delete()
+        }
+
+        fun listDir(dir : String) : ArrayList<Messages.DirectoryItem> {
+            val file = if (dir.startsWith("/")) File(dir) else File(Environment.getExternalStorageDirectory(), dir)
+            val items = ArrayList<Messages.DirectoryItem>()
+            for (f in file.listFiles()) {
+                items.add(Messages.DirectoryItem.newBuilder()
+                    .setName(f.name)
+                    .setIsDirectory(f.isDirectory)
+                    .build())
+            }
+            return items
+        }
+
+        fun readFileBinary(filename : String) : ByteArray {
+            val file = if (filename.startsWith("/")) File(filename) else File(Environment.getExternalStorageDirectory(), filename)
+            return file.readBytes()
         }
 
         fun readLog() : String {

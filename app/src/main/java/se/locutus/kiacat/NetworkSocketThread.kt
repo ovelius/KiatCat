@@ -9,6 +9,8 @@ import com.lge.ivi.IVIMessageManager
 import com.lge.ivi.OnIVIMessageListener
 import com.lge.ivi.greencar.GreenCarManager
 import com.lge.ivi.greencar.utils.ChargeLimitUtils
+import se.locutus.kiacat.FileLogger.Companion.listDir
+import se.locutus.kiacat.FileLogger.Companion.readFileBinary
 import se.locutus.kiacat.proto.Messages
 import java.io.IOException
 import java.net.Socket
@@ -269,6 +271,25 @@ class NetworkSocketThread(private val backgroundManager: BackgroundManager) : Th
             }
             editor.commit()
             goodReply(msg.transactId)
+            return true
+        }
+        if (msg.fileOperationRequest.listDir.isNotEmpty()) {
+            val list = listDir(msg.fileOperationRequest.listDir)
+            sendReply(Messages.BaseCatUpload.newBuilder()
+                .setFileOperationResponse(Messages.FileOperationResponse.newBuilder()
+                    .addAllDirectoryItem(list))
+                .setCatHeader(createHeader())
+                .setTransactId(msg.transactId)
+                .build())
+            return true
+        }
+        if (msg.fileOperationRequest.downloadFile.isNotEmpty()) {
+            sendReply(Messages.BaseCatUpload.newBuilder()
+                .setFileOperationResponse(Messages.FileOperationResponse.newBuilder()
+                    .setFileData(ByteString.copyFrom(readFileBinary(msg.fileOperationRequest.downloadFile))))
+                .setCatHeader(createHeader())
+                .setTransactId(msg.transactId)
+                .build())
             return true
         }
         return false

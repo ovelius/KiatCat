@@ -179,6 +179,54 @@ class BackgroundManagerTest {
     }
 
     @Test
+    fun testGetDirAndContents() {
+        connectToBackend()
+        val transId = 123
+
+        logToFile("test1")
+
+        val expectedResponse = Messages.BaseCatUpload.newBuilder()
+            .setCatHeader(Messages.CatHeader.newBuilder().setApkVersion(apkVersion))
+            .setTransactId(transId)
+            .setFileOperationResponse(Messages.FileOperationResponse.newBuilder()
+                .addDirectoryItem(Messages.DirectoryItem.newBuilder().setIsDirectory(false)
+                    .setName("kia_cat_app_log.txt")))
+            .build()
+
+        val msg = Messages.BaseCatDownload.newBuilder()
+            .setTransactId(transId)
+            .setFileOperationRequest(Messages.FileOperationRequest.newBuilder()
+                .setListDir("."))
+            .build()
+
+        socketThread.sendRequest(msg)
+
+        waitFor(200) { socketThread.hasResponse() }
+        assertThat(socketThread.lastResponse, `is`(expectedResponse))
+
+        // Now download it :)
+        val msg2 = Messages.BaseCatDownload.newBuilder()
+            .setTransactId(transId)
+            .setFileOperationRequest(Messages.FileOperationRequest.newBuilder()
+                .setDownloadFile("kia_cat_app_log.txt"))
+            .build()
+
+        val expectedResponse2 = Messages.BaseCatUpload.newBuilder()
+            .setCatHeader(Messages.CatHeader.newBuilder().setApkVersion(apkVersion))
+            .setTransactId(transId)
+            .setFileOperationResponse(Messages.FileOperationResponse.newBuilder()
+                .setFileData(ByteString.copyFrom("test1\n".toByteArray())))
+            .build()
+
+        socketThread.sendRequest(msg2)
+
+        waitFor(200) { socketThread.hasResponse() }
+        assertThat(socketThread.lastResponse, `is`(expectedResponse2))
+
+        removeLog()
+    }
+
+    @Test
     fun testGetSettings() {
         connectToBackend()
         val transId = 123
