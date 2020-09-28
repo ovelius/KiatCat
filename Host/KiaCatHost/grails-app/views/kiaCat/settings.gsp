@@ -14,12 +14,21 @@
     <section class="row colset-2-its">
         <h1>Settings</h1>
         <div id="controllers" role="navigation">
-
           <table>
             <g:each in="${settings}" >
               <tr>
                 <th>${it.key}</th>
-                <td>${it.value}</td>
+                <td>
+                    <g:if test="${it.value == 'false' || it.value == 'true'}">
+                        <g:link action="settings" params="[boolSetting: it.value == 'true' ? 'false' : 'true',
+                                                                     boolSettingKey: it.key]">
+                          ${it.value}
+                        </g:link>
+                    </g:if>
+                    <g:else>
+                      <td>${it.value}</td>
+                    </g:else>
+                </td>
               </tr>
             </g:each>
           </table>

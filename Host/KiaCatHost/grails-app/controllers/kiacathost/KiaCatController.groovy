@@ -29,6 +29,17 @@ class KiaCatController {
 
     def settings() {
         CatServerSocket socket = catService.getServer()
+        if (params.boolSetting) {
+            def value = Boolean.parseBoolean(params.boolSetting)
+            def msg = RequestUtilKt.setBoolSettingsRequest(params.boolSettingKey, value)
+            Messages.BaseCatUpload resmsg = socket.sendRequest(session.catId, msg, true)
+            if (resmsg && resmsg.errorResponse.isEmpty()) {
+                flash.message = "Setting ${params.boolSettingKey} updated to ${params.boolSetting}!"
+            } else {
+                flash.error = "Error: ${resmsg}"
+            }
+        }
+
         def msg = RequestUtilKt.settingsRequest()
         Messages.BaseCatUpload resmsg = socket.sendRequest(session.catId, msg, true)
 

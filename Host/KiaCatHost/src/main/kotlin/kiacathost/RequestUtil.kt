@@ -72,6 +72,14 @@ fun settingsRequest() : Messages.BaseCatDownload {
             .build()
 }
 
+fun setBoolSettingsRequest(key : String, value : Boolean) : Messages.BaseCatDownload {
+    return Messages.BaseCatDownload.newBuilder()
+            .setTransactId(transactId())
+            .setSetSettings(Messages.SetSettings.newBuilder()
+                    .putBoolSettings(key, value))
+            .build()
+}
+
 fun unregisterListenerRequest(listenerId : String) : Messages.BaseCatDownload {
     return Messages.BaseCatDownload.newBuilder()
             .setTransactId(transactId())
