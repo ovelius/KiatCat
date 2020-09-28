@@ -29,8 +29,16 @@ class FileLogger {
         }
 
         fun readLog() : String {
+            return readFile(LOGFILE)
+        }
+
+        fun readFile(filename : String) : String {
             return try {
-                File(Environment.getExternalStorageDirectory(), LOGFILE).readText()
+                if (filename.startsWith("/")) {
+                    File(filename).readText()
+                } else {
+                    File(Environment.getExternalStorageDirectory(), filename).readText()
+                }
             } catch (e : Exception) {
                 ""
             }

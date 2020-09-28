@@ -40,6 +40,11 @@ message SetSettings {
   map<string, bool> bool_settings = 4;
 }
 
+message FileOperationRequest {
+  string download_file = 1;
+  string list_dir = 2;
+}
+
 // Message to car.
 message BaseCatDownload {
   int32 transact_id = 1;
@@ -56,6 +61,7 @@ message BaseCatDownload {
     SetChargeData set_charge_data = 10;
 	bool ask_settings = 11;
 	SetSettings set_settings = 12;
+	FileOperationRequest file_operation_request = 13;
   }
 }
 
@@ -74,6 +80,16 @@ message ActiveListener{
   string listener_id = 2; 
 }
 
+message FileOperationResponse {
+  bytes file_data = 1;
+  repeated DirectoryItem directory_item = 2;
+}
+
+message DirectoryItem {
+  bool is_directory = 1;
+  string name = 2;
+}
+
 // Message from car.
 message BaseCatUpload {
   CatHeader cat_header = 1;
@@ -90,7 +106,8 @@ message BaseCatUpload {
     string file_log = 8;
     RawIVIMessage listener_message = 9;
 	SetSettings settings_response = 11;
-	// Next ID: 12.
+	FileOperationResponse file_operation_response = 12;
+	// Next ID: 13.
   }
 }
 

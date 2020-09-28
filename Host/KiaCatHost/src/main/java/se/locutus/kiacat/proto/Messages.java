@@ -4376,6 +4376,693 @@ public final class Messages {
 
   }
 
+  public interface FileOperationRequestOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:se.locutus.kiacat.proto.FileOperationRequest)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>string download_file = 1;</code>
+     */
+    java.lang.String getDownloadFile();
+    /**
+     * <code>string download_file = 1;</code>
+     */
+    com.google.protobuf.ByteString
+        getDownloadFileBytes();
+
+    /**
+     * <code>string list_dir = 2;</code>
+     */
+    java.lang.String getListDir();
+    /**
+     * <code>string list_dir = 2;</code>
+     */
+    com.google.protobuf.ByteString
+        getListDirBytes();
+  }
+  /**
+   * Protobuf type {@code se.locutus.kiacat.proto.FileOperationRequest}
+   */
+  public  static final class FileOperationRequest extends
+      com.google.protobuf.GeneratedMessageV3 implements
+      // @@protoc_insertion_point(message_implements:se.locutus.kiacat.proto.FileOperationRequest)
+      FileOperationRequestOrBuilder {
+  private static final long serialVersionUID = 0L;
+    // Use FileOperationRequest.newBuilder() to construct.
+    private FileOperationRequest(com.google.protobuf.GeneratedMessageV3.Builder<?> builder) {
+      super(builder);
+    }
+    private FileOperationRequest() {
+      downloadFile_ = "";
+      listDir_ = "";
+    }
+
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+    getUnknownFields() {
+      return this.unknownFields;
+    }
+    private FileOperationRequest(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      this();
+      if (extensionRegistry == null) {
+        throw new java.lang.NullPointerException();
+      }
+      int mutable_bitField0_ = 0;
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            case 10: {
+              java.lang.String s = input.readStringRequireUtf8();
+
+              downloadFile_ = s;
+              break;
+            }
+            case 18: {
+              java.lang.String s = input.readStringRequireUtf8();
+
+              listDir_ = s;
+              break;
+            }
+            default: {
+              if (!parseUnknownFieldProto3(
+                  input, unknownFields, extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e).setUnfinishedMessage(this);
+      } finally {
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return se.locutus.kiacat.proto.Messages.internal_static_se_locutus_kiacat_proto_FileOperationRequest_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return se.locutus.kiacat.proto.Messages.internal_static_se_locutus_kiacat_proto_FileOperationRequest_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              se.locutus.kiacat.proto.Messages.FileOperationRequest.class, se.locutus.kiacat.proto.Messages.FileOperationRequest.Builder.class);
+    }
+
+    public static final int DOWNLOAD_FILE_FIELD_NUMBER = 1;
+    private volatile java.lang.Object downloadFile_;
+    /**
+     * <code>string download_file = 1;</code>
+     */
+    public java.lang.String getDownloadFile() {
+      java.lang.Object ref = downloadFile_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        downloadFile_ = s;
+        return s;
+      }
+    }
+    /**
+     * <code>string download_file = 1;</code>
+     */
+    public com.google.protobuf.ByteString
+        getDownloadFileBytes() {
+      java.lang.Object ref = downloadFile_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        downloadFile_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    public static final int LIST_DIR_FIELD_NUMBER = 2;
+    private volatile java.lang.Object listDir_;
+    /**
+     * <code>string list_dir = 2;</code>
+     */
+    public java.lang.String getListDir() {
+      java.lang.Object ref = listDir_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        listDir_ = s;
+        return s;
+      }
+    }
+    /**
+     * <code>string list_dir = 2;</code>
+     */
+    public com.google.protobuf.ByteString
+        getListDirBytes() {
+      java.lang.Object ref = listDir_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        listDir_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      if (!getDownloadFileBytes().isEmpty()) {
+        com.google.protobuf.GeneratedMessageV3.writeString(output, 1, downloadFile_);
+      }
+      if (!getListDirBytes().isEmpty()) {
+        com.google.protobuf.GeneratedMessageV3.writeString(output, 2, listDir_);
+      }
+      unknownFields.writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (!getDownloadFileBytes().isEmpty()) {
+        size += com.google.protobuf.GeneratedMessageV3.computeStringSize(1, downloadFile_);
+      }
+      if (!getListDirBytes().isEmpty()) {
+        size += com.google.protobuf.GeneratedMessageV3.computeStringSize(2, listDir_);
+      }
+      size += unknownFields.getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof se.locutus.kiacat.proto.Messages.FileOperationRequest)) {
+        return super.equals(obj);
+      }
+      se.locutus.kiacat.proto.Messages.FileOperationRequest other = (se.locutus.kiacat.proto.Messages.FileOperationRequest) obj;
+
+      boolean result = true;
+      result = result && getDownloadFile()
+          .equals(other.getDownloadFile());
+      result = result && getListDir()
+          .equals(other.getListDir());
+      result = result && unknownFields.equals(other.unknownFields);
+      return result;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      hash = (37 * hash) + DOWNLOAD_FILE_FIELD_NUMBER;
+      hash = (53 * hash) + getDownloadFile().hashCode();
+      hash = (37 * hash) + LIST_DIR_FIELD_NUMBER;
+      hash = (53 * hash) + getListDir().hashCode();
+      hash = (29 * hash) + unknownFields.hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static se.locutus.kiacat.proto.Messages.FileOperationRequest parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static se.locutus.kiacat.proto.Messages.FileOperationRequest parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static se.locutus.kiacat.proto.Messages.FileOperationRequest parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static se.locutus.kiacat.proto.Messages.FileOperationRequest parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static se.locutus.kiacat.proto.Messages.FileOperationRequest parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static se.locutus.kiacat.proto.Messages.FileOperationRequest parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static se.locutus.kiacat.proto.Messages.FileOperationRequest parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input);
+    }
+    public static se.locutus.kiacat.proto.Messages.FileOperationRequest parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static se.locutus.kiacat.proto.Messages.FileOperationRequest parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+    public static se.locutus.kiacat.proto.Messages.FileOperationRequest parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static se.locutus.kiacat.proto.Messages.FileOperationRequest parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input);
+    }
+    public static se.locutus.kiacat.proto.Messages.FileOperationRequest parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(se.locutus.kiacat.proto.Messages.FileOperationRequest prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code se.locutus.kiacat.proto.FileOperationRequest}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessageV3.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:se.locutus.kiacat.proto.FileOperationRequest)
+        se.locutus.kiacat.proto.Messages.FileOperationRequestOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return se.locutus.kiacat.proto.Messages.internal_static_se_locutus_kiacat_proto_FileOperationRequest_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return se.locutus.kiacat.proto.Messages.internal_static_se_locutus_kiacat_proto_FileOperationRequest_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                se.locutus.kiacat.proto.Messages.FileOperationRequest.class, se.locutus.kiacat.proto.Messages.FileOperationRequest.Builder.class);
+      }
+
+      // Construct using se.locutus.kiacat.proto.Messages.FileOperationRequest.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessageV3
+                .alwaysUseFieldBuilders) {
+        }
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        downloadFile_ = "";
+
+        listDir_ = "";
+
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return se.locutus.kiacat.proto.Messages.internal_static_se_locutus_kiacat_proto_FileOperationRequest_descriptor;
+      }
+
+      @java.lang.Override
+      public se.locutus.kiacat.proto.Messages.FileOperationRequest getDefaultInstanceForType() {
+        return se.locutus.kiacat.proto.Messages.FileOperationRequest.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public se.locutus.kiacat.proto.Messages.FileOperationRequest build() {
+        se.locutus.kiacat.proto.Messages.FileOperationRequest result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public se.locutus.kiacat.proto.Messages.FileOperationRequest buildPartial() {
+        se.locutus.kiacat.proto.Messages.FileOperationRequest result = new se.locutus.kiacat.proto.Messages.FileOperationRequest(this);
+        result.downloadFile_ = downloadFile_;
+        result.listDir_ = listDir_;
+        onBuilt();
+        return result;
+      }
+
+      @java.lang.Override
+      public Builder clone() {
+        return (Builder) super.clone();
+      }
+      @java.lang.Override
+      public Builder setField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          java.lang.Object value) {
+        return (Builder) super.setField(field, value);
+      }
+      @java.lang.Override
+      public Builder clearField(
+          com.google.protobuf.Descriptors.FieldDescriptor field) {
+        return (Builder) super.clearField(field);
+      }
+      @java.lang.Override
+      public Builder clearOneof(
+          com.google.protobuf.Descriptors.OneofDescriptor oneof) {
+        return (Builder) super.clearOneof(oneof);
+      }
+      @java.lang.Override
+      public Builder setRepeatedField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          int index, java.lang.Object value) {
+        return (Builder) super.setRepeatedField(field, index, value);
+      }
+      @java.lang.Override
+      public Builder addRepeatedField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          java.lang.Object value) {
+        return (Builder) super.addRepeatedField(field, value);
+      }
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof se.locutus.kiacat.proto.Messages.FileOperationRequest) {
+          return mergeFrom((se.locutus.kiacat.proto.Messages.FileOperationRequest)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(se.locutus.kiacat.proto.Messages.FileOperationRequest other) {
+        if (other == se.locutus.kiacat.proto.Messages.FileOperationRequest.getDefaultInstance()) return this;
+        if (!other.getDownloadFile().isEmpty()) {
+          downloadFile_ = other.downloadFile_;
+          onChanged();
+        }
+        if (!other.getListDir().isEmpty()) {
+          listDir_ = other.listDir_;
+          onChanged();
+        }
+        this.mergeUnknownFields(other.unknownFields);
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        se.locutus.kiacat.proto.Messages.FileOperationRequest parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (se.locutus.kiacat.proto.Messages.FileOperationRequest) e.getUnfinishedMessage();
+          throw e.unwrapIOException();
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
+        return this;
+      }
+
+      private java.lang.Object downloadFile_ = "";
+      /**
+       * <code>string download_file = 1;</code>
+       */
+      public java.lang.String getDownloadFile() {
+        java.lang.Object ref = downloadFile_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          downloadFile_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>string download_file = 1;</code>
+       */
+      public com.google.protobuf.ByteString
+          getDownloadFileBytes() {
+        java.lang.Object ref = downloadFile_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          downloadFile_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>string download_file = 1;</code>
+       */
+      public Builder setDownloadFile(
+          java.lang.String value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  
+        downloadFile_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>string download_file = 1;</code>
+       */
+      public Builder clearDownloadFile() {
+        
+        downloadFile_ = getDefaultInstance().getDownloadFile();
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>string download_file = 1;</code>
+       */
+      public Builder setDownloadFileBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  checkByteStringIsUtf8(value);
+        
+        downloadFile_ = value;
+        onChanged();
+        return this;
+      }
+
+      private java.lang.Object listDir_ = "";
+      /**
+       * <code>string list_dir = 2;</code>
+       */
+      public java.lang.String getListDir() {
+        java.lang.Object ref = listDir_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          listDir_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>string list_dir = 2;</code>
+       */
+      public com.google.protobuf.ByteString
+          getListDirBytes() {
+        java.lang.Object ref = listDir_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          listDir_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>string list_dir = 2;</code>
+       */
+      public Builder setListDir(
+          java.lang.String value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  
+        listDir_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>string list_dir = 2;</code>
+       */
+      public Builder clearListDir() {
+        
+        listDir_ = getDefaultInstance().getListDir();
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>string list_dir = 2;</code>
+       */
+      public Builder setListDirBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  checkByteStringIsUtf8(value);
+        
+        listDir_ = value;
+        onChanged();
+        return this;
+      }
+      @java.lang.Override
+      public final Builder setUnknownFields(
+          final com.google.protobuf.UnknownFieldSet unknownFields) {
+        return super.setUnknownFieldsProto3(unknownFields);
+      }
+
+      @java.lang.Override
+      public final Builder mergeUnknownFields(
+          final com.google.protobuf.UnknownFieldSet unknownFields) {
+        return super.mergeUnknownFields(unknownFields);
+      }
+
+
+      // @@protoc_insertion_point(builder_scope:se.locutus.kiacat.proto.FileOperationRequest)
+    }
+
+    // @@protoc_insertion_point(class_scope:se.locutus.kiacat.proto.FileOperationRequest)
+    private static final se.locutus.kiacat.proto.Messages.FileOperationRequest DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new se.locutus.kiacat.proto.Messages.FileOperationRequest();
+    }
+
+    public static se.locutus.kiacat.proto.Messages.FileOperationRequest getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<FileOperationRequest>
+        PARSER = new com.google.protobuf.AbstractParser<FileOperationRequest>() {
+      @java.lang.Override
+      public FileOperationRequest parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        return new FileOperationRequest(input, extensionRegistry);
+      }
+    };
+
+    public static com.google.protobuf.Parser<FileOperationRequest> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<FileOperationRequest> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public se.locutus.kiacat.proto.Messages.FileOperationRequest getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
   public interface BaseCatDownloadOrBuilder extends
       // @@protoc_insertion_point(interface_extends:se.locutus.kiacat.proto.BaseCatDownload)
       com.google.protobuf.MessageOrBuilder {
@@ -4492,6 +5179,19 @@ public final class Messages {
      * <code>.se.locutus.kiacat.proto.SetSettings set_settings = 12;</code>
      */
     se.locutus.kiacat.proto.Messages.SetSettingsOrBuilder getSetSettingsOrBuilder();
+
+    /**
+     * <code>.se.locutus.kiacat.proto.FileOperationRequest file_operation_request = 13;</code>
+     */
+    boolean hasFileOperationRequest();
+    /**
+     * <code>.se.locutus.kiacat.proto.FileOperationRequest file_operation_request = 13;</code>
+     */
+    se.locutus.kiacat.proto.Messages.FileOperationRequest getFileOperationRequest();
+    /**
+     * <code>.se.locutus.kiacat.proto.FileOperationRequest file_operation_request = 13;</code>
+     */
+    se.locutus.kiacat.proto.Messages.FileOperationRequestOrBuilder getFileOperationRequestOrBuilder();
 
     public se.locutus.kiacat.proto.Messages.BaseCatDownload.DownloadDataCase getDownloadDataCase();
   }
@@ -4646,6 +5346,20 @@ public final class Messages {
               downloadDataCase_ = 12;
               break;
             }
+            case 106: {
+              se.locutus.kiacat.proto.Messages.FileOperationRequest.Builder subBuilder = null;
+              if (downloadDataCase_ == 13) {
+                subBuilder = ((se.locutus.kiacat.proto.Messages.FileOperationRequest) downloadData_).toBuilder();
+              }
+              downloadData_ =
+                  input.readMessage(se.locutus.kiacat.proto.Messages.FileOperationRequest.parser(), extensionRegistry);
+              if (subBuilder != null) {
+                subBuilder.mergeFrom((se.locutus.kiacat.proto.Messages.FileOperationRequest) downloadData_);
+                downloadData_ = subBuilder.buildPartial();
+              }
+              downloadDataCase_ = 13;
+              break;
+            }
             default: {
               if (!parseUnknownFieldProto3(
                   input, unknownFields, extensionRegistry, tag)) {
@@ -4692,6 +5406,7 @@ public final class Messages {
       SET_CHARGE_DATA(10),
       ASK_SETTINGS(11),
       SET_SETTINGS(12),
+      FILE_OPERATION_REQUEST(13),
       DOWNLOADDATA_NOT_SET(0);
       private final int value;
       private DownloadDataCase(int value) {
@@ -4717,6 +5432,7 @@ public final class Messages {
           case 10: return SET_CHARGE_DATA;
           case 11: return ASK_SETTINGS;
           case 12: return SET_SETTINGS;
+          case 13: return FILE_OPERATION_REQUEST;
           case 0: return DOWNLOADDATA_NOT_SET;
           default: return null;
         }
@@ -4968,6 +5684,32 @@ public final class Messages {
       return se.locutus.kiacat.proto.Messages.SetSettings.getDefaultInstance();
     }
 
+    public static final int FILE_OPERATION_REQUEST_FIELD_NUMBER = 13;
+    /**
+     * <code>.se.locutus.kiacat.proto.FileOperationRequest file_operation_request = 13;</code>
+     */
+    public boolean hasFileOperationRequest() {
+      return downloadDataCase_ == 13;
+    }
+    /**
+     * <code>.se.locutus.kiacat.proto.FileOperationRequest file_operation_request = 13;</code>
+     */
+    public se.locutus.kiacat.proto.Messages.FileOperationRequest getFileOperationRequest() {
+      if (downloadDataCase_ == 13) {
+         return (se.locutus.kiacat.proto.Messages.FileOperationRequest) downloadData_;
+      }
+      return se.locutus.kiacat.proto.Messages.FileOperationRequest.getDefaultInstance();
+    }
+    /**
+     * <code>.se.locutus.kiacat.proto.FileOperationRequest file_operation_request = 13;</code>
+     */
+    public se.locutus.kiacat.proto.Messages.FileOperationRequestOrBuilder getFileOperationRequestOrBuilder() {
+      if (downloadDataCase_ == 13) {
+         return (se.locutus.kiacat.proto.Messages.FileOperationRequest) downloadData_;
+      }
+      return se.locutus.kiacat.proto.Messages.FileOperationRequest.getDefaultInstance();
+    }
+
     private byte memoizedIsInitialized = -1;
     @java.lang.Override
     public final boolean isInitialized() {
@@ -5022,6 +5764,9 @@ public final class Messages {
       }
       if (downloadDataCase_ == 12) {
         output.writeMessage(12, (se.locutus.kiacat.proto.Messages.SetSettings) downloadData_);
+      }
+      if (downloadDataCase_ == 13) {
+        output.writeMessage(13, (se.locutus.kiacat.proto.Messages.FileOperationRequest) downloadData_);
       }
       unknownFields.writeTo(output);
     }
@@ -5083,6 +5828,10 @@ public final class Messages {
       if (downloadDataCase_ == 12) {
         size += com.google.protobuf.CodedOutputStream
           .computeMessageSize(12, (se.locutus.kiacat.proto.Messages.SetSettings) downloadData_);
+      }
+      if (downloadDataCase_ == 13) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(13, (se.locutus.kiacat.proto.Messages.FileOperationRequest) downloadData_);
       }
       size += unknownFields.getSerializedSize();
       memoizedSize = size;
@@ -5148,6 +5897,10 @@ public final class Messages {
           result = result && getSetSettings()
               .equals(other.getSetSettings());
           break;
+        case 13:
+          result = result && getFileOperationRequest()
+              .equals(other.getFileOperationRequest());
+          break;
         case 0:
         default:
       }
@@ -5210,6 +5963,10 @@ public final class Messages {
         case 12:
           hash = (37 * hash) + SET_SETTINGS_FIELD_NUMBER;
           hash = (53 * hash) + getSetSettings().hashCode();
+          break;
+        case 13:
+          hash = (37 * hash) + FILE_OPERATION_REQUEST_FIELD_NUMBER;
+          hash = (53 * hash) + getFileOperationRequest().hashCode();
           break;
         case 0:
         default:
@@ -5435,6 +6192,13 @@ public final class Messages {
             result.downloadData_ = setSettingsBuilder_.build();
           }
         }
+        if (downloadDataCase_ == 13) {
+          if (fileOperationRequestBuilder_ == null) {
+            result.downloadData_ = downloadData_;
+          } else {
+            result.downloadData_ = fileOperationRequestBuilder_.build();
+          }
+        }
         result.downloadDataCase_ = downloadDataCase_;
         onBuilt();
         return result;
@@ -5530,6 +6294,10 @@ public final class Messages {
           }
           case SET_SETTINGS: {
             mergeSetSettings(other.getSetSettings());
+            break;
+          }
+          case FILE_OPERATION_REQUEST: {
+            mergeFileOperationRequest(other.getFileOperationRequest());
             break;
           }
           case DOWNLOADDATA_NOT_SET: {
@@ -6523,6 +7291,142 @@ public final class Messages {
         downloadDataCase_ = 12;
         onChanged();;
         return setSettingsBuilder_;
+      }
+
+      private com.google.protobuf.SingleFieldBuilderV3<
+          se.locutus.kiacat.proto.Messages.FileOperationRequest, se.locutus.kiacat.proto.Messages.FileOperationRequest.Builder, se.locutus.kiacat.proto.Messages.FileOperationRequestOrBuilder> fileOperationRequestBuilder_;
+      /**
+       * <code>.se.locutus.kiacat.proto.FileOperationRequest file_operation_request = 13;</code>
+       */
+      public boolean hasFileOperationRequest() {
+        return downloadDataCase_ == 13;
+      }
+      /**
+       * <code>.se.locutus.kiacat.proto.FileOperationRequest file_operation_request = 13;</code>
+       */
+      public se.locutus.kiacat.proto.Messages.FileOperationRequest getFileOperationRequest() {
+        if (fileOperationRequestBuilder_ == null) {
+          if (downloadDataCase_ == 13) {
+            return (se.locutus.kiacat.proto.Messages.FileOperationRequest) downloadData_;
+          }
+          return se.locutus.kiacat.proto.Messages.FileOperationRequest.getDefaultInstance();
+        } else {
+          if (downloadDataCase_ == 13) {
+            return fileOperationRequestBuilder_.getMessage();
+          }
+          return se.locutus.kiacat.proto.Messages.FileOperationRequest.getDefaultInstance();
+        }
+      }
+      /**
+       * <code>.se.locutus.kiacat.proto.FileOperationRequest file_operation_request = 13;</code>
+       */
+      public Builder setFileOperationRequest(se.locutus.kiacat.proto.Messages.FileOperationRequest value) {
+        if (fileOperationRequestBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          downloadData_ = value;
+          onChanged();
+        } else {
+          fileOperationRequestBuilder_.setMessage(value);
+        }
+        downloadDataCase_ = 13;
+        return this;
+      }
+      /**
+       * <code>.se.locutus.kiacat.proto.FileOperationRequest file_operation_request = 13;</code>
+       */
+      public Builder setFileOperationRequest(
+          se.locutus.kiacat.proto.Messages.FileOperationRequest.Builder builderForValue) {
+        if (fileOperationRequestBuilder_ == null) {
+          downloadData_ = builderForValue.build();
+          onChanged();
+        } else {
+          fileOperationRequestBuilder_.setMessage(builderForValue.build());
+        }
+        downloadDataCase_ = 13;
+        return this;
+      }
+      /**
+       * <code>.se.locutus.kiacat.proto.FileOperationRequest file_operation_request = 13;</code>
+       */
+      public Builder mergeFileOperationRequest(se.locutus.kiacat.proto.Messages.FileOperationRequest value) {
+        if (fileOperationRequestBuilder_ == null) {
+          if (downloadDataCase_ == 13 &&
+              downloadData_ != se.locutus.kiacat.proto.Messages.FileOperationRequest.getDefaultInstance()) {
+            downloadData_ = se.locutus.kiacat.proto.Messages.FileOperationRequest.newBuilder((se.locutus.kiacat.proto.Messages.FileOperationRequest) downloadData_)
+                .mergeFrom(value).buildPartial();
+          } else {
+            downloadData_ = value;
+          }
+          onChanged();
+        } else {
+          if (downloadDataCase_ == 13) {
+            fileOperationRequestBuilder_.mergeFrom(value);
+          }
+          fileOperationRequestBuilder_.setMessage(value);
+        }
+        downloadDataCase_ = 13;
+        return this;
+      }
+      /**
+       * <code>.se.locutus.kiacat.proto.FileOperationRequest file_operation_request = 13;</code>
+       */
+      public Builder clearFileOperationRequest() {
+        if (fileOperationRequestBuilder_ == null) {
+          if (downloadDataCase_ == 13) {
+            downloadDataCase_ = 0;
+            downloadData_ = null;
+            onChanged();
+          }
+        } else {
+          if (downloadDataCase_ == 13) {
+            downloadDataCase_ = 0;
+            downloadData_ = null;
+          }
+          fileOperationRequestBuilder_.clear();
+        }
+        return this;
+      }
+      /**
+       * <code>.se.locutus.kiacat.proto.FileOperationRequest file_operation_request = 13;</code>
+       */
+      public se.locutus.kiacat.proto.Messages.FileOperationRequest.Builder getFileOperationRequestBuilder() {
+        return getFileOperationRequestFieldBuilder().getBuilder();
+      }
+      /**
+       * <code>.se.locutus.kiacat.proto.FileOperationRequest file_operation_request = 13;</code>
+       */
+      public se.locutus.kiacat.proto.Messages.FileOperationRequestOrBuilder getFileOperationRequestOrBuilder() {
+        if ((downloadDataCase_ == 13) && (fileOperationRequestBuilder_ != null)) {
+          return fileOperationRequestBuilder_.getMessageOrBuilder();
+        } else {
+          if (downloadDataCase_ == 13) {
+            return (se.locutus.kiacat.proto.Messages.FileOperationRequest) downloadData_;
+          }
+          return se.locutus.kiacat.proto.Messages.FileOperationRequest.getDefaultInstance();
+        }
+      }
+      /**
+       * <code>.se.locutus.kiacat.proto.FileOperationRequest file_operation_request = 13;</code>
+       */
+      private com.google.protobuf.SingleFieldBuilderV3<
+          se.locutus.kiacat.proto.Messages.FileOperationRequest, se.locutus.kiacat.proto.Messages.FileOperationRequest.Builder, se.locutus.kiacat.proto.Messages.FileOperationRequestOrBuilder> 
+          getFileOperationRequestFieldBuilder() {
+        if (fileOperationRequestBuilder_ == null) {
+          if (!(downloadDataCase_ == 13)) {
+            downloadData_ = se.locutus.kiacat.proto.Messages.FileOperationRequest.getDefaultInstance();
+          }
+          fileOperationRequestBuilder_ = new com.google.protobuf.SingleFieldBuilderV3<
+              se.locutus.kiacat.proto.Messages.FileOperationRequest, se.locutus.kiacat.proto.Messages.FileOperationRequest.Builder, se.locutus.kiacat.proto.Messages.FileOperationRequestOrBuilder>(
+                  (se.locutus.kiacat.proto.Messages.FileOperationRequest) downloadData_,
+                  getParentForChildren(),
+                  isClean());
+          downloadData_ = null;
+        }
+        downloadDataCase_ = 13;
+        onChanged();;
+        return fileOperationRequestBuilder_;
       }
       @java.lang.Override
       public final Builder setUnknownFields(
@@ -8382,6 +9286,1471 @@ public final class Messages {
 
   }
 
+  public interface FileOperationResponseOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:se.locutus.kiacat.proto.FileOperationResponse)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>bytes file_data = 1;</code>
+     */
+    com.google.protobuf.ByteString getFileData();
+
+    /**
+     * <code>repeated .se.locutus.kiacat.proto.DirectoryItem directory_item = 2;</code>
+     */
+    java.util.List<se.locutus.kiacat.proto.Messages.DirectoryItem> 
+        getDirectoryItemList();
+    /**
+     * <code>repeated .se.locutus.kiacat.proto.DirectoryItem directory_item = 2;</code>
+     */
+    se.locutus.kiacat.proto.Messages.DirectoryItem getDirectoryItem(int index);
+    /**
+     * <code>repeated .se.locutus.kiacat.proto.DirectoryItem directory_item = 2;</code>
+     */
+    int getDirectoryItemCount();
+    /**
+     * <code>repeated .se.locutus.kiacat.proto.DirectoryItem directory_item = 2;</code>
+     */
+    java.util.List<? extends se.locutus.kiacat.proto.Messages.DirectoryItemOrBuilder> 
+        getDirectoryItemOrBuilderList();
+    /**
+     * <code>repeated .se.locutus.kiacat.proto.DirectoryItem directory_item = 2;</code>
+     */
+    se.locutus.kiacat.proto.Messages.DirectoryItemOrBuilder getDirectoryItemOrBuilder(
+        int index);
+  }
+  /**
+   * Protobuf type {@code se.locutus.kiacat.proto.FileOperationResponse}
+   */
+  public  static final class FileOperationResponse extends
+      com.google.protobuf.GeneratedMessageV3 implements
+      // @@protoc_insertion_point(message_implements:se.locutus.kiacat.proto.FileOperationResponse)
+      FileOperationResponseOrBuilder {
+  private static final long serialVersionUID = 0L;
+    // Use FileOperationResponse.newBuilder() to construct.
+    private FileOperationResponse(com.google.protobuf.GeneratedMessageV3.Builder<?> builder) {
+      super(builder);
+    }
+    private FileOperationResponse() {
+      fileData_ = com.google.protobuf.ByteString.EMPTY;
+      directoryItem_ = java.util.Collections.emptyList();
+    }
+
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+    getUnknownFields() {
+      return this.unknownFields;
+    }
+    private FileOperationResponse(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      this();
+      if (extensionRegistry == null) {
+        throw new java.lang.NullPointerException();
+      }
+      int mutable_bitField0_ = 0;
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            case 10: {
+
+              fileData_ = input.readBytes();
+              break;
+            }
+            case 18: {
+              if (!((mutable_bitField0_ & 0x00000002) == 0x00000002)) {
+                directoryItem_ = new java.util.ArrayList<se.locutus.kiacat.proto.Messages.DirectoryItem>();
+                mutable_bitField0_ |= 0x00000002;
+              }
+              directoryItem_.add(
+                  input.readMessage(se.locutus.kiacat.proto.Messages.DirectoryItem.parser(), extensionRegistry));
+              break;
+            }
+            default: {
+              if (!parseUnknownFieldProto3(
+                  input, unknownFields, extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e).setUnfinishedMessage(this);
+      } finally {
+        if (((mutable_bitField0_ & 0x00000002) == 0x00000002)) {
+          directoryItem_ = java.util.Collections.unmodifiableList(directoryItem_);
+        }
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return se.locutus.kiacat.proto.Messages.internal_static_se_locutus_kiacat_proto_FileOperationResponse_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return se.locutus.kiacat.proto.Messages.internal_static_se_locutus_kiacat_proto_FileOperationResponse_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              se.locutus.kiacat.proto.Messages.FileOperationResponse.class, se.locutus.kiacat.proto.Messages.FileOperationResponse.Builder.class);
+    }
+
+    private int bitField0_;
+    public static final int FILE_DATA_FIELD_NUMBER = 1;
+    private com.google.protobuf.ByteString fileData_;
+    /**
+     * <code>bytes file_data = 1;</code>
+     */
+    public com.google.protobuf.ByteString getFileData() {
+      return fileData_;
+    }
+
+    public static final int DIRECTORY_ITEM_FIELD_NUMBER = 2;
+    private java.util.List<se.locutus.kiacat.proto.Messages.DirectoryItem> directoryItem_;
+    /**
+     * <code>repeated .se.locutus.kiacat.proto.DirectoryItem directory_item = 2;</code>
+     */
+    public java.util.List<se.locutus.kiacat.proto.Messages.DirectoryItem> getDirectoryItemList() {
+      return directoryItem_;
+    }
+    /**
+     * <code>repeated .se.locutus.kiacat.proto.DirectoryItem directory_item = 2;</code>
+     */
+    public java.util.List<? extends se.locutus.kiacat.proto.Messages.DirectoryItemOrBuilder> 
+        getDirectoryItemOrBuilderList() {
+      return directoryItem_;
+    }
+    /**
+     * <code>repeated .se.locutus.kiacat.proto.DirectoryItem directory_item = 2;</code>
+     */
+    public int getDirectoryItemCount() {
+      return directoryItem_.size();
+    }
+    /**
+     * <code>repeated .se.locutus.kiacat.proto.DirectoryItem directory_item = 2;</code>
+     */
+    public se.locutus.kiacat.proto.Messages.DirectoryItem getDirectoryItem(int index) {
+      return directoryItem_.get(index);
+    }
+    /**
+     * <code>repeated .se.locutus.kiacat.proto.DirectoryItem directory_item = 2;</code>
+     */
+    public se.locutus.kiacat.proto.Messages.DirectoryItemOrBuilder getDirectoryItemOrBuilder(
+        int index) {
+      return directoryItem_.get(index);
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      if (!fileData_.isEmpty()) {
+        output.writeBytes(1, fileData_);
+      }
+      for (int i = 0; i < directoryItem_.size(); i++) {
+        output.writeMessage(2, directoryItem_.get(i));
+      }
+      unknownFields.writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (!fileData_.isEmpty()) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBytesSize(1, fileData_);
+      }
+      for (int i = 0; i < directoryItem_.size(); i++) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(2, directoryItem_.get(i));
+      }
+      size += unknownFields.getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof se.locutus.kiacat.proto.Messages.FileOperationResponse)) {
+        return super.equals(obj);
+      }
+      se.locutus.kiacat.proto.Messages.FileOperationResponse other = (se.locutus.kiacat.proto.Messages.FileOperationResponse) obj;
+
+      boolean result = true;
+      result = result && getFileData()
+          .equals(other.getFileData());
+      result = result && getDirectoryItemList()
+          .equals(other.getDirectoryItemList());
+      result = result && unknownFields.equals(other.unknownFields);
+      return result;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      hash = (37 * hash) + FILE_DATA_FIELD_NUMBER;
+      hash = (53 * hash) + getFileData().hashCode();
+      if (getDirectoryItemCount() > 0) {
+        hash = (37 * hash) + DIRECTORY_ITEM_FIELD_NUMBER;
+        hash = (53 * hash) + getDirectoryItemList().hashCode();
+      }
+      hash = (29 * hash) + unknownFields.hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static se.locutus.kiacat.proto.Messages.FileOperationResponse parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static se.locutus.kiacat.proto.Messages.FileOperationResponse parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static se.locutus.kiacat.proto.Messages.FileOperationResponse parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static se.locutus.kiacat.proto.Messages.FileOperationResponse parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static se.locutus.kiacat.proto.Messages.FileOperationResponse parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static se.locutus.kiacat.proto.Messages.FileOperationResponse parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static se.locutus.kiacat.proto.Messages.FileOperationResponse parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input);
+    }
+    public static se.locutus.kiacat.proto.Messages.FileOperationResponse parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static se.locutus.kiacat.proto.Messages.FileOperationResponse parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+    public static se.locutus.kiacat.proto.Messages.FileOperationResponse parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static se.locutus.kiacat.proto.Messages.FileOperationResponse parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input);
+    }
+    public static se.locutus.kiacat.proto.Messages.FileOperationResponse parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(se.locutus.kiacat.proto.Messages.FileOperationResponse prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code se.locutus.kiacat.proto.FileOperationResponse}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessageV3.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:se.locutus.kiacat.proto.FileOperationResponse)
+        se.locutus.kiacat.proto.Messages.FileOperationResponseOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return se.locutus.kiacat.proto.Messages.internal_static_se_locutus_kiacat_proto_FileOperationResponse_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return se.locutus.kiacat.proto.Messages.internal_static_se_locutus_kiacat_proto_FileOperationResponse_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                se.locutus.kiacat.proto.Messages.FileOperationResponse.class, se.locutus.kiacat.proto.Messages.FileOperationResponse.Builder.class);
+      }
+
+      // Construct using se.locutus.kiacat.proto.Messages.FileOperationResponse.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessageV3
+                .alwaysUseFieldBuilders) {
+          getDirectoryItemFieldBuilder();
+        }
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        fileData_ = com.google.protobuf.ByteString.EMPTY;
+
+        if (directoryItemBuilder_ == null) {
+          directoryItem_ = java.util.Collections.emptyList();
+          bitField0_ = (bitField0_ & ~0x00000002);
+        } else {
+          directoryItemBuilder_.clear();
+        }
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return se.locutus.kiacat.proto.Messages.internal_static_se_locutus_kiacat_proto_FileOperationResponse_descriptor;
+      }
+
+      @java.lang.Override
+      public se.locutus.kiacat.proto.Messages.FileOperationResponse getDefaultInstanceForType() {
+        return se.locutus.kiacat.proto.Messages.FileOperationResponse.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public se.locutus.kiacat.proto.Messages.FileOperationResponse build() {
+        se.locutus.kiacat.proto.Messages.FileOperationResponse result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public se.locutus.kiacat.proto.Messages.FileOperationResponse buildPartial() {
+        se.locutus.kiacat.proto.Messages.FileOperationResponse result = new se.locutus.kiacat.proto.Messages.FileOperationResponse(this);
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        result.fileData_ = fileData_;
+        if (directoryItemBuilder_ == null) {
+          if (((bitField0_ & 0x00000002) == 0x00000002)) {
+            directoryItem_ = java.util.Collections.unmodifiableList(directoryItem_);
+            bitField0_ = (bitField0_ & ~0x00000002);
+          }
+          result.directoryItem_ = directoryItem_;
+        } else {
+          result.directoryItem_ = directoryItemBuilder_.build();
+        }
+        result.bitField0_ = to_bitField0_;
+        onBuilt();
+        return result;
+      }
+
+      @java.lang.Override
+      public Builder clone() {
+        return (Builder) super.clone();
+      }
+      @java.lang.Override
+      public Builder setField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          java.lang.Object value) {
+        return (Builder) super.setField(field, value);
+      }
+      @java.lang.Override
+      public Builder clearField(
+          com.google.protobuf.Descriptors.FieldDescriptor field) {
+        return (Builder) super.clearField(field);
+      }
+      @java.lang.Override
+      public Builder clearOneof(
+          com.google.protobuf.Descriptors.OneofDescriptor oneof) {
+        return (Builder) super.clearOneof(oneof);
+      }
+      @java.lang.Override
+      public Builder setRepeatedField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          int index, java.lang.Object value) {
+        return (Builder) super.setRepeatedField(field, index, value);
+      }
+      @java.lang.Override
+      public Builder addRepeatedField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          java.lang.Object value) {
+        return (Builder) super.addRepeatedField(field, value);
+      }
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof se.locutus.kiacat.proto.Messages.FileOperationResponse) {
+          return mergeFrom((se.locutus.kiacat.proto.Messages.FileOperationResponse)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(se.locutus.kiacat.proto.Messages.FileOperationResponse other) {
+        if (other == se.locutus.kiacat.proto.Messages.FileOperationResponse.getDefaultInstance()) return this;
+        if (other.getFileData() != com.google.protobuf.ByteString.EMPTY) {
+          setFileData(other.getFileData());
+        }
+        if (directoryItemBuilder_ == null) {
+          if (!other.directoryItem_.isEmpty()) {
+            if (directoryItem_.isEmpty()) {
+              directoryItem_ = other.directoryItem_;
+              bitField0_ = (bitField0_ & ~0x00000002);
+            } else {
+              ensureDirectoryItemIsMutable();
+              directoryItem_.addAll(other.directoryItem_);
+            }
+            onChanged();
+          }
+        } else {
+          if (!other.directoryItem_.isEmpty()) {
+            if (directoryItemBuilder_.isEmpty()) {
+              directoryItemBuilder_.dispose();
+              directoryItemBuilder_ = null;
+              directoryItem_ = other.directoryItem_;
+              bitField0_ = (bitField0_ & ~0x00000002);
+              directoryItemBuilder_ = 
+                com.google.protobuf.GeneratedMessageV3.alwaysUseFieldBuilders ?
+                   getDirectoryItemFieldBuilder() : null;
+            } else {
+              directoryItemBuilder_.addAllMessages(other.directoryItem_);
+            }
+          }
+        }
+        this.mergeUnknownFields(other.unknownFields);
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        se.locutus.kiacat.proto.Messages.FileOperationResponse parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (se.locutus.kiacat.proto.Messages.FileOperationResponse) e.getUnfinishedMessage();
+          throw e.unwrapIOException();
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
+        return this;
+      }
+      private int bitField0_;
+
+      private com.google.protobuf.ByteString fileData_ = com.google.protobuf.ByteString.EMPTY;
+      /**
+       * <code>bytes file_data = 1;</code>
+       */
+      public com.google.protobuf.ByteString getFileData() {
+        return fileData_;
+      }
+      /**
+       * <code>bytes file_data = 1;</code>
+       */
+      public Builder setFileData(com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  
+        fileData_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>bytes file_data = 1;</code>
+       */
+      public Builder clearFileData() {
+        
+        fileData_ = getDefaultInstance().getFileData();
+        onChanged();
+        return this;
+      }
+
+      private java.util.List<se.locutus.kiacat.proto.Messages.DirectoryItem> directoryItem_ =
+        java.util.Collections.emptyList();
+      private void ensureDirectoryItemIsMutable() {
+        if (!((bitField0_ & 0x00000002) == 0x00000002)) {
+          directoryItem_ = new java.util.ArrayList<se.locutus.kiacat.proto.Messages.DirectoryItem>(directoryItem_);
+          bitField0_ |= 0x00000002;
+         }
+      }
+
+      private com.google.protobuf.RepeatedFieldBuilderV3<
+          se.locutus.kiacat.proto.Messages.DirectoryItem, se.locutus.kiacat.proto.Messages.DirectoryItem.Builder, se.locutus.kiacat.proto.Messages.DirectoryItemOrBuilder> directoryItemBuilder_;
+
+      /**
+       * <code>repeated .se.locutus.kiacat.proto.DirectoryItem directory_item = 2;</code>
+       */
+      public java.util.List<se.locutus.kiacat.proto.Messages.DirectoryItem> getDirectoryItemList() {
+        if (directoryItemBuilder_ == null) {
+          return java.util.Collections.unmodifiableList(directoryItem_);
+        } else {
+          return directoryItemBuilder_.getMessageList();
+        }
+      }
+      /**
+       * <code>repeated .se.locutus.kiacat.proto.DirectoryItem directory_item = 2;</code>
+       */
+      public int getDirectoryItemCount() {
+        if (directoryItemBuilder_ == null) {
+          return directoryItem_.size();
+        } else {
+          return directoryItemBuilder_.getCount();
+        }
+      }
+      /**
+       * <code>repeated .se.locutus.kiacat.proto.DirectoryItem directory_item = 2;</code>
+       */
+      public se.locutus.kiacat.proto.Messages.DirectoryItem getDirectoryItem(int index) {
+        if (directoryItemBuilder_ == null) {
+          return directoryItem_.get(index);
+        } else {
+          return directoryItemBuilder_.getMessage(index);
+        }
+      }
+      /**
+       * <code>repeated .se.locutus.kiacat.proto.DirectoryItem directory_item = 2;</code>
+       */
+      public Builder setDirectoryItem(
+          int index, se.locutus.kiacat.proto.Messages.DirectoryItem value) {
+        if (directoryItemBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureDirectoryItemIsMutable();
+          directoryItem_.set(index, value);
+          onChanged();
+        } else {
+          directoryItemBuilder_.setMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .se.locutus.kiacat.proto.DirectoryItem directory_item = 2;</code>
+       */
+      public Builder setDirectoryItem(
+          int index, se.locutus.kiacat.proto.Messages.DirectoryItem.Builder builderForValue) {
+        if (directoryItemBuilder_ == null) {
+          ensureDirectoryItemIsMutable();
+          directoryItem_.set(index, builderForValue.build());
+          onChanged();
+        } else {
+          directoryItemBuilder_.setMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .se.locutus.kiacat.proto.DirectoryItem directory_item = 2;</code>
+       */
+      public Builder addDirectoryItem(se.locutus.kiacat.proto.Messages.DirectoryItem value) {
+        if (directoryItemBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureDirectoryItemIsMutable();
+          directoryItem_.add(value);
+          onChanged();
+        } else {
+          directoryItemBuilder_.addMessage(value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .se.locutus.kiacat.proto.DirectoryItem directory_item = 2;</code>
+       */
+      public Builder addDirectoryItem(
+          int index, se.locutus.kiacat.proto.Messages.DirectoryItem value) {
+        if (directoryItemBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureDirectoryItemIsMutable();
+          directoryItem_.add(index, value);
+          onChanged();
+        } else {
+          directoryItemBuilder_.addMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .se.locutus.kiacat.proto.DirectoryItem directory_item = 2;</code>
+       */
+      public Builder addDirectoryItem(
+          se.locutus.kiacat.proto.Messages.DirectoryItem.Builder builderForValue) {
+        if (directoryItemBuilder_ == null) {
+          ensureDirectoryItemIsMutable();
+          directoryItem_.add(builderForValue.build());
+          onChanged();
+        } else {
+          directoryItemBuilder_.addMessage(builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .se.locutus.kiacat.proto.DirectoryItem directory_item = 2;</code>
+       */
+      public Builder addDirectoryItem(
+          int index, se.locutus.kiacat.proto.Messages.DirectoryItem.Builder builderForValue) {
+        if (directoryItemBuilder_ == null) {
+          ensureDirectoryItemIsMutable();
+          directoryItem_.add(index, builderForValue.build());
+          onChanged();
+        } else {
+          directoryItemBuilder_.addMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .se.locutus.kiacat.proto.DirectoryItem directory_item = 2;</code>
+       */
+      public Builder addAllDirectoryItem(
+          java.lang.Iterable<? extends se.locutus.kiacat.proto.Messages.DirectoryItem> values) {
+        if (directoryItemBuilder_ == null) {
+          ensureDirectoryItemIsMutable();
+          com.google.protobuf.AbstractMessageLite.Builder.addAll(
+              values, directoryItem_);
+          onChanged();
+        } else {
+          directoryItemBuilder_.addAllMessages(values);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .se.locutus.kiacat.proto.DirectoryItem directory_item = 2;</code>
+       */
+      public Builder clearDirectoryItem() {
+        if (directoryItemBuilder_ == null) {
+          directoryItem_ = java.util.Collections.emptyList();
+          bitField0_ = (bitField0_ & ~0x00000002);
+          onChanged();
+        } else {
+          directoryItemBuilder_.clear();
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .se.locutus.kiacat.proto.DirectoryItem directory_item = 2;</code>
+       */
+      public Builder removeDirectoryItem(int index) {
+        if (directoryItemBuilder_ == null) {
+          ensureDirectoryItemIsMutable();
+          directoryItem_.remove(index);
+          onChanged();
+        } else {
+          directoryItemBuilder_.remove(index);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .se.locutus.kiacat.proto.DirectoryItem directory_item = 2;</code>
+       */
+      public se.locutus.kiacat.proto.Messages.DirectoryItem.Builder getDirectoryItemBuilder(
+          int index) {
+        return getDirectoryItemFieldBuilder().getBuilder(index);
+      }
+      /**
+       * <code>repeated .se.locutus.kiacat.proto.DirectoryItem directory_item = 2;</code>
+       */
+      public se.locutus.kiacat.proto.Messages.DirectoryItemOrBuilder getDirectoryItemOrBuilder(
+          int index) {
+        if (directoryItemBuilder_ == null) {
+          return directoryItem_.get(index);  } else {
+          return directoryItemBuilder_.getMessageOrBuilder(index);
+        }
+      }
+      /**
+       * <code>repeated .se.locutus.kiacat.proto.DirectoryItem directory_item = 2;</code>
+       */
+      public java.util.List<? extends se.locutus.kiacat.proto.Messages.DirectoryItemOrBuilder> 
+           getDirectoryItemOrBuilderList() {
+        if (directoryItemBuilder_ != null) {
+          return directoryItemBuilder_.getMessageOrBuilderList();
+        } else {
+          return java.util.Collections.unmodifiableList(directoryItem_);
+        }
+      }
+      /**
+       * <code>repeated .se.locutus.kiacat.proto.DirectoryItem directory_item = 2;</code>
+       */
+      public se.locutus.kiacat.proto.Messages.DirectoryItem.Builder addDirectoryItemBuilder() {
+        return getDirectoryItemFieldBuilder().addBuilder(
+            se.locutus.kiacat.proto.Messages.DirectoryItem.getDefaultInstance());
+      }
+      /**
+       * <code>repeated .se.locutus.kiacat.proto.DirectoryItem directory_item = 2;</code>
+       */
+      public se.locutus.kiacat.proto.Messages.DirectoryItem.Builder addDirectoryItemBuilder(
+          int index) {
+        return getDirectoryItemFieldBuilder().addBuilder(
+            index, se.locutus.kiacat.proto.Messages.DirectoryItem.getDefaultInstance());
+      }
+      /**
+       * <code>repeated .se.locutus.kiacat.proto.DirectoryItem directory_item = 2;</code>
+       */
+      public java.util.List<se.locutus.kiacat.proto.Messages.DirectoryItem.Builder> 
+           getDirectoryItemBuilderList() {
+        return getDirectoryItemFieldBuilder().getBuilderList();
+      }
+      private com.google.protobuf.RepeatedFieldBuilderV3<
+          se.locutus.kiacat.proto.Messages.DirectoryItem, se.locutus.kiacat.proto.Messages.DirectoryItem.Builder, se.locutus.kiacat.proto.Messages.DirectoryItemOrBuilder> 
+          getDirectoryItemFieldBuilder() {
+        if (directoryItemBuilder_ == null) {
+          directoryItemBuilder_ = new com.google.protobuf.RepeatedFieldBuilderV3<
+              se.locutus.kiacat.proto.Messages.DirectoryItem, se.locutus.kiacat.proto.Messages.DirectoryItem.Builder, se.locutus.kiacat.proto.Messages.DirectoryItemOrBuilder>(
+                  directoryItem_,
+                  ((bitField0_ & 0x00000002) == 0x00000002),
+                  getParentForChildren(),
+                  isClean());
+          directoryItem_ = null;
+        }
+        return directoryItemBuilder_;
+      }
+      @java.lang.Override
+      public final Builder setUnknownFields(
+          final com.google.protobuf.UnknownFieldSet unknownFields) {
+        return super.setUnknownFieldsProto3(unknownFields);
+      }
+
+      @java.lang.Override
+      public final Builder mergeUnknownFields(
+          final com.google.protobuf.UnknownFieldSet unknownFields) {
+        return super.mergeUnknownFields(unknownFields);
+      }
+
+
+      // @@protoc_insertion_point(builder_scope:se.locutus.kiacat.proto.FileOperationResponse)
+    }
+
+    // @@protoc_insertion_point(class_scope:se.locutus.kiacat.proto.FileOperationResponse)
+    private static final se.locutus.kiacat.proto.Messages.FileOperationResponse DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new se.locutus.kiacat.proto.Messages.FileOperationResponse();
+    }
+
+    public static se.locutus.kiacat.proto.Messages.FileOperationResponse getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<FileOperationResponse>
+        PARSER = new com.google.protobuf.AbstractParser<FileOperationResponse>() {
+      @java.lang.Override
+      public FileOperationResponse parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        return new FileOperationResponse(input, extensionRegistry);
+      }
+    };
+
+    public static com.google.protobuf.Parser<FileOperationResponse> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<FileOperationResponse> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public se.locutus.kiacat.proto.Messages.FileOperationResponse getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
+  public interface DirectoryItemOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:se.locutus.kiacat.proto.DirectoryItem)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>bool is_directory = 1;</code>
+     */
+    boolean getIsDirectory();
+
+    /**
+     * <code>string name = 2;</code>
+     */
+    java.lang.String getName();
+    /**
+     * <code>string name = 2;</code>
+     */
+    com.google.protobuf.ByteString
+        getNameBytes();
+  }
+  /**
+   * Protobuf type {@code se.locutus.kiacat.proto.DirectoryItem}
+   */
+  public  static final class DirectoryItem extends
+      com.google.protobuf.GeneratedMessageV3 implements
+      // @@protoc_insertion_point(message_implements:se.locutus.kiacat.proto.DirectoryItem)
+      DirectoryItemOrBuilder {
+  private static final long serialVersionUID = 0L;
+    // Use DirectoryItem.newBuilder() to construct.
+    private DirectoryItem(com.google.protobuf.GeneratedMessageV3.Builder<?> builder) {
+      super(builder);
+    }
+    private DirectoryItem() {
+      isDirectory_ = false;
+      name_ = "";
+    }
+
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+    getUnknownFields() {
+      return this.unknownFields;
+    }
+    private DirectoryItem(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      this();
+      if (extensionRegistry == null) {
+        throw new java.lang.NullPointerException();
+      }
+      int mutable_bitField0_ = 0;
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            case 8: {
+
+              isDirectory_ = input.readBool();
+              break;
+            }
+            case 18: {
+              java.lang.String s = input.readStringRequireUtf8();
+
+              name_ = s;
+              break;
+            }
+            default: {
+              if (!parseUnknownFieldProto3(
+                  input, unknownFields, extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e).setUnfinishedMessage(this);
+      } finally {
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return se.locutus.kiacat.proto.Messages.internal_static_se_locutus_kiacat_proto_DirectoryItem_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return se.locutus.kiacat.proto.Messages.internal_static_se_locutus_kiacat_proto_DirectoryItem_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              se.locutus.kiacat.proto.Messages.DirectoryItem.class, se.locutus.kiacat.proto.Messages.DirectoryItem.Builder.class);
+    }
+
+    public static final int IS_DIRECTORY_FIELD_NUMBER = 1;
+    private boolean isDirectory_;
+    /**
+     * <code>bool is_directory = 1;</code>
+     */
+    public boolean getIsDirectory() {
+      return isDirectory_;
+    }
+
+    public static final int NAME_FIELD_NUMBER = 2;
+    private volatile java.lang.Object name_;
+    /**
+     * <code>string name = 2;</code>
+     */
+    public java.lang.String getName() {
+      java.lang.Object ref = name_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        name_ = s;
+        return s;
+      }
+    }
+    /**
+     * <code>string name = 2;</code>
+     */
+    public com.google.protobuf.ByteString
+        getNameBytes() {
+      java.lang.Object ref = name_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        name_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      if (isDirectory_ != false) {
+        output.writeBool(1, isDirectory_);
+      }
+      if (!getNameBytes().isEmpty()) {
+        com.google.protobuf.GeneratedMessageV3.writeString(output, 2, name_);
+      }
+      unknownFields.writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (isDirectory_ != false) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBoolSize(1, isDirectory_);
+      }
+      if (!getNameBytes().isEmpty()) {
+        size += com.google.protobuf.GeneratedMessageV3.computeStringSize(2, name_);
+      }
+      size += unknownFields.getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof se.locutus.kiacat.proto.Messages.DirectoryItem)) {
+        return super.equals(obj);
+      }
+      se.locutus.kiacat.proto.Messages.DirectoryItem other = (se.locutus.kiacat.proto.Messages.DirectoryItem) obj;
+
+      boolean result = true;
+      result = result && (getIsDirectory()
+          == other.getIsDirectory());
+      result = result && getName()
+          .equals(other.getName());
+      result = result && unknownFields.equals(other.unknownFields);
+      return result;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      hash = (37 * hash) + IS_DIRECTORY_FIELD_NUMBER;
+      hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(
+          getIsDirectory());
+      hash = (37 * hash) + NAME_FIELD_NUMBER;
+      hash = (53 * hash) + getName().hashCode();
+      hash = (29 * hash) + unknownFields.hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static se.locutus.kiacat.proto.Messages.DirectoryItem parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static se.locutus.kiacat.proto.Messages.DirectoryItem parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static se.locutus.kiacat.proto.Messages.DirectoryItem parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static se.locutus.kiacat.proto.Messages.DirectoryItem parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static se.locutus.kiacat.proto.Messages.DirectoryItem parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static se.locutus.kiacat.proto.Messages.DirectoryItem parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static se.locutus.kiacat.proto.Messages.DirectoryItem parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input);
+    }
+    public static se.locutus.kiacat.proto.Messages.DirectoryItem parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static se.locutus.kiacat.proto.Messages.DirectoryItem parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+    public static se.locutus.kiacat.proto.Messages.DirectoryItem parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static se.locutus.kiacat.proto.Messages.DirectoryItem parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input);
+    }
+    public static se.locutus.kiacat.proto.Messages.DirectoryItem parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(se.locutus.kiacat.proto.Messages.DirectoryItem prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code se.locutus.kiacat.proto.DirectoryItem}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessageV3.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:se.locutus.kiacat.proto.DirectoryItem)
+        se.locutus.kiacat.proto.Messages.DirectoryItemOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return se.locutus.kiacat.proto.Messages.internal_static_se_locutus_kiacat_proto_DirectoryItem_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return se.locutus.kiacat.proto.Messages.internal_static_se_locutus_kiacat_proto_DirectoryItem_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                se.locutus.kiacat.proto.Messages.DirectoryItem.class, se.locutus.kiacat.proto.Messages.DirectoryItem.Builder.class);
+      }
+
+      // Construct using se.locutus.kiacat.proto.Messages.DirectoryItem.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessageV3
+                .alwaysUseFieldBuilders) {
+        }
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        isDirectory_ = false;
+
+        name_ = "";
+
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return se.locutus.kiacat.proto.Messages.internal_static_se_locutus_kiacat_proto_DirectoryItem_descriptor;
+      }
+
+      @java.lang.Override
+      public se.locutus.kiacat.proto.Messages.DirectoryItem getDefaultInstanceForType() {
+        return se.locutus.kiacat.proto.Messages.DirectoryItem.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public se.locutus.kiacat.proto.Messages.DirectoryItem build() {
+        se.locutus.kiacat.proto.Messages.DirectoryItem result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public se.locutus.kiacat.proto.Messages.DirectoryItem buildPartial() {
+        se.locutus.kiacat.proto.Messages.DirectoryItem result = new se.locutus.kiacat.proto.Messages.DirectoryItem(this);
+        result.isDirectory_ = isDirectory_;
+        result.name_ = name_;
+        onBuilt();
+        return result;
+      }
+
+      @java.lang.Override
+      public Builder clone() {
+        return (Builder) super.clone();
+      }
+      @java.lang.Override
+      public Builder setField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          java.lang.Object value) {
+        return (Builder) super.setField(field, value);
+      }
+      @java.lang.Override
+      public Builder clearField(
+          com.google.protobuf.Descriptors.FieldDescriptor field) {
+        return (Builder) super.clearField(field);
+      }
+      @java.lang.Override
+      public Builder clearOneof(
+          com.google.protobuf.Descriptors.OneofDescriptor oneof) {
+        return (Builder) super.clearOneof(oneof);
+      }
+      @java.lang.Override
+      public Builder setRepeatedField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          int index, java.lang.Object value) {
+        return (Builder) super.setRepeatedField(field, index, value);
+      }
+      @java.lang.Override
+      public Builder addRepeatedField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          java.lang.Object value) {
+        return (Builder) super.addRepeatedField(field, value);
+      }
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof se.locutus.kiacat.proto.Messages.DirectoryItem) {
+          return mergeFrom((se.locutus.kiacat.proto.Messages.DirectoryItem)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(se.locutus.kiacat.proto.Messages.DirectoryItem other) {
+        if (other == se.locutus.kiacat.proto.Messages.DirectoryItem.getDefaultInstance()) return this;
+        if (other.getIsDirectory() != false) {
+          setIsDirectory(other.getIsDirectory());
+        }
+        if (!other.getName().isEmpty()) {
+          name_ = other.name_;
+          onChanged();
+        }
+        this.mergeUnknownFields(other.unknownFields);
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        se.locutus.kiacat.proto.Messages.DirectoryItem parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (se.locutus.kiacat.proto.Messages.DirectoryItem) e.getUnfinishedMessage();
+          throw e.unwrapIOException();
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
+        return this;
+      }
+
+      private boolean isDirectory_ ;
+      /**
+       * <code>bool is_directory = 1;</code>
+       */
+      public boolean getIsDirectory() {
+        return isDirectory_;
+      }
+      /**
+       * <code>bool is_directory = 1;</code>
+       */
+      public Builder setIsDirectory(boolean value) {
+        
+        isDirectory_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>bool is_directory = 1;</code>
+       */
+      public Builder clearIsDirectory() {
+        
+        isDirectory_ = false;
+        onChanged();
+        return this;
+      }
+
+      private java.lang.Object name_ = "";
+      /**
+       * <code>string name = 2;</code>
+       */
+      public java.lang.String getName() {
+        java.lang.Object ref = name_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          name_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>string name = 2;</code>
+       */
+      public com.google.protobuf.ByteString
+          getNameBytes() {
+        java.lang.Object ref = name_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          name_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>string name = 2;</code>
+       */
+      public Builder setName(
+          java.lang.String value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  
+        name_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>string name = 2;</code>
+       */
+      public Builder clearName() {
+        
+        name_ = getDefaultInstance().getName();
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>string name = 2;</code>
+       */
+      public Builder setNameBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  checkByteStringIsUtf8(value);
+        
+        name_ = value;
+        onChanged();
+        return this;
+      }
+      @java.lang.Override
+      public final Builder setUnknownFields(
+          final com.google.protobuf.UnknownFieldSet unknownFields) {
+        return super.setUnknownFieldsProto3(unknownFields);
+      }
+
+      @java.lang.Override
+      public final Builder mergeUnknownFields(
+          final com.google.protobuf.UnknownFieldSet unknownFields) {
+        return super.mergeUnknownFields(unknownFields);
+      }
+
+
+      // @@protoc_insertion_point(builder_scope:se.locutus.kiacat.proto.DirectoryItem)
+    }
+
+    // @@protoc_insertion_point(class_scope:se.locutus.kiacat.proto.DirectoryItem)
+    private static final se.locutus.kiacat.proto.Messages.DirectoryItem DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new se.locutus.kiacat.proto.Messages.DirectoryItem();
+    }
+
+    public static se.locutus.kiacat.proto.Messages.DirectoryItem getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<DirectoryItem>
+        PARSER = new com.google.protobuf.AbstractParser<DirectoryItem>() {
+      @java.lang.Override
+      public DirectoryItem parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        return new DirectoryItem(input, extensionRegistry);
+      }
+    };
+
+    public static com.google.protobuf.Parser<DirectoryItem> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<DirectoryItem> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public se.locutus.kiacat.proto.Messages.DirectoryItem getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
   public interface BaseCatUploadOrBuilder extends
       // @@protoc_insertion_point(interface_extends:se.locutus.kiacat.proto.BaseCatUpload)
       com.google.protobuf.MessageOrBuilder {
@@ -8515,29 +10884,42 @@ public final class Messages {
     se.locutus.kiacat.proto.Messages.RawIVIMessageOrBuilder getListenerMessageOrBuilder();
 
     /**
-     * <pre>
-     * Next ID: 12.
-     * </pre>
-     *
      * <code>.se.locutus.kiacat.proto.SetSettings settings_response = 11;</code>
      */
     boolean hasSettingsResponse();
     /**
-     * <pre>
-     * Next ID: 12.
-     * </pre>
-     *
      * <code>.se.locutus.kiacat.proto.SetSettings settings_response = 11;</code>
      */
     se.locutus.kiacat.proto.Messages.SetSettings getSettingsResponse();
     /**
-     * <pre>
-     * Next ID: 12.
-     * </pre>
-     *
      * <code>.se.locutus.kiacat.proto.SetSettings settings_response = 11;</code>
      */
     se.locutus.kiacat.proto.Messages.SetSettingsOrBuilder getSettingsResponseOrBuilder();
+
+    /**
+     * <pre>
+     * Next ID: 13.
+     * </pre>
+     *
+     * <code>.se.locutus.kiacat.proto.FileOperationResponse file_operation_response = 12;</code>
+     */
+    boolean hasFileOperationResponse();
+    /**
+     * <pre>
+     * Next ID: 13.
+     * </pre>
+     *
+     * <code>.se.locutus.kiacat.proto.FileOperationResponse file_operation_response = 12;</code>
+     */
+    se.locutus.kiacat.proto.Messages.FileOperationResponse getFileOperationResponse();
+    /**
+     * <pre>
+     * Next ID: 13.
+     * </pre>
+     *
+     * <code>.se.locutus.kiacat.proto.FileOperationResponse file_operation_response = 12;</code>
+     */
+    se.locutus.kiacat.proto.Messages.FileOperationResponseOrBuilder getFileOperationResponseOrBuilder();
 
     public se.locutus.kiacat.proto.Messages.BaseCatUpload.UploadTypeCase getUploadTypeCase();
   }
@@ -8693,6 +11075,20 @@ public final class Messages {
               uploadTypeCase_ = 11;
               break;
             }
+            case 98: {
+              se.locutus.kiacat.proto.Messages.FileOperationResponse.Builder subBuilder = null;
+              if (uploadTypeCase_ == 12) {
+                subBuilder = ((se.locutus.kiacat.proto.Messages.FileOperationResponse) uploadType_).toBuilder();
+              }
+              uploadType_ =
+                  input.readMessage(se.locutus.kiacat.proto.Messages.FileOperationResponse.parser(), extensionRegistry);
+              if (subBuilder != null) {
+                subBuilder.mergeFrom((se.locutus.kiacat.proto.Messages.FileOperationResponse) uploadType_);
+                uploadType_ = subBuilder.buildPartial();
+              }
+              uploadTypeCase_ = 12;
+              break;
+            }
             default: {
               if (!parseUnknownFieldProto3(
                   input, unknownFields, extensionRegistry, tag)) {
@@ -8740,6 +11136,7 @@ public final class Messages {
       FILE_LOG(8),
       LISTENER_MESSAGE(9),
       SETTINGS_RESPONSE(11),
+      FILE_OPERATION_RESPONSE(12),
       UPLOADTYPE_NOT_SET(0);
       private final int value;
       private UploadTypeCase(int value) {
@@ -8762,6 +11159,7 @@ public final class Messages {
           case 8: return FILE_LOG;
           case 9: return LISTENER_MESSAGE;
           case 11: return SETTINGS_RESPONSE;
+          case 12: return FILE_OPERATION_RESPONSE;
           case 0: return UPLOADTYPE_NOT_SET;
           default: return null;
         }
@@ -9065,20 +11463,12 @@ public final class Messages {
 
     public static final int SETTINGS_RESPONSE_FIELD_NUMBER = 11;
     /**
-     * <pre>
-     * Next ID: 12.
-     * </pre>
-     *
      * <code>.se.locutus.kiacat.proto.SetSettings settings_response = 11;</code>
      */
     public boolean hasSettingsResponse() {
       return uploadTypeCase_ == 11;
     }
     /**
-     * <pre>
-     * Next ID: 12.
-     * </pre>
-     *
      * <code>.se.locutus.kiacat.proto.SetSettings settings_response = 11;</code>
      */
     public se.locutus.kiacat.proto.Messages.SetSettings getSettingsResponse() {
@@ -9088,10 +11478,6 @@ public final class Messages {
       return se.locutus.kiacat.proto.Messages.SetSettings.getDefaultInstance();
     }
     /**
-     * <pre>
-     * Next ID: 12.
-     * </pre>
-     *
      * <code>.se.locutus.kiacat.proto.SetSettings settings_response = 11;</code>
      */
     public se.locutus.kiacat.proto.Messages.SetSettingsOrBuilder getSettingsResponseOrBuilder() {
@@ -9099,6 +11485,44 @@ public final class Messages {
          return (se.locutus.kiacat.proto.Messages.SetSettings) uploadType_;
       }
       return se.locutus.kiacat.proto.Messages.SetSettings.getDefaultInstance();
+    }
+
+    public static final int FILE_OPERATION_RESPONSE_FIELD_NUMBER = 12;
+    /**
+     * <pre>
+     * Next ID: 13.
+     * </pre>
+     *
+     * <code>.se.locutus.kiacat.proto.FileOperationResponse file_operation_response = 12;</code>
+     */
+    public boolean hasFileOperationResponse() {
+      return uploadTypeCase_ == 12;
+    }
+    /**
+     * <pre>
+     * Next ID: 13.
+     * </pre>
+     *
+     * <code>.se.locutus.kiacat.proto.FileOperationResponse file_operation_response = 12;</code>
+     */
+    public se.locutus.kiacat.proto.Messages.FileOperationResponse getFileOperationResponse() {
+      if (uploadTypeCase_ == 12) {
+         return (se.locutus.kiacat.proto.Messages.FileOperationResponse) uploadType_;
+      }
+      return se.locutus.kiacat.proto.Messages.FileOperationResponse.getDefaultInstance();
+    }
+    /**
+     * <pre>
+     * Next ID: 13.
+     * </pre>
+     *
+     * <code>.se.locutus.kiacat.proto.FileOperationResponse file_operation_response = 12;</code>
+     */
+    public se.locutus.kiacat.proto.Messages.FileOperationResponseOrBuilder getFileOperationResponseOrBuilder() {
+      if (uploadTypeCase_ == 12) {
+         return (se.locutus.kiacat.proto.Messages.FileOperationResponse) uploadType_;
+      }
+      return se.locutus.kiacat.proto.Messages.FileOperationResponse.getDefaultInstance();
     }
 
     private byte memoizedIsInitialized = -1;
@@ -9148,6 +11572,9 @@ public final class Messages {
       }
       if (uploadTypeCase_ == 11) {
         output.writeMessage(11, (se.locutus.kiacat.proto.Messages.SetSettings) uploadType_);
+      }
+      if (uploadTypeCase_ == 12) {
+        output.writeMessage(12, (se.locutus.kiacat.proto.Messages.FileOperationResponse) uploadType_);
       }
       unknownFields.writeTo(output);
     }
@@ -9199,6 +11626,10 @@ public final class Messages {
       if (uploadTypeCase_ == 11) {
         size += com.google.protobuf.CodedOutputStream
           .computeMessageSize(11, (se.locutus.kiacat.proto.Messages.SetSettings) uploadType_);
+      }
+      if (uploadTypeCase_ == 12) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(12, (se.locutus.kiacat.proto.Messages.FileOperationResponse) uploadType_);
       }
       size += unknownFields.getSerializedSize();
       memoizedSize = size;
@@ -9259,6 +11690,10 @@ public final class Messages {
           result = result && getSettingsResponse()
               .equals(other.getSettingsResponse());
           break;
+        case 12:
+          result = result && getFileOperationResponse()
+              .equals(other.getFileOperationResponse());
+          break;
         case 0:
         default:
       }
@@ -9314,6 +11749,10 @@ public final class Messages {
         case 11:
           hash = (37 * hash) + SETTINGS_RESPONSE_FIELD_NUMBER;
           hash = (53 * hash) + getSettingsResponse().hashCode();
+          break;
+        case 12:
+          hash = (37 * hash) + FILE_OPERATION_RESPONSE_FIELD_NUMBER;
+          hash = (53 * hash) + getFileOperationResponse().hashCode();
           break;
         case 0:
         default:
@@ -9555,6 +11994,13 @@ public final class Messages {
             result.uploadType_ = settingsResponseBuilder_.build();
           }
         }
+        if (uploadTypeCase_ == 12) {
+          if (fileOperationResponseBuilder_ == null) {
+            result.uploadType_ = uploadType_;
+          } else {
+            result.uploadType_ = fileOperationResponseBuilder_.build();
+          }
+        }
         result.bitField0_ = to_bitField0_;
         result.uploadTypeCase_ = uploadTypeCase_;
         onBuilt();
@@ -9672,6 +12118,10 @@ public final class Messages {
           }
           case SETTINGS_RESPONSE: {
             mergeSettingsResponse(other.getSettingsResponse());
+            break;
+          }
+          case FILE_OPERATION_RESPONSE: {
+            mergeFileOperationResponse(other.getFileOperationResponse());
             break;
           }
           case UPLOADTYPE_NOT_SET: {
@@ -10808,20 +13258,12 @@ public final class Messages {
       private com.google.protobuf.SingleFieldBuilderV3<
           se.locutus.kiacat.proto.Messages.SetSettings, se.locutus.kiacat.proto.Messages.SetSettings.Builder, se.locutus.kiacat.proto.Messages.SetSettingsOrBuilder> settingsResponseBuilder_;
       /**
-       * <pre>
-       * Next ID: 12.
-       * </pre>
-       *
        * <code>.se.locutus.kiacat.proto.SetSettings settings_response = 11;</code>
        */
       public boolean hasSettingsResponse() {
         return uploadTypeCase_ == 11;
       }
       /**
-       * <pre>
-       * Next ID: 12.
-       * </pre>
-       *
        * <code>.se.locutus.kiacat.proto.SetSettings settings_response = 11;</code>
        */
       public se.locutus.kiacat.proto.Messages.SetSettings getSettingsResponse() {
@@ -10838,10 +13280,6 @@ public final class Messages {
         }
       }
       /**
-       * <pre>
-       * Next ID: 12.
-       * </pre>
-       *
        * <code>.se.locutus.kiacat.proto.SetSettings settings_response = 11;</code>
        */
       public Builder setSettingsResponse(se.locutus.kiacat.proto.Messages.SetSettings value) {
@@ -10858,10 +13296,6 @@ public final class Messages {
         return this;
       }
       /**
-       * <pre>
-       * Next ID: 12.
-       * </pre>
-       *
        * <code>.se.locutus.kiacat.proto.SetSettings settings_response = 11;</code>
        */
       public Builder setSettingsResponse(
@@ -10876,10 +13310,6 @@ public final class Messages {
         return this;
       }
       /**
-       * <pre>
-       * Next ID: 12.
-       * </pre>
-       *
        * <code>.se.locutus.kiacat.proto.SetSettings settings_response = 11;</code>
        */
       public Builder mergeSettingsResponse(se.locutus.kiacat.proto.Messages.SetSettings value) {
@@ -10902,10 +13332,6 @@ public final class Messages {
         return this;
       }
       /**
-       * <pre>
-       * Next ID: 12.
-       * </pre>
-       *
        * <code>.se.locutus.kiacat.proto.SetSettings settings_response = 11;</code>
        */
       public Builder clearSettingsResponse() {
@@ -10925,20 +13351,12 @@ public final class Messages {
         return this;
       }
       /**
-       * <pre>
-       * Next ID: 12.
-       * </pre>
-       *
        * <code>.se.locutus.kiacat.proto.SetSettings settings_response = 11;</code>
        */
       public se.locutus.kiacat.proto.Messages.SetSettings.Builder getSettingsResponseBuilder() {
         return getSettingsResponseFieldBuilder().getBuilder();
       }
       /**
-       * <pre>
-       * Next ID: 12.
-       * </pre>
-       *
        * <code>.se.locutus.kiacat.proto.SetSettings settings_response = 11;</code>
        */
       public se.locutus.kiacat.proto.Messages.SetSettingsOrBuilder getSettingsResponseOrBuilder() {
@@ -10952,10 +13370,6 @@ public final class Messages {
         }
       }
       /**
-       * <pre>
-       * Next ID: 12.
-       * </pre>
-       *
        * <code>.se.locutus.kiacat.proto.SetSettings settings_response = 11;</code>
        */
       private com.google.protobuf.SingleFieldBuilderV3<
@@ -10975,6 +13389,178 @@ public final class Messages {
         uploadTypeCase_ = 11;
         onChanged();;
         return settingsResponseBuilder_;
+      }
+
+      private com.google.protobuf.SingleFieldBuilderV3<
+          se.locutus.kiacat.proto.Messages.FileOperationResponse, se.locutus.kiacat.proto.Messages.FileOperationResponse.Builder, se.locutus.kiacat.proto.Messages.FileOperationResponseOrBuilder> fileOperationResponseBuilder_;
+      /**
+       * <pre>
+       * Next ID: 13.
+       * </pre>
+       *
+       * <code>.se.locutus.kiacat.proto.FileOperationResponse file_operation_response = 12;</code>
+       */
+      public boolean hasFileOperationResponse() {
+        return uploadTypeCase_ == 12;
+      }
+      /**
+       * <pre>
+       * Next ID: 13.
+       * </pre>
+       *
+       * <code>.se.locutus.kiacat.proto.FileOperationResponse file_operation_response = 12;</code>
+       */
+      public se.locutus.kiacat.proto.Messages.FileOperationResponse getFileOperationResponse() {
+        if (fileOperationResponseBuilder_ == null) {
+          if (uploadTypeCase_ == 12) {
+            return (se.locutus.kiacat.proto.Messages.FileOperationResponse) uploadType_;
+          }
+          return se.locutus.kiacat.proto.Messages.FileOperationResponse.getDefaultInstance();
+        } else {
+          if (uploadTypeCase_ == 12) {
+            return fileOperationResponseBuilder_.getMessage();
+          }
+          return se.locutus.kiacat.proto.Messages.FileOperationResponse.getDefaultInstance();
+        }
+      }
+      /**
+       * <pre>
+       * Next ID: 13.
+       * </pre>
+       *
+       * <code>.se.locutus.kiacat.proto.FileOperationResponse file_operation_response = 12;</code>
+       */
+      public Builder setFileOperationResponse(se.locutus.kiacat.proto.Messages.FileOperationResponse value) {
+        if (fileOperationResponseBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          uploadType_ = value;
+          onChanged();
+        } else {
+          fileOperationResponseBuilder_.setMessage(value);
+        }
+        uploadTypeCase_ = 12;
+        return this;
+      }
+      /**
+       * <pre>
+       * Next ID: 13.
+       * </pre>
+       *
+       * <code>.se.locutus.kiacat.proto.FileOperationResponse file_operation_response = 12;</code>
+       */
+      public Builder setFileOperationResponse(
+          se.locutus.kiacat.proto.Messages.FileOperationResponse.Builder builderForValue) {
+        if (fileOperationResponseBuilder_ == null) {
+          uploadType_ = builderForValue.build();
+          onChanged();
+        } else {
+          fileOperationResponseBuilder_.setMessage(builderForValue.build());
+        }
+        uploadTypeCase_ = 12;
+        return this;
+      }
+      /**
+       * <pre>
+       * Next ID: 13.
+       * </pre>
+       *
+       * <code>.se.locutus.kiacat.proto.FileOperationResponse file_operation_response = 12;</code>
+       */
+      public Builder mergeFileOperationResponse(se.locutus.kiacat.proto.Messages.FileOperationResponse value) {
+        if (fileOperationResponseBuilder_ == null) {
+          if (uploadTypeCase_ == 12 &&
+              uploadType_ != se.locutus.kiacat.proto.Messages.FileOperationResponse.getDefaultInstance()) {
+            uploadType_ = se.locutus.kiacat.proto.Messages.FileOperationResponse.newBuilder((se.locutus.kiacat.proto.Messages.FileOperationResponse) uploadType_)
+                .mergeFrom(value).buildPartial();
+          } else {
+            uploadType_ = value;
+          }
+          onChanged();
+        } else {
+          if (uploadTypeCase_ == 12) {
+            fileOperationResponseBuilder_.mergeFrom(value);
+          }
+          fileOperationResponseBuilder_.setMessage(value);
+        }
+        uploadTypeCase_ = 12;
+        return this;
+      }
+      /**
+       * <pre>
+       * Next ID: 13.
+       * </pre>
+       *
+       * <code>.se.locutus.kiacat.proto.FileOperationResponse file_operation_response = 12;</code>
+       */
+      public Builder clearFileOperationResponse() {
+        if (fileOperationResponseBuilder_ == null) {
+          if (uploadTypeCase_ == 12) {
+            uploadTypeCase_ = 0;
+            uploadType_ = null;
+            onChanged();
+          }
+        } else {
+          if (uploadTypeCase_ == 12) {
+            uploadTypeCase_ = 0;
+            uploadType_ = null;
+          }
+          fileOperationResponseBuilder_.clear();
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * Next ID: 13.
+       * </pre>
+       *
+       * <code>.se.locutus.kiacat.proto.FileOperationResponse file_operation_response = 12;</code>
+       */
+      public se.locutus.kiacat.proto.Messages.FileOperationResponse.Builder getFileOperationResponseBuilder() {
+        return getFileOperationResponseFieldBuilder().getBuilder();
+      }
+      /**
+       * <pre>
+       * Next ID: 13.
+       * </pre>
+       *
+       * <code>.se.locutus.kiacat.proto.FileOperationResponse file_operation_response = 12;</code>
+       */
+      public se.locutus.kiacat.proto.Messages.FileOperationResponseOrBuilder getFileOperationResponseOrBuilder() {
+        if ((uploadTypeCase_ == 12) && (fileOperationResponseBuilder_ != null)) {
+          return fileOperationResponseBuilder_.getMessageOrBuilder();
+        } else {
+          if (uploadTypeCase_ == 12) {
+            return (se.locutus.kiacat.proto.Messages.FileOperationResponse) uploadType_;
+          }
+          return se.locutus.kiacat.proto.Messages.FileOperationResponse.getDefaultInstance();
+        }
+      }
+      /**
+       * <pre>
+       * Next ID: 13.
+       * </pre>
+       *
+       * <code>.se.locutus.kiacat.proto.FileOperationResponse file_operation_response = 12;</code>
+       */
+      private com.google.protobuf.SingleFieldBuilderV3<
+          se.locutus.kiacat.proto.Messages.FileOperationResponse, se.locutus.kiacat.proto.Messages.FileOperationResponse.Builder, se.locutus.kiacat.proto.Messages.FileOperationResponseOrBuilder> 
+          getFileOperationResponseFieldBuilder() {
+        if (fileOperationResponseBuilder_ == null) {
+          if (!(uploadTypeCase_ == 12)) {
+            uploadType_ = se.locutus.kiacat.proto.Messages.FileOperationResponse.getDefaultInstance();
+          }
+          fileOperationResponseBuilder_ = new com.google.protobuf.SingleFieldBuilderV3<
+              se.locutus.kiacat.proto.Messages.FileOperationResponse, se.locutus.kiacat.proto.Messages.FileOperationResponse.Builder, se.locutus.kiacat.proto.Messages.FileOperationResponseOrBuilder>(
+                  (se.locutus.kiacat.proto.Messages.FileOperationResponse) uploadType_,
+                  getParentForChildren(),
+                  isClean());
+          uploadType_ = null;
+        }
+        uploadTypeCase_ = 12;
+        onChanged();;
+        return fileOperationResponseBuilder_;
       }
       @java.lang.Override
       public final Builder setUnknownFields(
@@ -11075,6 +13661,11 @@ public final class Messages {
     com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
       internal_static_se_locutus_kiacat_proto_SetSettings_BoolSettingsEntry_fieldAccessorTable;
   private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_se_locutus_kiacat_proto_FileOperationRequest_descriptor;
+  private static final 
+    com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+      internal_static_se_locutus_kiacat_proto_FileOperationRequest_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
     internal_static_se_locutus_kiacat_proto_BaseCatDownload_descriptor;
   private static final 
     com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
@@ -11094,6 +13685,16 @@ public final class Messages {
   private static final 
     com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
       internal_static_se_locutus_kiacat_proto_ActiveListener_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_se_locutus_kiacat_proto_FileOperationResponse_descriptor;
+  private static final 
+    com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+      internal_static_se_locutus_kiacat_proto_FileOperationResponse_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_se_locutus_kiacat_proto_DirectoryItem_descriptor;
+  private static final 
+    com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+      internal_static_se_locutus_kiacat_proto_DirectoryItem_fieldAccessorTable;
   private static final com.google.protobuf.Descriptors.Descriptor
     internal_static_se_locutus_kiacat_proto_BaseCatUpload_descriptor;
   private static final 
@@ -11128,38 +13729,47 @@ public final class Messages {
       "\022\r\n\005value\030\002 \001(\005:\0028\001\0325\n\023StringSettingsEnt" +
       "ry\022\013\n\003key\030\001 \001(\t\022\r\n\005value\030\002 \001(\t:\0028\001\0323\n\021Bo" +
       "olSettingsEntry\022\013\n\003key\030\001 \001(\t\022\r\n\005value\030\002 " +
-      "\001(\010:\0028\001\"\217\004\n\017BaseCatDownload\022\023\n\013transact_" +
-      "id\030\001 \001(\005\022\026\n\016error_response\030\002 \001(\t\022\016\n\004ping" +
-      "\030\003 \001(\010H\000\0228\n\napk_update\030\004 \001(\0132\".se.locutu" +
-      "s.kiacat.proto.ApkUpdateH\000\022A\n\017raw_ivi_me" +
-      "ssage\030\005 \001(\0132&.se.locutus.kiacat.proto.Ra" +
-      "wIVIMessageH\000\022H\n\023listen_for_messages\030\006 \001" +
-      "(\0132).se.locutus.kiacat.proto.ListenForMe" +
-      "ssageH\000\022\033\n\021query_ivi_message\030\007 \001(\005H\000\022\031\n\017" +
-      "ask_charge_data\030\010 \001(\010H\000\022\026\n\014ask_file_log\030" +
-      "\t \001(\010H\000\022A\n\017set_charge_data\030\n \001(\0132&.se.lo" +
-      "cutus.kiacat.proto.SetChargeDataH\000\022\026\n\014as" +
-      "k_settings\030\013 \001(\010H\000\022<\n\014set_settings\030\014 \001(\013" +
-      "2$.se.locutus.kiacat.proto.SetSettingsH\000" +
-      "B\017\n\rdownload_data\" \n\tCatHeader\022\023\n\013apk_ve" +
-      "rsion\030\001 \001(\005\"M\n\nChargeData\022\027\n\017battery_per" +
-      "cent\030\001 \001(\005\022\022\n\ndc_percent\030\002 \001(\005\022\022\n\nac_per" +
-      "cent\030\003 \001(\005\":\n\016ActiveListener\022\023\n\013message_" +
-      "ids\030\001 \003(\005\022\023\n\013listener_id\030\002 \001(\t\"\212\004\n\rBaseC" +
-      "atUpload\0226\n\ncat_header\030\001 \001(\0132\".se.locutu" +
-      "s.kiacat.proto.CatHeader\022\023\n\013transact_id\030" +
-      "\002 \001(\005\022\026\n\016error_response\030\003 \001(\t\022A\n\020active_" +
-      "listeners\030\n \003(\0132\'.se.locutus.kiacat.prot" +
-      "o.ActiveListener\022\020\n\006cat_id\030\004 \001(\tH\000\022\027\n\rpi" +
-      "ng_response\030\005 \001(\010H\000\022@\n\016query_response\030\006 " +
-      "\001(\0132&.se.locutus.kiacat.proto.RawIVIMess" +
-      "ageH\000\022:\n\013charge_data\030\007 \001(\0132#.se.locutus." +
-      "kiacat.proto.ChargeDataH\000\022\022\n\010file_log\030\010 " +
-      "\001(\tH\000\022B\n\020listener_message\030\t \001(\0132&.se.loc" +
-      "utus.kiacat.proto.RawIVIMessageH\000\022A\n\021set" +
-      "tings_response\030\013 \001(\0132$.se.locutus.kiacat" +
-      ".proto.SetSettingsH\000B\r\n\013upload_typeb\006pro" +
-      "to3"
+      "\001(\010:\0028\001\"?\n\024FileOperationRequest\022\025\n\rdownl" +
+      "oad_file\030\001 \001(\t\022\020\n\010list_dir\030\002 \001(\t\"\340\004\n\017Bas" +
+      "eCatDownload\022\023\n\013transact_id\030\001 \001(\005\022\026\n\016err" +
+      "or_response\030\002 \001(\t\022\016\n\004ping\030\003 \001(\010H\000\0228\n\napk" +
+      "_update\030\004 \001(\0132\".se.locutus.kiacat.proto." +
+      "ApkUpdateH\000\022A\n\017raw_ivi_message\030\005 \001(\0132&.s" +
+      "e.locutus.kiacat.proto.RawIVIMessageH\000\022H" +
+      "\n\023listen_for_messages\030\006 \001(\0132).se.locutus" +
+      ".kiacat.proto.ListenForMessageH\000\022\033\n\021quer" +
+      "y_ivi_message\030\007 \001(\005H\000\022\031\n\017ask_charge_data" +
+      "\030\010 \001(\010H\000\022\026\n\014ask_file_log\030\t \001(\010H\000\022A\n\017set_" +
+      "charge_data\030\n \001(\0132&.se.locutus.kiacat.pr" +
+      "oto.SetChargeDataH\000\022\026\n\014ask_settings\030\013 \001(" +
+      "\010H\000\022<\n\014set_settings\030\014 \001(\0132$.se.locutus.k" +
+      "iacat.proto.SetSettingsH\000\022O\n\026file_operat" +
+      "ion_request\030\r \001(\0132-.se.locutus.kiacat.pr" +
+      "oto.FileOperationRequestH\000B\017\n\rdownload_d" +
+      "ata\" \n\tCatHeader\022\023\n\013apk_version\030\001 \001(\005\"M\n" +
+      "\nChargeData\022\027\n\017battery_percent\030\001 \001(\005\022\022\n\n" +
+      "dc_percent\030\002 \001(\005\022\022\n\nac_percent\030\003 \001(\005\":\n\016" +
+      "ActiveListener\022\023\n\013message_ids\030\001 \003(\005\022\023\n\013l" +
+      "istener_id\030\002 \001(\t\"j\n\025FileOperationRespons" +
+      "e\022\021\n\tfile_data\030\001 \001(\014\022>\n\016directory_item\030\002" +
+      " \003(\0132&.se.locutus.kiacat.proto.Directory" +
+      "Item\"3\n\rDirectoryItem\022\024\n\014is_directory\030\001 " +
+      "\001(\010\022\014\n\004name\030\002 \001(\t\"\335\004\n\rBaseCatUpload\0226\n\nc" +
+      "at_header\030\001 \001(\0132\".se.locutus.kiacat.prot" +
+      "o.CatHeader\022\023\n\013transact_id\030\002 \001(\005\022\026\n\016erro" +
+      "r_response\030\003 \001(\t\022A\n\020active_listeners\030\n \003" +
+      "(\0132\'.se.locutus.kiacat.proto.ActiveListe" +
+      "ner\022\020\n\006cat_id\030\004 \001(\tH\000\022\027\n\rping_response\030\005" +
+      " \001(\010H\000\022@\n\016query_response\030\006 \001(\0132&.se.locu" +
+      "tus.kiacat.proto.RawIVIMessageH\000\022:\n\013char" +
+      "ge_data\030\007 \001(\0132#.se.locutus.kiacat.proto." +
+      "ChargeDataH\000\022\022\n\010file_log\030\010 \001(\tH\000\022B\n\020list" +
+      "ener_message\030\t \001(\0132&.se.locutus.kiacat.p" +
+      "roto.RawIVIMessageH\000\022A\n\021settings_respons" +
+      "e\030\013 \001(\0132$.se.locutus.kiacat.proto.SetSet" +
+      "tingsH\000\022Q\n\027file_operation_response\030\014 \001(\013" +
+      "2..se.locutus.kiacat.proto.FileOperation" +
+      "ResponseH\000B\r\n\013upload_typeb\006proto3"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
@@ -11227,36 +13837,54 @@ public final class Messages {
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_se_locutus_kiacat_proto_SetSettings_BoolSettingsEntry_descriptor,
         new java.lang.String[] { "Key", "Value", });
-    internal_static_se_locutus_kiacat_proto_BaseCatDownload_descriptor =
+    internal_static_se_locutus_kiacat_proto_FileOperationRequest_descriptor =
       getDescriptor().getMessageTypes().get(5);
+    internal_static_se_locutus_kiacat_proto_FileOperationRequest_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
+        internal_static_se_locutus_kiacat_proto_FileOperationRequest_descriptor,
+        new java.lang.String[] { "DownloadFile", "ListDir", });
+    internal_static_se_locutus_kiacat_proto_BaseCatDownload_descriptor =
+      getDescriptor().getMessageTypes().get(6);
     internal_static_se_locutus_kiacat_proto_BaseCatDownload_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_se_locutus_kiacat_proto_BaseCatDownload_descriptor,
-        new java.lang.String[] { "TransactId", "ErrorResponse", "Ping", "ApkUpdate", "RawIviMessage", "ListenForMessages", "QueryIviMessage", "AskChargeData", "AskFileLog", "SetChargeData", "AskSettings", "SetSettings", "DownloadData", });
+        new java.lang.String[] { "TransactId", "ErrorResponse", "Ping", "ApkUpdate", "RawIviMessage", "ListenForMessages", "QueryIviMessage", "AskChargeData", "AskFileLog", "SetChargeData", "AskSettings", "SetSettings", "FileOperationRequest", "DownloadData", });
     internal_static_se_locutus_kiacat_proto_CatHeader_descriptor =
-      getDescriptor().getMessageTypes().get(6);
+      getDescriptor().getMessageTypes().get(7);
     internal_static_se_locutus_kiacat_proto_CatHeader_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_se_locutus_kiacat_proto_CatHeader_descriptor,
         new java.lang.String[] { "ApkVersion", });
     internal_static_se_locutus_kiacat_proto_ChargeData_descriptor =
-      getDescriptor().getMessageTypes().get(7);
+      getDescriptor().getMessageTypes().get(8);
     internal_static_se_locutus_kiacat_proto_ChargeData_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_se_locutus_kiacat_proto_ChargeData_descriptor,
         new java.lang.String[] { "BatteryPercent", "DcPercent", "AcPercent", });
     internal_static_se_locutus_kiacat_proto_ActiveListener_descriptor =
-      getDescriptor().getMessageTypes().get(8);
+      getDescriptor().getMessageTypes().get(9);
     internal_static_se_locutus_kiacat_proto_ActiveListener_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_se_locutus_kiacat_proto_ActiveListener_descriptor,
         new java.lang.String[] { "MessageIds", "ListenerId", });
+    internal_static_se_locutus_kiacat_proto_FileOperationResponse_descriptor =
+      getDescriptor().getMessageTypes().get(10);
+    internal_static_se_locutus_kiacat_proto_FileOperationResponse_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
+        internal_static_se_locutus_kiacat_proto_FileOperationResponse_descriptor,
+        new java.lang.String[] { "FileData", "DirectoryItem", });
+    internal_static_se_locutus_kiacat_proto_DirectoryItem_descriptor =
+      getDescriptor().getMessageTypes().get(11);
+    internal_static_se_locutus_kiacat_proto_DirectoryItem_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
+        internal_static_se_locutus_kiacat_proto_DirectoryItem_descriptor,
+        new java.lang.String[] { "IsDirectory", "Name", });
     internal_static_se_locutus_kiacat_proto_BaseCatUpload_descriptor =
-      getDescriptor().getMessageTypes().get(9);
+      getDescriptor().getMessageTypes().get(12);
     internal_static_se_locutus_kiacat_proto_BaseCatUpload_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_se_locutus_kiacat_proto_BaseCatUpload_descriptor,
-        new java.lang.String[] { "CatHeader", "TransactId", "ErrorResponse", "ActiveListeners", "CatId", "PingResponse", "QueryResponse", "ChargeData", "FileLog", "ListenerMessage", "SettingsResponse", "UploadType", });
+        new java.lang.String[] { "CatHeader", "TransactId", "ErrorResponse", "ActiveListeners", "CatId", "PingResponse", "QueryResponse", "ChargeData", "FileLog", "ListenerMessage", "SettingsResponse", "FileOperationResponse", "UploadType", });
   }
 
   // @@protoc_insertion_point(outer_class_scope)
