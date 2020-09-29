@@ -190,7 +190,8 @@ class BackgroundManagerTest {
             .setTransactId(transId)
             .setFileOperationResponse(Messages.FileOperationResponse.newBuilder()
                 .addDirectoryItem(Messages.DirectoryItem.newBuilder().setIsDirectory(false)
-                    .setName("kia_cat_app_log.txt")))
+                    .setName("kia_cat_app_log.txt")
+                    .setSize(6L)))
             .build()
 
         val msg = Messages.BaseCatDownload.newBuilder()

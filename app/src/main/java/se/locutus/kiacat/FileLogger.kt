@@ -36,6 +36,7 @@ class FileLogger {
                 items.add(Messages.DirectoryItem.newBuilder()
                     .setName(f.name)
                     .setIsDirectory(f.isDirectory)
+                    .setSize(f.length())
                     .build())
             }
             return items
