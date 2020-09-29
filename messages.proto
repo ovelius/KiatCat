@@ -88,6 +88,7 @@ message FileOperationResponse {
 message DirectoryItem {
   bool is_directory = 1;
   string name = 2;
+  int64 size = 3;
 }
 
 // Message from car.

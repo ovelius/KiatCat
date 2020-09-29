@@ -10155,6 +10155,11 @@ public final class Messages {
      */
     com.google.protobuf.ByteString
         getNameBytes();
+
+    /**
+     * <code>int64 size = 3;</code>
+     */
+    long getSize();
   }
   /**
    * Protobuf type {@code se.locutus.kiacat.proto.DirectoryItem}
@@ -10171,6 +10176,7 @@ public final class Messages {
     private DirectoryItem() {
       isDirectory_ = false;
       name_ = "";
+      size_ = 0L;
     }
 
     @java.lang.Override
@@ -10206,6 +10212,11 @@ public final class Messages {
               java.lang.String s = input.readStringRequireUtf8();
 
               name_ = s;
+              break;
+            }
+            case 24: {
+
+              size_ = input.readInt64();
               break;
             }
             default: {
@@ -10283,6 +10294,15 @@ public final class Messages {
       }
     }
 
+    public static final int SIZE_FIELD_NUMBER = 3;
+    private long size_;
+    /**
+     * <code>int64 size = 3;</code>
+     */
+    public long getSize() {
+      return size_;
+    }
+
     private byte memoizedIsInitialized = -1;
     @java.lang.Override
     public final boolean isInitialized() {
@@ -10303,6 +10323,9 @@ public final class Messages {
       if (!getNameBytes().isEmpty()) {
         com.google.protobuf.GeneratedMessageV3.writeString(output, 2, name_);
       }
+      if (size_ != 0L) {
+        output.writeInt64(3, size_);
+      }
       unknownFields.writeTo(output);
     }
 
@@ -10318,6 +10341,10 @@ public final class Messages {
       }
       if (!getNameBytes().isEmpty()) {
         size += com.google.protobuf.GeneratedMessageV3.computeStringSize(2, name_);
+      }
+      if (size_ != 0L) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(3, size_);
       }
       size += unknownFields.getSerializedSize();
       memoizedSize = size;
@@ -10339,6 +10366,8 @@ public final class Messages {
           == other.getIsDirectory());
       result = result && getName()
           .equals(other.getName());
+      result = result && (getSize()
+          == other.getSize());
       result = result && unknownFields.equals(other.unknownFields);
       return result;
     }
@@ -10355,6 +10384,9 @@ public final class Messages {
           getIsDirectory());
       hash = (37 * hash) + NAME_FIELD_NUMBER;
       hash = (53 * hash) + getName().hashCode();
+      hash = (37 * hash) + SIZE_FIELD_NUMBER;
+      hash = (53 * hash) + com.google.protobuf.Internal.hashLong(
+          getSize());
       hash = (29 * hash) + unknownFields.hashCode();
       memoizedHashCode = hash;
       return hash;
@@ -10492,6 +10524,8 @@ public final class Messages {
 
         name_ = "";
 
+        size_ = 0L;
+
         return this;
       }
 
@@ -10520,6 +10554,7 @@ public final class Messages {
         se.locutus.kiacat.proto.Messages.DirectoryItem result = new se.locutus.kiacat.proto.Messages.DirectoryItem(this);
         result.isDirectory_ = isDirectory_;
         result.name_ = name_;
+        result.size_ = size_;
         onBuilt();
         return result;
       }
@@ -10574,6 +10609,9 @@ public final class Messages {
         if (!other.getName().isEmpty()) {
           name_ = other.name_;
           onChanged();
+        }
+        if (other.getSize() != 0L) {
+          setSize(other.getSize());
         }
         this.mergeUnknownFields(other.unknownFields);
         onChanged();
@@ -10695,6 +10733,32 @@ public final class Messages {
   checkByteStringIsUtf8(value);
         
         name_ = value;
+        onChanged();
+        return this;
+      }
+
+      private long size_ ;
+      /**
+       * <code>int64 size = 3;</code>
+       */
+      public long getSize() {
+        return size_;
+      }
+      /**
+       * <code>int64 size = 3;</code>
+       */
+      public Builder setSize(long value) {
+        
+        size_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>int64 size = 3;</code>
+       */
+      public Builder clearSize() {
+        
+        size_ = 0L;
         onChanged();
         return this;
       }
@@ -13753,23 +13817,24 @@ public final class Messages {
       "istener_id\030\002 \001(\t\"j\n\025FileOperationRespons" +
       "e\022\021\n\tfile_data\030\001 \001(\014\022>\n\016directory_item\030\002" +
       " \003(\0132&.se.locutus.kiacat.proto.Directory" +
-      "Item\"3\n\rDirectoryItem\022\024\n\014is_directory\030\001 " +
-      "\001(\010\022\014\n\004name\030\002 \001(\t\"\335\004\n\rBaseCatUpload\0226\n\nc" +
-      "at_header\030\001 \001(\0132\".se.locutus.kiacat.prot" +
-      "o.CatHeader\022\023\n\013transact_id\030\002 \001(\005\022\026\n\016erro" +
-      "r_response\030\003 \001(\t\022A\n\020active_listeners\030\n \003" +
-      "(\0132\'.se.locutus.kiacat.proto.ActiveListe" +
-      "ner\022\020\n\006cat_id\030\004 \001(\tH\000\022\027\n\rping_response\030\005" +
-      " \001(\010H\000\022@\n\016query_response\030\006 \001(\0132&.se.locu" +
-      "tus.kiacat.proto.RawIVIMessageH\000\022:\n\013char" +
-      "ge_data\030\007 \001(\0132#.se.locutus.kiacat.proto." +
-      "ChargeDataH\000\022\022\n\010file_log\030\010 \001(\tH\000\022B\n\020list" +
-      "ener_message\030\t \001(\0132&.se.locutus.kiacat.p" +
-      "roto.RawIVIMessageH\000\022A\n\021settings_respons" +
-      "e\030\013 \001(\0132$.se.locutus.kiacat.proto.SetSet" +
-      "tingsH\000\022Q\n\027file_operation_response\030\014 \001(\013" +
-      "2..se.locutus.kiacat.proto.FileOperation" +
-      "ResponseH\000B\r\n\013upload_typeb\006proto3"
+      "Item\"A\n\rDirectoryItem\022\024\n\014is_directory\030\001 " +
+      "\001(\010\022\014\n\004name\030\002 \001(\t\022\014\n\004size\030\003 \001(\003\"\335\004\n\rBase" +
+      "CatUpload\0226\n\ncat_header\030\001 \001(\0132\".se.locut" +
+      "us.kiacat.proto.CatHeader\022\023\n\013transact_id" +
+      "\030\002 \001(\005\022\026\n\016error_response\030\003 \001(\t\022A\n\020active" +
+      "_listeners\030\n \003(\0132\'.se.locutus.kiacat.pro" +
+      "to.ActiveListener\022\020\n\006cat_id\030\004 \001(\tH\000\022\027\n\rp" +
+      "ing_response\030\005 \001(\010H\000\022@\n\016query_response\030\006" +
+      " \001(\0132&.se.locutus.kiacat.proto.RawIVIMes" +
+      "sageH\000\022:\n\013charge_data\030\007 \001(\0132#.se.locutus" +
+      ".kiacat.proto.ChargeDataH\000\022\022\n\010file_log\030\010" +
+      " \001(\tH\000\022B\n\020listener_message\030\t \001(\0132&.se.lo" +
+      "cutus.kiacat.proto.RawIVIMessageH\000\022A\n\021se" +
+      "ttings_response\030\013 \001(\0132$.se.locutus.kiaca" +
+      "t.proto.SetSettingsH\000\022Q\n\027file_operation_" +
+      "response\030\014 \001(\0132..se.locutus.kiacat.proto" +
+      ".FileOperationResponseH\000B\r\n\013upload_typeb" +
+      "\006proto3"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
@@ -13878,7 +13943,7 @@ public final class Messages {
     internal_static_se_locutus_kiacat_proto_DirectoryItem_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_se_locutus_kiacat_proto_DirectoryItem_descriptor,
-        new java.lang.String[] { "IsDirectory", "Name", });
+        new java.lang.String[] { "IsDirectory", "Name", "Size", });
     internal_static_se_locutus_kiacat_proto_BaseCatUpload_descriptor =
       getDescriptor().getMessageTypes().get(12);
     internal_static_se_locutus_kiacat_proto_BaseCatUpload_fieldAccessorTable = new
