@@ -12,16 +12,25 @@
 
 <div id="content" role="main">
         <h1>Contents of ${directory}</h1>
-        <ul>
+        <table>
+          <tr><th>Name</th><th>Type</th><th>Size</th></tr>
           <g:each in="${contents}">
-            <g:if test="${it.getIsDirectory()}">
-              <li><g:link action="listfiles" params="[dir: (directory + "/" + it.getName()) ]">${it.getName()}</g:link></li>
-            </g:if>
-            <g:else>
-              <li><g:link action="getfile" params="[filename: (directory + "/" + it.getName()) ]">${it.getName()} (Download)</g:link></li>
-            </g:else>
+            <tr>
+              <td>
+                <g:if test="${it.getIsDirectory()}">
+                  <g:link action="listfiles" params="[dir: (directory + "/" + it.getName()) ]">${it.getName()}</g:link>
+                </g:if>
+                <g:else>
+                  <g:link action="getfile" params="[filename: (directory + "/" + it.getName()) ]">${it.getName()} (Download)</g:link>
+                </g:else>
+                <td>
+                  ${it.getIsDirectory() ? 'Directory' : 'File'}
+                </td>
+                <td>${it.getSize()}</td>
+              </td>
+            </tr>
           </g:each>
-        </ul>
+        </table>
 </div>
 
 </body>
