@@ -1,9 +1,7 @@
 package se.locutus.kiacat
 
 import android.app.Service
-import android.content.Context
-import android.content.Intent
-import android.content.SharedPreferences
+import android.content.*
 import android.net.ConnectivityManager
 import android.net.wifi.WifiManager
 import android.os.Handler
@@ -45,6 +43,7 @@ class BackgroundManager : Service() {
         const val LAST_BAT_DATA_STORED_KEY = "last_bat_data_stored_key"
 
         const val LISTEN_FOR_EVENTS = "listen_for_events"
+        const val REGISTER_SHUTDOWN_RECEIVE = "register_shutdown_receiver"
 
         const val MUTE_KEY_POPUP = "mute_key_popup"
 
@@ -52,6 +51,8 @@ class BackgroundManager : Service() {
         const val DEFAULT_TIME_DELAY = 10000L
         const val DEFAULT_FAST_TIME_DELAY = 1000L
         const val DEFAULT_SERVER_PORT = 445
+
+        const val ACTION_PREPARE_SYSTEM_OFF = "com.lge.ivi.action.PREPARE_SYSTEM_OFF"
 
         val LOG = Logger.getLogger(BackgroundManager::class.java.name)
     }
@@ -63,10 +64,25 @@ class BackgroundManager : Service() {
     private val handler = Handler(Looper.getMainLooper())
     var eventListener : KatEventListener? = null
 
+    private val shutdownReceiver = object : BroadcastReceiver() {
+        override fun onReceive(context: Context?, intent: Intent?) {
+            Log("Received intent ${intent}")
+            if (intent?.action.equals(ACTION_PREPARE_SYSTEM_OFF)) {
+                stopSelf()
+            }
+        }
+    }
+
     override fun onCreate() {
         prefs = getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        if (!prefs.contains(REGISTER_SHUTDOWN_RECEIVE)) {
+            prefs.edit().putBoolean(REGISTER_SHUTDOWN_RECEIVE, false).apply()
+        }
+        if (prefs.getBoolean(REGISTER_SHUTDOWN_RECEIVE, false)) {
+            registerReceiver(shutdownReceiver, IntentFilter(ACTION_PREPARE_SYSTEM_OFF))
+        }
         catId = getOrCreateKatId()
-        Log("Service created :)")
+        Log("Service created with settings ${prefs.all}:)")
     }
 
     private fun getOrCreateKatId() : String {
@@ -83,6 +99,9 @@ class BackgroundManager : Service() {
             manager.unregisterIVIMessageListener(this.eventListener)
         }
         cancelSafe()
+        if (prefs.getBoolean(REGISTER_SHUTDOWN_RECEIVE, false)) {
+            unregisterReceiver(shutdownReceiver)
+        }
     }
 
     /**

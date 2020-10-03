@@ -91,8 +91,8 @@ class MainActivity : Activity() {
         findViewById<Button>(R.id.tele2_test).setOnClickListener {
             try {
                 val serv = getSystemService(Context.LOCATION_SERVICE) as LocationManager
-                if (ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED &&
-                    ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
+                if (ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED &&
+                    ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED) {
                     val location = serv.getLastKnownLocation(LocationManager.GPS_PROVIDER)
                     mainTextView.text = "Location ${location.accuracy} L:${location.latitude} L:${location.longitude} alt ${location.altitude}"
                 }
@@ -105,7 +105,7 @@ class MainActivity : Activity() {
     private fun formatText() : String {
         val manager = GreenCarManager.getInstance(this)
         val carIF = CarInfoManager.getInstance().carIF
-        val ps = PowerStateManager.getInstance(this).powerState
+        val ps = PowerStateManager.getInstance(this).findPowerState()
         val bmsData = getChargeLimitBMSData(this)
         return "Battery: ${manager.batteryChargePersent} \n  \n " +
                 "ChargeLevelNormal: ${bmsData.normal} ChargeLevelFast:${bmsData.fast} \n" +

@@ -254,6 +254,7 @@ class BackgroundManagerTest {
         val expectedSettings = hashMapOf("battery_check_key" to  "false",
                                          "time_delay" to "100",
                                          "fast_time_delay" to "100",
+                                         "register_shutdown_receiver" to "false",
                                          "server_address" to "localhost")
         assertThat(settings, `is`(expectedSettings))
     }

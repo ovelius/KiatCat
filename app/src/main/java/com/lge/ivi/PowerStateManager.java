@@ -408,7 +408,7 @@ public class PowerStateManager extends ManagerBase {
         return iPowerStateService;
     }
 
-    public STATE getPowerState() {
+    public STATE findPowerState() {
         IPowerStateService service = getServiceInterface();
         if (service == null) {
             throw new RuntimeException("getPowerState, failed to get IPowerStateService.");
