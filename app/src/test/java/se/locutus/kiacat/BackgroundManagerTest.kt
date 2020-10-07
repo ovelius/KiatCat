@@ -12,10 +12,7 @@ import com.lge.ivi.IVIMessageManager
 import com.lge.ivi.eIVIMessage
 import com.lge.ivi.greencar.FakeIGreenCar
 import com.lge.ivi.greencar.GreenCarManager
-import com.lge.ivi.message.AskAudioInfo
-import com.lge.ivi.message.AskPowerModeRequest
-import com.lge.ivi.message.AudioChVolumeCtrl
-import com.lge.ivi.message.PeriodicAvnStatus
+import com.lge.ivi.message.*
 import org.hamcrest.Matchers.`is`
 import org.junit.After
 import org.junit.Assert.*
@@ -26,6 +23,7 @@ import org.robolectric.Robolectric
 import org.robolectric.Robolectric.flushBackgroundThreadScheduler
 import org.robolectric.Robolectric.flushForegroundThreadScheduler
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment.application
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.android.controller.ServiceController
 import org.robolectric.shadows.ShadowNetworkInfo
@@ -46,7 +44,7 @@ import java.io.IOException
 import java.net.ServerSocket
 import java.net.Socket
 import java.net.SocketException
-import java.util.HashMap
+import java.util.*
 
 @RunWith(RobolectricTestRunner::class)
 class BackgroundManagerTest {
@@ -341,7 +339,7 @@ class BackgroundManagerTest {
         assertThat(socketThread.lastResponse!!.transactId, `is`(transId))
 
         socketThread.clearLastResponse()
-        fakeService.testDispatchIVIMessage(134, bytes)
+        fakeService.testDispatchIVIMessage(134, bytes, false)
         // UGLY.
         Thread.sleep(500)
         assertThat(socketThread.hasResponse() , `is`(false))
@@ -357,7 +355,19 @@ class BackgroundManagerTest {
 
     @Test
     fun testQueryChargeData() {
+        prefs.edit().apply{
+            putBoolean(LISTEN_FOR_EVENTS, true)
+            putBoolean(MUTE_KEY_POPUP, true)
+            commit()
+        }
         connectToBackend()
+
+        waitFor(300) {  fakeService.listenerMap.isNotEmpty() }
+
+        val gwEv = GwEvP05()
+        gwEv.loadDefaults()
+        gwEv.crVcuDistEmptyKm = 88
+        fakeService.testDispatchIVIMessage(eIVIMessage.GW_EV_P_05.id, gwEv.compose())
 
         val transId = 123
 
@@ -367,6 +377,7 @@ class BackgroundManagerTest {
             .setChargeData(Messages.ChargeData.newBuilder()
                 .setAcPercent(66)
                 .setBatteryPercent(33)
+                .setDteKm(88)
                 .setDcPercent(81))
             .build()
 
@@ -601,7 +612,7 @@ class BackgroundManagerTest {
     }
 
     @Test
-    fun testBaseListener() {
+    fun testBaseListenerWithHeaderPropagation() {
         prefs.edit().apply{
             putBoolean(LISTEN_FOR_EVENTS, true)
             putBoolean(MUTE_KEY_POPUP, true)
@@ -620,7 +631,20 @@ class BackgroundManagerTest {
         fakeService.testDispatchIVIMessage(eIVIMessage.PERIODIC_AVN_STATUS.id, avnStatus.compose())
 
         assertNotNull(service.eventListener!!.lastAvnStatus)
-        assertThat(service.eventListener!!.lastAvnStatus!!.battVoltagAd, `is`(avnStatus.battVoltagAd))
+
+        val msg = Messages.BaseCatDownload.newBuilder()
+            .setPing(true)
+            .setTransactId(123).build()
+        socketThread.sendRequest(msg)
+        waitFor(400) { socketThread.hasResponse() }
+
+        val gotHeader = socketThread.lastResponse!!.catHeader
+            .toBuilder().clearApkVersion().build()
+        val expectedHeader = Messages.CatHeader.newBuilder()
+            .setBattVoltage(22)
+            .setVehicleSpeed(33)
+            .build()
+        assertThat(gotHeader, `is`(expectedHeader))
     }
 
     private fun waitFor(millis : Long, condition : () -> Boolean) {

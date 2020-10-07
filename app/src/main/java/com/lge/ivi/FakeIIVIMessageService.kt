@@ -45,7 +45,7 @@ class FakeIIVIMessageService : IIVIMessageService {
     }
 
     @Throws(RemoteException::class)
-    fun testDispatchIVIMessage(input: Int, bArr: ByteArray?) {
+    fun testDispatchIVIMessage(input: Int, bArr: ByteArray?, failIfNoListener : Boolean = true) {
         var found = false
         for (entry in subscriptionMap.entries) {
             for (i in entry.value) {
@@ -56,7 +56,12 @@ class FakeIIVIMessageService : IIVIMessageService {
                 }
             }
         }
-        if (!found) System.err.println("WARNING NO LISTENER FOR $input")
+        if (!found) {
+            if (failIfNoListener) {
+                throw IllegalArgumentException("No listener for $input, have $subscriptionMap")
+            }
+            System.err.println("WARNING NO LISTENER FOR $input")
+        }
     }
 
     override fun registerIVIMessageReadyListener(iIVIMessageReadyListener: IIVIMessageReadyListener?) {

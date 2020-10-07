@@ -19,12 +19,13 @@ import java.net.Socket
 class NetworkSocketThread(private val backgroundManager: BackgroundManager) : Thread("KiaCatNetworkThread") {
 
     companion object{
-        fun createChargeData(context : Context) : Messages.ChargeData {
-            val manager = GreenCarManager.getInstance(context)
+        fun createChargeData(backgroundManager: BackgroundManager) : Messages.ChargeData {
+            val manager = GreenCarManager.getInstance(backgroundManager)
             val bmsData =
-                ChargeLimitUtils.getChargeLimitBMSData(context)
+                ChargeLimitUtils.getChargeLimitBMSData(backgroundManager)
             return Messages.ChargeData.newBuilder()
                 .setDcPercent(bmsData.fast)
+                .setDteKm(if (backgroundManager.eventListener != null) backgroundManager.eventListener!!.getDteKmValue() else 0)
                 .setBatteryPercent(manager.batteryChargePersent)
                 .setAcPercent(bmsData.normal)
                 .build()
@@ -35,8 +36,10 @@ class NetworkSocketThread(private val backgroundManager: BackgroundManager) : Th
     val callbackHandler = HandlerThread("ListenerHandler", NORM_PRIORITY)
 
     private fun createHeader() : Messages.CatHeader.Builder {
-        return Messages.CatHeader.newBuilder()
+        val builder = Messages.CatHeader.newBuilder()
             .setApkVersion(BuildConfig.VERSION_CODE)
+        backgroundManager.eventListener?.setHeaderInfo(builder)
+        return builder
     }
 
     private fun sendHello() {

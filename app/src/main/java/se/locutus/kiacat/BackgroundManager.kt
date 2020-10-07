@@ -182,8 +182,9 @@ class BackgroundManager : Service() {
             }
             val extraListeners = prefs.getBoolean(LISTEN_FOR_EVENTS, false)
             if (this.eventListener == null) {
+                //  eIVIMessage.ETC_STATUS_CHANGE_EVENT.id, eIVIMessage.ASK_CAR_IF.id
                 this.eventListener = KatEventListener(this)
-                val messageIDs = if (extraListeners) intArrayOf(eIVIMessage.MICOM_KEY_EVENT.id, eIVIMessage.ETC_STATUS_CHANGE_EVENT.id, eIVIMessage.PERIODIC_AVN_STATUS.id, eIVIMessage.ASK_CAR_IF.id)
+                val messageIDs = if (extraListeners) intArrayOf(eIVIMessage.MICOM_KEY_EVENT.id, eIVIMessage.GW_EV_P_05.id, eIVIMessage.PERIODIC_AVN_STATUS.id)
                     else intArrayOf(eIVIMessage.MICOM_KEY_EVENT.id)
                 manager.registerIVIMessageListener(messageIDs, this.eventListener)
             }

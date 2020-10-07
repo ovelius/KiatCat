@@ -7,12 +7,26 @@ import com.lge.ivi.message.MicomKeyEvent
 import se.locutus.kiacat.BackgroundManager.Companion.MUTE_KEY_POPUP
 import java.lang.Exception
 import android.content.Intent
+import com.lge.ivi.message.GwEvP05
 import com.lge.ivi.message.PeriodicAvnStatus
+import se.locutus.kiacat.proto.Messages
 
 
 class KatEventListener(private val manager : BackgroundManager) : OnIVIMessageListener() {
 
     var lastAvnStatus : PeriodicAvnStatus? = null
+    var lastGwEvP05 : GwEvP05? = null
+
+    fun setHeaderInfo(header : Messages.CatHeader.Builder) {
+        if (lastAvnStatus != null) {
+            header.battVoltage = lastAvnStatus!!.battVoltagAd
+            header.vehicleSpeed = lastAvnStatus!!.speed
+        }
+    }
+
+    fun getDteKmValue() : Int {
+        return if (lastGwEvP05 != null) return lastGwEvP05!!.crVcuDistEmptyKm else 0
+    }
 
     override fun onIVIMessage(m: IVIMessage?) {
         try {
@@ -28,6 +42,9 @@ class KatEventListener(private val manager : BackgroundManager) : OnIVIMessageLi
                 }
                 if (m is PeriodicAvnStatus) {
                     lastAvnStatus = m
+                }
+                if (m is GwEvP05) {
+                    lastGwEvP05 = m
                 }
             }
         } catch (e : Exception) {
