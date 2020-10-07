@@ -59,20 +59,31 @@ message BaseCatDownload {
     bool ask_charge_data = 8;
     bool ask_file_log = 9;
     SetChargeData set_charge_data = 10;
-	bool ask_settings = 11;
-	SetSettings set_settings = 12;
-	FileOperationRequest file_operation_request = 13;
+    bool ask_settings = 11;
+    SetSettings set_settings = 12;
+    FileOperationRequest file_operation_request = 13;
   }
+}
+
+message Location {
+  double lat = 1;
+  double lng = 2;
 }
 
 message CatHeader {
   int32 apk_version = 1;
+  Location last_known_location = 2;
+  // As reported by PeriodicAvnStatus.
+  int32 vehicle_speed = 3;
+  int32 batt_voltage = 4;
 }
 
 message ChargeData {
   int32 battery_percent = 1;
   int32 dc_percent = 2;
   int32 ac_percent = 3;
+  // From GW_EV_P_05.
+  int32 dte_km = 4;
 }
 
 message ActiveListener{
@@ -106,9 +117,9 @@ message BaseCatUpload {
     ChargeData charge_data = 7;
     string file_log = 8;
     RawIVIMessage listener_message = 9;
-	SetSettings settings_response = 11;
-	FileOperationResponse file_operation_response = 12;
-	// Next ID: 13.
+    SetSettings settings_response = 11;
+    FileOperationResponse file_operation_response = 12; 
+    // Next ID: 13.
   }
 }
 

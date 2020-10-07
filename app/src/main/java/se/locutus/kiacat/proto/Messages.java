@@ -7481,6 +7481,551 @@ public final class Messages {
 
   }
 
+  public interface LocationOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:se.locutus.kiacat.proto.Location)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>double lat = 1;</code>
+     */
+    double getLat();
+
+    /**
+     * <code>double lng = 2;</code>
+     */
+    double getLng();
+  }
+  /**
+   * Protobuf type {@code se.locutus.kiacat.proto.Location}
+   */
+  public  static final class Location extends
+      com.google.protobuf.GeneratedMessageV3 implements
+      // @@protoc_insertion_point(message_implements:se.locutus.kiacat.proto.Location)
+      LocationOrBuilder {
+  private static final long serialVersionUID = 0L;
+    // Use Location.newBuilder() to construct.
+    private Location(com.google.protobuf.GeneratedMessageV3.Builder<?> builder) {
+      super(builder);
+    }
+    private Location() {
+      lat_ = 0D;
+      lng_ = 0D;
+    }
+
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+    getUnknownFields() {
+      return this.unknownFields;
+    }
+    private Location(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      this();
+      if (extensionRegistry == null) {
+        throw new java.lang.NullPointerException();
+      }
+      int mutable_bitField0_ = 0;
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            case 9: {
+
+              lat_ = input.readDouble();
+              break;
+            }
+            case 17: {
+
+              lng_ = input.readDouble();
+              break;
+            }
+            default: {
+              if (!parseUnknownFieldProto3(
+                  input, unknownFields, extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e).setUnfinishedMessage(this);
+      } finally {
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return se.locutus.kiacat.proto.Messages.internal_static_se_locutus_kiacat_proto_Location_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return se.locutus.kiacat.proto.Messages.internal_static_se_locutus_kiacat_proto_Location_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              se.locutus.kiacat.proto.Messages.Location.class, se.locutus.kiacat.proto.Messages.Location.Builder.class);
+    }
+
+    public static final int LAT_FIELD_NUMBER = 1;
+    private double lat_;
+    /**
+     * <code>double lat = 1;</code>
+     */
+    public double getLat() {
+      return lat_;
+    }
+
+    public static final int LNG_FIELD_NUMBER = 2;
+    private double lng_;
+    /**
+     * <code>double lng = 2;</code>
+     */
+    public double getLng() {
+      return lng_;
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      if (lat_ != 0D) {
+        output.writeDouble(1, lat_);
+      }
+      if (lng_ != 0D) {
+        output.writeDouble(2, lng_);
+      }
+      unknownFields.writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (lat_ != 0D) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeDoubleSize(1, lat_);
+      }
+      if (lng_ != 0D) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeDoubleSize(2, lng_);
+      }
+      size += unknownFields.getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof se.locutus.kiacat.proto.Messages.Location)) {
+        return super.equals(obj);
+      }
+      se.locutus.kiacat.proto.Messages.Location other = (se.locutus.kiacat.proto.Messages.Location) obj;
+
+      boolean result = true;
+      result = result && (
+          java.lang.Double.doubleToLongBits(getLat())
+          == java.lang.Double.doubleToLongBits(
+              other.getLat()));
+      result = result && (
+          java.lang.Double.doubleToLongBits(getLng())
+          == java.lang.Double.doubleToLongBits(
+              other.getLng()));
+      result = result && unknownFields.equals(other.unknownFields);
+      return result;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      hash = (37 * hash) + LAT_FIELD_NUMBER;
+      hash = (53 * hash) + com.google.protobuf.Internal.hashLong(
+          java.lang.Double.doubleToLongBits(getLat()));
+      hash = (37 * hash) + LNG_FIELD_NUMBER;
+      hash = (53 * hash) + com.google.protobuf.Internal.hashLong(
+          java.lang.Double.doubleToLongBits(getLng()));
+      hash = (29 * hash) + unknownFields.hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static se.locutus.kiacat.proto.Messages.Location parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static se.locutus.kiacat.proto.Messages.Location parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static se.locutus.kiacat.proto.Messages.Location parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static se.locutus.kiacat.proto.Messages.Location parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static se.locutus.kiacat.proto.Messages.Location parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static se.locutus.kiacat.proto.Messages.Location parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static se.locutus.kiacat.proto.Messages.Location parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input);
+    }
+    public static se.locutus.kiacat.proto.Messages.Location parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static se.locutus.kiacat.proto.Messages.Location parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+    public static se.locutus.kiacat.proto.Messages.Location parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static se.locutus.kiacat.proto.Messages.Location parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input);
+    }
+    public static se.locutus.kiacat.proto.Messages.Location parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(se.locutus.kiacat.proto.Messages.Location prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code se.locutus.kiacat.proto.Location}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessageV3.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:se.locutus.kiacat.proto.Location)
+        se.locutus.kiacat.proto.Messages.LocationOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return se.locutus.kiacat.proto.Messages.internal_static_se_locutus_kiacat_proto_Location_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return se.locutus.kiacat.proto.Messages.internal_static_se_locutus_kiacat_proto_Location_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                se.locutus.kiacat.proto.Messages.Location.class, se.locutus.kiacat.proto.Messages.Location.Builder.class);
+      }
+
+      // Construct using se.locutus.kiacat.proto.Messages.Location.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessageV3
+                .alwaysUseFieldBuilders) {
+        }
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        lat_ = 0D;
+
+        lng_ = 0D;
+
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return se.locutus.kiacat.proto.Messages.internal_static_se_locutus_kiacat_proto_Location_descriptor;
+      }
+
+      @java.lang.Override
+      public se.locutus.kiacat.proto.Messages.Location getDefaultInstanceForType() {
+        return se.locutus.kiacat.proto.Messages.Location.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public se.locutus.kiacat.proto.Messages.Location build() {
+        se.locutus.kiacat.proto.Messages.Location result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public se.locutus.kiacat.proto.Messages.Location buildPartial() {
+        se.locutus.kiacat.proto.Messages.Location result = new se.locutus.kiacat.proto.Messages.Location(this);
+        result.lat_ = lat_;
+        result.lng_ = lng_;
+        onBuilt();
+        return result;
+      }
+
+      @java.lang.Override
+      public Builder clone() {
+        return (Builder) super.clone();
+      }
+      @java.lang.Override
+      public Builder setField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          java.lang.Object value) {
+        return (Builder) super.setField(field, value);
+      }
+      @java.lang.Override
+      public Builder clearField(
+          com.google.protobuf.Descriptors.FieldDescriptor field) {
+        return (Builder) super.clearField(field);
+      }
+      @java.lang.Override
+      public Builder clearOneof(
+          com.google.protobuf.Descriptors.OneofDescriptor oneof) {
+        return (Builder) super.clearOneof(oneof);
+      }
+      @java.lang.Override
+      public Builder setRepeatedField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          int index, java.lang.Object value) {
+        return (Builder) super.setRepeatedField(field, index, value);
+      }
+      @java.lang.Override
+      public Builder addRepeatedField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          java.lang.Object value) {
+        return (Builder) super.addRepeatedField(field, value);
+      }
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof se.locutus.kiacat.proto.Messages.Location) {
+          return mergeFrom((se.locutus.kiacat.proto.Messages.Location)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(se.locutus.kiacat.proto.Messages.Location other) {
+        if (other == se.locutus.kiacat.proto.Messages.Location.getDefaultInstance()) return this;
+        if (other.getLat() != 0D) {
+          setLat(other.getLat());
+        }
+        if (other.getLng() != 0D) {
+          setLng(other.getLng());
+        }
+        this.mergeUnknownFields(other.unknownFields);
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        se.locutus.kiacat.proto.Messages.Location parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (se.locutus.kiacat.proto.Messages.Location) e.getUnfinishedMessage();
+          throw e.unwrapIOException();
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
+        return this;
+      }
+
+      private double lat_ ;
+      /**
+       * <code>double lat = 1;</code>
+       */
+      public double getLat() {
+        return lat_;
+      }
+      /**
+       * <code>double lat = 1;</code>
+       */
+      public Builder setLat(double value) {
+        
+        lat_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>double lat = 1;</code>
+       */
+      public Builder clearLat() {
+        
+        lat_ = 0D;
+        onChanged();
+        return this;
+      }
+
+      private double lng_ ;
+      /**
+       * <code>double lng = 2;</code>
+       */
+      public double getLng() {
+        return lng_;
+      }
+      /**
+       * <code>double lng = 2;</code>
+       */
+      public Builder setLng(double value) {
+        
+        lng_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>double lng = 2;</code>
+       */
+      public Builder clearLng() {
+        
+        lng_ = 0D;
+        onChanged();
+        return this;
+      }
+      @java.lang.Override
+      public final Builder setUnknownFields(
+          final com.google.protobuf.UnknownFieldSet unknownFields) {
+        return super.setUnknownFieldsProto3(unknownFields);
+      }
+
+      @java.lang.Override
+      public final Builder mergeUnknownFields(
+          final com.google.protobuf.UnknownFieldSet unknownFields) {
+        return super.mergeUnknownFields(unknownFields);
+      }
+
+
+      // @@protoc_insertion_point(builder_scope:se.locutus.kiacat.proto.Location)
+    }
+
+    // @@protoc_insertion_point(class_scope:se.locutus.kiacat.proto.Location)
+    private static final se.locutus.kiacat.proto.Messages.Location DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new se.locutus.kiacat.proto.Messages.Location();
+    }
+
+    public static se.locutus.kiacat.proto.Messages.Location getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<Location>
+        PARSER = new com.google.protobuf.AbstractParser<Location>() {
+      @java.lang.Override
+      public Location parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        return new Location(input, extensionRegistry);
+      }
+    };
+
+    public static com.google.protobuf.Parser<Location> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<Location> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public se.locutus.kiacat.proto.Messages.Location getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
   public interface CatHeaderOrBuilder extends
       // @@protoc_insertion_point(interface_extends:se.locutus.kiacat.proto.CatHeader)
       com.google.protobuf.MessageOrBuilder {
@@ -7489,6 +8034,33 @@ public final class Messages {
      * <code>int32 apk_version = 1;</code>
      */
     int getApkVersion();
+
+    /**
+     * <code>.se.locutus.kiacat.proto.Location last_known_location = 2;</code>
+     */
+    boolean hasLastKnownLocation();
+    /**
+     * <code>.se.locutus.kiacat.proto.Location last_known_location = 2;</code>
+     */
+    se.locutus.kiacat.proto.Messages.Location getLastKnownLocation();
+    /**
+     * <code>.se.locutus.kiacat.proto.Location last_known_location = 2;</code>
+     */
+    se.locutus.kiacat.proto.Messages.LocationOrBuilder getLastKnownLocationOrBuilder();
+
+    /**
+     * <pre>
+     * As reported by PeriodicAvnStatus.
+     * </pre>
+     *
+     * <code>int32 vehicle_speed = 3;</code>
+     */
+    int getVehicleSpeed();
+
+    /**
+     * <code>int32 batt_voltage = 4;</code>
+     */
+    int getBattVoltage();
   }
   /**
    * Protobuf type {@code se.locutus.kiacat.proto.CatHeader}
@@ -7504,6 +8076,8 @@ public final class Messages {
     }
     private CatHeader() {
       apkVersion_ = 0;
+      vehicleSpeed_ = 0;
+      battVoltage_ = 0;
     }
 
     @java.lang.Override
@@ -7533,6 +8107,29 @@ public final class Messages {
             case 8: {
 
               apkVersion_ = input.readInt32();
+              break;
+            }
+            case 18: {
+              se.locutus.kiacat.proto.Messages.Location.Builder subBuilder = null;
+              if (lastKnownLocation_ != null) {
+                subBuilder = lastKnownLocation_.toBuilder();
+              }
+              lastKnownLocation_ = input.readMessage(se.locutus.kiacat.proto.Messages.Location.parser(), extensionRegistry);
+              if (subBuilder != null) {
+                subBuilder.mergeFrom(lastKnownLocation_);
+                lastKnownLocation_ = subBuilder.buildPartial();
+              }
+
+              break;
+            }
+            case 24: {
+
+              vehicleSpeed_ = input.readInt32();
+              break;
+            }
+            case 32: {
+
+              battVoltage_ = input.readInt32();
               break;
             }
             default: {
@@ -7576,6 +8173,49 @@ public final class Messages {
       return apkVersion_;
     }
 
+    public static final int LAST_KNOWN_LOCATION_FIELD_NUMBER = 2;
+    private se.locutus.kiacat.proto.Messages.Location lastKnownLocation_;
+    /**
+     * <code>.se.locutus.kiacat.proto.Location last_known_location = 2;</code>
+     */
+    public boolean hasLastKnownLocation() {
+      return lastKnownLocation_ != null;
+    }
+    /**
+     * <code>.se.locutus.kiacat.proto.Location last_known_location = 2;</code>
+     */
+    public se.locutus.kiacat.proto.Messages.Location getLastKnownLocation() {
+      return lastKnownLocation_ == null ? se.locutus.kiacat.proto.Messages.Location.getDefaultInstance() : lastKnownLocation_;
+    }
+    /**
+     * <code>.se.locutus.kiacat.proto.Location last_known_location = 2;</code>
+     */
+    public se.locutus.kiacat.proto.Messages.LocationOrBuilder getLastKnownLocationOrBuilder() {
+      return getLastKnownLocation();
+    }
+
+    public static final int VEHICLE_SPEED_FIELD_NUMBER = 3;
+    private int vehicleSpeed_;
+    /**
+     * <pre>
+     * As reported by PeriodicAvnStatus.
+     * </pre>
+     *
+     * <code>int32 vehicle_speed = 3;</code>
+     */
+    public int getVehicleSpeed() {
+      return vehicleSpeed_;
+    }
+
+    public static final int BATT_VOLTAGE_FIELD_NUMBER = 4;
+    private int battVoltage_;
+    /**
+     * <code>int32 batt_voltage = 4;</code>
+     */
+    public int getBattVoltage() {
+      return battVoltage_;
+    }
+
     private byte memoizedIsInitialized = -1;
     @java.lang.Override
     public final boolean isInitialized() {
@@ -7593,6 +8233,15 @@ public final class Messages {
       if (apkVersion_ != 0) {
         output.writeInt32(1, apkVersion_);
       }
+      if (lastKnownLocation_ != null) {
+        output.writeMessage(2, getLastKnownLocation());
+      }
+      if (vehicleSpeed_ != 0) {
+        output.writeInt32(3, vehicleSpeed_);
+      }
+      if (battVoltage_ != 0) {
+        output.writeInt32(4, battVoltage_);
+      }
       unknownFields.writeTo(output);
     }
 
@@ -7605,6 +8254,18 @@ public final class Messages {
       if (apkVersion_ != 0) {
         size += com.google.protobuf.CodedOutputStream
           .computeInt32Size(1, apkVersion_);
+      }
+      if (lastKnownLocation_ != null) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(2, getLastKnownLocation());
+      }
+      if (vehicleSpeed_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(3, vehicleSpeed_);
+      }
+      if (battVoltage_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(4, battVoltage_);
       }
       size += unknownFields.getSerializedSize();
       memoizedSize = size;
@@ -7624,6 +8285,15 @@ public final class Messages {
       boolean result = true;
       result = result && (getApkVersion()
           == other.getApkVersion());
+      result = result && (hasLastKnownLocation() == other.hasLastKnownLocation());
+      if (hasLastKnownLocation()) {
+        result = result && getLastKnownLocation()
+            .equals(other.getLastKnownLocation());
+      }
+      result = result && (getVehicleSpeed()
+          == other.getVehicleSpeed());
+      result = result && (getBattVoltage()
+          == other.getBattVoltage());
       result = result && unknownFields.equals(other.unknownFields);
       return result;
     }
@@ -7637,6 +8307,14 @@ public final class Messages {
       hash = (19 * hash) + getDescriptor().hashCode();
       hash = (37 * hash) + APK_VERSION_FIELD_NUMBER;
       hash = (53 * hash) + getApkVersion();
+      if (hasLastKnownLocation()) {
+        hash = (37 * hash) + LAST_KNOWN_LOCATION_FIELD_NUMBER;
+        hash = (53 * hash) + getLastKnownLocation().hashCode();
+      }
+      hash = (37 * hash) + VEHICLE_SPEED_FIELD_NUMBER;
+      hash = (53 * hash) + getVehicleSpeed();
+      hash = (37 * hash) + BATT_VOLTAGE_FIELD_NUMBER;
+      hash = (53 * hash) + getBattVoltage();
       hash = (29 * hash) + unknownFields.hashCode();
       memoizedHashCode = hash;
       return hash;
@@ -7772,6 +8450,16 @@ public final class Messages {
         super.clear();
         apkVersion_ = 0;
 
+        if (lastKnownLocationBuilder_ == null) {
+          lastKnownLocation_ = null;
+        } else {
+          lastKnownLocation_ = null;
+          lastKnownLocationBuilder_ = null;
+        }
+        vehicleSpeed_ = 0;
+
+        battVoltage_ = 0;
+
         return this;
       }
 
@@ -7799,6 +8487,13 @@ public final class Messages {
       public se.locutus.kiacat.proto.Messages.CatHeader buildPartial() {
         se.locutus.kiacat.proto.Messages.CatHeader result = new se.locutus.kiacat.proto.Messages.CatHeader(this);
         result.apkVersion_ = apkVersion_;
+        if (lastKnownLocationBuilder_ == null) {
+          result.lastKnownLocation_ = lastKnownLocation_;
+        } else {
+          result.lastKnownLocation_ = lastKnownLocationBuilder_.build();
+        }
+        result.vehicleSpeed_ = vehicleSpeed_;
+        result.battVoltage_ = battVoltage_;
         onBuilt();
         return result;
       }
@@ -7849,6 +8544,15 @@ public final class Messages {
         if (other == se.locutus.kiacat.proto.Messages.CatHeader.getDefaultInstance()) return this;
         if (other.getApkVersion() != 0) {
           setApkVersion(other.getApkVersion());
+        }
+        if (other.hasLastKnownLocation()) {
+          mergeLastKnownLocation(other.getLastKnownLocation());
+        }
+        if (other.getVehicleSpeed() != 0) {
+          setVehicleSpeed(other.getVehicleSpeed());
+        }
+        if (other.getBattVoltage() != 0) {
+          setBattVoltage(other.getBattVoltage());
         }
         this.mergeUnknownFields(other.unknownFields);
         onChanged();
@@ -7901,6 +8605,187 @@ public final class Messages {
       public Builder clearApkVersion() {
         
         apkVersion_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private se.locutus.kiacat.proto.Messages.Location lastKnownLocation_ = null;
+      private com.google.protobuf.SingleFieldBuilderV3<
+          se.locutus.kiacat.proto.Messages.Location, se.locutus.kiacat.proto.Messages.Location.Builder, se.locutus.kiacat.proto.Messages.LocationOrBuilder> lastKnownLocationBuilder_;
+      /**
+       * <code>.se.locutus.kiacat.proto.Location last_known_location = 2;</code>
+       */
+      public boolean hasLastKnownLocation() {
+        return lastKnownLocationBuilder_ != null || lastKnownLocation_ != null;
+      }
+      /**
+       * <code>.se.locutus.kiacat.proto.Location last_known_location = 2;</code>
+       */
+      public se.locutus.kiacat.proto.Messages.Location getLastKnownLocation() {
+        if (lastKnownLocationBuilder_ == null) {
+          return lastKnownLocation_ == null ? se.locutus.kiacat.proto.Messages.Location.getDefaultInstance() : lastKnownLocation_;
+        } else {
+          return lastKnownLocationBuilder_.getMessage();
+        }
+      }
+      /**
+       * <code>.se.locutus.kiacat.proto.Location last_known_location = 2;</code>
+       */
+      public Builder setLastKnownLocation(se.locutus.kiacat.proto.Messages.Location value) {
+        if (lastKnownLocationBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          lastKnownLocation_ = value;
+          onChanged();
+        } else {
+          lastKnownLocationBuilder_.setMessage(value);
+        }
+
+        return this;
+      }
+      /**
+       * <code>.se.locutus.kiacat.proto.Location last_known_location = 2;</code>
+       */
+      public Builder setLastKnownLocation(
+          se.locutus.kiacat.proto.Messages.Location.Builder builderForValue) {
+        if (lastKnownLocationBuilder_ == null) {
+          lastKnownLocation_ = builderForValue.build();
+          onChanged();
+        } else {
+          lastKnownLocationBuilder_.setMessage(builderForValue.build());
+        }
+
+        return this;
+      }
+      /**
+       * <code>.se.locutus.kiacat.proto.Location last_known_location = 2;</code>
+       */
+      public Builder mergeLastKnownLocation(se.locutus.kiacat.proto.Messages.Location value) {
+        if (lastKnownLocationBuilder_ == null) {
+          if (lastKnownLocation_ != null) {
+            lastKnownLocation_ =
+              se.locutus.kiacat.proto.Messages.Location.newBuilder(lastKnownLocation_).mergeFrom(value).buildPartial();
+          } else {
+            lastKnownLocation_ = value;
+          }
+          onChanged();
+        } else {
+          lastKnownLocationBuilder_.mergeFrom(value);
+        }
+
+        return this;
+      }
+      /**
+       * <code>.se.locutus.kiacat.proto.Location last_known_location = 2;</code>
+       */
+      public Builder clearLastKnownLocation() {
+        if (lastKnownLocationBuilder_ == null) {
+          lastKnownLocation_ = null;
+          onChanged();
+        } else {
+          lastKnownLocation_ = null;
+          lastKnownLocationBuilder_ = null;
+        }
+
+        return this;
+      }
+      /**
+       * <code>.se.locutus.kiacat.proto.Location last_known_location = 2;</code>
+       */
+      public se.locutus.kiacat.proto.Messages.Location.Builder getLastKnownLocationBuilder() {
+        
+        onChanged();
+        return getLastKnownLocationFieldBuilder().getBuilder();
+      }
+      /**
+       * <code>.se.locutus.kiacat.proto.Location last_known_location = 2;</code>
+       */
+      public se.locutus.kiacat.proto.Messages.LocationOrBuilder getLastKnownLocationOrBuilder() {
+        if (lastKnownLocationBuilder_ != null) {
+          return lastKnownLocationBuilder_.getMessageOrBuilder();
+        } else {
+          return lastKnownLocation_ == null ?
+              se.locutus.kiacat.proto.Messages.Location.getDefaultInstance() : lastKnownLocation_;
+        }
+      }
+      /**
+       * <code>.se.locutus.kiacat.proto.Location last_known_location = 2;</code>
+       */
+      private com.google.protobuf.SingleFieldBuilderV3<
+          se.locutus.kiacat.proto.Messages.Location, se.locutus.kiacat.proto.Messages.Location.Builder, se.locutus.kiacat.proto.Messages.LocationOrBuilder> 
+          getLastKnownLocationFieldBuilder() {
+        if (lastKnownLocationBuilder_ == null) {
+          lastKnownLocationBuilder_ = new com.google.protobuf.SingleFieldBuilderV3<
+              se.locutus.kiacat.proto.Messages.Location, se.locutus.kiacat.proto.Messages.Location.Builder, se.locutus.kiacat.proto.Messages.LocationOrBuilder>(
+                  getLastKnownLocation(),
+                  getParentForChildren(),
+                  isClean());
+          lastKnownLocation_ = null;
+        }
+        return lastKnownLocationBuilder_;
+      }
+
+      private int vehicleSpeed_ ;
+      /**
+       * <pre>
+       * As reported by PeriodicAvnStatus.
+       * </pre>
+       *
+       * <code>int32 vehicle_speed = 3;</code>
+       */
+      public int getVehicleSpeed() {
+        return vehicleSpeed_;
+      }
+      /**
+       * <pre>
+       * As reported by PeriodicAvnStatus.
+       * </pre>
+       *
+       * <code>int32 vehicle_speed = 3;</code>
+       */
+      public Builder setVehicleSpeed(int value) {
+        
+        vehicleSpeed_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * As reported by PeriodicAvnStatus.
+       * </pre>
+       *
+       * <code>int32 vehicle_speed = 3;</code>
+       */
+      public Builder clearVehicleSpeed() {
+        
+        vehicleSpeed_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private int battVoltage_ ;
+      /**
+       * <code>int32 batt_voltage = 4;</code>
+       */
+      public int getBattVoltage() {
+        return battVoltage_;
+      }
+      /**
+       * <code>int32 batt_voltage = 4;</code>
+       */
+      public Builder setBattVoltage(int value) {
+        
+        battVoltage_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>int32 batt_voltage = 4;</code>
+       */
+      public Builder clearBattVoltage() {
+        
+        battVoltage_ = 0;
         onChanged();
         return this;
       }
@@ -7975,6 +8860,15 @@ public final class Messages {
      * <code>int32 ac_percent = 3;</code>
      */
     int getAcPercent();
+
+    /**
+     * <pre>
+     * From GW_EV_P_05.
+     * </pre>
+     *
+     * <code>int32 dte_km = 4;</code>
+     */
+    int getDteKm();
   }
   /**
    * Protobuf type {@code se.locutus.kiacat.proto.ChargeData}
@@ -7992,6 +8886,7 @@ public final class Messages {
       batteryPercent_ = 0;
       dcPercent_ = 0;
       acPercent_ = 0;
+      dteKm_ = 0;
     }
 
     @java.lang.Override
@@ -8031,6 +8926,11 @@ public final class Messages {
             case 24: {
 
               acPercent_ = input.readInt32();
+              break;
+            }
+            case 32: {
+
+              dteKm_ = input.readInt32();
               break;
             }
             default: {
@@ -8092,6 +8992,19 @@ public final class Messages {
       return acPercent_;
     }
 
+    public static final int DTE_KM_FIELD_NUMBER = 4;
+    private int dteKm_;
+    /**
+     * <pre>
+     * From GW_EV_P_05.
+     * </pre>
+     *
+     * <code>int32 dte_km = 4;</code>
+     */
+    public int getDteKm() {
+      return dteKm_;
+    }
+
     private byte memoizedIsInitialized = -1;
     @java.lang.Override
     public final boolean isInitialized() {
@@ -8115,6 +9028,9 @@ public final class Messages {
       if (acPercent_ != 0) {
         output.writeInt32(3, acPercent_);
       }
+      if (dteKm_ != 0) {
+        output.writeInt32(4, dteKm_);
+      }
       unknownFields.writeTo(output);
     }
 
@@ -8135,6 +9051,10 @@ public final class Messages {
       if (acPercent_ != 0) {
         size += com.google.protobuf.CodedOutputStream
           .computeInt32Size(3, acPercent_);
+      }
+      if (dteKm_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(4, dteKm_);
       }
       size += unknownFields.getSerializedSize();
       memoizedSize = size;
@@ -8158,6 +9078,8 @@ public final class Messages {
           == other.getDcPercent());
       result = result && (getAcPercent()
           == other.getAcPercent());
+      result = result && (getDteKm()
+          == other.getDteKm());
       result = result && unknownFields.equals(other.unknownFields);
       return result;
     }
@@ -8175,6 +9097,8 @@ public final class Messages {
       hash = (53 * hash) + getDcPercent();
       hash = (37 * hash) + AC_PERCENT_FIELD_NUMBER;
       hash = (53 * hash) + getAcPercent();
+      hash = (37 * hash) + DTE_KM_FIELD_NUMBER;
+      hash = (53 * hash) + getDteKm();
       hash = (29 * hash) + unknownFields.hashCode();
       memoizedHashCode = hash;
       return hash;
@@ -8314,6 +9238,8 @@ public final class Messages {
 
         acPercent_ = 0;
 
+        dteKm_ = 0;
+
         return this;
       }
 
@@ -8343,6 +9269,7 @@ public final class Messages {
         result.batteryPercent_ = batteryPercent_;
         result.dcPercent_ = dcPercent_;
         result.acPercent_ = acPercent_;
+        result.dteKm_ = dteKm_;
         onBuilt();
         return result;
       }
@@ -8399,6 +9326,9 @@ public final class Messages {
         }
         if (other.getAcPercent() != 0) {
           setAcPercent(other.getAcPercent());
+        }
+        if (other.getDteKm() != 0) {
+          setDteKm(other.getDteKm());
         }
         this.mergeUnknownFields(other.unknownFields);
         onChanged();
@@ -8503,6 +9433,44 @@ public final class Messages {
       public Builder clearAcPercent() {
         
         acPercent_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private int dteKm_ ;
+      /**
+       * <pre>
+       * From GW_EV_P_05.
+       * </pre>
+       *
+       * <code>int32 dte_km = 4;</code>
+       */
+      public int getDteKm() {
+        return dteKm_;
+      }
+      /**
+       * <pre>
+       * From GW_EV_P_05.
+       * </pre>
+       *
+       * <code>int32 dte_km = 4;</code>
+       */
+      public Builder setDteKm(int value) {
+        
+        dteKm_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * From GW_EV_P_05.
+       * </pre>
+       *
+       * <code>int32 dte_km = 4;</code>
+       */
+      public Builder clearDteKm() {
+        
+        dteKm_ = 0;
         onChanged();
         return this;
       }
@@ -13735,6 +14703,11 @@ public final class Messages {
     com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
       internal_static_se_locutus_kiacat_proto_BaseCatDownload_fieldAccessorTable;
   private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_se_locutus_kiacat_proto_Location_descriptor;
+  private static final 
+    com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+      internal_static_se_locutus_kiacat_proto_Location_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
     internal_static_se_locutus_kiacat_proto_CatHeader_descriptor;
   private static final 
     com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
@@ -13810,31 +14783,35 @@ public final class Messages {
       "iacat.proto.SetSettingsH\000\022O\n\026file_operat" +
       "ion_request\030\r \001(\0132-.se.locutus.kiacat.pr" +
       "oto.FileOperationRequestH\000B\017\n\rdownload_d" +
-      "ata\" \n\tCatHeader\022\023\n\013apk_version\030\001 \001(\005\"M\n" +
-      "\nChargeData\022\027\n\017battery_percent\030\001 \001(\005\022\022\n\n" +
-      "dc_percent\030\002 \001(\005\022\022\n\nac_percent\030\003 \001(\005\":\n\016" +
-      "ActiveListener\022\023\n\013message_ids\030\001 \003(\005\022\023\n\013l" +
-      "istener_id\030\002 \001(\t\"j\n\025FileOperationRespons" +
-      "e\022\021\n\tfile_data\030\001 \001(\014\022>\n\016directory_item\030\002" +
-      " \003(\0132&.se.locutus.kiacat.proto.Directory" +
-      "Item\"A\n\rDirectoryItem\022\024\n\014is_directory\030\001 " +
-      "\001(\010\022\014\n\004name\030\002 \001(\t\022\014\n\004size\030\003 \001(\003\"\335\004\n\rBase" +
-      "CatUpload\0226\n\ncat_header\030\001 \001(\0132\".se.locut" +
-      "us.kiacat.proto.CatHeader\022\023\n\013transact_id" +
-      "\030\002 \001(\005\022\026\n\016error_response\030\003 \001(\t\022A\n\020active" +
-      "_listeners\030\n \003(\0132\'.se.locutus.kiacat.pro" +
-      "to.ActiveListener\022\020\n\006cat_id\030\004 \001(\tH\000\022\027\n\rp" +
-      "ing_response\030\005 \001(\010H\000\022@\n\016query_response\030\006" +
-      " \001(\0132&.se.locutus.kiacat.proto.RawIVIMes" +
-      "sageH\000\022:\n\013charge_data\030\007 \001(\0132#.se.locutus" +
-      ".kiacat.proto.ChargeDataH\000\022\022\n\010file_log\030\010" +
-      " \001(\tH\000\022B\n\020listener_message\030\t \001(\0132&.se.lo" +
-      "cutus.kiacat.proto.RawIVIMessageH\000\022A\n\021se" +
-      "ttings_response\030\013 \001(\0132$.se.locutus.kiaca" +
-      "t.proto.SetSettingsH\000\022Q\n\027file_operation_" +
-      "response\030\014 \001(\0132..se.locutus.kiacat.proto" +
-      ".FileOperationResponseH\000B\r\n\013upload_typeb" +
-      "\006proto3"
+      "ata\"$\n\010Location\022\013\n\003lat\030\001 \001(\001\022\013\n\003lng\030\002 \001(" +
+      "\001\"\215\001\n\tCatHeader\022\023\n\013apk_version\030\001 \001(\005\022>\n\023" +
+      "last_known_location\030\002 \001(\0132!.se.locutus.k" +
+      "iacat.proto.Location\022\025\n\rvehicle_speed\030\003 " +
+      "\001(\005\022\024\n\014batt_voltage\030\004 \001(\005\"]\n\nChargeData\022" +
+      "\027\n\017battery_percent\030\001 \001(\005\022\022\n\ndc_percent\030\002" +
+      " \001(\005\022\022\n\nac_percent\030\003 \001(\005\022\016\n\006dte_km\030\004 \001(\005" +
+      "\":\n\016ActiveListener\022\023\n\013message_ids\030\001 \003(\005\022" +
+      "\023\n\013listener_id\030\002 \001(\t\"j\n\025FileOperationRes" +
+      "ponse\022\021\n\tfile_data\030\001 \001(\014\022>\n\016directory_it" +
+      "em\030\002 \003(\0132&.se.locutus.kiacat.proto.Direc" +
+      "toryItem\"A\n\rDirectoryItem\022\024\n\014is_director" +
+      "y\030\001 \001(\010\022\014\n\004name\030\002 \001(\t\022\014\n\004size\030\003 \001(\003\"\335\004\n\r" +
+      "BaseCatUpload\0226\n\ncat_header\030\001 \001(\0132\".se.l" +
+      "ocutus.kiacat.proto.CatHeader\022\023\n\013transac" +
+      "t_id\030\002 \001(\005\022\026\n\016error_response\030\003 \001(\t\022A\n\020ac" +
+      "tive_listeners\030\n \003(\0132\'.se.locutus.kiacat" +
+      ".proto.ActiveListener\022\020\n\006cat_id\030\004 \001(\tH\000\022" +
+      "\027\n\rping_response\030\005 \001(\010H\000\022@\n\016query_respon" +
+      "se\030\006 \001(\0132&.se.locutus.kiacat.proto.RawIV" +
+      "IMessageH\000\022:\n\013charge_data\030\007 \001(\0132#.se.loc" +
+      "utus.kiacat.proto.ChargeDataH\000\022\022\n\010file_l" +
+      "og\030\010 \001(\tH\000\022B\n\020listener_message\030\t \001(\0132&.s" +
+      "e.locutus.kiacat.proto.RawIVIMessageH\000\022A" +
+      "\n\021settings_response\030\013 \001(\0132$.se.locutus.k" +
+      "iacat.proto.SetSettingsH\000\022Q\n\027file_operat" +
+      "ion_response\030\014 \001(\0132..se.locutus.kiacat.p" +
+      "roto.FileOperationResponseH\000B\r\n\013upload_t" +
+      "ypeb\006proto3"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
@@ -13914,38 +14891,44 @@ public final class Messages {
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_se_locutus_kiacat_proto_BaseCatDownload_descriptor,
         new java.lang.String[] { "TransactId", "ErrorResponse", "Ping", "ApkUpdate", "RawIviMessage", "ListenForMessages", "QueryIviMessage", "AskChargeData", "AskFileLog", "SetChargeData", "AskSettings", "SetSettings", "FileOperationRequest", "DownloadData", });
-    internal_static_se_locutus_kiacat_proto_CatHeader_descriptor =
+    internal_static_se_locutus_kiacat_proto_Location_descriptor =
       getDescriptor().getMessageTypes().get(7);
+    internal_static_se_locutus_kiacat_proto_Location_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
+        internal_static_se_locutus_kiacat_proto_Location_descriptor,
+        new java.lang.String[] { "Lat", "Lng", });
+    internal_static_se_locutus_kiacat_proto_CatHeader_descriptor =
+      getDescriptor().getMessageTypes().get(8);
     internal_static_se_locutus_kiacat_proto_CatHeader_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_se_locutus_kiacat_proto_CatHeader_descriptor,
-        new java.lang.String[] { "ApkVersion", });
+        new java.lang.String[] { "ApkVersion", "LastKnownLocation", "VehicleSpeed", "BattVoltage", });
     internal_static_se_locutus_kiacat_proto_ChargeData_descriptor =
-      getDescriptor().getMessageTypes().get(8);
+      getDescriptor().getMessageTypes().get(9);
     internal_static_se_locutus_kiacat_proto_ChargeData_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_se_locutus_kiacat_proto_ChargeData_descriptor,
-        new java.lang.String[] { "BatteryPercent", "DcPercent", "AcPercent", });
+        new java.lang.String[] { "BatteryPercent", "DcPercent", "AcPercent", "DteKm", });
     internal_static_se_locutus_kiacat_proto_ActiveListener_descriptor =
-      getDescriptor().getMessageTypes().get(9);
+      getDescriptor().getMessageTypes().get(10);
     internal_static_se_locutus_kiacat_proto_ActiveListener_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_se_locutus_kiacat_proto_ActiveListener_descriptor,
         new java.lang.String[] { "MessageIds", "ListenerId", });
     internal_static_se_locutus_kiacat_proto_FileOperationResponse_descriptor =
-      getDescriptor().getMessageTypes().get(10);
+      getDescriptor().getMessageTypes().get(11);
     internal_static_se_locutus_kiacat_proto_FileOperationResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_se_locutus_kiacat_proto_FileOperationResponse_descriptor,
         new java.lang.String[] { "FileData", "DirectoryItem", });
     internal_static_se_locutus_kiacat_proto_DirectoryItem_descriptor =
-      getDescriptor().getMessageTypes().get(11);
+      getDescriptor().getMessageTypes().get(12);
     internal_static_se_locutus_kiacat_proto_DirectoryItem_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_se_locutus_kiacat_proto_DirectoryItem_descriptor,
         new java.lang.String[] { "IsDirectory", "Name", "Size", });
     internal_static_se_locutus_kiacat_proto_BaseCatUpload_descriptor =
-      getDescriptor().getMessageTypes().get(12);
+      getDescriptor().getMessageTypes().get(13);
     internal_static_se_locutus_kiacat_proto_BaseCatUpload_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_se_locutus_kiacat_proto_BaseCatUpload_descriptor,
