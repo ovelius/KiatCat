@@ -151,12 +151,15 @@ class CatServerSocket(val serverPort : Int = SERVER_PORT) : SocketInterface {
                             } catch (e : Exception) {
                                 log.error("Failed to report new connection!", e)
                             }
-                            try {
-                                InvokerHelper.invokeMethod(Class.forName("kiacathost.CatService"),
-                                        "deliverPendingMessagesStatic", catId)
-                            } catch (e : Exception) {
-                                log.error("Failed to deliver pending messages!", e)
-                            }
+
+                            Thread {
+                                try {
+                                    InvokerHelper.invokeMethod(Class.forName("kiacathost.CatService"),
+                                            "deliverPendingMessagesStatic", catId)
+                                } catch (e: Exception) {
+                                    log.error("Failed to deliver pending messages!", e)
+                                }
+                            }.start()
                         }
                         // Store battery percentage.
                         if (message.chargeData.batteryPercent != 0 && message.chargeData.batteryPercent != 127)  {
@@ -169,7 +172,7 @@ class CatServerSocket(val serverPort : Int = SERVER_PORT) : SocketInterface {
                                 log.error("Failed to report chargeData", e)
                             }
                         }
-                        log.info("Got message $message have listener ${listeners.containsKey(catId)}")
+                        log.info("Got message $message")
                         messageSink.messageTo(catId, message)
                         listeners[catId]?.onMessage(message)
                         transactionCallbacks[message.transactId]?.add(message)
