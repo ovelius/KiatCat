@@ -1,12 +1,16 @@
 package se.locutus.kiacat
 
+import android.Manifest
 import android.app.Service
 import android.content.*
+import android.content.pm.PackageManager
+import android.location.LocationManager
 import android.net.ConnectivityManager
 import android.net.wifi.WifiManager
 import android.os.Handler
 import android.os.IBinder
 import android.os.Looper
+import android.support.v4.app.ActivityCompat
 import se.locutus.kiacat.proto.Messages
 import java.lang.Exception
 import android.util.Base64
@@ -18,6 +22,7 @@ import com.lge.ivi.greencar.utils.SendHuMessageUtils
 import com.lge.ivi.message.AskCarIf
 import com.lge.ivi.message.HuGwE00
 import se.locutus.kiacat.NetworkSocketThread.Companion.createChargeData
+import java.lang.IllegalArgumentException
 import java.util.*
 import java.util.logging.Level
 import java.util.logging.Logger
@@ -44,6 +49,7 @@ class BackgroundManager : Service() {
 
         const val LISTEN_FOR_EVENTS = "listen_for_events"
         const val REGISTER_SHUTDOWN_RECEIVE = "register_shutdown_receiver"
+        const val SEND_LOCATION_IN_HEADER = "send_location_in_header"
 
         const val MUTE_KEY_POPUP = "mute_key_popup"
 
@@ -78,6 +84,9 @@ class BackgroundManager : Service() {
         if (!prefs.contains(REGISTER_SHUTDOWN_RECEIVE)) {
             prefs.edit().putBoolean(REGISTER_SHUTDOWN_RECEIVE, false).apply()
         }
+        if (!prefs.contains(SEND_LOCATION_IN_HEADER)) {
+            prefs.edit().putBoolean(SEND_LOCATION_IN_HEADER, false).apply()
+        }
         if (prefs.getBoolean(REGISTER_SHUTDOWN_RECEIVE, false)) {
             registerReceiver(shutdownReceiver, IntentFilter(ACTION_PREPARE_SYSTEM_OFF))
         }
@@ -91,6 +100,32 @@ class BackgroundManager : Service() {
             prefs.edit().putString(KAT_ID_KEY, id).apply()
         }
         return prefs.getString(KAT_ID_KEY, "")!!
+    }
+
+    fun populateHeaderExtraInfo(header : Messages.CatHeader.Builder) {
+        eventListener?.setHeaderInfo(header)
+        if (prefs.getBoolean(SEND_LOCATION_IN_HEADER, false)) {
+            try {
+                val manager = getSystemService(Context.LOCATION_SERVICE) as LocationManager
+                if (ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED &&
+                    ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED) {
+                    val location = manager.getLastKnownLocation(LocationManager.GPS_PROVIDER)
+                    if (location != null) {
+                        header.setLastKnownLocation(Messages.Location.newBuilder()
+                            .setLat(location.latitude)
+                            .setLng(location.longitude))
+                            .build()
+                    }
+
+                } else {
+                    Logw("Permission to access location denied!")
+                }
+
+            } catch (e : Throwable) {
+                Log("Failed location lookup! $e")
+                e.printStackTrace()
+            }
+        }
     }
 
     override fun onDestroy() {

@@ -38,7 +38,7 @@ class NetworkSocketThread(private val backgroundManager: BackgroundManager) : Th
     private fun createHeader() : Messages.CatHeader.Builder {
         val builder = Messages.CatHeader.newBuilder()
             .setApkVersion(BuildConfig.VERSION_CODE)
-        backgroundManager.eventListener?.setHeaderInfo(builder)
+        backgroundManager.populateHeaderExtraInfo(builder)
         return builder
     }
 

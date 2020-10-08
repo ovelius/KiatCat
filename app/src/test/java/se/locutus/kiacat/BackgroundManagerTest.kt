@@ -1,7 +1,10 @@
 package se.locutus.kiacat
 
+import android.Manifest
 import android.content.Context
 import android.content.SharedPreferences
+import android.location.Location
+import android.location.LocationManager
 import android.net.ConnectivityManager
 import android.net.NetworkInfo
 import android.net.wifi.WifiManager
@@ -23,9 +26,11 @@ import org.robolectric.Robolectric
 import org.robolectric.Robolectric.flushBackgroundThreadScheduler
 import org.robolectric.Robolectric.flushForegroundThreadScheduler
 import org.robolectric.RobolectricTestRunner
-import org.robolectric.RuntimeEnvironment.application
+import org.robolectric.Shadows
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.android.controller.ServiceController
+import org.robolectric.shadows.ShadowApplication
+import org.robolectric.shadows.ShadowLocationManager
 import org.robolectric.shadows.ShadowNetworkInfo
 import se.locutus.kiacat.BackgroundManager.Companion.BATTERY_CHECK_KEY
 import se.locutus.kiacat.BackgroundManager.Companion.BATTERY_OFFLINE_CHECK_KEY
@@ -34,6 +39,7 @@ import se.locutus.kiacat.BackgroundManager.Companion.LAST_BAT_DATA_SENT_KEY
 import se.locutus.kiacat.BackgroundManager.Companion.LAST_BAT_DATA_STORED_KEY
 import se.locutus.kiacat.BackgroundManager.Companion.LISTEN_FOR_EVENTS
 import se.locutus.kiacat.BackgroundManager.Companion.MUTE_KEY_POPUP
+import se.locutus.kiacat.BackgroundManager.Companion.SEND_LOCATION_IN_HEADER
 import se.locutus.kiacat.BackgroundManager.Companion.SERVER_ADDRESS_KEY
 import se.locutus.kiacat.BackgroundManager.Companion.SERVER_PORT_KEY
 import se.locutus.kiacat.BackgroundManager.Companion.TIME_DELAY_KEY
@@ -57,6 +63,7 @@ class BackgroundManagerTest {
     private lateinit var iVIMessageManager : IVIMessageManager
     private lateinit var fakeService : FakeIIVIMessageService
     private lateinit var fakeIGreenCar: FakeIGreenCar
+    private lateinit var locationManager: ShadowLocationManager
     private val socketThread = SocketThread()
     private var apkVersion = 0
 
@@ -66,6 +73,7 @@ class BackgroundManagerTest {
         serverSocket.bind(null)
         serviceController = Robolectric.buildService(BackgroundManager::class.java)
         service = serviceController.create().get()
+        locationManager = shadowOf(service.applicationContext.getSystemService(Context.LOCATION_SERVICE) as LocationManager)
         wifiManager =
             service.applicationContext.getSystemService(Context.WIFI_SERVICE) as WifiManager
         connectivityManager =
@@ -79,6 +87,8 @@ class BackgroundManagerTest {
             putBoolean(BATTERY_CHECK_KEY, false)
             apply()
         }
+        val application: ShadowApplication = Shadows.shadowOf(service.application)
+        application.grantPermissions(Manifest.permission.ACCESS_COARSE_LOCATION, Manifest.permission.ACCESS_FINE_LOCATION)
         apkVersion = service.packageManager.getPackageInfo(service.packageName, 0).versionCode
         iVIMessageManager = IVIMessageManager.getInstance(service)
         fakeService = iVIMessageManager.getOrBindService() as FakeIIVIMessageService
@@ -252,6 +262,7 @@ class BackgroundManagerTest {
         val expectedSettings = hashMapOf("battery_check_key" to  "false",
                                          "time_delay" to "100",
                                          "fast_time_delay" to "100",
+                                         "send_location_in_header" to "false",
                                          "register_shutdown_receiver" to "false",
                                          "server_address" to "localhost")
         assertThat(settings, `is`(expectedSettings))
@@ -616,11 +627,16 @@ class BackgroundManagerTest {
         prefs.edit().apply{
             putBoolean(LISTEN_FOR_EVENTS, true)
             putBoolean(MUTE_KEY_POPUP, true)
+            putBoolean(SEND_LOCATION_IN_HEADER, true)
             commit()
         }
         connectToBackend()
         Thread.sleep(300)
 
+        val location = Location(LocationManager.GPS_PROVIDER)
+        location.latitude = 11.0
+        location.longitude = 12.0
+        locationManager.setLastKnownLocation(LocationManager.GPS_PROVIDER, location)
         assertNotNull(service.eventListener)
         assertThat(fakeService.listenerMap.size, `is`(1))
 
@@ -642,6 +658,9 @@ class BackgroundManagerTest {
             .toBuilder().clearApkVersion().build()
         val expectedHeader = Messages.CatHeader.newBuilder()
             .setBattVoltage(22)
+            .setLastKnownLocation(Messages.Location.newBuilder()
+                .setLng(12.0)
+                .setLat(11.0))
             .setVehicleSpeed(33)
             .build()
         assertThat(gotHeader, `is`(expectedHeader))
