@@ -120,6 +120,7 @@ class CatServerSocket(val serverPort : Int = SERVER_PORT) : SocketInterface {
         var messagesIn = 0
         var messagesOut = 0
         var lastMessage = System.currentTimeMillis()
+        var lastHeader : Messages.CatHeader? = null
         val transactionCallbacks = ConcurrentHashMap<Int, BlockingQueue<Messages.BaseCatUpload>>()
 
         fun remotePort() : Int {
@@ -173,6 +174,7 @@ class CatServerSocket(val serverPort : Int = SERVER_PORT) : SocketInterface {
                             }
                         }
                         log.info("Got message $message")
+                        lastHeader = message.catHeader
                         messageSink.messageTo(catId, message)
                         listeners[catId]?.onMessage(message)
                         transactionCallbacks[message.transactId]?.add(message)

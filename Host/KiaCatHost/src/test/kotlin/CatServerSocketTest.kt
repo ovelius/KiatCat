@@ -41,7 +41,8 @@ class CatServerSocketTest {
     @Test
     fun testCreateConnectionDestroyConnection() {
         connectClientSocket()
-        val msg = Messages.BaseCatUpload.newBuilder().setCatId(KAT_ID).build()
+        val msg = Messages.BaseCatUpload.newBuilder()
+                .setCatId(KAT_ID).build()
         msg.writeDelimitedTo(clientSocket.getOutputStream())
 
         waitFor(200) { socket.getAllConnections().isNotEmpty()}
@@ -50,6 +51,22 @@ class CatServerSocketTest {
 
         clientSocket.close()
         waitFor(200) { socket.getAllConnections().isEmpty()}
+    }
+
+    @Test
+    fun testPreserveHeader() {
+        connectClientSocket()
+        val msg = Messages.BaseCatUpload.newBuilder()
+                .setCatHeader(Messages.CatHeader.newBuilder().setApkVersion(11))
+                .setCatId(KAT_ID).build()
+        msg.writeDelimitedTo(clientSocket.getOutputStream())
+
+        waitFor(200) { socket.getAllConnections().isNotEmpty()}
+
+        assertTrue(socket.getAllConnections().containsKey(KAT_ID))
+
+        waitFor(200) { socket.getAllConnections()[KAT_ID]?.lastHeader != null }
+        assertThat(socket.getAllConnections()[KAT_ID]?.lastHeader, notNullValue())
     }
 
     @Test
