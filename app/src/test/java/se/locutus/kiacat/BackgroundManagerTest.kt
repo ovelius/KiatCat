@@ -658,7 +658,7 @@ class BackgroundManagerTest {
             .toBuilder().clearApkVersion().build()
         val expectedHeader = Messages.CatHeader.newBuilder()
             .setBattVoltage(22)
-            .setLastKnownLocation(Messages.Location.newBuilder()
+            .setLocation(Messages.Location.newBuilder()
                 .setLng(12.0)
                 .setLat(11.0))
             .setVehicleSpeed(33)

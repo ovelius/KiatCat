@@ -4,6 +4,12 @@ syntax = "proto3";
 // protoc messages.proto --java_out=./Host/KiaCatHost/src/main/java/
 package se.locutus.kiacat.proto;
 
+// Stored in server for offline usage.
+message OfflineStorageData {
+  CatHeader last_header = 1;
+  ChargeData last_charge_data = 2;
+}
+
 // Request to download new APK.
 message ApkUpdate {
   string url = 1;
@@ -72,7 +78,7 @@ message Location {
 
 message CatHeader {
   int32 apk_version = 1;
-  Location last_known_location = 2;
+  Location location = 2;
   // As reported by PeriodicAvnStatus.
   int32 vehicle_speed = 3;
   int32 batt_voltage = 4;

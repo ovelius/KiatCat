@@ -111,7 +111,7 @@ class BackgroundManager : Service() {
                     ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED) {
                     val location = manager.getLastKnownLocation(LocationManager.GPS_PROVIDER)
                     if (location != null) {
-                        header.setLastKnownLocation(Messages.Location.newBuilder()
+                        header.setLocation(Messages.Location.newBuilder()
                             .setLat(location.latitude)
                             .setLng(location.longitude))
                             .build()
