@@ -2,7 +2,6 @@ TODO:
 
 Listen for Wifi changes
 Calucalte % based on DTEKM
-Change to hours since last measurement
 Favorite double press instead of long press
 Add account activity
 Shutdown receiver explcit net shutdown?

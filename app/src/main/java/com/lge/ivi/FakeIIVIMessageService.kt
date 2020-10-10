@@ -4,6 +4,8 @@ import android.os.IBinder
 import android.os.IInterface
 import android.os.Parcel
 import android.os.RemoteException
+import com.lge.ivi.message.GwEvP05
+import com.lge.ivi.message.PeriodicAvnStatus
 import java.io.FileDescriptor
 import java.util.concurrent.ConcurrentHashMap
 
@@ -13,6 +15,8 @@ class FakeIIVIMessageService : IIVIMessageService {
     }
 
     val lastMessages = ConcurrentHashMap<Int, IVIMessage>()
+
+    var fakeDispatcher : Thread? = null
 
     fun putMessage(i: Int, msg: IVIMessage) {
         lastMessages[i] = msg
@@ -41,6 +45,31 @@ class FakeIIVIMessageService : IIVIMessageService {
         subscriptionMap[str] = ArrayList()
         for (i in iArr) {
             subscriptionMap[str]?.add(i)
+        }
+
+        // Fake some messages for testing purposes.
+        if (fakeDispatcher == null) {
+            fakeDispatcher = Thread {
+                var sleepTime = 0
+                while (listenerMap.isNotEmpty() && sleepTime < 120) {
+                    Thread.sleep(1000)
+                    sleepTime+=1
+                }
+                if (listenerMap.isNotEmpty()) {
+                    val gwEvP05 = GwEvP05()
+                    gwEvP05.loadDefaults()
+                    gwEvP05.crVcuDistEmptyKm = 1233
+
+                    testDispatchIVIMessage(gwEvP05.messageID, gwEvP05.compose())
+
+                    val periodicAvnStatus = PeriodicAvnStatus()
+                    periodicAvnStatus.speed = 55
+                    periodicAvnStatus.battVoltagAd = 2634
+
+                    testDispatchIVIMessage(periodicAvnStatus.messageID, periodicAvnStatus.compose())
+                }
+            }
+            fakeDispatcher!!.start()
         }
     }
 

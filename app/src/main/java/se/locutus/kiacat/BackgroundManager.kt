@@ -74,6 +74,7 @@ class BackgroundManager : Service() {
         override fun onReceive(context: Context?, intent: Intent?) {
             Log("Received intent ${intent}")
             if (intent?.action.equals(ACTION_PREPARE_SYSTEM_OFF)) {
+                cancelSafe()
                 stopSelf()
             }
         }
@@ -188,6 +189,11 @@ class BackgroundManager : Service() {
         }
     }
 
+    private fun checkGreenCarManagerOnline(manager : GreenCarManager) : Boolean {
+        // TODO: This is not accurate.
+        return manager.canCluPe00CfVcuRdy == 1
+    }
+
     private fun checkShouldReportBattery() {
         val manager = GreenCarManager.getInstance(this)
         if (prefs.getBoolean(BATTERY_CHECK_KEY, false)) {
@@ -195,14 +201,14 @@ class BackgroundManager : Service() {
             if (thread?.running == true && thread.isSocketHealthy()) {
                 val lastSent = getLastBatteryReport(LAST_BAT_DATA_SENT_KEY)
                 // getCanCluPe00CfVcuRdy
-                val current = if (manager.canCluPe00CfVcuRdy == 1) createChargeData(this) else getLastBatteryReport(LAST_BAT_DATA_STORED_KEY)
+                val current = if (checkGreenCarManagerOnline(manager)) createChargeData(this) else getLastBatteryReport(LAST_BAT_DATA_STORED_KEY)
                 // Don't send if this was the same report we've sent before.
                 if (lastSent != current) {
                     thread.sendUpBatteryData(current.hashCode(), current)
                     storeBatteryReport(current, LAST_BAT_DATA_SENT_KEY)
                 }
             } else  if (prefs.getBoolean(BATTERY_OFFLINE_CHECK_KEY, false)) {
-                if (manager.canCluPe00CfVcuRdy == 1) {
+                if (checkGreenCarManagerOnline(manager)) {
                     val current = createChargeData(this)
                     storeBatteryReport(current, LAST_BAT_DATA_STORED_KEY)
                 }

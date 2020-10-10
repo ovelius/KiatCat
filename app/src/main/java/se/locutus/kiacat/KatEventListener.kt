@@ -28,16 +28,26 @@ class KatEventListener(private val manager : BackgroundManager) : OnIVIMessageLi
         return if (lastGwEvP05 != null) return lastGwEvP05!!.crVcuDistEmptyKm else 0
     }
 
+    var lastHotKeyTouch = 0L
+
+    private fun maybePopupActivity() {
+        // Open config if press is twice within 3s.
+        if ((System.currentTimeMillis() - lastHotKeyTouch) < 3000) {
+            val main = Intent(manager, MainActivity::class.java)
+            main.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            manager.startActivity(main)
+        }
+        lastHotKeyTouch = System.currentTimeMillis()
+    }
+
     override fun onIVIMessage(m: IVIMessage?) {
         try {
             manager.Log("Got message $m of class ${m?.javaClass}")
             if (m != null) {
                 if (m is MicomKeyEvent && manager.prefs.getBoolean(MUTE_KEY_POPUP, false)) {
                     manager.Log("Got MicomKeyEvent $m")
-                    if (m.key == MicomKeyEvent.Key.KEY_2 && m.info == MicomKeyEvent.Info.PRESS_LONG) {
-                        val main = Intent(manager, MainActivity::class.java)
-                        main.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                        manager.startActivity(main)
+                    if (m.key == MicomKeyEvent.Key.KEY_2 && m.info == MicomKeyEvent.Info.PRESS) {
+                        maybePopupActivity()
                     }
                 }
                 if (m is PeriodicAvnStatus) {

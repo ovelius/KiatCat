@@ -373,7 +373,7 @@ class BackgroundManagerTest {
         }
         connectToBackend()
 
-        waitFor(300) {  fakeService.listenerMap.isNotEmpty() }
+        waitFor(400) {  fakeService.listenerMap.isNotEmpty() }
 
         val gwEv = GwEvP05()
         gwEv.loadDefaults()

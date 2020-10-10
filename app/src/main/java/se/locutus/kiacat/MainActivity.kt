@@ -48,8 +48,8 @@ class MainActivity : Activity() {
         }
         findViewById<Button>(R.id.test_tele_button).setOnClickListener {
             try {
-                val service = TelematicsManager.getInstance()
-                mainTextView.text = "Type: ${service.carType} EvStatus: ${service.evStatus} LocReport: ${service.locReport} Acc: ${service.acc} Vehi: ${service.vehicleStatus}"
+                val manager = GreenCarManager.getInstance(this)
+                mainTextView.text = "Type: ${manager.bootingType}"
             } catch (e : Throwable) {
                 mainTextView.text = formatTrace(e)
                 e.printStackTrace()
@@ -104,17 +104,16 @@ class MainActivity : Activity() {
 
     private fun formatText() : String {
         val manager = GreenCarManager.getInstance(this)
+
         val carIF = CarInfoManager.getInstance().carIF
-        val ps = PowerStateManager.getInstance(this).findPowerState()
+        //val ps = PowerStateManager.getInstance(this).findPowerState()
         val bmsData = getChargeLimitBMSData(this)
         return "Battery: ${manager.batteryChargePersent} \n  \n " +
                 "ChargeLevelNormal: ${bmsData.normal} ChargeLevelFast:${bmsData.fast} \n" +
                 "ChargeStatus: ${manager.chargeStatus} CarIF: $carIF \n" +
-                "EvReady: ${manager.canCluPe00CfVcuEvRdy} \n" +
-                "CANIF: nn PowerState: $ps"
+                "CfObcsRdy : ${manager.cfObcRdy} \n" +
+                "HcuRdy : ${manager.hcuRdy} \n" +
+                "EvReady: ${manager.canCluPe00CfVcuEvRdy} \n"
     }
 
-    override fun onPause() {
-        super.onPause()
-    }
 }
