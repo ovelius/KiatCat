@@ -8,6 +8,7 @@ package se.locutus.kiacat.proto;
 message OfflineStorageData {
   CatHeader last_header = 1;
   ChargeData last_charge_data = 2;
+  SetSettings last_settings = 3;
 }
 
 // Request to download new APK.
@@ -93,6 +94,8 @@ message ChargeData {
   int32 ac_percent = 3;
   // From GW_EV_P_05.
   int32 dte_km = 4;
+  // From GreencarManager.
+  int32 charging_status = 5;
 }
 
 message ActiveListener{

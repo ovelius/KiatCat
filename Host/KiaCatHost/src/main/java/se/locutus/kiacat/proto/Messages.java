@@ -43,6 +43,19 @@ public final class Messages {
      * <code>.se.locutus.kiacat.proto.ChargeData last_charge_data = 2;</code>
      */
     se.locutus.kiacat.proto.Messages.ChargeDataOrBuilder getLastChargeDataOrBuilder();
+
+    /**
+     * <code>.se.locutus.kiacat.proto.SetSettings last_settings = 3;</code>
+     */
+    boolean hasLastSettings();
+    /**
+     * <code>.se.locutus.kiacat.proto.SetSettings last_settings = 3;</code>
+     */
+    se.locutus.kiacat.proto.Messages.SetSettings getLastSettings();
+    /**
+     * <code>.se.locutus.kiacat.proto.SetSettings last_settings = 3;</code>
+     */
+    se.locutus.kiacat.proto.Messages.SetSettingsOrBuilder getLastSettingsOrBuilder();
   }
   /**
    * <pre>
@@ -109,6 +122,19 @@ public final class Messages {
               if (subBuilder != null) {
                 subBuilder.mergeFrom(lastChargeData_);
                 lastChargeData_ = subBuilder.buildPartial();
+              }
+
+              break;
+            }
+            case 26: {
+              se.locutus.kiacat.proto.Messages.SetSettings.Builder subBuilder = null;
+              if (lastSettings_ != null) {
+                subBuilder = lastSettings_.toBuilder();
+              }
+              lastSettings_ = input.readMessage(se.locutus.kiacat.proto.Messages.SetSettings.parser(), extensionRegistry);
+              if (subBuilder != null) {
+                subBuilder.mergeFrom(lastSettings_);
+                lastSettings_ = subBuilder.buildPartial();
               }
 
               break;
@@ -187,6 +213,27 @@ public final class Messages {
       return getLastChargeData();
     }
 
+    public static final int LAST_SETTINGS_FIELD_NUMBER = 3;
+    private se.locutus.kiacat.proto.Messages.SetSettings lastSettings_;
+    /**
+     * <code>.se.locutus.kiacat.proto.SetSettings last_settings = 3;</code>
+     */
+    public boolean hasLastSettings() {
+      return lastSettings_ != null;
+    }
+    /**
+     * <code>.se.locutus.kiacat.proto.SetSettings last_settings = 3;</code>
+     */
+    public se.locutus.kiacat.proto.Messages.SetSettings getLastSettings() {
+      return lastSettings_ == null ? se.locutus.kiacat.proto.Messages.SetSettings.getDefaultInstance() : lastSettings_;
+    }
+    /**
+     * <code>.se.locutus.kiacat.proto.SetSettings last_settings = 3;</code>
+     */
+    public se.locutus.kiacat.proto.Messages.SetSettingsOrBuilder getLastSettingsOrBuilder() {
+      return getLastSettings();
+    }
+
     private byte memoizedIsInitialized = -1;
     @java.lang.Override
     public final boolean isInitialized() {
@@ -207,6 +254,9 @@ public final class Messages {
       if (lastChargeData_ != null) {
         output.writeMessage(2, getLastChargeData());
       }
+      if (lastSettings_ != null) {
+        output.writeMessage(3, getLastSettings());
+      }
       unknownFields.writeTo(output);
     }
 
@@ -223,6 +273,10 @@ public final class Messages {
       if (lastChargeData_ != null) {
         size += com.google.protobuf.CodedOutputStream
           .computeMessageSize(2, getLastChargeData());
+      }
+      if (lastSettings_ != null) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(3, getLastSettings());
       }
       size += unknownFields.getSerializedSize();
       memoizedSize = size;
@@ -250,6 +304,11 @@ public final class Messages {
         result = result && getLastChargeData()
             .equals(other.getLastChargeData());
       }
+      result = result && (hasLastSettings() == other.hasLastSettings());
+      if (hasLastSettings()) {
+        result = result && getLastSettings()
+            .equals(other.getLastSettings());
+      }
       result = result && unknownFields.equals(other.unknownFields);
       return result;
     }
@@ -268,6 +327,10 @@ public final class Messages {
       if (hasLastChargeData()) {
         hash = (37 * hash) + LAST_CHARGE_DATA_FIELD_NUMBER;
         hash = (53 * hash) + getLastChargeData().hashCode();
+      }
+      if (hasLastSettings()) {
+        hash = (37 * hash) + LAST_SETTINGS_FIELD_NUMBER;
+        hash = (53 * hash) + getLastSettings().hashCode();
       }
       hash = (29 * hash) + unknownFields.hashCode();
       memoizedHashCode = hash;
@@ -418,6 +481,12 @@ public final class Messages {
           lastChargeData_ = null;
           lastChargeDataBuilder_ = null;
         }
+        if (lastSettingsBuilder_ == null) {
+          lastSettings_ = null;
+        } else {
+          lastSettings_ = null;
+          lastSettingsBuilder_ = null;
+        }
         return this;
       }
 
@@ -453,6 +522,11 @@ public final class Messages {
           result.lastChargeData_ = lastChargeData_;
         } else {
           result.lastChargeData_ = lastChargeDataBuilder_.build();
+        }
+        if (lastSettingsBuilder_ == null) {
+          result.lastSettings_ = lastSettings_;
+        } else {
+          result.lastSettings_ = lastSettingsBuilder_.build();
         }
         onBuilt();
         return result;
@@ -507,6 +581,9 @@ public final class Messages {
         }
         if (other.hasLastChargeData()) {
           mergeLastChargeData(other.getLastChargeData());
+        }
+        if (other.hasLastSettings()) {
+          mergeLastSettings(other.getLastSettings());
         }
         this.mergeUnknownFields(other.unknownFields);
         onChanged();
@@ -769,6 +846,123 @@ public final class Messages {
           lastChargeData_ = null;
         }
         return lastChargeDataBuilder_;
+      }
+
+      private se.locutus.kiacat.proto.Messages.SetSettings lastSettings_ = null;
+      private com.google.protobuf.SingleFieldBuilderV3<
+          se.locutus.kiacat.proto.Messages.SetSettings, se.locutus.kiacat.proto.Messages.SetSettings.Builder, se.locutus.kiacat.proto.Messages.SetSettingsOrBuilder> lastSettingsBuilder_;
+      /**
+       * <code>.se.locutus.kiacat.proto.SetSettings last_settings = 3;</code>
+       */
+      public boolean hasLastSettings() {
+        return lastSettingsBuilder_ != null || lastSettings_ != null;
+      }
+      /**
+       * <code>.se.locutus.kiacat.proto.SetSettings last_settings = 3;</code>
+       */
+      public se.locutus.kiacat.proto.Messages.SetSettings getLastSettings() {
+        if (lastSettingsBuilder_ == null) {
+          return lastSettings_ == null ? se.locutus.kiacat.proto.Messages.SetSettings.getDefaultInstance() : lastSettings_;
+        } else {
+          return lastSettingsBuilder_.getMessage();
+        }
+      }
+      /**
+       * <code>.se.locutus.kiacat.proto.SetSettings last_settings = 3;</code>
+       */
+      public Builder setLastSettings(se.locutus.kiacat.proto.Messages.SetSettings value) {
+        if (lastSettingsBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          lastSettings_ = value;
+          onChanged();
+        } else {
+          lastSettingsBuilder_.setMessage(value);
+        }
+
+        return this;
+      }
+      /**
+       * <code>.se.locutus.kiacat.proto.SetSettings last_settings = 3;</code>
+       */
+      public Builder setLastSettings(
+          se.locutus.kiacat.proto.Messages.SetSettings.Builder builderForValue) {
+        if (lastSettingsBuilder_ == null) {
+          lastSettings_ = builderForValue.build();
+          onChanged();
+        } else {
+          lastSettingsBuilder_.setMessage(builderForValue.build());
+        }
+
+        return this;
+      }
+      /**
+       * <code>.se.locutus.kiacat.proto.SetSettings last_settings = 3;</code>
+       */
+      public Builder mergeLastSettings(se.locutus.kiacat.proto.Messages.SetSettings value) {
+        if (lastSettingsBuilder_ == null) {
+          if (lastSettings_ != null) {
+            lastSettings_ =
+              se.locutus.kiacat.proto.Messages.SetSettings.newBuilder(lastSettings_).mergeFrom(value).buildPartial();
+          } else {
+            lastSettings_ = value;
+          }
+          onChanged();
+        } else {
+          lastSettingsBuilder_.mergeFrom(value);
+        }
+
+        return this;
+      }
+      /**
+       * <code>.se.locutus.kiacat.proto.SetSettings last_settings = 3;</code>
+       */
+      public Builder clearLastSettings() {
+        if (lastSettingsBuilder_ == null) {
+          lastSettings_ = null;
+          onChanged();
+        } else {
+          lastSettings_ = null;
+          lastSettingsBuilder_ = null;
+        }
+
+        return this;
+      }
+      /**
+       * <code>.se.locutus.kiacat.proto.SetSettings last_settings = 3;</code>
+       */
+      public se.locutus.kiacat.proto.Messages.SetSettings.Builder getLastSettingsBuilder() {
+        
+        onChanged();
+        return getLastSettingsFieldBuilder().getBuilder();
+      }
+      /**
+       * <code>.se.locutus.kiacat.proto.SetSettings last_settings = 3;</code>
+       */
+      public se.locutus.kiacat.proto.Messages.SetSettingsOrBuilder getLastSettingsOrBuilder() {
+        if (lastSettingsBuilder_ != null) {
+          return lastSettingsBuilder_.getMessageOrBuilder();
+        } else {
+          return lastSettings_ == null ?
+              se.locutus.kiacat.proto.Messages.SetSettings.getDefaultInstance() : lastSettings_;
+        }
+      }
+      /**
+       * <code>.se.locutus.kiacat.proto.SetSettings last_settings = 3;</code>
+       */
+      private com.google.protobuf.SingleFieldBuilderV3<
+          se.locutus.kiacat.proto.Messages.SetSettings, se.locutus.kiacat.proto.Messages.SetSettings.Builder, se.locutus.kiacat.proto.Messages.SetSettingsOrBuilder> 
+          getLastSettingsFieldBuilder() {
+        if (lastSettingsBuilder_ == null) {
+          lastSettingsBuilder_ = new com.google.protobuf.SingleFieldBuilderV3<
+              se.locutus.kiacat.proto.Messages.SetSettings, se.locutus.kiacat.proto.Messages.SetSettings.Builder, se.locutus.kiacat.proto.Messages.SetSettingsOrBuilder>(
+                  getLastSettings(),
+                  getParentForChildren(),
+                  isClean());
+          lastSettings_ = null;
+        }
+        return lastSettingsBuilder_;
       }
       @java.lang.Override
       public final Builder setUnknownFields(
@@ -9827,6 +10021,15 @@ public final class Messages {
      * <code>int32 dte_km = 4;</code>
      */
     int getDteKm();
+
+    /**
+     * <pre>
+     * From GreencarManager.
+     * </pre>
+     *
+     * <code>int32 charging_status = 5;</code>
+     */
+    int getChargingStatus();
   }
   /**
    * Protobuf type {@code se.locutus.kiacat.proto.ChargeData}
@@ -9845,6 +10048,7 @@ public final class Messages {
       dcPercent_ = 0;
       acPercent_ = 0;
       dteKm_ = 0;
+      chargingStatus_ = 0;
     }
 
     @java.lang.Override
@@ -9889,6 +10093,11 @@ public final class Messages {
             case 32: {
 
               dteKm_ = input.readInt32();
+              break;
+            }
+            case 40: {
+
+              chargingStatus_ = input.readInt32();
               break;
             }
             default: {
@@ -9963,6 +10172,19 @@ public final class Messages {
       return dteKm_;
     }
 
+    public static final int CHARGING_STATUS_FIELD_NUMBER = 5;
+    private int chargingStatus_;
+    /**
+     * <pre>
+     * From GreencarManager.
+     * </pre>
+     *
+     * <code>int32 charging_status = 5;</code>
+     */
+    public int getChargingStatus() {
+      return chargingStatus_;
+    }
+
     private byte memoizedIsInitialized = -1;
     @java.lang.Override
     public final boolean isInitialized() {
@@ -9989,6 +10211,9 @@ public final class Messages {
       if (dteKm_ != 0) {
         output.writeInt32(4, dteKm_);
       }
+      if (chargingStatus_ != 0) {
+        output.writeInt32(5, chargingStatus_);
+      }
       unknownFields.writeTo(output);
     }
 
@@ -10014,6 +10239,10 @@ public final class Messages {
         size += com.google.protobuf.CodedOutputStream
           .computeInt32Size(4, dteKm_);
       }
+      if (chargingStatus_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(5, chargingStatus_);
+      }
       size += unknownFields.getSerializedSize();
       memoizedSize = size;
       return size;
@@ -10038,6 +10267,8 @@ public final class Messages {
           == other.getAcPercent());
       result = result && (getDteKm()
           == other.getDteKm());
+      result = result && (getChargingStatus()
+          == other.getChargingStatus());
       result = result && unknownFields.equals(other.unknownFields);
       return result;
     }
@@ -10057,6 +10288,8 @@ public final class Messages {
       hash = (53 * hash) + getAcPercent();
       hash = (37 * hash) + DTE_KM_FIELD_NUMBER;
       hash = (53 * hash) + getDteKm();
+      hash = (37 * hash) + CHARGING_STATUS_FIELD_NUMBER;
+      hash = (53 * hash) + getChargingStatus();
       hash = (29 * hash) + unknownFields.hashCode();
       memoizedHashCode = hash;
       return hash;
@@ -10198,6 +10431,8 @@ public final class Messages {
 
         dteKm_ = 0;
 
+        chargingStatus_ = 0;
+
         return this;
       }
 
@@ -10228,6 +10463,7 @@ public final class Messages {
         result.dcPercent_ = dcPercent_;
         result.acPercent_ = acPercent_;
         result.dteKm_ = dteKm_;
+        result.chargingStatus_ = chargingStatus_;
         onBuilt();
         return result;
       }
@@ -10287,6 +10523,9 @@ public final class Messages {
         }
         if (other.getDteKm() != 0) {
           setDteKm(other.getDteKm());
+        }
+        if (other.getChargingStatus() != 0) {
+          setChargingStatus(other.getChargingStatus());
         }
         this.mergeUnknownFields(other.unknownFields);
         onChanged();
@@ -10429,6 +10668,44 @@ public final class Messages {
       public Builder clearDteKm() {
         
         dteKm_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private int chargingStatus_ ;
+      /**
+       * <pre>
+       * From GreencarManager.
+       * </pre>
+       *
+       * <code>int32 charging_status = 5;</code>
+       */
+      public int getChargingStatus() {
+        return chargingStatus_;
+      }
+      /**
+       * <pre>
+       * From GreencarManager.
+       * </pre>
+       *
+       * <code>int32 charging_status = 5;</code>
+       */
+      public Builder setChargingStatus(int value) {
+        
+        chargingStatus_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * From GreencarManager.
+       * </pre>
+       *
+       * <code>int32 charging_status = 5;</code>
+       */
+      public Builder clearChargingStatus() {
+        
+        chargingStatus_ = 0;
         onChanged();
         return this;
       }
@@ -15710,75 +15987,77 @@ public final class Messages {
   static {
     java.lang.String[] descriptorData = {
       "\n\016messages.proto\022\027se.locutus.kiacat.prot" +
-      "o\"\214\001\n\022OfflineStorageData\0227\n\013last_header\030" +
+      "o\"\311\001\n\022OfflineStorageData\0227\n\013last_header\030" +
       "\001 \001(\0132\".se.locutus.kiacat.proto.CatHeade" +
       "r\022=\n\020last_charge_data\030\002 \001(\0132#.se.locutus" +
-      ".kiacat.proto.ChargeData\"\030\n\tApkUpdate\022\013\n" +
-      "\003url\030\001 \001(\t\">\n\rRawIVIMessage\022\n\n\002id\030\001 \001(\005\022" +
-      "\014\n\004data\030\002 \001(\014\022\023\n\013listener_id\030\003 \001(\t\"S\n\020Li" +
-      "stenForMessage\022\023\n\013message_ids\030\001 \003(\005\022\025\n\rs" +
-      "top_listener\030\002 \001(\010\022\023\n\013listener_id\030\003 \001(\t\"" +
-      "7\n\rSetChargeData\022\022\n\ndc_percent\030\001 \001(\005\022\022\n\n" +
-      "ac_percent\030\002 \001(\005\"\223\004\n\013SetSettings\022D\n\010sett" +
-      "ings\030\001 \003(\01322.se.locutus.kiacat.proto.Set" +
-      "Settings.SettingsEntry\022K\n\014int_settings\030\002" +
-      " \003(\01325.se.locutus.kiacat.proto.SetSettin" +
-      "gs.IntSettingsEntry\022Q\n\017string_settings\030\003" +
-      " \003(\01328.se.locutus.kiacat.proto.SetSettin" +
-      "gs.StringSettingsEntry\022M\n\rbool_settings\030" +
-      "\004 \003(\01326.se.locutus.kiacat.proto.SetSetti" +
-      "ngs.BoolSettingsEntry\032/\n\rSettingsEntry\022\013" +
-      "\n\003key\030\001 \001(\t\022\r\n\005value\030\002 \001(\t:\0028\001\0322\n\020IntSet" +
-      "tingsEntry\022\013\n\003key\030\001 \001(\t\022\r\n\005value\030\002 \001(\005:\002" +
-      "8\001\0325\n\023StringSettingsEntry\022\013\n\003key\030\001 \001(\t\022\r" +
-      "\n\005value\030\002 \001(\t:\0028\001\0323\n\021BoolSettingsEntry\022\013" +
-      "\n\003key\030\001 \001(\t\022\r\n\005value\030\002 \001(\010:\0028\001\"?\n\024FileOp" +
-      "erationRequest\022\025\n\rdownload_file\030\001 \001(\t\022\020\n" +
-      "\010list_dir\030\002 \001(\t\"\340\004\n\017BaseCatDownload\022\023\n\013t" +
-      "ransact_id\030\001 \001(\005\022\026\n\016error_response\030\002 \001(\t" +
-      "\022\016\n\004ping\030\003 \001(\010H\000\0228\n\napk_update\030\004 \001(\0132\".s" +
-      "e.locutus.kiacat.proto.ApkUpdateH\000\022A\n\017ra" +
-      "w_ivi_message\030\005 \001(\0132&.se.locutus.kiacat." +
-      "proto.RawIVIMessageH\000\022H\n\023listen_for_mess" +
-      "ages\030\006 \001(\0132).se.locutus.kiacat.proto.Lis" +
-      "tenForMessageH\000\022\033\n\021query_ivi_message\030\007 \001" +
-      "(\005H\000\022\031\n\017ask_charge_data\030\010 \001(\010H\000\022\026\n\014ask_f" +
-      "ile_log\030\t \001(\010H\000\022A\n\017set_charge_data\030\n \001(\013" +
-      "2&.se.locutus.kiacat.proto.SetChargeData" +
-      "H\000\022\026\n\014ask_settings\030\013 \001(\010H\000\022<\n\014set_settin" +
-      "gs\030\014 \001(\0132$.se.locutus.kiacat.proto.SetSe" +
-      "ttingsH\000\022O\n\026file_operation_request\030\r \001(\013" +
-      "2-.se.locutus.kiacat.proto.FileOperation" +
-      "RequestH\000B\017\n\rdownload_data\"5\n\010Location\022\013" +
-      "\n\003lat\030\001 \001(\001\022\013\n\003lng\030\002 \001(\001\022\017\n\007bearing\030\003 \001(" +
-      "\001\"\226\001\n\tCatHeader\022\023\n\013apk_version\030\001 \001(\005\0223\n\010" +
-      "location\030\002 \001(\0132!.se.locutus.kiacat.proto" +
-      ".Location\022\025\n\rvehicle_speed\030\003 \001(\005\022\024\n\014batt" +
-      "_voltage\030\004 \001(\005\022\022\n\naccount_id\030\005 \001(\005\"]\n\nCh" +
-      "argeData\022\027\n\017battery_percent\030\001 \001(\005\022\022\n\ndc_" +
-      "percent\030\002 \001(\005\022\022\n\nac_percent\030\003 \001(\005\022\016\n\006dte" +
-      "_km\030\004 \001(\005\":\n\016ActiveListener\022\023\n\013message_i" +
-      "ds\030\001 \003(\005\022\023\n\013listener_id\030\002 \001(\t\"j\n\025FileOpe" +
-      "rationResponse\022\021\n\tfile_data\030\001 \001(\014\022>\n\016dir" +
-      "ectory_item\030\002 \003(\0132&.se.locutus.kiacat.pr" +
-      "oto.DirectoryItem\"A\n\rDirectoryItem\022\024\n\014is" +
-      "_directory\030\001 \001(\010\022\014\n\004name\030\002 \001(\t\022\014\n\004size\030\003" +
-      " \001(\003\"\335\004\n\rBaseCatUpload\0226\n\ncat_header\030\001 \001" +
-      "(\0132\".se.locutus.kiacat.proto.CatHeader\022\023" +
-      "\n\013transact_id\030\002 \001(\005\022\026\n\016error_response\030\003 " +
-      "\001(\t\022A\n\020active_listeners\030\n \003(\0132\'.se.locut" +
-      "us.kiacat.proto.ActiveListener\022\020\n\006cat_id" +
-      "\030\004 \001(\tH\000\022\027\n\rping_response\030\005 \001(\010H\000\022@\n\016que" +
-      "ry_response\030\006 \001(\0132&.se.locutus.kiacat.pr" +
-      "oto.RawIVIMessageH\000\022:\n\013charge_data\030\007 \001(\013" +
-      "2#.se.locutus.kiacat.proto.ChargeDataH\000\022" +
-      "\022\n\010file_log\030\010 \001(\tH\000\022B\n\020listener_message\030" +
-      "\t \001(\0132&.se.locutus.kiacat.proto.RawIVIMe" +
-      "ssageH\000\022A\n\021settings_response\030\013 \001(\0132$.se." +
-      "locutus.kiacat.proto.SetSettingsH\000\022Q\n\027fi" +
-      "le_operation_response\030\014 \001(\0132..se.locutus" +
-      ".kiacat.proto.FileOperationResponseH\000B\r\n" +
-      "\013upload_typeb\006proto3"
+      ".kiacat.proto.ChargeData\022;\n\rlast_setting" +
+      "s\030\003 \001(\0132$.se.locutus.kiacat.proto.SetSet" +
+      "tings\"\030\n\tApkUpdate\022\013\n\003url\030\001 \001(\t\">\n\rRawIV" +
+      "IMessage\022\n\n\002id\030\001 \001(\005\022\014\n\004data\030\002 \001(\014\022\023\n\013li" +
+      "stener_id\030\003 \001(\t\"S\n\020ListenForMessage\022\023\n\013m" +
+      "essage_ids\030\001 \003(\005\022\025\n\rstop_listener\030\002 \001(\010\022" +
+      "\023\n\013listener_id\030\003 \001(\t\"7\n\rSetChargeData\022\022\n" +
+      "\ndc_percent\030\001 \001(\005\022\022\n\nac_percent\030\002 \001(\005\"\223\004" +
+      "\n\013SetSettings\022D\n\010settings\030\001 \003(\01322.se.loc" +
+      "utus.kiacat.proto.SetSettings.SettingsEn" +
+      "try\022K\n\014int_settings\030\002 \003(\01325.se.locutus.k" +
+      "iacat.proto.SetSettings.IntSettingsEntry" +
+      "\022Q\n\017string_settings\030\003 \003(\01328.se.locutus.k" +
+      "iacat.proto.SetSettings.StringSettingsEn" +
+      "try\022M\n\rbool_settings\030\004 \003(\01326.se.locutus." +
+      "kiacat.proto.SetSettings.BoolSettingsEnt" +
+      "ry\032/\n\rSettingsEntry\022\013\n\003key\030\001 \001(\t\022\r\n\005valu" +
+      "e\030\002 \001(\t:\0028\001\0322\n\020IntSettingsEntry\022\013\n\003key\030\001" +
+      " \001(\t\022\r\n\005value\030\002 \001(\005:\0028\001\0325\n\023StringSetting" +
+      "sEntry\022\013\n\003key\030\001 \001(\t\022\r\n\005value\030\002 \001(\t:\0028\001\0323" +
+      "\n\021BoolSettingsEntry\022\013\n\003key\030\001 \001(\t\022\r\n\005valu" +
+      "e\030\002 \001(\010:\0028\001\"?\n\024FileOperationRequest\022\025\n\rd" +
+      "ownload_file\030\001 \001(\t\022\020\n\010list_dir\030\002 \001(\t\"\340\004\n" +
+      "\017BaseCatDownload\022\023\n\013transact_id\030\001 \001(\005\022\026\n" +
+      "\016error_response\030\002 \001(\t\022\016\n\004ping\030\003 \001(\010H\000\0228\n" +
+      "\napk_update\030\004 \001(\0132\".se.locutus.kiacat.pr" +
+      "oto.ApkUpdateH\000\022A\n\017raw_ivi_message\030\005 \001(\013" +
+      "2&.se.locutus.kiacat.proto.RawIVIMessage" +
+      "H\000\022H\n\023listen_for_messages\030\006 \001(\0132).se.loc" +
+      "utus.kiacat.proto.ListenForMessageH\000\022\033\n\021" +
+      "query_ivi_message\030\007 \001(\005H\000\022\031\n\017ask_charge_" +
+      "data\030\010 \001(\010H\000\022\026\n\014ask_file_log\030\t \001(\010H\000\022A\n\017" +
+      "set_charge_data\030\n \001(\0132&.se.locutus.kiaca" +
+      "t.proto.SetChargeDataH\000\022\026\n\014ask_settings\030" +
+      "\013 \001(\010H\000\022<\n\014set_settings\030\014 \001(\0132$.se.locut" +
+      "us.kiacat.proto.SetSettingsH\000\022O\n\026file_op" +
+      "eration_request\030\r \001(\0132-.se.locutus.kiaca" +
+      "t.proto.FileOperationRequestH\000B\017\n\rdownlo" +
+      "ad_data\"5\n\010Location\022\013\n\003lat\030\001 \001(\001\022\013\n\003lng\030" +
+      "\002 \001(\001\022\017\n\007bearing\030\003 \001(\001\"\226\001\n\tCatHeader\022\023\n\013" +
+      "apk_version\030\001 \001(\005\0223\n\010location\030\002 \001(\0132!.se" +
+      ".locutus.kiacat.proto.Location\022\025\n\rvehicl" +
+      "e_speed\030\003 \001(\005\022\024\n\014batt_voltage\030\004 \001(\005\022\022\n\na" +
+      "ccount_id\030\005 \001(\005\"v\n\nChargeData\022\027\n\017battery" +
+      "_percent\030\001 \001(\005\022\022\n\ndc_percent\030\002 \001(\005\022\022\n\nac" +
+      "_percent\030\003 \001(\005\022\016\n\006dte_km\030\004 \001(\005\022\027\n\017chargi" +
+      "ng_status\030\005 \001(\005\":\n\016ActiveListener\022\023\n\013mes" +
+      "sage_ids\030\001 \003(\005\022\023\n\013listener_id\030\002 \001(\t\"j\n\025F" +
+      "ileOperationResponse\022\021\n\tfile_data\030\001 \001(\014\022" +
+      ">\n\016directory_item\030\002 \003(\0132&.se.locutus.kia" +
+      "cat.proto.DirectoryItem\"A\n\rDirectoryItem" +
+      "\022\024\n\014is_directory\030\001 \001(\010\022\014\n\004name\030\002 \001(\t\022\014\n\004" +
+      "size\030\003 \001(\003\"\335\004\n\rBaseCatUpload\0226\n\ncat_head" +
+      "er\030\001 \001(\0132\".se.locutus.kiacat.proto.CatHe" +
+      "ader\022\023\n\013transact_id\030\002 \001(\005\022\026\n\016error_respo" +
+      "nse\030\003 \001(\t\022A\n\020active_listeners\030\n \003(\0132\'.se" +
+      ".locutus.kiacat.proto.ActiveListener\022\020\n\006" +
+      "cat_id\030\004 \001(\tH\000\022\027\n\rping_response\030\005 \001(\010H\000\022" +
+      "@\n\016query_response\030\006 \001(\0132&.se.locutus.kia" +
+      "cat.proto.RawIVIMessageH\000\022:\n\013charge_data" +
+      "\030\007 \001(\0132#.se.locutus.kiacat.proto.ChargeD" +
+      "ataH\000\022\022\n\010file_log\030\010 \001(\tH\000\022B\n\020listener_me" +
+      "ssage\030\t \001(\0132&.se.locutus.kiacat.proto.Ra" +
+      "wIVIMessageH\000\022A\n\021settings_response\030\013 \001(\013" +
+      "2$.se.locutus.kiacat.proto.SetSettingsH\000" +
+      "\022Q\n\027file_operation_response\030\014 \001(\0132..se.l" +
+      "ocutus.kiacat.proto.FileOperationRespons" +
+      "eH\000B\r\n\013upload_typeb\006proto3"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
@@ -15797,7 +16076,7 @@ public final class Messages {
     internal_static_se_locutus_kiacat_proto_OfflineStorageData_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_se_locutus_kiacat_proto_OfflineStorageData_descriptor,
-        new java.lang.String[] { "LastHeader", "LastChargeData", });
+        new java.lang.String[] { "LastHeader", "LastChargeData", "LastSettings", });
     internal_static_se_locutus_kiacat_proto_ApkUpdate_descriptor =
       getDescriptor().getMessageTypes().get(1);
     internal_static_se_locutus_kiacat_proto_ApkUpdate_fieldAccessorTable = new
@@ -15881,7 +16160,7 @@ public final class Messages {
     internal_static_se_locutus_kiacat_proto_ChargeData_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_se_locutus_kiacat_proto_ChargeData_descriptor,
-        new java.lang.String[] { "BatteryPercent", "DcPercent", "AcPercent", "DteKm", });
+        new java.lang.String[] { "BatteryPercent", "DcPercent", "AcPercent", "DteKm", "ChargingStatus", });
     internal_static_se_locutus_kiacat_proto_ActiveListener_descriptor =
       getDescriptor().getMessageTypes().get(11);
     internal_static_se_locutus_kiacat_proto_ActiveListener_fieldAccessorTable = new

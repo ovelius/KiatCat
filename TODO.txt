@@ -9,5 +9,4 @@ Shutdown receiver explcit net shutdown?
 Handle setting chargelimits offline in client
 
 Map page with location, speed and bearing
-Handle case of StorageData failing to parse? Just delete it?
 Increase file download timeout
