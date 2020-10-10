@@ -636,6 +636,7 @@ class BackgroundManagerTest {
         val location = Location(LocationManager.GPS_PROVIDER)
         location.latitude = 11.0
         location.longitude = 12.0
+        location.bearing = 5.0f
         locationManager.setLastKnownLocation(LocationManager.GPS_PROVIDER, location)
         assertNotNull(service.eventListener)
         assertThat(fakeService.listenerMap.size, `is`(1))
@@ -660,7 +661,8 @@ class BackgroundManagerTest {
             .setBattVoltage(22)
             .setLocation(Messages.Location.newBuilder()
                 .setLng(12.0)
-                .setLat(11.0))
+                .setLat(11.0)
+                .setBearing(5.0))
             .setVehicleSpeed(33)
             .build()
         assertThat(gotHeader, `is`(expectedHeader))

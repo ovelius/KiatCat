@@ -74,6 +74,7 @@ message BaseCatDownload {
 message Location {
   double lat = 1;
   double lng = 2;
+  double bearing = 3;
 }
 
 message CatHeader {
@@ -82,6 +83,8 @@ message CatHeader {
   // As reported by PeriodicAvnStatus.
   int32 vehicle_speed = 3;
   int32 batt_voltage = 4;
+  // Hash of catId + account string to indentify account.
+  int32 account_id = 5;
 }
 
 message ChargeData {

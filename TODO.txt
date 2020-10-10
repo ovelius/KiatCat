@@ -1,0 +1,13 @@
+TODO:
+
+Listen for Wifi changes
+Calucalte % based on DTEKM
+Change to hours since last measurement
+Favorite double press instead of long press
+Add account activity
+Shutdown receiver explcit net shutdown?
+Handle setting chargelimits offline in client
+
+Map page with location, speed and bearing
+Handle case of StorageData failing to parse? Just delete it?
+Increase file download timeout

@@ -8303,6 +8303,11 @@ public final class Messages {
      * <code>double lng = 2;</code>
      */
     double getLng();
+
+    /**
+     * <code>double bearing = 3;</code>
+     */
+    double getBearing();
   }
   /**
    * Protobuf type {@code se.locutus.kiacat.proto.Location}
@@ -8319,6 +8324,7 @@ public final class Messages {
     private Location() {
       lat_ = 0D;
       lng_ = 0D;
+      bearing_ = 0D;
     }
 
     @java.lang.Override
@@ -8353,6 +8359,11 @@ public final class Messages {
             case 17: {
 
               lng_ = input.readDouble();
+              break;
+            }
+            case 25: {
+
+              bearing_ = input.readDouble();
               break;
             }
             default: {
@@ -8405,6 +8416,15 @@ public final class Messages {
       return lng_;
     }
 
+    public static final int BEARING_FIELD_NUMBER = 3;
+    private double bearing_;
+    /**
+     * <code>double bearing = 3;</code>
+     */
+    public double getBearing() {
+      return bearing_;
+    }
+
     private byte memoizedIsInitialized = -1;
     @java.lang.Override
     public final boolean isInitialized() {
@@ -8425,6 +8445,9 @@ public final class Messages {
       if (lng_ != 0D) {
         output.writeDouble(2, lng_);
       }
+      if (bearing_ != 0D) {
+        output.writeDouble(3, bearing_);
+      }
       unknownFields.writeTo(output);
     }
 
@@ -8441,6 +8464,10 @@ public final class Messages {
       if (lng_ != 0D) {
         size += com.google.protobuf.CodedOutputStream
           .computeDoubleSize(2, lng_);
+      }
+      if (bearing_ != 0D) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeDoubleSize(3, bearing_);
       }
       size += unknownFields.getSerializedSize();
       memoizedSize = size;
@@ -8466,6 +8493,10 @@ public final class Messages {
           java.lang.Double.doubleToLongBits(getLng())
           == java.lang.Double.doubleToLongBits(
               other.getLng()));
+      result = result && (
+          java.lang.Double.doubleToLongBits(getBearing())
+          == java.lang.Double.doubleToLongBits(
+              other.getBearing()));
       result = result && unknownFields.equals(other.unknownFields);
       return result;
     }
@@ -8483,6 +8514,9 @@ public final class Messages {
       hash = (37 * hash) + LNG_FIELD_NUMBER;
       hash = (53 * hash) + com.google.protobuf.Internal.hashLong(
           java.lang.Double.doubleToLongBits(getLng()));
+      hash = (37 * hash) + BEARING_FIELD_NUMBER;
+      hash = (53 * hash) + com.google.protobuf.Internal.hashLong(
+          java.lang.Double.doubleToLongBits(getBearing()));
       hash = (29 * hash) + unknownFields.hashCode();
       memoizedHashCode = hash;
       return hash;
@@ -8620,6 +8654,8 @@ public final class Messages {
 
         lng_ = 0D;
 
+        bearing_ = 0D;
+
         return this;
       }
 
@@ -8648,6 +8684,7 @@ public final class Messages {
         se.locutus.kiacat.proto.Messages.Location result = new se.locutus.kiacat.proto.Messages.Location(this);
         result.lat_ = lat_;
         result.lng_ = lng_;
+        result.bearing_ = bearing_;
         onBuilt();
         return result;
       }
@@ -8701,6 +8738,9 @@ public final class Messages {
         }
         if (other.getLng() != 0D) {
           setLng(other.getLng());
+        }
+        if (other.getBearing() != 0D) {
+          setBearing(other.getBearing());
         }
         this.mergeUnknownFields(other.unknownFields);
         onChanged();
@@ -8779,6 +8819,32 @@ public final class Messages {
       public Builder clearLng() {
         
         lng_ = 0D;
+        onChanged();
+        return this;
+      }
+
+      private double bearing_ ;
+      /**
+       * <code>double bearing = 3;</code>
+       */
+      public double getBearing() {
+        return bearing_;
+      }
+      /**
+       * <code>double bearing = 3;</code>
+       */
+      public Builder setBearing(double value) {
+        
+        bearing_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>double bearing = 3;</code>
+       */
+      public Builder clearBearing() {
+        
+        bearing_ = 0D;
         onChanged();
         return this;
       }
@@ -8870,6 +8936,15 @@ public final class Messages {
      * <code>int32 batt_voltage = 4;</code>
      */
     int getBattVoltage();
+
+    /**
+     * <pre>
+     * Hash of catId + account string to indentify account.
+     * </pre>
+     *
+     * <code>int32 account_id = 5;</code>
+     */
+    int getAccountId();
   }
   /**
    * Protobuf type {@code se.locutus.kiacat.proto.CatHeader}
@@ -8887,6 +8962,7 @@ public final class Messages {
       apkVersion_ = 0;
       vehicleSpeed_ = 0;
       battVoltage_ = 0;
+      accountId_ = 0;
     }
 
     @java.lang.Override
@@ -8939,6 +9015,11 @@ public final class Messages {
             case 32: {
 
               battVoltage_ = input.readInt32();
+              break;
+            }
+            case 40: {
+
+              accountId_ = input.readInt32();
               break;
             }
             default: {
@@ -9025,6 +9106,19 @@ public final class Messages {
       return battVoltage_;
     }
 
+    public static final int ACCOUNT_ID_FIELD_NUMBER = 5;
+    private int accountId_;
+    /**
+     * <pre>
+     * Hash of catId + account string to indentify account.
+     * </pre>
+     *
+     * <code>int32 account_id = 5;</code>
+     */
+    public int getAccountId() {
+      return accountId_;
+    }
+
     private byte memoizedIsInitialized = -1;
     @java.lang.Override
     public final boolean isInitialized() {
@@ -9051,6 +9145,9 @@ public final class Messages {
       if (battVoltage_ != 0) {
         output.writeInt32(4, battVoltage_);
       }
+      if (accountId_ != 0) {
+        output.writeInt32(5, accountId_);
+      }
       unknownFields.writeTo(output);
     }
 
@@ -9075,6 +9172,10 @@ public final class Messages {
       if (battVoltage_ != 0) {
         size += com.google.protobuf.CodedOutputStream
           .computeInt32Size(4, battVoltage_);
+      }
+      if (accountId_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(5, accountId_);
       }
       size += unknownFields.getSerializedSize();
       memoizedSize = size;
@@ -9103,6 +9204,8 @@ public final class Messages {
           == other.getVehicleSpeed());
       result = result && (getBattVoltage()
           == other.getBattVoltage());
+      result = result && (getAccountId()
+          == other.getAccountId());
       result = result && unknownFields.equals(other.unknownFields);
       return result;
     }
@@ -9124,6 +9227,8 @@ public final class Messages {
       hash = (53 * hash) + getVehicleSpeed();
       hash = (37 * hash) + BATT_VOLTAGE_FIELD_NUMBER;
       hash = (53 * hash) + getBattVoltage();
+      hash = (37 * hash) + ACCOUNT_ID_FIELD_NUMBER;
+      hash = (53 * hash) + getAccountId();
       hash = (29 * hash) + unknownFields.hashCode();
       memoizedHashCode = hash;
       return hash;
@@ -9269,6 +9374,8 @@ public final class Messages {
 
         battVoltage_ = 0;
 
+        accountId_ = 0;
+
         return this;
       }
 
@@ -9303,6 +9410,7 @@ public final class Messages {
         }
         result.vehicleSpeed_ = vehicleSpeed_;
         result.battVoltage_ = battVoltage_;
+        result.accountId_ = accountId_;
         onBuilt();
         return result;
       }
@@ -9362,6 +9470,9 @@ public final class Messages {
         }
         if (other.getBattVoltage() != 0) {
           setBattVoltage(other.getBattVoltage());
+        }
+        if (other.getAccountId() != 0) {
+          setAccountId(other.getAccountId());
         }
         this.mergeUnknownFields(other.unknownFields);
         onChanged();
@@ -9595,6 +9706,44 @@ public final class Messages {
       public Builder clearBattVoltage() {
         
         battVoltage_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private int accountId_ ;
+      /**
+       * <pre>
+       * Hash of catId + account string to indentify account.
+       * </pre>
+       *
+       * <code>int32 account_id = 5;</code>
+       */
+      public int getAccountId() {
+        return accountId_;
+      }
+      /**
+       * <pre>
+       * Hash of catId + account string to indentify account.
+       * </pre>
+       *
+       * <code>int32 account_id = 5;</code>
+       */
+      public Builder setAccountId(int value) {
+        
+        accountId_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Hash of catId + account string to indentify account.
+       * </pre>
+       *
+       * <code>int32 account_id = 5;</code>
+       */
+      public Builder clearAccountId() {
+        
+        accountId_ = 0;
         onChanged();
         return this;
       }
@@ -15600,35 +15749,36 @@ public final class Messages {
       "gs\030\014 \001(\0132$.se.locutus.kiacat.proto.SetSe" +
       "ttingsH\000\022O\n\026file_operation_request\030\r \001(\013" +
       "2-.se.locutus.kiacat.proto.FileOperation" +
-      "RequestH\000B\017\n\rdownload_data\"$\n\010Location\022\013" +
-      "\n\003lat\030\001 \001(\001\022\013\n\003lng\030\002 \001(\001\"\202\001\n\tCatHeader\022\023" +
-      "\n\013apk_version\030\001 \001(\005\0223\n\010location\030\002 \001(\0132!." +
-      "se.locutus.kiacat.proto.Location\022\025\n\rvehi" +
-      "cle_speed\030\003 \001(\005\022\024\n\014batt_voltage\030\004 \001(\005\"]\n" +
-      "\nChargeData\022\027\n\017battery_percent\030\001 \001(\005\022\022\n\n" +
-      "dc_percent\030\002 \001(\005\022\022\n\nac_percent\030\003 \001(\005\022\016\n\006" +
-      "dte_km\030\004 \001(\005\":\n\016ActiveListener\022\023\n\013messag" +
-      "e_ids\030\001 \003(\005\022\023\n\013listener_id\030\002 \001(\t\"j\n\025File" +
-      "OperationResponse\022\021\n\tfile_data\030\001 \001(\014\022>\n\016" +
-      "directory_item\030\002 \003(\0132&.se.locutus.kiacat" +
-      ".proto.DirectoryItem\"A\n\rDirectoryItem\022\024\n" +
-      "\014is_directory\030\001 \001(\010\022\014\n\004name\030\002 \001(\t\022\014\n\004siz" +
-      "e\030\003 \001(\003\"\335\004\n\rBaseCatUpload\0226\n\ncat_header\030" +
-      "\001 \001(\0132\".se.locutus.kiacat.proto.CatHeade" +
-      "r\022\023\n\013transact_id\030\002 \001(\005\022\026\n\016error_response" +
-      "\030\003 \001(\t\022A\n\020active_listeners\030\n \003(\0132\'.se.lo" +
-      "cutus.kiacat.proto.ActiveListener\022\020\n\006cat" +
-      "_id\030\004 \001(\tH\000\022\027\n\rping_response\030\005 \001(\010H\000\022@\n\016" +
-      "query_response\030\006 \001(\0132&.se.locutus.kiacat" +
-      ".proto.RawIVIMessageH\000\022:\n\013charge_data\030\007 " +
-      "\001(\0132#.se.locutus.kiacat.proto.ChargeData" +
-      "H\000\022\022\n\010file_log\030\010 \001(\tH\000\022B\n\020listener_messa" +
-      "ge\030\t \001(\0132&.se.locutus.kiacat.proto.RawIV" +
-      "IMessageH\000\022A\n\021settings_response\030\013 \001(\0132$." +
-      "se.locutus.kiacat.proto.SetSettingsH\000\022Q\n" +
-      "\027file_operation_response\030\014 \001(\0132..se.locu" +
-      "tus.kiacat.proto.FileOperationResponseH\000" +
-      "B\r\n\013upload_typeb\006proto3"
+      "RequestH\000B\017\n\rdownload_data\"5\n\010Location\022\013" +
+      "\n\003lat\030\001 \001(\001\022\013\n\003lng\030\002 \001(\001\022\017\n\007bearing\030\003 \001(" +
+      "\001\"\226\001\n\tCatHeader\022\023\n\013apk_version\030\001 \001(\005\0223\n\010" +
+      "location\030\002 \001(\0132!.se.locutus.kiacat.proto" +
+      ".Location\022\025\n\rvehicle_speed\030\003 \001(\005\022\024\n\014batt" +
+      "_voltage\030\004 \001(\005\022\022\n\naccount_id\030\005 \001(\005\"]\n\nCh" +
+      "argeData\022\027\n\017battery_percent\030\001 \001(\005\022\022\n\ndc_" +
+      "percent\030\002 \001(\005\022\022\n\nac_percent\030\003 \001(\005\022\016\n\006dte" +
+      "_km\030\004 \001(\005\":\n\016ActiveListener\022\023\n\013message_i" +
+      "ds\030\001 \003(\005\022\023\n\013listener_id\030\002 \001(\t\"j\n\025FileOpe" +
+      "rationResponse\022\021\n\tfile_data\030\001 \001(\014\022>\n\016dir" +
+      "ectory_item\030\002 \003(\0132&.se.locutus.kiacat.pr" +
+      "oto.DirectoryItem\"A\n\rDirectoryItem\022\024\n\014is" +
+      "_directory\030\001 \001(\010\022\014\n\004name\030\002 \001(\t\022\014\n\004size\030\003" +
+      " \001(\003\"\335\004\n\rBaseCatUpload\0226\n\ncat_header\030\001 \001" +
+      "(\0132\".se.locutus.kiacat.proto.CatHeader\022\023" +
+      "\n\013transact_id\030\002 \001(\005\022\026\n\016error_response\030\003 " +
+      "\001(\t\022A\n\020active_listeners\030\n \003(\0132\'.se.locut" +
+      "us.kiacat.proto.ActiveListener\022\020\n\006cat_id" +
+      "\030\004 \001(\tH\000\022\027\n\rping_response\030\005 \001(\010H\000\022@\n\016que" +
+      "ry_response\030\006 \001(\0132&.se.locutus.kiacat.pr" +
+      "oto.RawIVIMessageH\000\022:\n\013charge_data\030\007 \001(\013" +
+      "2#.se.locutus.kiacat.proto.ChargeDataH\000\022" +
+      "\022\n\010file_log\030\010 \001(\tH\000\022B\n\020listener_message\030" +
+      "\t \001(\0132&.se.locutus.kiacat.proto.RawIVIMe" +
+      "ssageH\000\022A\n\021settings_response\030\013 \001(\0132$.se." +
+      "locutus.kiacat.proto.SetSettingsH\000\022Q\n\027fi" +
+      "le_operation_response\030\014 \001(\0132..se.locutus" +
+      ".kiacat.proto.FileOperationResponseH\000B\r\n" +
+      "\013upload_typeb\006proto3"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
@@ -15719,13 +15869,13 @@ public final class Messages {
     internal_static_se_locutus_kiacat_proto_Location_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_se_locutus_kiacat_proto_Location_descriptor,
-        new java.lang.String[] { "Lat", "Lng", });
+        new java.lang.String[] { "Lat", "Lng", "Bearing", });
     internal_static_se_locutus_kiacat_proto_CatHeader_descriptor =
       getDescriptor().getMessageTypes().get(9);
     internal_static_se_locutus_kiacat_proto_CatHeader_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_se_locutus_kiacat_proto_CatHeader_descriptor,
-        new java.lang.String[] { "ApkVersion", "Location", "VehicleSpeed", "BattVoltage", });
+        new java.lang.String[] { "ApkVersion", "Location", "VehicleSpeed", "BattVoltage", "AccountId", });
     internal_static_se_locutus_kiacat_proto_ChargeData_descriptor =
       getDescriptor().getMessageTypes().get(10);
     internal_static_se_locutus_kiacat_proto_ChargeData_fieldAccessorTable = new

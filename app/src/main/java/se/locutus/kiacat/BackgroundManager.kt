@@ -113,7 +113,8 @@ class BackgroundManager : Service() {
                     if (location != null) {
                         header.setLocation(Messages.Location.newBuilder()
                             .setLat(location.latitude)
-                            .setLng(location.longitude))
+                            .setLng(location.longitude)
+                            .setBearing(location.bearing.toDouble()))
                             .build()
                     }
 
