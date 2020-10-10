@@ -3,9 +3,13 @@ package kiacathost
 class KiaCat {
 
     static constraints = {
-        lastChargeData nullable:true
+        offlineData nullable:true
         chargeDataAge nullable:true
         owner nullable: true
+    }
+
+    static mapping = {
+        offlineData column: 'offline_data', sqlType: 'longblob'
     }
 
     Long registered
@@ -13,6 +17,6 @@ class KiaCat {
     String catId
     String owner
 
-    byte[] lastChargeData
+    byte[] offlineData
     Date chargeDataAge
 }

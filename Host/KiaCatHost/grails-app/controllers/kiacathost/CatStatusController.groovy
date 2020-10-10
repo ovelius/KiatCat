@@ -6,9 +6,12 @@ import se.locutus.kiacat.proto.Messages
 import java.util.logging.Logger
 import static grails.async.Promises.task
 import static kiacathost.RequestUtilKt.askChargeData
+import static kiacathost.RequestUtilKt.protoStorageMerge
+import static kiacathost.RequestUtilKt.hoursAgoFormat
 
 class CatStatusController {
     CatService catService
+
     def index() {
         SocketInterface socket = catService.getServer()
         def resp = Messages.BaseCatUpload.getDefaultInstance()
@@ -17,17 +20,40 @@ class CatStatusController {
             resp = socket.sendRequest(session.catId, askChargeData(), true)
         }
         def chargeData = resp.chargeData
+        def voltage12 = resp.getCatHeader().battVoltage
         if (!resp.errorResponse.isEmpty() || resp.chargeData.acPercent == 0) {
             def cat = KiaCat.findByCatId(session.catId)
-            if (cat?.lastChargeData) {
-                chargeData = Messages.ChargeData.parseFrom(cat.lastChargeData)
-                String updateTime = new Date(cat.chargeDataAge.getTime()).toString()
-                flash.message = "Offline, using last known data from ${updateTime}"
+            if (cat?.offlineData) {
+                def stored = cat.offlineData ? Messages.OfflineStorageData.parseFrom(cat.offlineData) : Messages.OfflineStorageData.getDefaultInstance()
+                chargeData = stored.lastChargeData
+                voltage12 = stored.lastHeader.battVoltage
+                flash.message = "Offline, using last known data from ${hoursAgoFormat(cat.chargeDataAge.getTime())}"
             } else {
-                flash.error = "Failed to get charge data: ${resp.errorResponse} stored: ${cat?.lastChargeData}"
+                flash.error = "Failed to get charge data: ${resp.errorResponse} stored: ${cat?.offlineData}"
             }
         }
-        [data:chargeData]
+        [data:chargeData, voltage12:voltage12]
+    }
+
+    def locate() {
+        SocketInterface socket = catService.getServer()
+        def resp = Messages.BaseCatUpload.getDefaultInstance()
+        // Lookup live data.
+        if (socket.hasConnectionTo(session.catId)) {
+            resp = socket.sendPing(session.catId)
+        }
+        def location = resp.getCatHeader().getLocation()
+        if (!resp.hasCatHeader()) {
+            def cat = KiaCat.findByCatId(session.catId)
+            if (cat.offlineData) {
+                location = Messages.OfflineStorageData.parseFrom(cat.offlineData).lastHeader.location
+                flash.message = "Offline, using last known data"
+            } else {
+                location = Messages.Location.getDefaultInstance()
+                flash.message = "Location unavailable"
+            }
+        }
+        [location:location]
     }
 
     def updateChargeLimit() {
@@ -49,13 +75,43 @@ class CatStatusController {
         redirect(action: 'index')
     }
 
-    static reportChargeData(String catId, Messages.BaseCatUpload message) {
+    static reportChargeData(String catId, Messages.BaseCatUpload msg) {
         Promise p = task {
             KiaCat.withTransaction {
                 def cat = KiaCat.findByCatId(catId)
                 if (cat != null) {
-                    cat.lastChargeData = message.chargeData.toByteArray()
+                    cat.offlineData = protoStorageMerge(cat.offlineData, msg)
                     cat.chargeDataAge = new Date()
+                    cat.save()
+                } else {
+                    log.error("Can't resolve cat with Id ${catId} among ${KiaCat.list()}")
+                }
+            }
+        }
+        p.get()
+    }
+
+    static reportLastSettings(String catId, Messages.BaseCatUpload msg) {
+        Promise p = task {
+            KiaCat.withTransaction {
+                def cat = KiaCat.findByCatId(catId)
+                if (cat != null) {
+                    cat.offlineData = protoStorageMerge(cat.offlineData, msg)
+                    cat.save()
+                } else {
+                    log.error("Can't resolve cat with Id ${catId} among ${KiaCat.list()}")
+                }
+            }
+        }
+        p.get()
+    }
+
+    static reportLastHeader(String catId, Messages.BaseCatUpload msg) {
+        Promise p = task {
+            KiaCat.withTransaction {
+                def cat = KiaCat.findByCatId(catId)
+                if (cat != null) {
+                    cat.offlineData = protoStorageMerge(cat.offlineData, msg)
                     cat.save()
                 } else {
                     log.error("Can't resolve cat with Id ${catId} among ${KiaCat.list()}")

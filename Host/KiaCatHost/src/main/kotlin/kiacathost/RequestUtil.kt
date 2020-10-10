@@ -120,3 +120,29 @@ fun createIviMessage(raw : Messages.RawIVIMessage) : IVIMessage {
 fun errorResponse(msg : String) : Messages.BaseCatUpload {
     return Messages.BaseCatUpload.newBuilder().setErrorResponse(msg).build()
 }
+
+fun protoStorageMerge(existing : ByteArray?, msg : Messages.BaseCatUpload) : ByteArray {
+    val current = if (existing == null) Messages.OfflineStorageData.newBuilder() else Messages.OfflineStorageData.parseFrom(existing).toBuilder()
+    if (msg.hasCatHeader()) {
+        current.setLastHeader(msg.catHeader)
+    }
+    if (msg.hasChargeData()) {
+        current.setLastChargeData(msg.chargeData)
+    }
+    if (msg.hasSettingsResponse()) {
+        current.setLastSettings(msg.settingsResponse)
+    }
+    return current.build().toByteArray()
+}
+
+fun hoursAgoFormat(timeMillis : Long) : String {
+    val minutesDelta = ((System.currentTimeMillis() - timeMillis) / 1000) / 60
+    if (minutesDelta < 60) {
+        return "$minutesDelta minutes ago"
+    }
+    val hoursDelta = minutesDelta / 60
+    if (hoursDelta < 48) {
+        return "$hoursDelta hours ago"
+    }
+    return "${hoursDelta / 24} days ago"
+}

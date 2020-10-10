@@ -30,7 +30,8 @@
                <li class="dropdown">
                     <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Car Status <span class="caret"></span></a>
                     <ul class="dropdown-menu">
-                        <li class="dropdown-item"><g:link controller="catStatus">Charging status</g:link></li>
+                        <li class="dropdown-item"><g:link controller="catStatus">Battery/charging status</g:link></li>
+                        <li class="dropdown-item"><g:link controller="catStatus" action="locate">Location</g:link></li>
                         <li class="dropdown-item"><g:link controller="kiaCat" action="settings">App settings</g:link></li>
                         <li class="dropdown-item"><g:link controller="socket" action="getlog">Get log</g:link></li>
                         <li class="dropdown-item"><g:link controller="socket" action="listfiles">File browser</g:link></li>

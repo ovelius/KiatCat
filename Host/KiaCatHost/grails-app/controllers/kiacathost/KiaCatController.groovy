@@ -40,10 +40,19 @@ class KiaCatController {
             }
         }
 
-        def msg = RequestUtilKt.settingsRequest()
-        Messages.BaseCatUpload resmsg = socket.sendRequest(session.catId, msg, true)
+        Messages.SetSettings settings = Messages.SetSettings.getDefaultInstance()
+        if (socket.hasConnectionTo(session.catId)) {
+            def msg = RequestUtilKt.settingsRequest()
+            settings = socket.sendRequest(session.catId, msg, true).settingsResponse
+        } else {
+            def cat = KiaCat.findByCatId(session.catId)
+            if (cat?.offlineData) {
+                settings = Messages.OfflineStorageData.parseFrom(cat.offlineData).lastSettings
+                flash.message = "Offline, showing last known settings"
+            }
+        }
 
-        [settings:resmsg.settingsResponse.getSettingsMap()]
+        [settings:settings.settingsMap]
     }
 
     static reportOpenConnection(Messages.BaseCatUpload message) {
@@ -57,7 +66,7 @@ class KiaCatController {
                 }
                 cat.lastSeen = System.currentTimeMillis()
                 cat.catId = catId
-                cat.owner = catId
+                cat.owner = message.catHeader.accountId.toString()
                 cat.save()
             }
         }

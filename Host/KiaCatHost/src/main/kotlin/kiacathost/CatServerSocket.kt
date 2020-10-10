@@ -120,7 +120,7 @@ class CatServerSocket(val serverPort : Int = SERVER_PORT) : SocketInterface {
         var messagesIn = 0
         var messagesOut = 0
         var lastMessage = System.currentTimeMillis()
-        var lastHeader : Messages.CatHeader? = null
+        var lastProtoMessage : Messages.BaseCatUpload? = null
         val transactionCallbacks = ConcurrentHashMap<Int, BlockingQueue<Messages.BaseCatUpload>>()
 
         fun remotePort() : Int {
@@ -164,17 +164,14 @@ class CatServerSocket(val serverPort : Int = SERVER_PORT) : SocketInterface {
                         }
                         // Store battery percentage.
                         if (message.chargeData.batteryPercent != 0 && message.chargeData.batteryPercent != 127)  {
-                            try {
-                                // Ugly reflection, again :)
-                                val arg = arrayOf(catId, message)
-                                InvokerHelper.invokeMethod(Class.forName("kiacathost.CatStatusController"),
-                                        "reportChargeData", arg)
-                            } catch (e : Exception) {
-                                log.error("Failed to report chargeData", e)
-                            }
+                            reflectToGrails(message, "reportChargeData")
+                        }
+                        // Store last known settings
+                        if (message.hasSettingsResponse())  {
+                            reflectToGrails(message, "reportLastSettings")
                         }
                         log.info("Got message $message")
-                        lastHeader = message.catHeader
+                        lastProtoMessage = message
                         messageSink.messageTo(catId, message)
                         listeners[catId]?.onMessage(message)
                         transactionCallbacks[message.transactId]?.add(message)
@@ -185,7 +182,21 @@ class CatServerSocket(val serverPort : Int = SERVER_PORT) : SocketInterface {
                 }
             }
 
+            // We're getting shutdown here.
+            if (lastProtoMessage != null)  {
+                reflectToGrails(lastProtoMessage!!, "reportLastHeader")
+            }
+        }
 
+        fun reflectToGrails(msg : Messages.BaseCatUpload, methodName : String) {
+            try {
+                // Ugly reflection, again :)
+                val arg = arrayOf(catId, msg)
+                InvokerHelper.invokeMethod(Class.forName("kiacathost.CatStatusController"),
+                        methodName, arg)
+            } catch (e : Exception) {
+                log.error("Failed to execute ${methodName}", e)
+            }
         }
 
         override fun toString() : String {

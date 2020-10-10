@@ -3,7 +3,6 @@ package kiacathost
 import org.hamcrest.CoreMatchers.`is`
 import org.hamcrest.CoreMatchers.notNullValue
 import org.junit.After
-import org.junit.Assert
 import org.junit.Assert.assertThat
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -65,8 +64,8 @@ class CatServerSocketTest {
 
         assertTrue(socket.getAllConnections().containsKey(KAT_ID))
 
-        waitFor(200) { socket.getAllConnections()[KAT_ID]?.lastHeader != null }
-        assertThat(socket.getAllConnections()[KAT_ID]?.lastHeader, notNullValue())
+        waitFor(200) { socket.getAllConnections()[KAT_ID]?.lastProtoMessage != null }
+        assertThat(socket.getAllConnections()[KAT_ID]?.lastProtoMessage, notNullValue())
     }
 
     @Test
