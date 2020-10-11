@@ -33,7 +33,7 @@ class SocketController {
 
     def getfile() {
         CatServerSocket socket = catService.getServer()
-        def resp = socket.sendRequest(session.catId, downloadFileRequest(params.filename), true)
+        def resp = socket.sendRequestTimeout(session.catId, downloadFileRequest(params.filename), true, 90000)
         if (resp && !resp.errorResponse.isEmpty()) {
             flash.error = "Error: ${resp}"
             return

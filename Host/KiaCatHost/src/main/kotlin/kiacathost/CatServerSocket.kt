@@ -59,13 +59,16 @@ class CatServerSocket(val serverPort : Int = SERVER_PORT) : SocketInterface {
     }
 
     override fun sendRequest(catId : String, request : Messages.BaseCatDownload, waiForReply: Boolean) : Messages.BaseCatUpload? {
+        return sendRequestTimeout(catId, request, waiForReply, 8000)
+    }
+    override fun sendRequestTimeout(catId : String, request : Messages.BaseCatDownload, waiForReply: Boolean, timeoutMillis : Long) : Messages.BaseCatUpload? {
         check(request.transactId != 0) { "TransactionID required!" }
         val thread = verifyKey(catId)
         if (waiForReply) {
             val queue = LinkedBlockingQueue<Messages.BaseCatUpload>()
             thread.transactionCallbacks[request.transactId] = queue
             thread.sendRequest(request)
-            return queue.poll(8, TimeUnit.SECONDS) ?: return errorResponse("Timed out waiting for reply!")
+            return queue.poll(timeoutMillis, TimeUnit.MILLISECONDS) ?: return errorResponse("Timed out waiting for reply!")
         } else {
             thread.sendRequest(request)
         }
