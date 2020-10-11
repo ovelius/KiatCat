@@ -13,7 +13,7 @@
   <g:form action="updateChargeLimit">
       <table>
         <tr>
-          <td>Distance to go</td><td>${data.dteKm} km</td>
+          <td>Distance to empty (GOM)</td><td>${data.dteKm} km</td>
         </tr>
         <tr>
           <td>Current charge</td><td>${data.batteryPercent}%</td>

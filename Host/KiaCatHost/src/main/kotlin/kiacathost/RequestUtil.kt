@@ -137,7 +137,7 @@ fun protoStorageMerge(existing : ByteArray?, msg : Messages.BaseCatUpload) : Byt
 
 fun hoursAgoFormat(timeMillis : Long) : String {
     val minutesDelta = ((System.currentTimeMillis() - timeMillis) / 1000) / 60
-    if (minutesDelta < 60) {
+    if (minutesDelta < 120) {
         return "$minutesDelta minutes ago"
     }
     val hoursDelta = minutesDelta / 60
