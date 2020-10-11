@@ -10,6 +10,7 @@ import android.widget.Button
 import android.widget.CheckBox
 import android.widget.TextView
 import kotlinx.android.synthetic.main.activity_service_settings.*
+import se.locutus.kiacat.BackgroundManager.Companion.ACCOUNT_ID_KEY
 import se.locutus.kiacat.BackgroundManager.Companion.BATTERY_CHECK_KEY
 import se.locutus.kiacat.BackgroundManager.Companion.BATTERY_OFFLINE_CHECK_KEY
 import se.locutus.kiacat.BackgroundManager.Companion.DEFAULT_SERVER_ADDRESS
@@ -21,32 +22,22 @@ import se.locutus.kiacat.BackgroundManager.Companion.MUTE_KEY_POPUP
 import se.locutus.kiacat.BackgroundManager.Companion.SERVER_ADDRESS_KEY
 import se.locutus.kiacat.BackgroundManager.Companion.SERVER_PORT_KEY
 import se.locutus.kiacat.BackgroundManager.Companion.SET_KEEP_ALIVE
+import se.locutus.kiacat.BackgroundManager.Companion.getOrCreateKatId
+import java.security.MessageDigest
 
 class ServiceSettings : Activity() {
-    private lateinit var fileLogCheck : CheckBox
-    private lateinit var batteryLevelCheck : CheckBox
-    private lateinit var batteryOfflineCheck : CheckBox
-    private lateinit var listenBatteryCheck : CheckBox
-    private lateinit var listenForEvents : CheckBox
-    private lateinit var keepAliveWhileCharging : CheckBox
-    private lateinit var muteButtonShortcut : CheckBox
     private lateinit var serverAddressTex : TextView
     private lateinit var serverPortTex : TextView
+    private lateinit var accountIdTex : TextView
     private lateinit var prefs : SharedPreferences
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_service_settings)
 
-        fileLogCheck = findViewById(R.id.log_to_file_check)
-        batteryLevelCheck = findViewById(R.id.report_battery_check)
-        batteryOfflineCheck = findViewById(R.id.report_battery_offline_check)
         serverAddressTex = findViewById(R.id.server_address_text)
         serverPortTex = findViewById(R.id.server_port_text)
-        listenBatteryCheck = findViewById(R.id.listen_for_charging)
-        keepAliveWhileCharging = findViewById(R.id.set_keep_alive)
-        listenForEvents = findViewById(R.id.listen_events)
-        muteButtonShortcut = findViewById(R.id.set_mute_shortcut)
+        accountIdTex = findViewById(R.id.account_id)
 
         prefs = getSharedPreferences(BackgroundManager.PREFS, Context.MODE_PRIVATE)
 
@@ -64,15 +55,11 @@ class ServiceSettings : Activity() {
     }
 
     private fun saveSettings() {
+        val catId = getOrCreateKatId(prefs)
+        val accountId = sha256(catId + accountIdTex.text)
         prefs.edit().apply{
-            putBoolean(FILE_LOGGER_KEY, fileLogCheck.isChecked)
-            putBoolean(BATTERY_CHECK_KEY, batteryLevelCheck.isChecked)
-            putBoolean(BATTERY_OFFLINE_CHECK_KEY, batteryOfflineCheck.isChecked)
-            putBoolean(LISTEN_BATTERY_CHARGE, listenBatteryCheck.isChecked)
-            putBoolean(LISTEN_FOR_EVENTS, listenForEvents.isChecked)
-            putBoolean(SET_KEEP_ALIVE, keepAliveWhileCharging.isChecked)
-            putBoolean(MUTE_KEY_POPUP, muteButtonShortcut.isChecked)
             putString(SERVER_ADDRESS_KEY, serverAddressTex.text.toString())
+            putString(ACCOUNT_ID_KEY, accountId)
             putInt(SERVER_PORT_KEY, serverPortTex.text.toString().toInt())
             apply()
         }
@@ -84,15 +71,29 @@ class ServiceSettings : Activity() {
     }
 
     override fun onResume() {
-        fileLogCheck.isChecked = prefs.getBoolean(FILE_LOGGER_KEY, false)
-        batteryLevelCheck.isChecked = prefs.getBoolean(BATTERY_CHECK_KEY, false)
-        batteryOfflineCheck.isChecked = prefs.getBoolean(BATTERY_OFFLINE_CHECK_KEY, false)
-        listenBatteryCheck.isChecked = prefs.getBoolean(LISTEN_BATTERY_CHARGE, false)
-        keepAliveWhileCharging.isChecked = prefs.getBoolean(SET_KEEP_ALIVE, false)
-        listenForEvents.isChecked = prefs.getBoolean(LISTEN_FOR_EVENTS, false)
         serverAddressTex.text = prefs.getString(SERVER_ADDRESS_KEY, DEFAULT_SERVER_ADDRESS)
-        muteButtonShortcut.isChecked = prefs.getBoolean(MUTE_KEY_POPUP, false)
         serverPortTex.text = prefs.getInt(SERVER_PORT_KEY, DEFAULT_SERVER_PORT).toString()
+        if (prefs.contains(ACCOUNT_ID_KEY)) {
+            accountIdTex.hint = "<hidden>"
+            accountIdTex.text = ""
+        } else {
+            accountIdTex.hint = "example@gmail.com"
+        }
         super.onResume()
+    }
+
+    private fun sha256(input: String): String {
+        val HEX_CHARS = "0123456789ABCDEF"
+        val bytes = MessageDigest
+            .getInstance("SHA-256")
+            .digest(input.toByteArray())
+        val result = StringBuilder(bytes.size * 2)
+
+        bytes.forEach {
+            val i = it.toInt()
+            result.append(HEX_CHARS[i shr 4 and 0x0f])
+            result.append(HEX_CHARS[i and 0x0f])
+        }
+        return result.toString()
     }
 }

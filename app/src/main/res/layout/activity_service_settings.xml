@@ -26,6 +26,16 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
+    <TextView
+        android:id="@+id/textView3"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="36dp"
+        android:layout_marginTop="236dp"
+        android:text="Google account"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
     <EditText
         android:id="@+id/server_address_text"
         android:layout_width="wrap_content"
@@ -52,87 +62,19 @@
         app:layout_constraintStart_toEndOf="@+id/textView2"
         app:layout_constraintTop_toBottomOf="@+id/server_address_text" />
 
-    <CheckBox
-        android:id="@+id/set_keep_alive"
+    <EditText
+        android:id="@+id/account_id"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:text="Set keep alive while charging"
+        android:layout_marginTop="100dp"
+        android:ems="10"
+        android:hint="example@gmail.com"
+        android:inputType="textWebEmailAddress"
+        android:text="Name"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.081"
-        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintHorizontal_bias="0.663"
+        app:layout_constraintStart_toEndOf="@+id/textView3"
         app:layout_constraintTop_toBottomOf="@+id/server_port_text" />
-
-    <CheckBox
-        android:id="@+id/set_mute_shortcut"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="120dp"
-        android:text="Enable mute button shortcut"
-        app:layout_constraintBottom_toTopOf="@+id/log_to_file_check"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.081"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/server_port_text"
-        app:layout_constraintVertical_bias="0.533" />
-
-    <CheckBox
-        android:id="@+id/log_to_file_check"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="48dp"
-        android:text="Log to file"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.453"
-        app:layout_constraintStart_toEndOf="@+id/set_mute_shortcut"
-        app:layout_constraintTop_toBottomOf="@+id/listen_for_charging" />
-
-    <CheckBox
-        android:id="@+id/listen_for_charging"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Listen for charge data"
-        app:layout_constraintBottom_toTopOf="@+id/log_to_file_check"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.8"
-        app:layout_constraintStart_toEndOf="@+id/set_keep_alive"
-        app:layout_constraintTop_toBottomOf="@+id/server_port_text"
-        app:layout_constraintVertical_bias="0.36" />
-
-    <CheckBox
-        android:id="@+id/report_battery_check"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="36dp"
-        android:text="Report battery"
-        app:layout_constraintBottom_toTopOf="@+id/start_debug"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/log_to_file_check"
-        app:layout_constraintVertical_bias="0.115" />
-
-    <CheckBox
-        android:id="@+id/listen_events"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Listen for events"
-        app:layout_constraintBottom_toTopOf="@+id/report_battery_offline_check"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.622"
-        app:layout_constraintStart_toEndOf="@+id/report_battery_check"
-        app:layout_constraintTop_toBottomOf="@+id/log_to_file_check"
-        app:layout_constraintVertical_bias="0.34" />
-
-    <CheckBox
-        android:id="@+id/report_battery_offline_check"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Report battery offline"
-        app:layout_constraintBottom_toTopOf="@+id/start_debug"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.0"
-        app:layout_constraintStart_toEndOf="@+id/report_battery_check"
-        app:layout_constraintTop_toBottomOf="@+id/log_to_file_check"
-        app:layout_constraintVertical_bias="0.6" />
 
     <Button
         android:id="@+id/service_btn"
@@ -141,19 +83,16 @@
         android:text="Start service"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/log_to_file_check"
-        app:layout_constraintVertical_bias="0.957" />
+        app:layout_constraintHorizontal_bias="0.797"
+        app:layout_constraintStart_toEndOf="@+id/start_debug" />
 
     <Button
         android:id="@+id/start_debug"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Startdebug"
-        app:layout_constraintBottom_toTopOf="@+id/service_btn"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.525"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/log_to_file_check"
-        app:layout_constraintVertical_bias="0.901" />
+        app:layout_constraintHorizontal_bias="0.21"
+        app:layout_constraintStart_toStartOf="parent" />
 </android.support.constraint.ConstraintLayout>

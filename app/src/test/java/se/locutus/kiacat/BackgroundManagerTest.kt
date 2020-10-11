@@ -32,6 +32,7 @@ import org.robolectric.android.controller.ServiceController
 import org.robolectric.shadows.ShadowApplication
 import org.robolectric.shadows.ShadowLocationManager
 import org.robolectric.shadows.ShadowNetworkInfo
+import se.locutus.kiacat.BackgroundManager.Companion.ACCOUNT_ID_KEY
 import se.locutus.kiacat.BackgroundManager.Companion.BATTERY_CHECK_KEY
 import se.locutus.kiacat.BackgroundManager.Companion.BATTERY_OFFLINE_CHECK_KEY
 import se.locutus.kiacat.BackgroundManager.Companion.FAST_TIME_DELAY_KEY
@@ -147,6 +148,11 @@ class BackgroundManagerTest {
     fun testSendPing() {
         connectToBackend()
 
+        prefs.edit().apply{
+            putString(ACCOUNT_ID_KEY, "sha256")
+            commit()
+        }
+
         val msg = Messages.BaseCatDownload.newBuilder()
             .setPing(true)
             .setTransactId(123).build()
@@ -154,7 +160,8 @@ class BackgroundManagerTest {
         waitFor(400) { socketThread.hasResponse() }
 
         val response = Messages.BaseCatUpload.newBuilder()
-            .setCatHeader(Messages.CatHeader.newBuilder().setApkVersion(apkVersion))
+            .setCatHeader(Messages.CatHeader.newBuilder().setApkVersion(apkVersion)
+                .setAccountHash("sha256"))
             .setPingResponse(true)
             .setTransactId(123).build()
         assertEquals(response, socketThread.lastResponse)

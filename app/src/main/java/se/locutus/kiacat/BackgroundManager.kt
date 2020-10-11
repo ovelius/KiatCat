@@ -33,6 +33,7 @@ class BackgroundManager : Service() {
         const val PREFS = "default"
         const val SERVER_ADDRESS_KEY = "server_address"
         const val SERVER_PORT_KEY = "server_port"
+        const val ACCOUNT_ID_KEY = "account_id"
         const val FILE_LOGGER_KEY = "use_file_logger"
         const val BATTERY_CHECK_KEY = "battery_check_key"
         const val BATTERY_OFFLINE_CHECK_KEY = "battery_check_key"
@@ -61,6 +62,15 @@ class BackgroundManager : Service() {
         const val ACTION_PREPARE_SYSTEM_OFF = "com.lge.ivi.action.PREPARE_SYSTEM_OFF"
 
         val LOG = Logger.getLogger(BackgroundManager::class.java.name)
+
+
+        fun getOrCreateKatId(prefs : SharedPreferences) : String {
+            if (!prefs.contains(KAT_ID_KEY)) {
+                val id = Random().nextLong().toString()
+                prefs.edit().putString(KAT_ID_KEY, id).apply()
+            }
+            return prefs.getString(KAT_ID_KEY, "")!!
+        }
     }
     private val timer = Timer()
     private var timerTask : TimerTask? = null
@@ -91,20 +101,15 @@ class BackgroundManager : Service() {
         if (prefs.getBoolean(REGISTER_SHUTDOWN_RECEIVE, false)) {
             registerReceiver(shutdownReceiver, IntentFilter(ACTION_PREPARE_SYSTEM_OFF))
         }
-        catId = getOrCreateKatId()
+        catId = getOrCreateKatId(prefs)
         Log("Service created with settings ${prefs.all}:)")
-    }
-
-    private fun getOrCreateKatId() : String {
-        if (!prefs.contains(KAT_ID_KEY)) {
-            val id = Random().nextLong().toString()
-            prefs.edit().putString(KAT_ID_KEY, id).apply()
-        }
-        return prefs.getString(KAT_ID_KEY, "")!!
     }
 
     fun populateHeaderExtraInfo(header : Messages.CatHeader.Builder) {
         eventListener?.setHeaderInfo(header)
+        if (prefs.contains(ACCOUNT_ID_KEY)) {
+          header.accountHash = prefs.getString(ACCOUNT_ID_KEY, "")
+        }
         if (prefs.getBoolean(SEND_LOCATION_IN_HEADER, false)) {
             try {
                 val manager = getSystemService(Context.LOCATION_SERVICE) as LocationManager
