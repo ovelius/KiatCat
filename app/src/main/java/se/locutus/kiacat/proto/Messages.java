@@ -9133,12 +9133,21 @@ public final class Messages {
 
     /**
      * <pre>
-     * Hash of catId + account string to indentify account.
+     * Hash of catId + account string to tie car to an account.
      * </pre>
      *
-     * <code>int32 account_id = 5;</code>
+     * <code>string account_hash = 6;</code>
      */
-    int getAccountId();
+    java.lang.String getAccountHash();
+    /**
+     * <pre>
+     * Hash of catId + account string to tie car to an account.
+     * </pre>
+     *
+     * <code>string account_hash = 6;</code>
+     */
+    com.google.protobuf.ByteString
+        getAccountHashBytes();
   }
   /**
    * Protobuf type {@code se.locutus.kiacat.proto.CatHeader}
@@ -9156,7 +9165,7 @@ public final class Messages {
       apkVersion_ = 0;
       vehicleSpeed_ = 0;
       battVoltage_ = 0;
-      accountId_ = 0;
+      accountHash_ = "";
     }
 
     @java.lang.Override
@@ -9211,9 +9220,10 @@ public final class Messages {
               battVoltage_ = input.readInt32();
               break;
             }
-            case 40: {
+            case 50: {
+              java.lang.String s = input.readStringRequireUtf8();
 
-              accountId_ = input.readInt32();
+              accountHash_ = s;
               break;
             }
             default: {
@@ -9300,17 +9310,46 @@ public final class Messages {
       return battVoltage_;
     }
 
-    public static final int ACCOUNT_ID_FIELD_NUMBER = 5;
-    private int accountId_;
+    public static final int ACCOUNT_HASH_FIELD_NUMBER = 6;
+    private volatile java.lang.Object accountHash_;
     /**
      * <pre>
-     * Hash of catId + account string to indentify account.
+     * Hash of catId + account string to tie car to an account.
      * </pre>
      *
-     * <code>int32 account_id = 5;</code>
+     * <code>string account_hash = 6;</code>
      */
-    public int getAccountId() {
-      return accountId_;
+    public java.lang.String getAccountHash() {
+      java.lang.Object ref = accountHash_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        accountHash_ = s;
+        return s;
+      }
+    }
+    /**
+     * <pre>
+     * Hash of catId + account string to tie car to an account.
+     * </pre>
+     *
+     * <code>string account_hash = 6;</code>
+     */
+    public com.google.protobuf.ByteString
+        getAccountHashBytes() {
+      java.lang.Object ref = accountHash_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        accountHash_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
     }
 
     private byte memoizedIsInitialized = -1;
@@ -9339,8 +9378,8 @@ public final class Messages {
       if (battVoltage_ != 0) {
         output.writeInt32(4, battVoltage_);
       }
-      if (accountId_ != 0) {
-        output.writeInt32(5, accountId_);
+      if (!getAccountHashBytes().isEmpty()) {
+        com.google.protobuf.GeneratedMessageV3.writeString(output, 6, accountHash_);
       }
       unknownFields.writeTo(output);
     }
@@ -9367,9 +9406,8 @@ public final class Messages {
         size += com.google.protobuf.CodedOutputStream
           .computeInt32Size(4, battVoltage_);
       }
-      if (accountId_ != 0) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeInt32Size(5, accountId_);
+      if (!getAccountHashBytes().isEmpty()) {
+        size += com.google.protobuf.GeneratedMessageV3.computeStringSize(6, accountHash_);
       }
       size += unknownFields.getSerializedSize();
       memoizedSize = size;
@@ -9398,8 +9436,8 @@ public final class Messages {
           == other.getVehicleSpeed());
       result = result && (getBattVoltage()
           == other.getBattVoltage());
-      result = result && (getAccountId()
-          == other.getAccountId());
+      result = result && getAccountHash()
+          .equals(other.getAccountHash());
       result = result && unknownFields.equals(other.unknownFields);
       return result;
     }
@@ -9421,8 +9459,8 @@ public final class Messages {
       hash = (53 * hash) + getVehicleSpeed();
       hash = (37 * hash) + BATT_VOLTAGE_FIELD_NUMBER;
       hash = (53 * hash) + getBattVoltage();
-      hash = (37 * hash) + ACCOUNT_ID_FIELD_NUMBER;
-      hash = (53 * hash) + getAccountId();
+      hash = (37 * hash) + ACCOUNT_HASH_FIELD_NUMBER;
+      hash = (53 * hash) + getAccountHash().hashCode();
       hash = (29 * hash) + unknownFields.hashCode();
       memoizedHashCode = hash;
       return hash;
@@ -9568,7 +9606,7 @@ public final class Messages {
 
         battVoltage_ = 0;
 
-        accountId_ = 0;
+        accountHash_ = "";
 
         return this;
       }
@@ -9604,7 +9642,7 @@ public final class Messages {
         }
         result.vehicleSpeed_ = vehicleSpeed_;
         result.battVoltage_ = battVoltage_;
-        result.accountId_ = accountId_;
+        result.accountHash_ = accountHash_;
         onBuilt();
         return result;
       }
@@ -9665,8 +9703,9 @@ public final class Messages {
         if (other.getBattVoltage() != 0) {
           setBattVoltage(other.getBattVoltage());
         }
-        if (other.getAccountId() != 0) {
-          setAccountId(other.getAccountId());
+        if (!other.getAccountHash().isEmpty()) {
+          accountHash_ = other.accountHash_;
+          onChanged();
         }
         this.mergeUnknownFields(other.unknownFields);
         onChanged();
@@ -9904,40 +9943,91 @@ public final class Messages {
         return this;
       }
 
-      private int accountId_ ;
+      private java.lang.Object accountHash_ = "";
       /**
        * <pre>
-       * Hash of catId + account string to indentify account.
+       * Hash of catId + account string to tie car to an account.
        * </pre>
        *
-       * <code>int32 account_id = 5;</code>
+       * <code>string account_hash = 6;</code>
        */
-      public int getAccountId() {
-        return accountId_;
+      public java.lang.String getAccountHash() {
+        java.lang.Object ref = accountHash_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          accountHash_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
       }
       /**
        * <pre>
-       * Hash of catId + account string to indentify account.
+       * Hash of catId + account string to tie car to an account.
        * </pre>
        *
-       * <code>int32 account_id = 5;</code>
+       * <code>string account_hash = 6;</code>
        */
-      public Builder setAccountId(int value) {
-        
-        accountId_ = value;
+      public com.google.protobuf.ByteString
+          getAccountHashBytes() {
+        java.lang.Object ref = accountHash_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          accountHash_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <pre>
+       * Hash of catId + account string to tie car to an account.
+       * </pre>
+       *
+       * <code>string account_hash = 6;</code>
+       */
+      public Builder setAccountHash(
+          java.lang.String value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  
+        accountHash_ = value;
         onChanged();
         return this;
       }
       /**
        * <pre>
-       * Hash of catId + account string to indentify account.
+       * Hash of catId + account string to tie car to an account.
        * </pre>
        *
-       * <code>int32 account_id = 5;</code>
+       * <code>string account_hash = 6;</code>
        */
-      public Builder clearAccountId() {
+      public Builder clearAccountHash() {
         
-        accountId_ = 0;
+        accountHash_ = getDefaultInstance().getAccountHash();
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Hash of catId + account string to tie car to an account.
+       * </pre>
+       *
+       * <code>string account_hash = 6;</code>
+       */
+      public Builder setAccountHashBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  checkByteStringIsUtf8(value);
+        
+        accountHash_ = value;
         onChanged();
         return this;
       }
@@ -16029,35 +16119,35 @@ public final class Messages {
       "eration_request\030\r \001(\0132-.se.locutus.kiaca" +
       "t.proto.FileOperationRequestH\000B\017\n\rdownlo" +
       "ad_data\"5\n\010Location\022\013\n\003lat\030\001 \001(\001\022\013\n\003lng\030" +
-      "\002 \001(\001\022\017\n\007bearing\030\003 \001(\001\"\226\001\n\tCatHeader\022\023\n\013" +
+      "\002 \001(\001\022\017\n\007bearing\030\003 \001(\001\"\230\001\n\tCatHeader\022\023\n\013" +
       "apk_version\030\001 \001(\005\0223\n\010location\030\002 \001(\0132!.se" +
       ".locutus.kiacat.proto.Location\022\025\n\rvehicl" +
-      "e_speed\030\003 \001(\005\022\024\n\014batt_voltage\030\004 \001(\005\022\022\n\na" +
-      "ccount_id\030\005 \001(\005\"v\n\nChargeData\022\027\n\017battery" +
-      "_percent\030\001 \001(\005\022\022\n\ndc_percent\030\002 \001(\005\022\022\n\nac" +
-      "_percent\030\003 \001(\005\022\016\n\006dte_km\030\004 \001(\005\022\027\n\017chargi" +
-      "ng_status\030\005 \001(\005\":\n\016ActiveListener\022\023\n\013mes" +
-      "sage_ids\030\001 \003(\005\022\023\n\013listener_id\030\002 \001(\t\"j\n\025F" +
-      "ileOperationResponse\022\021\n\tfile_data\030\001 \001(\014\022" +
-      ">\n\016directory_item\030\002 \003(\0132&.se.locutus.kia" +
-      "cat.proto.DirectoryItem\"A\n\rDirectoryItem" +
-      "\022\024\n\014is_directory\030\001 \001(\010\022\014\n\004name\030\002 \001(\t\022\014\n\004" +
-      "size\030\003 \001(\003\"\335\004\n\rBaseCatUpload\0226\n\ncat_head" +
-      "er\030\001 \001(\0132\".se.locutus.kiacat.proto.CatHe" +
-      "ader\022\023\n\013transact_id\030\002 \001(\005\022\026\n\016error_respo" +
-      "nse\030\003 \001(\t\022A\n\020active_listeners\030\n \003(\0132\'.se" +
-      ".locutus.kiacat.proto.ActiveListener\022\020\n\006" +
-      "cat_id\030\004 \001(\tH\000\022\027\n\rping_response\030\005 \001(\010H\000\022" +
-      "@\n\016query_response\030\006 \001(\0132&.se.locutus.kia" +
-      "cat.proto.RawIVIMessageH\000\022:\n\013charge_data" +
-      "\030\007 \001(\0132#.se.locutus.kiacat.proto.ChargeD" +
-      "ataH\000\022\022\n\010file_log\030\010 \001(\tH\000\022B\n\020listener_me" +
-      "ssage\030\t \001(\0132&.se.locutus.kiacat.proto.Ra" +
-      "wIVIMessageH\000\022A\n\021settings_response\030\013 \001(\013" +
-      "2$.se.locutus.kiacat.proto.SetSettingsH\000" +
-      "\022Q\n\027file_operation_response\030\014 \001(\0132..se.l" +
-      "ocutus.kiacat.proto.FileOperationRespons" +
-      "eH\000B\r\n\013upload_typeb\006proto3"
+      "e_speed\030\003 \001(\005\022\024\n\014batt_voltage\030\004 \001(\005\022\024\n\014a" +
+      "ccount_hash\030\006 \001(\t\"v\n\nChargeData\022\027\n\017batte" +
+      "ry_percent\030\001 \001(\005\022\022\n\ndc_percent\030\002 \001(\005\022\022\n\n" +
+      "ac_percent\030\003 \001(\005\022\016\n\006dte_km\030\004 \001(\005\022\027\n\017char" +
+      "ging_status\030\005 \001(\005\":\n\016ActiveListener\022\023\n\013m" +
+      "essage_ids\030\001 \003(\005\022\023\n\013listener_id\030\002 \001(\t\"j\n" +
+      "\025FileOperationResponse\022\021\n\tfile_data\030\001 \001(" +
+      "\014\022>\n\016directory_item\030\002 \003(\0132&.se.locutus.k" +
+      "iacat.proto.DirectoryItem\"A\n\rDirectoryIt" +
+      "em\022\024\n\014is_directory\030\001 \001(\010\022\014\n\004name\030\002 \001(\t\022\014" +
+      "\n\004size\030\003 \001(\003\"\335\004\n\rBaseCatUpload\0226\n\ncat_he" +
+      "ader\030\001 \001(\0132\".se.locutus.kiacat.proto.Cat" +
+      "Header\022\023\n\013transact_id\030\002 \001(\005\022\026\n\016error_res" +
+      "ponse\030\003 \001(\t\022A\n\020active_listeners\030\n \003(\0132\'." +
+      "se.locutus.kiacat.proto.ActiveListener\022\020" +
+      "\n\006cat_id\030\004 \001(\tH\000\022\027\n\rping_response\030\005 \001(\010H" +
+      "\000\022@\n\016query_response\030\006 \001(\0132&.se.locutus.k" +
+      "iacat.proto.RawIVIMessageH\000\022:\n\013charge_da" +
+      "ta\030\007 \001(\0132#.se.locutus.kiacat.proto.Charg" +
+      "eDataH\000\022\022\n\010file_log\030\010 \001(\tH\000\022B\n\020listener_" +
+      "message\030\t \001(\0132&.se.locutus.kiacat.proto." +
+      "RawIVIMessageH\000\022A\n\021settings_response\030\013 \001" +
+      "(\0132$.se.locutus.kiacat.proto.SetSettings" +
+      "H\000\022Q\n\027file_operation_response\030\014 \001(\0132..se" +
+      ".locutus.kiacat.proto.FileOperationRespo" +
+      "nseH\000B\r\n\013upload_typeb\006proto3"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
@@ -16154,7 +16244,7 @@ public final class Messages {
     internal_static_se_locutus_kiacat_proto_CatHeader_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_se_locutus_kiacat_proto_CatHeader_descriptor,
-        new java.lang.String[] { "ApkVersion", "Location", "VehicleSpeed", "BattVoltage", "AccountId", });
+        new java.lang.String[] { "ApkVersion", "Location", "VehicleSpeed", "BattVoltage", "AccountHash", });
     internal_static_se_locutus_kiacat_proto_ChargeData_descriptor =
       getDescriptor().getMessageTypes().get(10);
     internal_static_se_locutus_kiacat_proto_ChargeData_fieldAccessorTable = new

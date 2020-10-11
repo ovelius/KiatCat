@@ -84,8 +84,8 @@ message CatHeader {
   // As reported by PeriodicAvnStatus.
   int32 vehicle_speed = 3;
   int32 batt_voltage = 4;
-  // Hash of catId + account string to indentify account.
-  int32 account_id = 5;
+  // Hash of catId + account string to tie car to an account.
+  string account_hash = 6;
 }
 
 message ChargeData {
