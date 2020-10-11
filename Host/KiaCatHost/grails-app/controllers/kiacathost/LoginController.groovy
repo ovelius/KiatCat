@@ -1,6 +1,13 @@
 package kiacathost
 
+import com.google.api.client.googleapis.auth.oauth2.GoogleIdToken;
+import com.google.api.client.googleapis.auth.oauth2.GoogleIdToken.Payload;
+import com.google.api.client.googleapis.auth.oauth2.GoogleIdTokenVerifier;
+import com.google.api.client.http.javanet.NetHttpTransport;
+import com.google.api.client.json.jackson2.JacksonFactory;
+
 class LoginController {
+    private static String CLIENT_ID = "810593016326-khnhm9thgkv5qpjtpumgq19g4i1kvd8u.apps.googleusercontent.com"
     def catService
     def kiaCatService
 
@@ -15,6 +22,20 @@ class LoginController {
             cats.add(cat)
         }
         [cats: cats]
+    }
+
+    def verifyAccount() {
+        GoogleIdTokenVerifier verifier =
+                new GoogleIdTokenVerifier.Builder(new NetHttpTransport(), new JacksonFactory())
+                  .setAudience(Collections.singletonList(CLIENT_ID))
+                  .build();
+        GoogleIdToken idToken = verifier.verify(params.token);
+
+        if (idToken) {
+            render "all good :)"
+        } else {
+            render "failed :("
+        }
     }
 
     def setcat() {
