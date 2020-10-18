@@ -22,6 +22,8 @@ message RawIVIMessage {
   bytes data = 2;
   // ID of listener responsible for this message.
   string listener_id = 3;
+  // Deliver using TMU.
+  bool use_tmu = 4;
 }
 
 message ListenForMessage {
@@ -30,6 +32,8 @@ message ListenForMessage {
   bool stop_listener = 2;
   // ID of listener.
   string listener_id = 3;
+  // Listen on the TMU.
+  bool use_tmu = 4;
 }
 
 // Set charge limits.

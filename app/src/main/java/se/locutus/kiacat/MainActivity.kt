@@ -81,7 +81,9 @@ class MainActivity : Activity() {
 
         refreshButton.setOnClickListener {
             try {
-                mainTextView.text =  formatText()
+                val intent = Intent(this, TMSActivity::class.java)
+                startActivity(intent)
+                // mainTextView.text =  formatText()
             } catch (e : Throwable) {
                 mainTextView.text = formatTrace(e)
             }
