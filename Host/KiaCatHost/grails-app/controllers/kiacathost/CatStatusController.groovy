@@ -32,7 +32,8 @@ class CatStatusController {
                 flash.error = "Failed to get charge data: ${resp.errorResponse} stored: ${cat?.offlineData}"
             }
         }
-        [data:chargeData, voltage12:voltage12]
+        // Div 200.0 to get actual voltage?
+        [data:chargeData, voltage12:(voltage12 / 200.0)]
     }
 
     def locate() {
@@ -43,17 +44,20 @@ class CatStatusController {
             resp = socket.sendPing(session.catId)
         }
         def location = resp.getCatHeader().getLocation()
+        def speed = 0
         if (!resp.hasCatHeader()) {
             def cat = KiaCat.findByCatId(session.catId)
             if (cat.offlineData) {
-                location = Messages.OfflineStorageData.parseFrom(cat.offlineData).lastHeader.location
+                Messages.CatHeader header = Messages.OfflineStorageData.parseFrom(cat.offlineData).lastHeader
+                location = header.location
+                speed = header.vehicleSpeed
                 flash.message = "Offline, using last known data"
             } else {
                 location = Messages.Location.getDefaultInstance()
                 flash.message = "Location unavailable"
             }
         }
-        [location:location]
+        [location:location, speed:speed]
     }
 
     def updateChargeLimit() {

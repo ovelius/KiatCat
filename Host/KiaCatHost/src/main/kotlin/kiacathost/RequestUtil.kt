@@ -126,7 +126,8 @@ fun protoStorageMerge(existing : ByteArray?, msg : Messages.BaseCatUpload) : Byt
     if (msg.hasCatHeader()) {
         current.setLastHeader(msg.catHeader)
     }
-    if (msg.hasChargeData()) {
+    // Magic value 127 when offline.
+    if (msg.hasChargeData() && msg.chargeData.batteryPercent != 127) {
         current.setLastChargeData(msg.chargeData)
     }
     if (msg.hasSettingsResponse()) {

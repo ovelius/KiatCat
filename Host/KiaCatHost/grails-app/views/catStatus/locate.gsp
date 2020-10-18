@@ -27,10 +27,22 @@
         <script>
           let map;
           function initMap() {
+            const LatLng = { lat: ${location.lat}, lng: ${location.lng} };
             map = new google.maps.Map(document.getElementById("map"), {
-              center: { lat: ${location.lat}, lng: ${location.lng} },
-              zoom: 11,
+              center: LatLng,
+              zoom: 16,
             });
+
+            const infoWindow = new google.maps.InfoWindow();
+
+            var marker = new google.maps.Marker({
+                map,
+                optimized: false,
+                animation: google.maps.Animation.DROP,
+                position: LatLng,
+              });
+            infoWindow.setContent("${speed} kmh");
+            infoWindow.open(map, marker);
           }
         </script>
 </head>
