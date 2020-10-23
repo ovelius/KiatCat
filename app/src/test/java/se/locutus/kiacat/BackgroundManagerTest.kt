@@ -16,6 +16,9 @@ import com.lge.ivi.eIVIMessage
 import com.lge.ivi.greencar.FakeIGreenCar
 import com.lge.ivi.greencar.GreenCarManager
 import com.lge.ivi.message.*
+import com.lge.ivi.tms.FakeITmsManager
+import com.lge.ivi.tms.ITmsManager
+import com.lge.ivi.tms.IviTmsManager
 import org.hamcrest.Matchers.`is`
 import org.junit.After
 import org.junit.Assert.*
@@ -64,6 +67,7 @@ class BackgroundManagerTest {
     private lateinit var iVIMessageManager : IVIMessageManager
     private lateinit var fakeService : FakeIIVIMessageService
     private lateinit var fakeIGreenCar: FakeIGreenCar
+    private lateinit var fakeITmsManager : FakeITmsManager
     private lateinit var locationManager: ShadowLocationManager
     private val socketThread = SocketThread()
     private var apkVersion = 0
@@ -95,6 +99,7 @@ class BackgroundManagerTest {
         fakeService = iVIMessageManager.getOrBindService() as FakeIIVIMessageService
         fakeIGreenCar = GreenCarManager.getInstance(service).serviceInterface as FakeIGreenCar
         fakeService.clearMessages()
+        fakeITmsManager = IviTmsManager.getInstance().serviceInterface as FakeITmsManager
         socketThread.start()
     }
 
@@ -487,6 +492,33 @@ class BackgroundManagerTest {
         waitFor(200) { fakeService.getReievedObjects().isNotEmpty() }
 
         val receivedMsg = fakeService.getReievedObjects()[0] as AskPowerModeRequest
+
+
+        waitFor(200) { socketThread.hasResponse() }
+
+        val response = Messages.BaseCatUpload.newBuilder()
+            .setCatHeader(Messages.CatHeader.newBuilder().setApkVersion(apkVersion))
+            .setTransactId(123).build()
+        assertEquals(response, socketThread.lastResponse)
+    }
+
+    @Test
+    fun testSendTmuMessage() {
+        connectToBackend()
+
+        val m = AskPowerModeRequest()
+
+        val msg = Messages.BaseCatDownload.newBuilder()
+            .setTransactId(123)
+            .setRawIviMessage(Messages.RawIVIMessage.newBuilder()
+                .setUseTmu(true)
+                .setId(m.getMessageID()))
+            .build()
+        socketThread.sendRequest(msg)
+
+        waitFor(200) { fakeITmsManager.canMessages.isNotEmpty() }
+
+        val receivedMsg = fakeITmsManager.canMessages[0] as AskPowerModeRequest
 
 
         waitFor(200) { socketThread.hasResponse() }

@@ -9,6 +9,9 @@ import com.lge.ivi.IVIMessageManager
 import com.lge.ivi.OnIVIMessageListener
 import com.lge.ivi.greencar.GreenCarManager
 import com.lge.ivi.greencar.utils.ChargeLimitUtils
+import com.lge.ivi.tms.ITelematicsInfoListener
+import com.lge.ivi.tms.ITmsManager
+import com.lge.ivi.tms.IviTmsManager
 import se.locutus.kiacat.FileLogger.Companion.listDir
 import se.locutus.kiacat.FileLogger.Companion.readFileBinary
 import se.locutus.kiacat.proto.Messages
@@ -169,6 +172,7 @@ class NetworkSocketThread(private val backgroundManager: BackgroundManager) : Th
 
     private fun handleMessage(msg : Messages.BaseCatDownload) : Boolean {
         if (msg.rawIviMessage.id != 0) {
+            val tmu = IviTmsManager.getInstance()
             val manager = IVIMessageManager.getInstance(backgroundManager)
             val message = IVIMessageFactory.getInstance(msg.rawIviMessage.id)
             val data = msg.rawIviMessage.data.toByteArray()
@@ -180,7 +184,11 @@ class NetworkSocketThread(private val backgroundManager: BackgroundManager) : Th
                 backgroundManager.Logw("Received malformed IVIMessage ${msg.rawIviMessage}")
                 errorReply(msg.transactId, "Message ${message.javaClass} failed to parse ${data.size} bytes")
             } else {
-                manager.send(message)
+                if (msg.rawIviMessage.useTmu) {
+                    tmu.serviceInterface.sendCANMessage(message)
+                } else {
+                    manager.send(message)
+                }
                 goodReply(msg.transactId)
             }
             return true
@@ -313,10 +321,12 @@ class NetworkSocketThread(private val backgroundManager: BackgroundManager) : Th
 
     private fun handleMessageListenerRequest(msg : Messages.BaseCatDownload) : Boolean {
         val listenMsg = msg.listenForMessages
+        if (listenMsg.useTmu) {
+            errorReply(msg.transactId, "Not implemented!")
+        }
         val manager = IVIMessageManager.getInstance(
             backgroundManager
         )
-
         if (listenMsg.stopListener) {
             val listener = messageListeners.remove(listenMsg.listenerId)
             if (listener != null) {
