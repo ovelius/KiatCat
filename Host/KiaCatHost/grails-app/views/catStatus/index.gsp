@@ -24,7 +24,7 @@
         <tr><td>DC charge limit</td>
           <td><g:textField name="dcLimit" value="${data.dcPercent}" />%</td>
         </tr>
-        <tr><td>12 Volt battery voltage</td><td>${voltage12}</td></tr>
+        <tr><td>12 Volt battery voltage</td><td>${voltage12} V</td></tr>
       <table>
       <g:submitButton name="update" value="Update limits" />
   </g:form>
