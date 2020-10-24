@@ -21,6 +21,10 @@ import com.lge.ivi.tms.IviTmsManager
 import com.lge.ivi.tms.TelematicsManager
 import java.io.PrintWriter
 import java.io.StringWriter
+import java.net.InetAddress
+import java.net.InetSocketAddress
+import java.net.Socket
+import java.net.SocketAddress
 
 
 class MainActivity : Activity() {
@@ -63,15 +67,24 @@ class MainActivity : Activity() {
             mainTextView.text = "VCU rdy:${manager.canCluPe00CfVcuRdy} \n EV: ${manager.canCluPe00CfVcuEvRdy} \n PC: ${manager.batteryChargePersent} "
         }
         findViewById<Button>(R.id.listen_test).setOnClickListener{
-            try {
-                val manager = ModeManager.getInstance(this)
-                manager.setKeepAlive(keepAlive)
-                mainTextView.text = "Keep alive set to $keepAlive"
-                keepAlive = !keepAlive
-            } catch (e : Throwable) {
-                mainTextView.text = formatTrace(e)
-                e.printStackTrace()
-            }
+            Thread {
+                try {
+                    val socket = Socket()
+                    val addr = InetSocketAddress(InetAddress.getLocalHost(), 5555)
+                    socket.connect(addr)
+
+                    runOnUiThread {
+                        mainTextView.text = "Connected to localhost :) $addr - $socket"
+                    }
+
+                    socket.close()
+                } catch (e: Throwable) {
+                    runOnUiThread {
+                        mainTextView.text = formatTrace(e)
+                        e.printStackTrace()
+                    }
+                }
+            }.start()
         }
 
         findViewById<Button>(R.id.service_start).setOnClickListener{
