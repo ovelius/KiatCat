@@ -40,11 +40,12 @@ class CatServerSocket(val serverPort : Int = SERVER_PORT) : SocketInterface {
         return connections[catId] ?: throw IllegalStateException("No connection to $catId")
     }
 
-    override fun sendIVIMessage(catId: String, message : IVIMessage) : Messages.BaseCatUpload? {
+    override fun sendIVIMessage(catId: String, message : IVIMessage, useTMU : Boolean) : Messages.BaseCatUpload? {
         val data = message.compose()
         val msg = Messages.BaseCatDownload.newBuilder()
                 .setTransactId(System.currentTimeMillis().toInt())
                 .setRawIviMessage(Messages.RawIVIMessage.newBuilder()
+                        .setUseTmu(useTMU)
                         .setId(message.messageID()))
         if (data != null) {
             msg.rawIviMessageBuilder.data = ByteString.copyFrom(data)

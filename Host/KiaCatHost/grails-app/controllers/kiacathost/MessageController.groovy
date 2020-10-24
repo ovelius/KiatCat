@@ -186,7 +186,7 @@ class MessageController {
         } else {
             def time = System.currentTimeMillis()
             try {
-                def reply = socket.sendIVIMessage(catId, messageInstance)
+                def reply = socket.sendIVIMessage(catId, messageInstance, params.tmuMessage == "on")
                 def taken = System.currentTimeMillis() - time
                 if (!reply.errorResponse.isEmpty()) {
                     flash.error = "Message ${messageInstance} sent to $catId with failure $reply in $taken millis :("

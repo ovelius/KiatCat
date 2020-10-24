@@ -8,7 +8,7 @@ interface SocketInterface {
                     waiForReply: Boolean = false) : Messages.BaseCatUpload?;
     fun sendRequestTimeout(catId : String, request : Messages.BaseCatDownload,
                     waiForReply: Boolean = false, timeoutMillis : Long = 8000) : Messages.BaseCatUpload?;
-    fun sendIVIMessage(catId: String, message : IVIMessage) : Messages.BaseCatUpload?;
+    fun sendIVIMessage(catId: String, message : IVIMessage, useTMU : Boolean) : Messages.BaseCatUpload?;
     fun getMessageSink() : GlobalMessageSink;
     fun getAllConnections() : Map<String, CatServerSocket.ConnectionThread>
     fun sendPing(catId: String) : Messages.BaseCatUpload?

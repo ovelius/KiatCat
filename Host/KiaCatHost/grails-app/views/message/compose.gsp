@@ -35,6 +35,10 @@
                        <td><g:each var="val" in="${classes[f.toLowerCase()]}">${val}, </g:each></td>
                     </tr>
                 </g:each>
+                <tr>
+                  <td>Send to TMU</td>
+                  <td><g:checkBox name="tmuMessage" /></td>
+                </tr>
             <table>
             <g:submitButton name="update" value="Post message to Cat" />
             <h2>All values:</h2>
