@@ -23,6 +23,7 @@ import com.lge.ivi.message.AskCarIf
 import com.lge.ivi.message.HuGwE00
 import se.locutus.kiacat.NetworkSocketThread.Companion.createChargeData
 import java.lang.IllegalArgumentException
+import java.lang.RuntimeException
 import java.util.*
 import java.util.logging.Level
 import java.util.logging.Logger
@@ -47,6 +48,8 @@ class BackgroundManager : Service() {
 
         const val LAST_BAT_DATA_SENT_KEY = "last_bat_data_sent_key"
         const val LAST_BAT_DATA_STORED_KEY = "last_bat_data_stored_key"
+        const val PENDING_BAT_DATA_KEY = "pending_bat_data_stored_key"
+        const val HAS_PENDING_BAT_DATA_KEY = "has_pending_bat_data_stored_key"
 
         const val LISTEN_FOR_EVENTS = "listen_for_events"
         const val REGISTER_SHUTDOWN_RECEIVE = "register_shutdown_receiver"
@@ -150,6 +153,19 @@ class BackgroundManager : Service() {
      * Canonical method for setting charge data.
      */
     public fun setChargeData(setChargeData : Messages.SetChargeData) {
+        val manager = GreenCarManager.getInstance(this)
+        storePendingChargeData(setChargeData)
+        if (checkGreenCarManagerOnline(manager)) {
+            actuallySetChargeData(setChargeData)
+        } else {
+            prefs.edit().apply{
+                putBoolean(HAS_PENDING_BAT_DATA_KEY, true)
+                apply()
+            }
+        }
+    }
+
+    private fun actuallySetChargeData(setChargeData : Messages.SetChargeData) {
         val iviMsg = HuGwE00()
         iviMsg.huEvWinterMode = -1
         iviMsg.HuTgSocScChgSet = 255
@@ -190,6 +206,22 @@ class BackgroundManager : Service() {
         val encoded = Base64.encodeToString(data.toByteArray(), 0)
         prefs.edit().apply{
             putString(key, encoded)
+            apply()
+        }
+    }
+
+    fun getLastSetChargeData() : Messages.SetChargeData {
+        if (prefs.contains(PENDING_BAT_DATA_KEY)) {
+            val decoded = Base64.decode(prefs.getString(PENDING_BAT_DATA_KEY, ""), 0)
+            return Messages.SetChargeData.parseFrom(decoded)
+        }
+        return Messages.SetChargeData.getDefaultInstance()
+    }
+
+    private fun storePendingChargeData(setChargeData : Messages.SetChargeData) {
+        val encoded = Base64.encodeToString(setChargeData.toByteArray(), 0)
+        prefs.edit().apply{
+            putString(PENDING_BAT_DATA_KEY, encoded)
             apply()
         }
     }
@@ -289,6 +321,19 @@ class BackgroundManager : Service() {
         }
     }
 
+    private fun checkMaybeApplyPendingData() {
+        if (prefs.getBoolean(HAS_PENDING_BAT_DATA_KEY, false)) {
+            val manager = GreenCarManager.getInstance(this)
+            if (checkGreenCarManagerOnline(manager)) {
+                prefs.edit().remove(HAS_PENDING_BAT_DATA_KEY).apply()
+                val data = getLastSetChargeData()
+                if (data.acPercent != 0 && data.dcPercent != 0) {
+                    actuallySetChargeData(data)
+                }
+            }
+        }
+    }
+
     private fun scheduleTimer() {
         if (timerTask == null) {
             timerTask = object : TimerTask() {
@@ -297,6 +342,7 @@ class BackgroundManager : Service() {
                     checkServerConnection()
                     checkShouldReportBattery()
                     maybeRegisterListener()
+                    checkMaybeApplyPendingData()
                 }
             }
             val delay = prefs.getLong(TIME_DELAY_KEY, DEFAULT_TIME_DELAY)

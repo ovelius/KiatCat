@@ -210,8 +210,10 @@ class FakeITmsManager : ITmsManager {
         TODO("Not yet implemented")
     }
 
+    var canMessages = ArrayList<IVIMessage?>()
+
     override fun sendCANMessage(iVIMessage: IVIMessage?) {
-        TODO("Not yet implemented")
+        canMessages.add(iVIMessage)
     }
 
     override fun syncMessageCGWCP5() {

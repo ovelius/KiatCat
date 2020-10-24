@@ -42,7 +42,6 @@ class KatEventListener(private val manager : BackgroundManager) : OnIVIMessageLi
 
     override fun onIVIMessage(m: IVIMessage?) {
         try {
-            manager.Log("Got message $m of class ${m?.javaClass}")
             if (m != null) {
                 if (m is MicomKeyEvent && manager.prefs.getBoolean(MUTE_KEY_POPUP, false)) {
                     manager.Log("Got MicomKeyEvent $m")
