@@ -39,6 +39,7 @@ import se.locutus.kiacat.BackgroundManager.Companion.ACCOUNT_ID_KEY
 import se.locutus.kiacat.BackgroundManager.Companion.BATTERY_CHECK_KEY
 import se.locutus.kiacat.BackgroundManager.Companion.BATTERY_OFFLINE_CHECK_KEY
 import se.locutus.kiacat.BackgroundManager.Companion.FAST_TIME_DELAY_KEY
+import se.locutus.kiacat.BackgroundManager.Companion.HAS_PENDING_BAT_DATA_KEY
 import se.locutus.kiacat.BackgroundManager.Companion.LAST_BAT_DATA_SENT_KEY
 import se.locutus.kiacat.BackgroundManager.Companion.LAST_BAT_DATA_STORED_KEY
 import se.locutus.kiacat.BackgroundManager.Companion.LISTEN_FOR_EVENTS
@@ -411,7 +412,7 @@ class BackgroundManagerTest {
 
         socketThread.sendRequest(msg)
 
-        waitFor(300) { socketThread.hasResponse() }
+        waitFor(400) { socketThread.hasResponse() }
         assertThat(socketThread.lastResponse, `is`(expectedResponse))
     }
 
@@ -533,6 +534,8 @@ class BackgroundManagerTest {
     fun testSetChargeLimits() {
         connectToBackend()
 
+        fakeIGreenCar.vcuRdy = 1
+
         val msg = Messages.BaseCatDownload.newBuilder()
             .setTransactId(123)
             .setSetChargeData(Messages.SetChargeData.newBuilder()
@@ -541,8 +544,45 @@ class BackgroundManagerTest {
             .build()
         socketThread.sendRequest(msg)
 
-        waitFor(300) { fakeIGreenCar.huGwE00 != null}
+        waitFor(400) { fakeIGreenCar.huGwE00 != null}
 
+        val iviMsg = fakeIGreenCar.huGwE00
+        assertThat(iviMsg.HuTgSocQcChgSet, `is`(160))
+        assertThat(iviMsg.HuTgSocScChgSet, `is`(180))
+
+        val pendingData = service.getLastSetChargeData()
+        // VCU was online so we set limits right away.
+        assertThat(prefs.getBoolean(HAS_PENDING_BAT_DATA_KEY, false), `is`(false))
+        // Still stored last setting.
+        assertThat(pendingData, `is`(msg.setChargeData))
+    }
+
+    @Test
+    fun testSetChargeLimitsVcuOffline() {
+        connectToBackend()
+
+        fakeIGreenCar.vcuRdy = 0
+
+        val msg = Messages.BaseCatDownload.newBuilder()
+            .setTransactId(123)
+            .setSetChargeData(Messages.SetChargeData.newBuilder()
+                .setAcPercent(90)
+                .setDcPercent(80))
+            .build()
+        socketThread.sendRequest(msg)
+
+        waitFor(400) { prefs.getBoolean(HAS_PENDING_BAT_DATA_KEY, false) }
+        val pendingData = service.getLastSetChargeData()
+        assertThat(pendingData, `is`(msg.setChargeData))
+
+        // Bring VCU online.
+        fakeIGreenCar.vcuRdy = 1
+
+        // Wait for limits to be set.
+        waitFor(400) { !prefs.getBoolean(HAS_PENDING_BAT_DATA_KEY, false) }
+        waitFor(400) { fakeIGreenCar.huGwE00 != null}
+
+        // Data was set.
         val iviMsg = fakeIGreenCar.huGwE00
         assertThat(iviMsg.HuTgSocQcChgSet, `is`(160))
         assertThat(iviMsg.HuTgSocScChgSet, `is`(180))
@@ -773,7 +813,7 @@ class BackgroundManagerTest {
                     while (true) {
                         try {
                             lastResponse = Messages.BaseCatUpload.parseDelimitedFrom(connection?.getInputStream())
-                            System.err.println("Read resp ${lastResponse}")
+                            // System.err.println("Read resp ${lastResponse}")
                             messageReadCounter++
                         } catch (e : IOException) {
                             break
