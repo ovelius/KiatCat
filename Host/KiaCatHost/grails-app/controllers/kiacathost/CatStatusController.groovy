@@ -44,7 +44,7 @@ class CatStatusController {
             resp = socket.sendPing(session.catId)
         }
         def location = resp.getCatHeader().getLocation()
-        def speed = 0
+        def speed = resp.getCatHeader().getVehicleSpeed()
         if (!resp.hasCatHeader()) {
             def cat = KiaCat.findByCatId(session.catId)
             if (cat.offlineData) {
