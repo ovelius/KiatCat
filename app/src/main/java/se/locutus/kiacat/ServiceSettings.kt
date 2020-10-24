@@ -56,10 +56,13 @@ class ServiceSettings : Activity() {
 
     private fun saveSettings() {
         val catId = getOrCreateKatId(prefs)
+        val accountEmail = accountIdTex.text
         val accountId = sha256(catId + accountIdTex.text)
         prefs.edit().apply{
             putString(SERVER_ADDRESS_KEY, serverAddressTex.text.toString())
-            putString(ACCOUNT_ID_KEY, accountId)
+            if (accountEmail.isNotBlank()) {
+                putString(ACCOUNT_ID_KEY, accountId)
+            }
             putInt(SERVER_PORT_KEY, serverPortTex.text.toString().toInt())
             apply()
         }

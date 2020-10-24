@@ -35,10 +35,12 @@ class LoginController {
 
         for (cat in kiaCatService.list([max:100])) {
             String hash = sha256(cat.catId + userEmail)
-            if (hash == cat.owner) {
+            if (hash.equals(cat.owner)) {
                 session.catId = cat.catId
                 redirect(controller:'catStatus', action: 'index')
                 return
+            } else {
+                System.err.println("$hash was not $cat.owner")
             }
         }
 
