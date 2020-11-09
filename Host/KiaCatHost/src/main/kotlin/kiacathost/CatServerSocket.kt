@@ -149,15 +149,16 @@ class CatServerSocket(val serverPort : Int = SERVER_PORT) : SocketInterface {
                             // Close any existing connection with the same ID.
                             existing?.close()
                             connections[catId] = this
-                            try {
-                                // Ugly reflection :)
-                                InvokerHelper.invokeMethod(Class.forName("kiacathost.KiaCatController"),
-                                        "reportOpenConnection", message)
-                            } catch (e : Exception) {
-                                log.error("Failed to report new connection!", e)
-                            }
 
                             Thread {
+                                try {
+                                    // Ugly reflection :)
+                                    InvokerHelper.invokeMethod(Class.forName("kiacathost.KiaCatController"),
+                                            "reportOpenConnection", message)
+                                } catch (e : Exception) {
+                                    log.error("Failed to report new connection!", e)
+                                }
+
                                 try {
                                     InvokerHelper.invokeMethod(Class.forName("kiacathost.CatService"),
                                             "deliverPendingMessagesStatic", catId)

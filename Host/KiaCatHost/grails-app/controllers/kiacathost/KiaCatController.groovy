@@ -67,7 +67,7 @@ class KiaCatController {
                 cat.lastSeen = System.currentTimeMillis()
                 cat.catId = catId
                 cat.owner = message.catHeader.accountHash
-                cat.save()
+                cat.save(flush:true)
             }
         }
         p.get()

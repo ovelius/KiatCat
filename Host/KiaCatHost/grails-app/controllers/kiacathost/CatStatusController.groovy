@@ -86,7 +86,7 @@ class CatStatusController {
                 if (cat != null) {
                     cat.offlineData = protoStorageMerge(cat.offlineData, msg)
                     cat.chargeDataAge = new Date()
-                    cat.save()
+                    cat.save(flush:true)
                 } else {
                     log.error("Can't resolve cat with Id ${catId} among ${KiaCat.list()}")
                 }
@@ -101,7 +101,7 @@ class CatStatusController {
                 def cat = KiaCat.findByCatId(catId)
                 if (cat != null) {
                     cat.offlineData = protoStorageMerge(cat.offlineData, msg)
-                    cat.save()
+                    cat.save(flush:true)
                 } else {
                     log.error("Can't resolve cat with Id ${catId} among ${KiaCat.list()}")
                 }
@@ -116,7 +116,7 @@ class CatStatusController {
                 def cat = KiaCat.findByCatId(catId)
                 if (cat != null) {
                     cat.offlineData = protoStorageMerge(cat.offlineData, msg)
-                    cat.save()
+                    cat.save(flush:true)
                 } else {
                     log.error("Can't resolve cat with Id ${catId} among ${KiaCat.list()}")
                 }
