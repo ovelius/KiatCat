@@ -9,6 +9,7 @@ import android.os.Bundle
 import android.widget.Button
 import android.widget.CheckBox
 import android.widget.TextView
+import android.widget.Toast
 import kotlinx.android.synthetic.main.activity_service_settings.*
 import se.locutus.kiacat.BackgroundManager.Companion.ACCOUNT_ID_KEY
 import se.locutus.kiacat.BackgroundManager.Companion.BATTERY_CHECK_KEY
@@ -60,7 +61,7 @@ class ServiceSettings : Activity() {
         val accountId = sha256(catId + accountIdTex.text)
         prefs.edit().apply{
             putString(SERVER_ADDRESS_KEY, serverAddressTex.text.toString())
-            if (accountEmail.isNotBlank()) {
+            if (accountEmail.contains("@")) {
                 putString(ACCOUNT_ID_KEY, accountId)
             }
             putInt(SERVER_PORT_KEY, serverPortTex.text.toString().toInt())

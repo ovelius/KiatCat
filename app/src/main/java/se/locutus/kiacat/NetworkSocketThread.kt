@@ -12,6 +12,7 @@ import com.lge.ivi.greencar.utils.ChargeLimitUtils
 import com.lge.ivi.tms.ITelematicsInfoListener
 import com.lge.ivi.tms.ITmsManager
 import com.lge.ivi.tms.IviTmsManager
+import com.lge.ivi.tms.TelematicsManager
 import se.locutus.kiacat.FileLogger.Companion.listDir
 import se.locutus.kiacat.FileLogger.Companion.readFileBinary
 import se.locutus.kiacat.proto.Messages
@@ -172,7 +173,7 @@ class NetworkSocketThread(private val backgroundManager: BackgroundManager) : Th
 
     private fun handleMessage(msg : Messages.BaseCatDownload) : Boolean {
         if (msg.rawIviMessage.id != 0) {
-            val tmu = IviTmsManager.getInstance()
+            val tmu = TelematicsManager.getInstance()
             val manager = IVIMessageManager.getInstance(backgroundManager)
             val message = IVIMessageFactory.getInstance(msg.rawIviMessage.id)
             val data = msg.rawIviMessage.data.toByteArray()
@@ -185,7 +186,7 @@ class NetworkSocketThread(private val backgroundManager: BackgroundManager) : Th
                 errorReply(msg.transactId, "Message ${message.javaClass} failed to parse ${data.size} bytes")
             } else {
                 if (msg.rawIviMessage.useTmu) {
-                    tmu.serviceInterface.sendCANMessage(message)
+                    tmu.sendCANMessage(message)
                 } else {
                     manager.send(message)
                 }
