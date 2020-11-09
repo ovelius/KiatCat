@@ -244,7 +244,7 @@ class BackgroundManager : Service() {
                     thread.sendUpBatteryData(current.hashCode(), current)
                     storeBatteryReport(current, LAST_BAT_DATA_SENT_KEY)
                 }
-            } else  if (prefs.getBoolean(BATTERY_OFFLINE_CHECK_KEY, false)) {
+            } else {
                 if (checkGreenCarManagerOnline(manager)) {
                     val current = createChargeData(this)
                     storeBatteryReport(current, LAST_BAT_DATA_STORED_KEY)
