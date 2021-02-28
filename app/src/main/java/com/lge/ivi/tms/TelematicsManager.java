@@ -105,6 +105,10 @@ public class TelematicsManager {
         return null;
     }
 
+    public ITmsManager getServiceForTesting() {
+        return this.getServiceInterface();
+    }
+
     private synchronized ITmsManager getServiceInterface() {
         ITmsManager iTmsManager;
         if (this.mService == null) {

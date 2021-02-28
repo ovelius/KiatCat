@@ -19,6 +19,7 @@ import com.lge.ivi.message.*
 import com.lge.ivi.tms.FakeITmsManager
 import com.lge.ivi.tms.ITmsManager
 import com.lge.ivi.tms.IviTmsManager
+import com.lge.ivi.tms.TelematicsManager
 import org.hamcrest.Matchers.`is`
 import org.junit.After
 import org.junit.Assert.*
@@ -100,7 +101,7 @@ class BackgroundManagerTest {
         fakeService = iVIMessageManager.getOrBindService() as FakeIIVIMessageService
         fakeIGreenCar = GreenCarManager.getInstance(service).serviceInterface as FakeIGreenCar
         fakeService.clearMessages()
-        fakeITmsManager = IviTmsManager.getInstance().serviceInterface as FakeITmsManager
+        fakeITmsManager = TelematicsManager.getInstance().getServiceForTesting() as FakeITmsManager
         socketThread.start()
     }
 
