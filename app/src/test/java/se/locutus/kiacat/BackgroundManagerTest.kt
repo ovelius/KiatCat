@@ -9,6 +9,7 @@ import android.net.ConnectivityManager
 import android.net.NetworkInfo
 import android.net.wifi.WifiManager
 import android.util.Base64
+import com.google.common.base.CharMatcher.isNot
 import com.google.protobuf.ByteString
 import com.lge.ivi.FakeIIVIMessageService
 import com.lge.ivi.IVIMessageManager
@@ -21,6 +22,7 @@ import com.lge.ivi.tms.ITmsManager
 import com.lge.ivi.tms.IviTmsManager
 import com.lge.ivi.tms.TelematicsManager
 import org.hamcrest.Matchers.`is`
+import org.hamcrest.Matchers.not
 import org.junit.After
 import org.junit.Assert.*
 import org.junit.Before
@@ -87,6 +89,8 @@ class BackgroundManagerTest {
             service.applicationContext.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
         prefs = service.getSharedPreferences(BackgroundManager.PREFS,  Context.MODE_PRIVATE)
         prefs.edit().apply{
+            remove(LAST_BAT_DATA_STORED_KEY)
+            remove(LAST_BAT_DATA_SENT_KEY)
             putInt(SERVER_PORT_KEY, serverSocket.localPort)
             putString(SERVER_ADDRESS_KEY, "localhost")
             putLong(TIME_DELAY_KEY, 100)
@@ -677,6 +681,46 @@ class BackgroundManagerTest {
         val response3 = socketThread.lastResponse!!.toBuilder().clearTransactId().build()
         socketThread.clearLastResponse()
         assertThat(response3, `is`(report2))
+    }
+
+    @Test
+    fun testSendBatteryDataOverwriteStoredValue() {
+        fakeIGreenCar.vcuRdy = 1
+        val storedData = Messages.ChargeData.newBuilder()
+            .setBatteryPercent(99)
+            .setAcPercent(99)
+            .setDcPercent(99)
+            .build()
+
+        prefs.edit().apply{
+            putBoolean(BATTERY_CHECK_KEY, true)
+            remove(LAST_BAT_DATA_SENT_KEY)
+            commit()
+        }
+        connectToBackend()
+        socketThread.clearLastResponse()
+
+        waitFor(800) { socketThread.hasResponse() }
+
+        val expectedChargeData = Messages.ChargeData.newBuilder().setBatteryPercent(33)
+            .setDcPercent(81).setAcPercent(66).build()
+
+        // Update stored value.
+        prefs.edit().apply{
+            putString(LAST_BAT_DATA_STORED_KEY,  Base64.encodeToString(storedData.toByteArray(), 0))
+            commit()
+        }
+        // Change reported percentage - now se send again.
+        fakeIGreenCar.chargePercent = 40
+
+        socketThread.clearLastResponse()
+        // Stored value is overwritten when sending.
+        waitFor(800) { socketThread.hasResponse() }
+
+        // Stored was updated during send.
+        val decoded = Base64.decode(prefs.getString(LAST_BAT_DATA_STORED_KEY, ""), 0)
+        val stored = Messages.ChargeData.parseFrom(decoded)
+        assertThat(stored, not(storedData))
     }
 
     @Test

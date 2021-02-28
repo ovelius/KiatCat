@@ -243,6 +243,7 @@ class BackgroundManager : Service() {
                 if (lastSent != current) {
                     thread.sendUpBatteryData(current.hashCode(), current)
                     storeBatteryReport(current, LAST_BAT_DATA_SENT_KEY)
+                    storeBatteryReport(current, LAST_BAT_DATA_STORED_KEY)
                 }
             } else {
                 if (checkGreenCarManagerOnline(manager)) {
